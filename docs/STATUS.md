@@ -24,8 +24,8 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 - Telefoon (1.3.0): tabbalk onderin, kaart over het hele scherm met zoekbalk en filterknop, vast kaartje bij een tik op een gebied, volledige pagina's met terugknop, browser-terug/veeg-terug via adressen per scherm, geen overlap en geen horizontale overloop.
 - Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
 - Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.
-- Gegevenscontrole (`npm run validate`): 0 fouten, 9 waarschuwingen (7 bronnen zonder online versie, 2 zonder jaartal).
-- Bronnenbewaking (1.4.1): `npm run bewaak` en elke maandag via GitHub Actions; kapotte bron of kaartlaag → issue met label `storing`.
+- Gegevenscontrole (`npm run validate`): 0 fouten, 10 waarschuwingen (7 bronnen zonder online versie, 2 zonder jaartal, B-019 link werkt niet).
+- Bronnenbewaking (1.4.1): `npm run bewaak`; elke maandag 03:23 via een systemd-timer op de thuisserver; kapotte bron of kaartlaag → issue met label `storing`.
 
 ## Nog niet getest
 

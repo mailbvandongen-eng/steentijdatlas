@@ -207,8 +207,12 @@
   "titel": "After-LIFE Conservation Plan Hulshorsterzand",
   "jaar": 2018,
   "uitgave": "Natuurmonumenten",
-  "url": "https://web.archive.org/web/20240624140650/https://res.cloudinary.com/natuurmonumenten/raw/upload/v1543848452/2018-12/NM_After-Life-Conservation-Plan-Hulshorsterzand.pdf",
-  "opmerking": "De oorspronkelijke link bij Natuurmonumenten werkt niet meer (gecontroleerd 12-12-2026); de link gaat naar de kopie in het Internet Archive (juni 2024)."
+  "url": "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1543848452/2018-12/NM_After-Life-Conservation-Plan-Hulshorsterzand.pdf",
+  "opmerking": "De link bij Natuurmonumenten geeft sinds kort een 404 (gecontroleerd 12-12-2026). Het Internet Archive noemt een kopie van juni 2024, maar die liet zich niet openen. Geen nieuwe plek gevonden.",
+  "linkStatus": {
+   "werkt": false,
+   "gecontroleerd": "2026-12-12"
+  }
  },
  {
   "id": "B-020",

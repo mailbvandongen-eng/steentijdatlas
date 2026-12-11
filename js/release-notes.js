@@ -6,7 +6,7 @@ const RELEASES = [
     date: '2026-12-12',
     title: 'Bronnen nagelopen',
     notes: [
-      'Alle bronlinks gecontroleerd. Vier links werkten niet of wezen naar de verkeerde publicatie; die gaan nu naar de goede plek.',
+      'Alle bronlinks gecontroleerd. Drie links werkten niet of wezen naar de verkeerde publicatie; die gaan nu naar de goede plek. Bij één bron staat nu "link werkt niet".',
       'Ontbrekende auteurs, titels en jaartallen aangevuld, overgenomen uit de bronnen zelf.',
       'De atlas controleert voortaan elke week of de bronnen en kaartlagen nog werken.',
     ],

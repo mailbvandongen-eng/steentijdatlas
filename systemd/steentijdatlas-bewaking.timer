@@ -1,0 +1,9 @@
+[Unit]
+Description=Steentijdatlas: elke maandagnacht bronnen en kaartlagen controleren
+
+[Timer]
+OnCalendar=Mon *-*-* 03:23:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,15 +1,20 @@
 // Bewaking van externe bronnen: controleert alle bron-URL's (data/bronnen.json)
 // en de kaartlagen (data/lagen.json) en schrijft een rapport in JSON.
 //
-//   node scripts/bewaak.mjs [--uit rapport.json] [--bronnen pad] [--lagen pad] [--alleen-lagen]
+//   node scripts/bewaak.mjs [--uit rapport.json] [--bronnen pad] [--lagen pad] [--alleen-lagen] [--meld]
 //
 // Exitcode 0 = alles in orde, 1 = minstens één bron of laag werkt niet.
+// --meld (thuisserver, systemd-timer): bij een fout na 10 minuten opnieuw controleren; blijft het
+// mis, dan een GitHub-issue met label "storing" (zelfde meldroute als de bobvindt-controle).
+// Werkt alles weer, dan gaat het issue dicht. Draait bewust vanaf de server in Nederland:
+// sommige Nederlandse kaartdiensten zijn vanaf buitenlandse servers (GitHub Actions) niet bereikbaar.
 // Een bron die al als kapot gemarkeerd is (linkStatus.werkt === false) telt
 // alleen als "bekend kapot" en laat de controle niet falen, tenzij hij weer werkt
 // (dan staat hij als "hersteld" in het rapport).
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (compatible; Steentijdatlas-bronnencontrole/1.0)';
@@ -156,14 +161,34 @@ export function tekstRapport(r) {
   return regels.join('\n');
 }
 
+const REPO = 'mailbvandongen-eng/steentijdatlas';
+const TITEL = 'Steentijdatlas: bron of kaartlaag werkt niet';
+function meld(r) {
+  const gh = a => execFileSync('gh', a, { encoding: 'utf8' }).trim();
+  const nr = gh(['issue', 'list', '-R', REPO, '--label', 'storing', '--state', 'open', '--json', 'number,title', '--jq', `.[] | select(.title == ${JSON.stringify(TITEL)}) | .number`]);
+  const tekst = '```\n' + tekstRapport(r) + '\n```\n\nOpnieuw controleren: `npm run bewaak` in /root/apps/steentijdatlas.';
+  if (!r.inOrde) {
+    try { gh(['label', 'create', 'storing', '--color', 'd93f0b', '--description', 'Automatische melding: iets werkt niet', '-R', REPO]); } catch { /* bestaat al */ }
+    if (nr) gh(['issue', 'comment', nr, '-R', REPO, '--body', tekst]);
+    else gh(['issue', 'create', '-R', REPO, '--label', 'storing', '--title', TITEL, '--body', tekst]);
+  } else if (nr) gh(['issue', 'close', nr, '-R', REPO, '--comment', 'Alles werkt weer.']);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const r = await bewaak({
+  const opties = {
     bronnenPad: arg('--bronnen', path.join(ROOT, 'data/bronnen.json')),
     lagenPad: arg('--lagen', path.join(ROOT, 'data/lagen.json')),
     alleenLagen: process.argv.includes('--alleen-lagen'),
-  });
+  };
+  let r = await bewaak(opties);
+  if (!r.inOrde && process.argv.includes('--meld')) {
+    // één tijdelijke storing is nog geen melding waard
+    await new Promise(ok => setTimeout(ok, Number(process.env.BEWAAK_HERHAAL_MIN ?? 10) * 60000));
+    r = await bewaak(opties);
+  }
   const uit = arg('--uit');
   if (uit) await writeFile(uit, JSON.stringify(r, null, 2) + '\n');
   console.log(tekstRapport(r));
+  if (process.argv.includes('--meld')) meld(r);
   process.exit(r.inOrde ? 0 : 1);
 }
