@@ -539,6 +539,19 @@ console.log('\n— Beheeromgeving (desktop)');
   const imp = await pg.locator('#impvak').textContent();
   ok(/0 nieuw/.test(imp) && /0 fouten/.test(imp), 'CSV-export kan zonder fouten opnieuw worden geïmporteerd');
 
+  // regressie 1.4.2: linkStatus van bronnen ging verloren bij CSV-export → -import
+  const [dlb] = await Promise.all([pg.waitForEvent('download'), pg.click('[data-exp="bronnen.csv"]')]);
+  const bronCsv = await readFile(await dlb.path(), 'utf8');
+  ok(/link_werkt,link_gecontroleerd/.test(bronCsv.split('\n')[0]) && /B-019[^\n]*nee,2026-12-12/.test(bronCsv), 'bronnen.csv bevat de linkstatus van B-019');
+  await pg.setInputFiles('#imp', { name: 'bronnen.csv', mimeType: 'text/csv', buffer: Buffer.from(bronCsv) });
+  await pg.waitForSelector('#impvak .kader:has-text("bronnen")');
+  const impb = await pg.locator('#impvak').textContent();
+  ok(/0 nieuw/.test(impb) && /0 fouten/.test(impb), 'bronnen.csv kan zonder fouten opnieuw worden geïmporteerd');
+  await pg.click('#toepassen');
+  await pg.goto(BASIS + 'beheer.html#controle');
+  await pg.waitForSelector('h1:has-text("Gegevenscontrole")');
+  ok(await pg.locator('tr:has-text("B-019"):has-text("link werkt niet")').count() === 1, 'na CSV-import houdt B-019 zijn linkstatus');
+
   await pg.goto(BASIS + 'beheer.html#logboek');
   ok(await pg.locator('td:has-text("Testtitel")').count() === 1, 'logboek registreert de wijziging');
   ok(paginaFouten.length === 0, `geen scriptfouten${paginaFouten.length ? ': ' + paginaFouten.join(' | ') : ''}`);

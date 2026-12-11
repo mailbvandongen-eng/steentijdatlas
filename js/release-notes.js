@@ -2,6 +2,14 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.4.2',
+    date: '2026-12-12',
+    title: 'Kleine reparatie in het beheer',
+    notes: [
+      'Beheer: bij exporteren en weer importeren van bronnen als CSV blijft nu bewaard of een link werkt.',
+    ],
+  },
+  {
     version: '1.4.1',
     date: '2026-12-12',
     title: 'Bronnen nagelopen',

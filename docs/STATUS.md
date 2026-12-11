@@ -25,7 +25,7 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 - Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
 - Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.
 - Gegevenscontrole (`npm run validate`): 0 fouten, 10 waarschuwingen (7 bronnen zonder online versie, 2 zonder jaartal, B-019 link werkt niet).
-- Bronnenbewaking (1.4.1): `npm run bewaak`; elke maandag 03:23 via een systemd-timer op de thuisserver; kapotte bron of kaartlaag → issue met label `storing`.
+- Bronnenbewaking (1.4.1): `npm run bewaak`; elke maandag 03:23 via een systemd-timer op de thuisserver; kapotte bron of kaartlaag → issue met label `storing`. Sinds 1.4.2 gaat de linkstatus ook mee in de beheer-CSV.
 
 ## Nog niet getest
 

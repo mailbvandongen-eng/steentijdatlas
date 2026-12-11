@@ -73,5 +73,18 @@ export const rijNaarVondst = r => ({
   bronnen: (r.bronnen || '').split(/\s+/).filter(Boolean).map(x => { const [id, pagina] = x.split('@'); return pagina ? { id, pagina } : { id }; })
 });
 
-export const BRON_KOLOMMEN = ['id', 'type', 'betrouwbaarheid', 'auteurs', 'titel', 'jaar', 'uitgave', 'pagina', 'doi', 'url', 'opmerking'];
-export const rijNaarBron = r => Object.fromEntries(Object.entries({ ...r, jaar: r.jaar ? Number(r.jaar) : null }).filter(([, v]) => v !== ''));
+export const BRON_KOLOMMEN = ['id', 'type', 'betrouwbaarheid', 'auteurs', 'titel', 'jaar', 'uitgave', 'pagina', 'doi', 'url', 'opmerking', 'link_werkt', 'link_gecontroleerd'];
+// linkStatus ({ werkt, gecontroleerd }) gaat als twee platte kolommen mee in de CSV.
+export const bronNaarRij = b => {
+  const { linkStatus, ...rest } = b;
+  return { ...rest, link_werkt: linkStatus ? (linkStatus.werkt ? 'ja' : 'nee') : '', link_gecontroleerd: linkStatus?.gecontroleerd ?? '' };
+};
+export const rijNaarBron = r => {
+  const { link_werkt, link_gecontroleerd, ...rest } = r;
+  const bron = Object.fromEntries(Object.entries({ ...rest, jaar: rest.jaar ? Number(rest.jaar) : null }).filter(([, v]) => v !== ''));
+  const werkt = String(link_werkt ?? '').trim().toLowerCase();
+  if (werkt || link_gecontroleerd) {
+    bron.linkStatus = { werkt: ['ja', 'true', '1', 'werkt'].includes(werkt) ? true : ['nee', 'false', '0'].includes(werkt) ? false : werkt, gecontroleerd: (link_gecontroleerd ?? '').trim() };
+  }
+  return bron;
+};

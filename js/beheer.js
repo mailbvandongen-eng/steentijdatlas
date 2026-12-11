@@ -1,8 +1,8 @@
 // Beheeromgeving van de Steentijdatlas.
 // Werkt op een lokale werkkopie in de browser. Publiceren = exporteren en de bestanden in data/ vervangen (zie docs/BEHEER.md).
-import { laadRuweData, esc, labelTabellen } from './data.js?v=1.4.1';
-import { valideer, maakProvincieZoeker } from './validatie.js?v=1.4.1';
-import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, rijNaarBron } from './csv.js?v=1.4.1';
+import { laadRuweData, esc, labelTabellen } from './data.js?v=1.4.2';
+import { valideer, maakProvincieZoeker } from './validatie.js?v=1.4.2';
+import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, bronNaarRij, rijNaarBron } from './csv.js?v=1.4.2';
 
 {
 const $ = s => document.querySelector(s);
@@ -347,7 +347,7 @@ const EXPORTS = {
   'wijzigingen.json': () => JSON.stringify(R.wijzigingen, null, 2),
   'gebieden.csv': () => schrijfCsv(R.gebieden.features.map(gebiedNaarRij), GEBIED_KOLOMMEN),
   'vondsten.csv': () => schrijfCsv(R.vondsten.map(vondstNaarRij), VONDST_KOLOMMEN),
-  'bronnen.csv': () => schrijfCsv(R.bronnen, BRON_KOLOMMEN)
+  'bronnen.csv': () => schrijfCsv(R.bronnen.map(bronNaarRij), BRON_KOLOMMEN)
 };
 function uitwisselen() {
   inhoud.innerHTML = `<h1>Import en export</h1>

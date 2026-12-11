@@ -1,5 +1,11 @@
 # Changelog Steentijdatlas
 
+## 1.4.2 — 12 december 2026: reparatie beheer-CSV
+
+- Beheer: `linkStatus` van bronnen ging verloren bij CSV-export → -import. Gaat nu mee als kolommen `link_werkt` (ja/nee) en `link_gecontroleerd`; een ongeldige waarde valt op in de voorcontrole. JSON-export had het al.
+- Bewakingstimer nagekeken (volgende run maandag 14-12 03:23, juiste map) en beschreven in CLAUDE.md.
+- Getest: `npm run validate` (0 fouten, 10 bekende waarschuwingen); rondgang van alle 96 bronnen door CSV zonder verschil; regressietest in tests/e2e.mjs (export → import → B-019 houdt "link werkt niet"); `npm test` twee keer achter elkaar.
+
 ## 1.4.1 — 12 december 2026: bronnen nagelopen en bewaakt
 
 Waarom: gegevenskwaliteit en standaard §7 (apps met externe bronnen bewaken hun bronnen). Geen nieuwe gebieden, vondsten of teksten.
