@@ -22,7 +22,7 @@
 - Kaart op canvas: ver uitgezoomd een stip per gebied (uitgewerkte gebieden groter), vanaf zoom 11 de vlakken; een geopend gebied altijd met zijn rand.
 - Nieuwe kaartlaag: habitattypen duinen en stuifzand. Landvormenkaart gerepareerd (laagnaam bestond niet). Alle lagen getest.
 - Versienummer, wijzigingen-venster (één keer na update, "Niet meer tonen"), update-bolletje op Over en knop "Nieuwe versie · bijwerken"; cache-busting `?v=`.
-- Zoomknoppen en bronvermelding ook in donker; favicon.
+- Zoomknoppen en bronvermelding ook in donker; favicon (ook meegenomen in de publicatiestap).
 
 **Getest**: `npm test` (validatie 0 fouten; Playwright op iPhone 13, Pixel 7, iPad, desktop + beheer, alles groen), schermafbeeldingen iPhone licht/donker.
 
