@@ -1,0 +1,26 @@
+# Roadmap
+
+## Fase 1: Fundament (afgerond, zie STATUS.md)
+
+Werkende app, kaart, categorieën, filters, legenda, datamodel, gebiedspagina's, bronnenregister, beheeromgeving, tests.
+
+## Fase 2: Landelijke stuifzandinventarisatie (categorie 1, 2 en 3)
+
+Aanpak per provincie, alle twaalf, niet alleen de bekende natuurgebieden:
+
+1. **Actieve stuifzanden**: begrenzingen van habitattype H2330 (zandverstuivingen) en H2310/H2320 uit de Natura 2000-habitatkaarten.
+2. **Gefixeerde en beboste stuifzanden**: landvormen 'stuifzandduinen' en 'stuifzandvlakten' uit de Geomorfologische Kaart Nederland (BRO, via PDOK WFS), gecombineerd met de bodemkaart.
+3. **Historische relicten**: stuifzand op de Topografische Militaire Kaart (ca. 1850) en Bonnebladen vergelijken met nu; waar het verdwenen is → categorie 3.
+4. Een importscript (`scripts/`) dat WFS-resultaten omzet naar GeoJSON in het atlasformaat, met de dienst als bron en status C.
+
+## Fase 3: Archeologische verdieping per stuifzandgebied
+
+Per gebied: ARCHIS-onderzoeksmeldingen en -waarnemingen, DANS-rapporten, provinciale verwachtingskaarten, publicaties (Paleo-aktueel, Grondboor & Hamer, Westerheem, Archeologie in Nederland), AWN-afdelingen en PAN. Eerst de bekende stuifzanden: Kootwijkerzand, Loonse en Drunense Duinen, Hulshorsterzand, Aekingerzand, Drouwenerzand, Wekeromse Zand.
+
+## Fase 4: Landelijke uitbreiding
+
+Vondstrijke akkers en dekzandruggen (categorie 4), rivierterrassen, beekdalen en duinen, zand- en grindwinningen (categorie 5), en systematisch Doggerland: suppletielocaties van Rijkswaterstaat koppelen aan herkomstgebieden van het zand.
+
+## Fase 5: Verdieping
+
+Landschapsreconstructies per periode, interactieve tijdlijn over de hele atlas, AHN-hoogteprofielen, uitgebreide vondstcatalogi met afbeeldingen, en eventueel een afgeschermde laag met exacte locaties voor bevoegde onderzoekers.

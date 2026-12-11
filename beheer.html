@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beheer · Steentijdatlas</title>
+<meta name="claude:search" content="Beheeromgeving van de Steentijdatlas: gebieden, vondsten en bronnen toevoegen en wijzigen, CSV en GeoJSON importeren en exporteren, gegevenscontrole en wijzigingslogboek. Formulieren in één rustige kolom.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/beheer.css">
+</head>
+<body class="beheer">
+<header class="balk">
+  <a class="merk" href="index.html"><span><b>Steentijdatlas</b><small>Beheeromgeving</small></span></a>
+  <nav class="tabs" aria-label="Beheeronderdelen">
+    <a href="#gebieden" data-tab="gebieden">Gebieden</a>
+    <a href="#vondsten" data-tab="vondsten">Vondsten</a>
+    <a href="#bronnen" data-tab="bronnen">Bronnen</a>
+    <a href="#uitwisselen" data-tab="uitwisselen">Import/export</a>
+    <a href="#controle" data-tab="controle">Controle</a>
+    <a href="#logboek" data-tab="logboek">Logboek</a>
+  </nav>
+</header>
+<main class="beheer-main">
+  <div id="werkkopie" class="kader waarsch" hidden></div>
+  <div id="beheer-inhoud"><p class="laden">Gegevens laden…</p></div>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/beheer.js"></script>
+</body>
+</html>

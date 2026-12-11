@@ -1,0 +1,1168 @@
+{
+ "type": "FeatureCollection",
+ "toelichting_t": "Het veld t in de tijdlijn is een sorteerwaarde in kalenderjaren (negatief = v.Chr.), geen datering; de datering staat in label en tekst.",
+ "toelichting": "Gebieden van de atlas. Alle registraties hebben registratie='voorbeeld' totdat een deskundige ze heeft gecontroleerd. Geometrieën zijn indicatieve punten; echte begrenzingen volgen in fase 2 (zie docs/ROADMAP.md).",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.742321,
+     52.346814
+    ]
+   },
+   "properties": {
+    "id": "GB-0001",
+    "naam": "Hulshorsterzand",
+    "categorie": "cat1",
+    "provincie": "Gelderland",
+    "gemeente": null,
+    "regio": "Noordwest-Veluwe",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "indicatief punt (geen begrenzing)",
+     "bronnen": [
+      {
+       "id": "B-020"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Actief stuifzand met heide; tussen 2012 en 2016 hersteld in het LIFE-project Wuthering Heaths.",
+    "toegankelijkheid": "Natuurgebied van Natuurmonumenten. Delen zijn tijdens het broedseizoen gesloten; actuele regels ter plaatse controleren.",
+    "samenvatting": "Een van de grotere open stuifzanden van de Veluwe. Al in 1929 beschreef een amateur hier microlithische vuursteenvondsten.",
+    "beweringen": [
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "laag",
+      "tekst": "Het open stuifzand beslaat ongeveer 170 hectare.",
+      "bronnen": [
+       {
+        "id": "B-020"
+       }
+      ]
+     },
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "Heide en zandverstuiving samen beslaan ongeveer 400 hectare; het gebied is een relatief klein en kwetsbaar eiland van heide en stuifzand op de Veluwe.",
+      "bronnen": [
+       {
+        "id": "B-037"
+       }
+      ]
+     },
+     {
+      "onderwerp": "toestand",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "In de periode 2012–2016 is gewerkt aan herstel van stuifzand en heide; het stuifzand mag weer stuiven.",
+      "bronnen": [
+       {
+        "id": "B-019"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "laag",
+      "tekst": "Oppenheim beschreef in 1929 veel vuurstenen artefacten bij Hulshorst, vooral microlithen (halve manen, trapezia, spitsen) en kernen, op een stuifzandterrein van ongeveer 1 km lang en 150 m breed.",
+      "bronnen": [
+       {
+        "id": "B-018"
+       }
+      ],
+      "onzekerheid": "Historische amateurbeschrijving; de vindplek is alleen globaal beschreven en valt niet zeker samen met het huidige natuurgebied. Oppervlaktevondsten op stuifzand kunnen door verstuiving zijn verplaatst. Zijn culturele toeschrijving en ouderdomsschatting zijn verouderd."
+     },
+     {
+      "onderwerp": "toestand",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "Het Hulshorsterzand is (deels) gesloten van 15 maart tot september.",
+      "bronnen": [
+       {
+        "id": "B-043"
+       }
+      ],
+      "onzekerheid": "Regeling kan per jaar verschillen."
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "meso",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "laag",
+      "bronnen": [
+       {
+        "id": "B-018"
+       }
+      ],
+      "opmerking": "Afgeleid uit de beschreven microlithen; moderne determinatie ontbreekt."
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": 1929,
+      "label": "1929",
+      "soort": "onderzoek",
+      "tekst": "Publicatie van Oppenheim over de vuursteenvondsten bij Hulshorst.",
+      "bronnen": [
+       {
+        "id": "B-018"
+       }
+      ]
+     },
+     {
+      "t": 2012,
+      "label": "2012–2016",
+      "soort": "landschap",
+      "tekst": "Herstel van stuifzand en heide (LIFE Wuthering Heaths).",
+      "bronnen": [
+       {
+        "id": "B-019"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Zijn er moderne onderzoeksrapporten (ARCHIS) of AWN-meldingen van steentijdvondsten in of rond het Hulshorsterzand?",
+     "Waar ligt de door Oppenheim beschreven vindplek precies ten opzichte van het huidige stuifzand?",
+     "Begrenzing van het actieve stuifzand overnemen uit de Natura 2000-habitatkaart (H2330)."
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7768632,
+     52.180125
+    ]
+   },
+   "properties": {
+    "id": "GB-0002",
+    "naam": "Kootwijkerzand",
+    "categorie": "cat1",
+    "provincie": "Gelderland",
+    "gemeente": "Barneveld",
+    "regio": "Centrale Veluwe",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "indicatief punt (geen begrenzing)",
+     "bronnen": [
+      {
+       "id": "B-023"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Groot actief stuifzand.",
+    "toegankelijkheid": "Delen zijn van 15 maart tot 15 juli gesloten (broedseizoen); actuele regels ter plaatse controleren.",
+    "samenvatting": "Een van de grootste actieve stuifzandgebieden van Europa. Archeologische gegevens zijn nog niet geïnventariseerd.",
+    "beweringen": [
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "Bij Kootwijk ligt een van de grootste actieve stuifzandgebieden van Europa; op de hele Veluwe resteert ongeveer 1400 hectare stuifzand.",
+      "bronnen": [
+       {
+        "id": "B-021"
+       }
+      ]
+     },
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "laag",
+      "tekst": "Het Kootwijkerzand wordt opgegeven als ongeveer 700 hectare groot.",
+      "bronnen": [
+       {
+        "id": "B-022"
+       }
+      ],
+      "onzekerheid": "Oppervlaktecijfers verschillen per bron en per definitie (actief stuifzand of hele terrein)."
+     },
+     {
+      "onderwerp": "toestand",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "Delen van het Kootwijkerzand zijn gesloten van 15 maart tot 15 juli.",
+      "bronnen": [
+       {
+        "id": "B-043"
+       }
+      ],
+      "onzekerheid": "Regeling kan per jaar verschillen."
+     }
+    ],
+    "perioden": [],
+    "tijdlijn": [],
+    "open_vragen": [
+     "Fase 3: ARCHIS-onderzoeksmeldingen en publicaties over steentijdvondsten in en rond het Kootwijkerzand inventariseren.",
+     "Begrenzing overnemen uit de Natura 2000-habitatkaart of de Geomorfologische Kaart."
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.11472,
+     51.64778
+    ]
+   },
+   "properties": {
+    "id": "GB-0003",
+    "naam": "Loonse en Drunense Duinen",
+    "categorie": "cat1",
+    "provincie": "Noord-Brabant",
+    "gemeente": "Loon op Zand, Heusden, Vught",
+    "regio": "Midden-Brabant",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "indicatief punt (geen begrenzing)",
+     "bronnen": [
+      {
+       "id": "B-024"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Nationaal park met bos en grote open stuifzandvlakten.",
+    "toegankelijkheid": "Vrij toegankelijk nationaal park; actuele regels ter plaatse controleren.",
+    "samenvatting": "Groot stuifzandgebied in Midden-Brabant. Archeologische gegevens zijn nog niet geïnventariseerd.",
+    "beweringen": [
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "laag",
+      "tekst": "Nationaal park van ongeveer 35 km², ingesteld in 2002, met bossen en zeer grote duinen.",
+      "bronnen": [
+       {
+        "id": "B-024"
+       }
+      ]
+     },
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Onderdeel van Natura 2000-gebied 131 'Loonse en Drunense Duinen en Leemkuilen' (Habitatrichtlijngebied ca. 4074 ha).",
+      "bronnen": [
+       {
+        "id": "B-025"
+       }
+      ]
+     }
+    ],
+    "perioden": [],
+    "tijdlijn": [
+     {
+      "t": 2002,
+      "label": "2002",
+      "soort": "landschap",
+      "tekst": "Instelling als nationaal park.",
+      "bronnen": [
+       {
+        "id": "B-024"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Fase 3: steentijdvondsten in en rond het stuifzand inventariseren (ARCHIS, Brabantse archeologische verwachtingskaarten).",
+     "Begrenzing overnemen uit de Natura 2000-begrenzing (gebied 131)."
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.81167,
+     51.65778
+    ]
+   },
+   "properties": {
+    "id": "GB-0004",
+    "naam": "Den Hout (Oosterhout)",
+    "categorie": "cat4",
+    "provincie": "Noord-Brabant",
+    "gemeente": "Oosterhout",
+    "regio": "West-Brabant",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "dorpskern als plaatsaanduiding; geen vindplaats",
+     "bronnen": [
+      {
+       "id": "B-030"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Onbekend.",
+    "toegankelijkheid": "Onbekend.",
+    "samenvatting": "Genoemd in de opdracht als voorbeeld van een vondstrijk zandgebied. Een eerste bronnenonderzoek leverde nog geen publicatie op over steentijdvondsten hier. Daarom staat het gebied op 'onvoldoende onderbouwd'.",
+    "beweringen": [
+     {
+      "onderwerp": "archeologie",
+      "status": "O",
+      "betrouwbaarheid": "laag",
+      "tekst": "Steentijdvondsten bij Den Hout zijn nog niet met een bron onderbouwd.",
+      "bronnen": [],
+      "onzekerheid": "In de vakliteratuur komt een midden-paleolithische vindplaats 'Oosterhout' in het rivierengebied voor (B-034). Waarschijnlijk is dat een andere plaats Oosterhout; dit moet worden nagegaan voordat er iets aan Den Hout wordt gekoppeld."
+     }
+    ],
+    "perioden": [],
+    "tijdlijn": [],
+    "open_vragen": [
+     "Welke publicatie of melding ligt ten grondslag aan Den Hout als vondstrijk gebied (AWN, ARCHIS, PAN)?",
+     "Betreft de vindplaats 'Oosterhout' bij Johansen e.a. (2009) Oosterhout (NB) of Oosterhout (Gld)?"
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.133,
+     51.467
+    ]
+   },
+   "properties": {
+    "id": "GB-0005",
+    "naam": "Esbeek",
+    "categorie": "cat4",
+    "provincie": "Noord-Brabant",
+    "gemeente": "Hilvarenbeek",
+    "regio": "Kempen",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "gegeneraliseerd naar de dorpskern (kwetsbare vindplaats)",
+     "bronnen": [
+      {
+       "id": "B-027"
+      }
+     ],
+     "gevoelig": true
+    },
+    "toestand": "Oppervlaktevindplaats; actuele toestand onbekend.",
+    "toegankelijkheid": "Niet openbaar aangeduid. Kwetsbare vindplaats: geen exacte locatie.",
+    "samenvatting": "Een van de rijkste en grootste oppervlaktevindplaatsen uit het Midden-Paleolithicum van Nederland, met onder meer veel vuistbijlen.",
+    "beweringen": [
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Grote en rijke vondstspreiding uit het Midden-Paleolithicum, met kernen, afslagen, veel vuistbijlen, tweezijdig bewerkte rugmessen (Keilmesser), schaven en enkele spitsen.",
+      "bronnen": [
+       {
+        "id": "B-026"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "De artefacten wijzen op kampementen van late Neanderthalers uit het Vroeg-Glaciaal (ca. 115.000–75.000 jaar geleden) en/of het Midden-Pleniglaciaal.",
+      "bronnen": [
+       {
+        "id": "B-026"
+       }
+      ],
+      "onzekerheid": "Oppervlaktevondsten: de datering berust op typologie, niet op een gedateerde laag."
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "mp",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "bronnen": [
+       {
+        "id": "B-026"
+       }
+      ]
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": -95000,
+      "label": "Vroeg-Glaciaal / Midden-Pleniglaciaal",
+      "soort": "mens",
+      "tekst": "Kampementen van late Neanderthalers.",
+      "bronnen": [
+       {
+        "id": "B-026"
+       }
+      ],
+      "onzeker": true
+     },
+     {
+      "t": 2017,
+      "label": "2017",
+      "soort": "onderzoek",
+      "tekst": "Bureauonderzoek door de RCE (RAM 243).",
+      "bronnen": [
+       {
+        "id": "B-026"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Wordt het terrein beschermd (rijksmonument / AMK)?"
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.5649,
+     52.9947
+    ]
+   },
+   "properties": {
+    "id": "GB-0006",
+    "naam": "Omgeving Assen (Drents Plateau)",
+    "categorie": "cat4",
+    "provincie": "Drenthe",
+    "gemeente": null,
+    "regio": "Drents Plateau",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "gegeneraliseerd naar de stad Assen; de bron noemt alleen 'omgeving van Assen'",
+     "bronnen": [
+      {
+       "id": "B-029"
+      }
+     ],
+     "gevoelig": true
+    },
+    "toestand": "Oppervlaktevindplaats; actuele toestand onbekend.",
+    "toegankelijkheid": "Niet openbaar aangeduid. Kwetsbare vindplaats.",
+    "samenvatting": "Kampement van Neanderthalers waar één vinder bijna 40 midden-paleolithische artefacten verzamelde, waaronder vijf vuistbijlen.",
+    "beweringen": [
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Op de vindplaats zijn bijna 40 midden-paleolithische artefacten gevonden, waaronder vijf vuistbijlen.",
+      "bronnen": [
+       {
+        "id": "B-028",
+        "pagina": "68–83"
+       }
+      ],
+      "onzekerheid": "Oppervlaktevondsten. De exacte locatie wordt in de bron bewust niet genoemd."
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "mp",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "bronnen": [
+       {
+        "id": "B-028"
+       }
+      ]
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": 2017,
+      "label": "2017",
+      "soort": "onderzoek",
+      "tekst": "Publicatie van de vuistbijlen in Grondboor & Hamer.",
+      "bronnen": [
+       {
+        "id": "B-028"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.682897,
+     51.8893
+    ]
+   },
+   "properties": {
+    "id": "GB-0007",
+    "naam": "Geertjesgolf / Westplas (Winssen)",
+    "categorie": "cat5",
+    "provincie": "Gelderland",
+    "gemeente": "Beuningen",
+    "regio": "Land van Maas en Waal",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "projectcoördinaat van het zandwinproject",
+     "bronnen": [
+      {
+       "id": "B-013"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Actieve zandwinning met herinrichting tot natuur en recreatie.",
+    "toegankelijkheid": "Werkgebied; niet vrij toegankelijk.",
+    "samenvatting": "Grote zandwinning in het rivierengebied ten zuiden van Winssen. Vooronderzoek trof veel prehistorische vindplaatsen aan; bij het winnen komen volgens het bedrijf ook mammoetresten boven.",
+    "beweringen": [
+     {
+      "onderwerp": "onderzoek",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "De archeologische kartering van het ruim 240 hectare grote plangebied (1997) toonde relatief veel prehistorische vindplaatsen aan, maar leverde weinig dateerbare vondsten op.",
+      "bronnen": [
+       {
+        "id": "B-010"
+       }
+      ]
+     },
+     {
+      "onderwerp": "onderzoek",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "In 1998 volgde waarderend booronderzoek van de vindplaatsen, met indicatoren als houtskool, verbrande leem, aardewerk, bot en vuursteen.",
+      "bronnen": [
+       {
+        "id": "B-011"
+       }
+      ]
+     },
+     {
+      "onderwerp": "paleontologie",
+      "status": "A",
+      "betrouwbaarheid": "laag",
+      "tekst": "Volgens de directeur van het zandwinbedrijf worden regelmatig resten van mammoeten opgezogen.",
+      "bronnen": [
+       {
+        "id": "B-012"
+       }
+      ],
+      "onzekerheid": "Mededeling in een nieuwsbericht, zonder gepubliceerde determinatie. Opgezogen materiaal is niet in situ en de oorspronkelijke laag is onbekend."
+     },
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "De uitvoering startte in 2017 en zou in 2032 klaar moeten zijn; het bedrijf wil het project uitbreiden.",
+      "bronnen": [
+       {
+        "id": "B-038"
+       }
+      ]
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "onb",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "bronnen": [
+       {
+        "id": "B-010"
+       }
+      ],
+      "opmerking": "Prehistorische vindplaatsen, maar weinig dateerbaar materiaal. Steentijdperioden nog uit de rapporten halen."
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": 1997,
+      "label": "1997",
+      "soort": "onderzoek",
+      "tekst": "Archeologische kartering (RAAP-rapport 269).",
+      "bronnen": [
+       {
+        "id": "B-010"
+       }
+      ]
+     },
+     {
+      "t": 1998,
+      "label": "1998",
+      "soort": "onderzoek",
+      "tekst": "Waarderend onderzoek (RAAP-rapport 353).",
+      "bronnen": [
+       {
+        "id": "B-011"
+       }
+      ]
+     },
+     {
+      "t": 2017,
+      "label": "2017",
+      "soort": "landschap",
+      "tekst": "Start van de zandwinning.",
+      "bronnen": [
+       {
+        "id": "B-038"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Welke perioden en vondsttypen noemen RAAP 269/353 en latere rapporten precies?",
+     "Zijn de mammoetresten ergens gedetermineerd of gepubliceerd (Naturalis, paleontologische verenigingen)?"
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.55,
+     52.0
+    ]
+   },
+   "properties": {
+    "id": "GB-0008",
+    "naam": "Kwintelooijen (Rhenen)",
+    "categorie": "cat5",
+    "provincie": "Utrecht",
+    "gemeente": "Rhenen",
+    "regio": "Utrechtse Heuvelrug",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "onnauwkeurig: afgeleid uit een coördinaat met een typefout in de bron",
+     "bronnen": [
+      {
+       "id": "B-017"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Voormalige zandgroeve, nu natuur- en recreatiegebied van ongeveer 68 ha.",
+    "toegankelijkheid": "Natuur- en recreatiegebied, beheerd door Rhenen en Veenendaal.",
+    "samenvatting": "Voormalige groeve in de stuwwal met vroeg-midden-paleolithische artefacten (de 'Rhenen-industrie') en fossielen van grote zoogdieren.",
+    "beweringen": [
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "laag",
+      "tekst": "Zandgroeve van 1950 tot 1990; daarna natuurgebied van ongeveer 68 ha.",
+      "bronnen": [
+       {
+        "id": "B-017"
+       }
+      ]
+     },
+     {
+      "onderwerp": "onderzoek",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Vanaf 1978 vond intensief geologisch en archeologisch onderzoek in de groeve plaats.",
+      "bronnen": [
+       {
+        "id": "B-015"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "De artefacten worden gekenmerkt door de Levallois-techniek; schaven/schrabbers overheersen, vuistbijlen en Moustérien-spitsen zijn zeldzaam.",
+      "bronnen": [
+       {
+        "id": "B-014"
+       }
+      ]
+     },
+     {
+      "onderwerp": "geologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "De artefacten liggen niet in situ maar in het grindrijke residu van rivierafzettingen. Ten minste een deel is van laat-Saalien-ouderdom (vroeg MIS 6).",
+      "bronnen": [
+       {
+        "id": "B-014"
+       }
+      ],
+      "onzekerheid": "Absolute ouderdom blijft onzeker."
+     },
+     {
+      "onderwerp": "paleontologie",
+      "status": "A",
+      "betrouwbaarheid": "middel",
+      "tekst": "In de groeven Leccius de Ridder, Vogelenzang en Kwintelooijen zijn veel fossielen van grote zoogdieren gevonden, grotendeels in amateurcollecties.",
+      "bronnen": [
+       {
+        "id": "B-039"
+       }
+      ]
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "mp",
+      "cultuur": "rhenen",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "bronnen": [
+       {
+        "id": "B-014"
+       },
+       {
+        "id": "B-016"
+       }
+      ]
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": -180000,
+      "label": "Laat-Saalien (vroeg MIS 6)",
+      "soort": "mens",
+      "tekst": "Vervaardiging van (een deel van) de artefacten.",
+      "bronnen": [
+       {
+        "id": "B-014"
+       }
+      ],
+      "onzeker": true
+     },
+     {
+      "t": 1950,
+      "label": "1950–1990",
+      "soort": "landschap",
+      "tekst": "Zandwinning in de groeve.",
+      "bronnen": [
+       {
+        "id": "B-017"
+       }
+      ]
+     },
+     {
+      "t": 1978,
+      "label": "vanaf 1978",
+      "soort": "onderzoek",
+      "tekst": "Geologisch en archeologisch onderzoek in de groeve.",
+      "bronnen": [
+       {
+        "id": "B-015"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Exacte begrenzing van de voormalige groeve vastleggen (bijv. via BGT of historische topografische kaart)."
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.1836,
+     52.0519
+    ]
+   },
+   "properties": {
+    "id": "GB-0009",
+    "naam": "Zandmotor (Ter Heijde – Kijkduin)",
+    "categorie": "dogger",
+    "provincie": "Zuid-Holland",
+    "gemeente": "Den Haag / Westland",
+    "regio": "Delflandse kust",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "indicatief punt",
+     "bronnen": [
+      {
+       "id": "B-031"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Kunstmatig schiereiland (megasuppletie) dat door wind en golven geleidelijk van vorm verandert.",
+    "toegankelijkheid": "Openbaar strand.",
+    "samenvatting": "Op dit opgespoten strand vond een verzamelaar in 2016 een vuurstenen afslag met berkenpek, gemaakt door Neanderthalers. Het zand komt van de bodem van de Noordzee.",
+    "beweringen": [
+     {
+      "onderwerp": "landschap",
+      "status": "C",
+      "betrouwbaarheid": "middel",
+      "tekst": "In 2011 aangelegd als haakvormig schiereiland van ongeveer 21,5 miljoen m³ zand tussen Ter Heijde en Kijkduin.",
+      "bronnen": [
+       {
+        "id": "B-040"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Een vuurstenen afslag met een dikke laag berkenpek, gevonden in 2016, is met de radiokoolstofmethode gedateerd op ongeveer 50.000 jaar oud en toegeschreven aan Neanderthalers.",
+      "bronnen": [
+       {
+        "id": "B-001"
+       }
+      ]
+     },
+     {
+      "onderwerp": "geologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "De vondst komt uit dezelfde geologische eenheid als een Neanderthaler-fossiel (schedelfragment) uit de Noordzee.",
+      "bronnen": [
+       {
+        "id": "B-001"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "middel",
+      "tekst": "Op de Zandmotor zijn meer midden-paleolithische vuurstenen artefacten gevonden, waaronder een kleine vuistbijl.",
+      "bronnen": [
+       {
+        "id": "B-003"
+       },
+       {
+        "id": "B-002"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "De interpretatie van het pek als product van een 'complexe' productiemethode wordt betwist.",
+      "bronnen": [
+       {
+        "id": "B-004"
+       }
+      ]
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "mp",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "bronnen": [
+       {
+        "id": "B-001"
+       }
+      ]
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": -48000,
+      "label": "ca. 50.000 jaar geleden",
+      "soort": "mens",
+      "tekst": "Neanderthalers op de drooggevallen Noordzeebodem gebruiken berkenpek.",
+      "bronnen": [
+       {
+        "id": "B-001"
+       }
+      ]
+     },
+     {
+      "t": 2011,
+      "label": "2011",
+      "soort": "landschap",
+      "tekst": "Aanleg van de Zandmotor met zand uit de Noordzee.",
+      "bronnen": [
+       {
+        "id": "B-040"
+       }
+      ]
+     },
+     {
+      "t": 2016,
+      "label": "2016",
+      "soort": "onderzoek",
+      "tekst": "Vondst van de afslag met berkenpek.",
+      "bronnen": [
+       {
+        "id": "B-001"
+       }
+      ]
+     },
+     {
+      "t": 2019,
+      "label": "2019",
+      "soort": "onderzoek",
+      "tekst": "Publicatie in PNAS.",
+      "bronnen": [
+       {
+        "id": "B-001"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Vondsten uit het RCE-rapport (B-002) per type en periode overnemen."
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.98162,
+     51.92768
+    ]
+   },
+   "properties": {
+    "id": "GB-0010",
+    "naam": "Maasvlakte 2 (strand)",
+    "categorie": "dogger",
+    "provincie": "Zuid-Holland",
+    "gemeente": "Rotterdam",
+    "regio": "Voordelta",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "indicatief punt op het strand",
+     "bronnen": [
+      {
+       "id": "B-032"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Landaanwinning met recreatiestrand (strand bestaat sinds 2012).",
+    "toegankelijkheid": "Openbaar strand.",
+    "samenvatting": "Bij de aanleg van Maasvlakte 2 is zand uit de Noordzee opgespoten. Op het strand zijn sindsdien vuursteen, menselijke resten uit het Mesolithicum en fossielen van ijstijdzoogdieren gevonden.",
+    "beweringen": [
+     {
+      "onderwerp": "onderzoek",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Tussen 2009 en 2013 is geoarcheologisch en paleontologisch onderzoek gedaan in het zandwingebied en op het opgespoten strand.",
+      "bronnen": [
+       {
+        "id": "B-006"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "middel",
+      "tekst": "Een wandelaar vond schedelfragmenten van een Homo sapiens van ongeveer 9600 jaar oud; eerder waren al vuurstenen werktuigen, verbrand bot en visgraten gevonden.",
+      "bronnen": [
+       {
+        "id": "B-008"
+       },
+       {
+        "id": "B-041"
+       }
+      ]
+     },
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "tekst": "Van Maasvlakte 2 komt een midden-paleolithische vuistbijl van Wommersom-kwartsiet, een grondstof uit België.",
+      "bronnen": [
+       {
+        "id": "B-007"
+       }
+      ]
+     },
+     {
+      "onderwerp": "paleontologie",
+      "status": "A",
+      "betrouwbaarheid": "laag",
+      "tekst": "Gemelde fossielen: een kies van een zuidelijke mammoet en een scheenbeen van een wolharige neushoorn met vraatsporen van hyena's.",
+      "bronnen": [
+       {
+        "id": "B-009"
+       }
+      ],
+      "onzekerheid": "Determinaties uit een nieuwsbericht; controleren aan de hand van B-006."
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "mp",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "hoog",
+      "bronnen": [
+       {
+        "id": "B-007"
+       }
+      ]
+     },
+     {
+      "periode": "meso",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "middel",
+      "bronnen": [
+       {
+        "id": "B-008"
+       },
+       {
+        "id": "B-041"
+       }
+      ]
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": -7600,
+      "label": "ca. 9600 jaar geleden",
+      "soort": "mens",
+      "tekst": "Mens uit het Mesolithicum (schedelfragmenten).",
+      "bronnen": [
+       {
+        "id": "B-008"
+       }
+      ]
+     },
+     {
+      "t": 2008,
+      "label": "2008",
+      "soort": "landschap",
+      "tekst": "Start aanleg Maasvlakte 2.",
+      "bronnen": [
+       {
+        "id": "B-032"
+       }
+      ]
+     },
+     {
+      "t": 2012,
+      "label": "2012",
+      "soort": "landschap",
+      "tekst": "Strand van Maasvlakte 2 opengesteld.",
+      "bronnen": [
+       {
+        "id": "B-032"
+       }
+      ]
+     },
+     {
+      "t": 2014,
+      "label": "2014",
+      "soort": "onderzoek",
+      "tekst": "Bekendmaking van de schedelfragmenten.",
+      "bronnen": [
+       {
+        "id": "B-008"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Vondstcategorieën uit de synthese (B-006) systematisch overnemen."
+    ],
+    "afbeeldingen": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "GB-0011",
+    "naam": "Zeeland Ridges ('Krijn')",
+    "categorie": "dogger",
+    "provincie": "Noordzee (voor de kust van Zeeland)",
+    "gemeente": null,
+    "regio": "Zuidelijke Noordzee",
+    "registratie": "voorbeeld",
+    "locatie": {
+     "nauwkeurigheid": "geen kaartlocatie: zandwingebied op zee, positie niet vastgelegd",
+     "bronnen": [
+      {
+       "id": "B-005"
+      }
+     ],
+     "gevoelig": false
+    },
+    "toestand": "Zeebodem / zandwingebied.",
+    "toegankelijkheid": "Niet van toepassing.",
+    "samenvatting": "Herkomstgebied van het eerste Neanderthaler-fossiel uit de Noordzee: een stuk voorhoofdsbeen van een jonge volwassen man.",
+    "beweringen": [
+     {
+      "onderwerp": "archeologie",
+      "status": "A",
+      "betrouwbaarheid": "middel",
+      "tekst": "Een voorhoofdsbeen van een jonge volwassen man, toegeschreven aan Homo neanderthalensis, werd opgebaggerd uit sedimenten met laat-pleistocene fauna en midden-paleolithische artefacten (onder meer kleine vuistbijlen en Levallois-afslagen).",
+      "bronnen": [
+       {
+        "id": "B-005"
+       }
+      ]
+     }
+    ],
+    "perioden": [
+     {
+      "periode": "mp",
+      "cultuur": null,
+      "status": "A",
+      "betrouwbaarheid": "middel",
+      "bronnen": [
+       {
+        "id": "B-005"
+       }
+      ]
+     }
+    ],
+    "tijdlijn": [
+     {
+      "t": 2009,
+      "label": "2009",
+      "soort": "onderzoek",
+      "tekst": "Wetenschappelijke beschrijving van het fragment.",
+      "bronnen": [
+       {
+        "id": "B-005"
+       }
+      ]
+     }
+    ],
+    "open_vragen": [
+     "Hublin e.a. 2009 als primaire bron toevoegen.",
+     "Positie van het zandwingebied (Rijkswaterstaat / Noordzeeloket) toevoegen."
+    ],
+    "afbeeldingen": []
+   }
+  }
+ ]
+}

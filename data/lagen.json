@@ -1,0 +1,33 @@
+{
+  "toelichting": "Achtergrond- en themalagen. status 'getest' = in een browser gecontroleerd; 'ongetest' = URL volgens documentatie, nog niet in de echte omgeving gecontroleerd. De app meldt het als een laag niet laadt.",
+  "achtergronden": [
+    { "id": "brt-grijs", "naam": "Topografie (grijs)", "type": "xyz", "standaard": true, "status": "ongetest",
+      "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png",
+      "maxZoom": 19, "attributie": "Kaartgegevens © Kadaster (BRT-Achtergrondkaart, PDOK)" },
+    { "id": "brt-pastel", "naam": "Topografie (pastel)", "type": "xyz", "status": "ongetest",
+      "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/pastel/EPSG:3857/{z}/{x}/{y}.png",
+      "maxZoom": 19, "attributie": "Kaartgegevens © Kadaster (BRT-Achtergrondkaart, PDOK)" },
+    { "id": "luchtfoto", "naam": "Luchtfoto", "type": "xyz", "status": "ongetest",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg",
+      "maxZoom": 19, "attributie": "Luchtfoto © Beeldmateriaal Nederland (PDOK)" },
+    { "id": "osm", "naam": "OpenStreetMap", "type": "xyz", "status": "ongetest",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "maxZoom": 19, "attributie": "© OpenStreetMap-bijdragers" }
+  ],
+  "themalagen": [
+    { "id": "ahn", "naam": "Hoogtekaart (AHN, maaiveld 0,5 m)", "type": "wms", "status": "ongetest",
+      "url": "https://service.pdok.nl/rws/ahn/wms/v1_0", "layers": "dtm_05m", "opacity": 0.6,
+      "attributie": "AHN © Rijkswaterstaat / Het Waterschapshuis (PDOK)" },
+    { "id": "geomorfologie", "naam": "Geomorfologische kaart (BRO)", "type": "wms", "status": "ongetest",
+      "url": "https://service.pdok.nl/bzk/bro-geomorfologischekaart/wms/v2_0", "layers": "view_geomorphological_area", "opacity": 0.55,
+      "attributie": "BRO Geomorfologische Kaart © TNO / WUR (PDOK)" },
+    { "id": "bodemkaart", "naam": "Bodemkaart (BRO)", "type": "wms", "status": "ongetest",
+      "url": "https://service.pdok.nl/bzk/bro-bodemkaart/wms/v1_0", "layers": "soilarea", "opacity": 0.55,
+      "attributie": "BRO Bodemkaart © WUR (PDOK)" }
+  ],
+  "gepland": [
+    "Historische topografische kaarten (bijv. TMK 1850 / Bonnebladen) – open WMTS-bron nog kiezen",
+    "Provinciale archeologische verwachtingskaarten",
+    "Natura 2000-begrenzingen en habitattype H2330 voor stuifzandvlakken"
+  ]
+}

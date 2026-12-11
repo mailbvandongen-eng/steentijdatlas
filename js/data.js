@@ -1,0 +1,113 @@
+// Laadt alle atlasgegevens en legt de onderlinge koppelingen.
+// Werkt in de browser (fetch) en wordt door de beheeromgeving hergebruikt.
+
+export const BESTANDEN = {
+  classificatie: 'data/classificatie.json',
+  bronnen: 'data/bronnen.json',
+  gebieden: 'data/gebieden.geojson',
+  vindplaatsen: 'data/vindplaatsen.geojson',
+  vondsten: 'data/vondsten.json',
+  lagen: 'data/lagen.json',
+  provincies: 'data/provincies.geojson',
+  wijzigingen: 'data/wijzigingen.json'
+};
+
+export async function laadRuweData(basis = '', voortgang = () => {}) {
+  const sleutels = Object.keys(BESTANDEN);
+  let klaar = 0;
+  const uit = {};
+  await Promise.all(sleutels.map(async k => {
+    const r = await fetch(basis + BESTANDEN[k], { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`Kon ${BESTANDEN[k]} niet laden (${r.status})`);
+    uit[k] = await r.json();
+    voortgang(++klaar, sleutels.length);
+  }));
+  return uit;
+}
+
+// Bouwt opzoektabellen en afgeleide velden. Muteert de ruwe data niet.
+export function indexeer(ruw) {
+  const c = ruw.classificatie;
+  const idx = {
+    ruw,
+    categorie: new Map(c.categorieen.map(x => [x.id, x])),
+    status: new Map(c.statussen.map(x => [x.id, x])),
+    periode: new Map(c.perioden.map(x => [x.id, x])),
+    cultuur: new Map(c.culturen.map(x => [x.id, x])),
+    determinatie: new Map(c.determinatieniveaus.map(x => [x.id, x])),
+    context: new Map(c.contexten.map(x => [x.id, x])),
+    vondsttype: new Map(),
+    bron: new Map(ruw.bronnen.map(b => [b.id, b])),
+    gebieden: ruw.gebieden.features,
+    gebied: new Map(),
+    vindplaats: new Map(),
+    vindplaatsenPerGebied: new Map(),
+    vondstenPerVindplaats: new Map(),
+    bronGebruik: new Map() // bron-id -> Set van object-id's
+  };
+  for (const dom of ['archeologie', 'paleontologie'])
+    for (const t of c.vondsttypen[dom]) idx.vondsttype.set(t.id, { ...t, domein: dom });
+
+  const gebruik = (bronnen, objId) => (bronnen || []).forEach(b => {
+    if (!idx.bronGebruik.has(b.id)) idx.bronGebruik.set(b.id, new Set());
+    idx.bronGebruik.get(b.id).add(objId);
+  });
+
+  for (const f of ruw.gebieden.features) {
+    const p = f.properties;
+    idx.gebied.set(p.id, f);
+    gebruik(p.locatie?.bronnen, p.id);
+    (p.beweringen || []).forEach(b => gebruik(b.bronnen, p.id));
+    (p.perioden || []).forEach(b => gebruik(b.bronnen, p.id));
+    (p.tijdlijn || []).forEach(b => gebruik(b.bronnen, p.id));
+  }
+  for (const f of ruw.vindplaatsen.features) {
+    idx.vindplaats.set(f.properties.id, f);
+    const g = f.properties.gebied_id;
+    if (!idx.vindplaatsenPerGebied.has(g)) idx.vindplaatsenPerGebied.set(g, []);
+    idx.vindplaatsenPerGebied.get(g).push(f);
+  }
+  for (const v of ruw.vondsten) {
+    if (!idx.vondstenPerVindplaats.has(v.vindplaats_id)) idx.vondstenPerVindplaats.set(v.vindplaats_id, []);
+    idx.vondstenPerVindplaats.get(v.vindplaats_id).push(v);
+    gebruik(v.bronnen, v.id);
+  }
+  return idx;
+}
+
+export function vondstenVanGebied(idx, gebiedId) {
+  return (idx.vindplaatsenPerGebied.get(gebiedId) || [])
+    .flatMap(vp => idx.vondstenPerVindplaats.get(vp.properties.id) || []);
+}
+
+// Hoogste bewijsniveau van een gebied: A > B > C > O
+export function hoofdstatus(p) {
+  const s = new Set((p.beweringen || []).map(b => b.status));
+  for (const k of ['A', 'B', 'C', 'O']) if (s.has(k)) return k;
+  return 'O';
+}
+
+export function periodenVanGebied(idx, f) {
+  const s = new Set((f.properties.perioden || []).map(x => x.periode));
+  vondstenVanGebied(idx, f.properties.id).forEach(v => v.periode && s.add(v.periode));
+  return s;
+}
+
+export function esc(t) {
+  return String(t ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+export function bronKort(b) {
+  if (!b) return 'onbekende bron';
+  const a = (b.auteurs || '').split(/[,&]/)[0].trim();
+  return `${a}${b.jaar ? ' ' + b.jaar : ''}`;
+}
+
+// Geeft gestapelde tabelcellen (.stack) hun kolomnaam als label voor smalle schermen.
+export function labelTabellen(root = document) {
+  for (const c of root.querySelectorAll('table.stack td:not([data-l])')) {
+    let i = 0, p = c;
+    while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+}

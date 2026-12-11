@@ -1,0 +1,23 @@
+/* Beheeromgeving: één rustige kolom met formulieren */
+body.beheer{overflow:auto}
+.beheer-main{max-width:980px;margin:0 auto;padding:calc(var(--balk) + 24px + env(safe-area-inset-top)) max(16px,4vw) 80px}
+.beheer h1{font-size:28px;line-height:1.1;margin:0 0 8px;letter-spacing:-.015em}
+.beheer h2{font-size:19px;margin:28px 0 8px}
+.beheer .kop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.form .breed{grid-column:1/-1}
+@media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
+.beheer textarea{width:100%;min-height:84px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.beheer input[type=number]{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.beheer label.vink{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:22px}
+.beheer label.vink input{width:20px;height:20px;accent-color:var(--accent)}
+.rijen{display:grid;gap:12px}
+.rijblok{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 14px;background:var(--soft);position:relative}
+.rijblok .weg{position:absolute;top:6px;right:6px}
+.minikaart{height:280px;border-radius:var(--r);border:1px solid var(--line);margin-top:8px}
+.acties{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;z-index:5}
+.fout{color:#b03a2a}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:3000;font-size:15px;max-width:calc(100% - 32px)}
+.tabel-scroll{overflow-x:auto}
+pre.export{max-height:260px;overflow:auto;background:var(--soft);padding:10px;border-radius:8px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 0}

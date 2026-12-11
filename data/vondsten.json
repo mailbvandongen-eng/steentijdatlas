@@ -1,0 +1,448 @@
+[
+ {
+  "id": "V-0001",
+  "vindplaats_id": "VP-0001",
+  "domein": "archeologie",
+  "vondsttype": "segment",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-018"
+   }
+  ],
+  "omschrijving": "Halve manen (segmenten) beschreven door Oppenheim.",
+  "onzekerheid": "Historische beschrijving; geen moderne determinatie.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0002",
+  "vindplaats_id": "VP-0001",
+  "domein": "archeologie",
+  "vondsttype": "trapezium",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-018"
+   }
+  ],
+  "omschrijving": "Trapezia beschreven door Oppenheim.",
+  "onzekerheid": "Historische beschrijving; geen moderne determinatie.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0003",
+  "vindplaats_id": "VP-0001",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-018"
+   }
+  ],
+  "omschrijving": "Kernen beschreven door Oppenheim.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0004",
+  "vindplaats_id": "VP-0002",
+  "domein": "archeologie",
+  "vondsttype": "vuistbijl",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-026"
+   }
+  ],
+  "omschrijving": "Veel vuistbijlen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0005",
+  "vindplaats_id": "VP-0002",
+  "domein": "archeologie",
+  "vondsttype": "keilmesser",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-026"
+   }
+  ],
+  "omschrijving": "Tweezijdig bewerkte rugmessen (Keilmesser).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0006",
+  "vindplaats_id": "VP-0002",
+  "domein": "archeologie",
+  "vondsttype": "schaaf",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-026"
+   }
+  ],
+  "omschrijving": "Schaven.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0007",
+  "vindplaats_id": "VP-0002",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-026"
+   }
+  ],
+  "omschrijving": "Enkele spitsen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0008",
+  "vindplaats_id": "VP-0002",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-026"
+   }
+  ],
+  "omschrijving": "Kernen en afslagen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0009",
+  "vindplaats_id": "VP-0003",
+  "domein": "archeologie",
+  "vondsttype": "vuistbijl",
+  "aantal": 5,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-028"
+   }
+  ],
+  "omschrijving": "Vijf vuistbijlen, onderdeel van bijna 40 midden-paleolithische artefacten.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0010",
+  "vindplaats_id": "VP-0004",
+  "domein": "archeologie",
+  "vondsttype": "berkenpek",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-001"
+   }
+  ],
+  "omschrijving": "Vuurstenen afslag met berkenpek, ca. 50.000 jaar oud (14C).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0011",
+  "vindplaats_id": "VP-0004",
+  "domein": "archeologie",
+  "vondsttype": "vuistbijl",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-003"
+   }
+  ],
+  "omschrijving": "Kleine vuistbijl.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0012",
+  "vindplaats_id": "VP-0005",
+  "domein": "archeologie",
+  "vondsttype": "vuistbijl",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-007"
+   }
+  ],
+  "omschrijving": "Vuistbijl van Wommersom-kwartsiet.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0013",
+  "vindplaats_id": "VP-0005",
+  "domein": "archeologie",
+  "vondsttype": "menselijk",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-008"
+   },
+   {
+    "id": "B-041"
+   }
+  ],
+  "omschrijving": "Schedelfragmenten van een Homo sapiens, ca. 9600 jaar oud.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0014",
+  "vindplaats_id": "VP-0005",
+  "domein": "archeologie",
+  "vondsttype": "harpoen",
+  "aantal": 2,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-041"
+   }
+  ],
+  "omschrijving": "Twee harpoenpunten genoemd in een nieuwsbericht.",
+  "onzekerheid": "Periode en determinatie niet in de bron.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0015",
+  "vindplaats_id": "VP-0005",
+  "domein": "paleontologie",
+  "vondsttype": "mammoet",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": null,
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-009"
+   }
+  ],
+  "omschrijving": "Kies van een zuidelijke mammoet (volgens nieuwsbericht).",
+  "onzekerheid": "Controleren met B-006.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0016",
+  "vindplaats_id": "VP-0005",
+  "domein": "paleontologie",
+  "vondsttype": "megafauna",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": null,
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-009"
+   }
+  ],
+  "omschrijving": "Scheenbeen van een wolharige neushoorn met vraatsporen van hyena's (volgens nieuwsbericht).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0017",
+  "vindplaats_id": "VP-0006",
+  "domein": "archeologie",
+  "vondsttype": "levallois-afslag",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": "rhenen",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-014"
+   },
+   {
+    "id": "B-015"
+   }
+  ],
+  "omschrijving": "Artefacten in Levallois-techniek; schaven/schrabbers overheersen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0018",
+  "vindplaats_id": "VP-0006",
+  "domein": "archeologie",
+  "vondsttype": "vuistbijl",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": "rhenen",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-016"
+   }
+  ],
+  "omschrijving": "Vuistbijlachtige stukken, waaronder een miniatuurvuistbijl van 4,4 cm.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0019",
+  "vindplaats_id": "VP-0006",
+  "domein": "paleontologie",
+  "vondsttype": "megafauna",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": null,
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-039"
+   }
+  ],
+  "omschrijving": "Fossielen van grote zoogdieren uit de groeven bij Rhenen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0020",
+  "vindplaats_id": "VP-0007",
+  "domein": "paleontologie",
+  "vondsttype": "mammoet",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": null,
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-012"
+   }
+  ],
+  "omschrijving": "Mammoetresten, regelmatig opgezogen (mededeling zandwinbedrijf).",
+  "onzekerheid": "Geen gepubliceerde determinatie.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0021",
+  "vindplaats_id": "VP-0007",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-011"
+   }
+  ],
+  "omschrijving": "Vuursteen als een van de vindplaatsindicatoren bij het waarderend onderzoek.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0022",
+  "vindplaats_id": "VP-0008",
+  "domein": "archeologie",
+  "vondsttype": "menselijk",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-005"
+   }
+  ],
+  "omschrijving": "Voorhoofdsbeen van een Neanderthaler ('Krijn').",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ }
+]

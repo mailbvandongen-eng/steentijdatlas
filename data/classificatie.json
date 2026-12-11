@@ -1,0 +1,110 @@
+{
+  "versie": "1.0",
+  "toelichting": "Vaste lijsten (codelijsten) van de atlas. Uitbreiden mag; ID's nooit hergebruiken of hernoemen.",
+
+  "categorieen": [
+    { "id": "cat1", "nr": 1, "naam": "Actieve stuifzanden", "kort": "Actief stuifzand", "kleur": "#c99a3b",
+      "omschrijving": "Actieve zandverstuivingen, open stuifzandgebieden, stuifduinen en uitgestoven laagten.",
+      "context": "Het habitattype zandverstuivingen (H2330) beslaat in Nederland ongeveer 1500 hectare, waarvan meer dan 90% binnen Natura 2000 ligt.", "bronnen": [{ "id": "B-033" }] },
+    { "id": "cat2", "nr": 2, "naam": "Gefixeerde en beboste stuifzanden", "kort": "Gefixeerd stuifzand", "kleur": "#7f8a4a",
+      "omschrijving": "Historische stuifzanden die zijn vastgelegd, beboste stuifzandcomplexen en stuifzanden onder heide of vegetatie." },
+    { "id": "cat3", "nr": 3, "naam": "Historische stuifzandrelicten", "kort": "Stuifzandrelict", "kleur": "#a07a6a",
+      "omschrijving": "Restanten van voormalige stuifzanden; verdwenen, geëgaliseerde of bebouwde stuifzanden die op historische kaarten herkenbaar zijn." },
+    { "id": "cat4", "nr": 4, "naam": "Vondstrijke zandgebieden en akkers", "kort": "Vondstrijk zandgebied", "kleur": "#b5543c",
+      "omschrijving": "Dekzandruggen en -plateaus, akkers met vuursteenvondsten, vindplaatsen in duinen, beekdalen en andere zandlandschappen." },
+    { "id": "cat5", "nr": 5, "naam": "Zand- en grindwinningen", "kort": "Zand-/grindwinning", "kleur": "#4f7a8c",
+      "omschrijving": "Zandwinplassen, grindwinningen en tijdelijke ontsluitingen waarin archeologische of paleontologische vondsten aan het licht kwamen." },
+    { "id": "dogger", "nr": 6, "naam": "Doggerland en opgespoten Noordzeezand", "kort": "Doggerland", "kleur": "#3d5a80", "thema": true,
+      "omschrijving": "Materiaal uit het verdronken Noordzeelandschap dat via suppleties, kustversterking en landaanwinning op stranden terechtkomt." }
+  ],
+
+  "statussen": [
+    { "id": "A", "naam": "Bevestigde vondst", "omschrijving": "Er is daadwerkelijk archeologisch of paleontologisch materiaal vastgesteld." },
+    { "id": "B", "naam": "Archeologische verwachting", "omschrijving": "Het landschap maakt een vindplaats aannemelijk, maar er is geen bevestigd vondstbewijs." },
+    { "id": "C", "naam": "Landschappelijke context", "omschrijving": "Relevant vanwege geologie, geomorfologie of landschapsontwikkeling." },
+    { "id": "O", "naam": "Onvoldoende onderbouwd", "omschrijving": "Genoemd of vermoed, maar nog geen bruikbare bron gevonden. Niet als feit gebruiken." }
+  ],
+
+  "betrouwbaarheid": [
+    { "id": "hoog", "omschrijving": "Wetenschappelijke publicatie of officieel onderzoeksrapport, direct over dit gebied." },
+    { "id": "middel", "omschrijving": "Betrouwbare secundaire bron, populairwetenschappelijk artikel of overheidswebsite." },
+    { "id": "laag", "omschrijving": "Nieuwsbericht, algemene website, historische amateurbeschrijving of mondelinge melding." }
+  ],
+
+  "perioden": [
+    { "id": "mp", "naam": "Midden-Paleolithicum", "van": -300000, "tot": -40000,
+      "datering_tekst": "ca. 300.000–40.000 jaar geleden", "bronnen": [{ "id": "B-042" }],
+      "opmerking": "Begin- en einddatum verschillen per auteur; de ABR-indeling van de RCE moet nog als referentie worden gekoppeld." },
+    { "id": "lp", "naam": "Laat-Paleolithicum", "van": null, "tot": null,
+      "datering_tekst": "nog niet vastgelegd", "bronnen": [], "bron_nodig": true },
+    { "id": "meso", "naam": "Mesolithicum", "van": null, "tot": null,
+      "datering_tekst": "nog niet vastgelegd", "bronnen": [], "bron_nodig": true,
+      "subperioden": ["Vroeg-Mesolithicum", "Midden-Mesolithicum", "Laat-Mesolithicum"] },
+    { "id": "neo", "naam": "Neolithicum", "van": null, "tot": null,
+      "datering_tekst": "nog niet vastgelegd", "bronnen": [], "bron_nodig": true,
+      "subperioden": ["Vroeg-Neolithicum", "Midden-Neolithicum", "Laat-Neolithicum"] },
+    { "id": "onb", "naam": "Steentijd, niet nader gedateerd", "van": null, "tot": null, "datering_tekst": "onbekend", "bronnen": [] }
+  ],
+
+  "culturen": [
+    { "id": "rhenen", "naam": "Rhenen-industrie (Acheuléen, vroeg Midden-Paleolithicum)", "periode": "mp", "bronnen": [{ "id": "B-016" }] },
+    { "id": "mousterien", "naam": "Moustérien", "periode": "mp", "bronnen": [], "bron_nodig": true },
+    { "id": "hamburg", "naam": "Hamburgcultuur", "periode": "lp", "bronnen": [], "bron_nodig": true },
+    { "id": "federmesser", "naam": "Federmessergroepen (ook: Tjongercultuur)", "periode": "lp", "bronnen": [], "bron_nodig": true },
+    { "id": "ahrensburg", "naam": "Ahrensburgcultuur", "periode": "lp", "bronnen": [], "bron_nodig": true },
+    { "id": "swifterbant", "naam": "Swifterbantcultuur", "periode": "neo", "bronnen": [], "bron_nodig": true },
+    { "id": "trb", "naam": "Trechterbekercultuur", "periode": "neo", "bronnen": [], "bron_nodig": true },
+    { "id": "stb", "naam": "Standvoetbekercultuur", "periode": "neo", "bronnen": [], "bron_nodig": true },
+    { "id": "kb", "naam": "Klokbekercultuur", "periode": "neo", "bronnen": [], "bron_nodig": true }
+  ],
+  "technieken": [
+    { "id": "levallois", "naam": "Levallois-techniek", "opmerking": "Een kernprepareertechniek, geen cultuur. Wordt daarom apart van culturen geregistreerd." }
+  ],
+
+  "determinatieniveaus": [
+    { "id": "gedetermineerd", "naam": "Gedetermineerd artefact", "omschrijving": "Type en periode door een deskundige vastgesteld en gepubliceerd." },
+    { "id": "melding", "naam": "Algemene vuursteen- of fossielmelding", "omschrijving": "Materiaal gemeld, maar niet (gepubliceerd) gedetermineerd." },
+    { "id": "ongedateerd", "naam": "Niet nader gedateerde vondst", "omschrijving": "Artefact herkend, maar periode onbekend." }
+  ],
+
+  "contexten": [
+    { "id": "in-situ", "naam": "In situ (oorspronkelijke ligging)" },
+    { "id": "oppervlakte", "naam": "Oppervlaktevondst (mogelijk verplaatst door ploegen, erosie of verstuiving)" },
+    { "id": "verspoeld", "naam": "Verspoeld / herafgezet (rivier- of smeltwaterwerking)" },
+    { "id": "opgezogen", "naam": "Opgezogen of opgespoten (zandwinning, suppletie, baggeren)" },
+    { "id": "onbekend", "naam": "Context onbekend" }
+  ],
+
+  "vondsttypen": {
+    "archeologie": [
+      { "id": "vuistbijl", "naam": "Vuistbijl" },
+      { "id": "keilmesser", "naam": "Tweezijdig bewerkt rugmes (Keilmesser)" },
+      { "id": "levallois-kern", "naam": "Levallois-kern" },
+      { "id": "levallois-afslag", "naam": "Levallois-afslag of -kling" },
+      { "id": "afslag", "naam": "Afslag" },
+      { "id": "kling", "naam": "Kling" },
+      { "id": "kern", "naam": "Kernsteen" },
+      { "id": "schrabber", "naam": "Krabber / schrabber" },
+      { "id": "schaaf", "naam": "Schaaf (racloir)" },
+      { "id": "steker", "naam": "Steker" },
+      { "id": "spits", "naam": "Spits" },
+      { "id": "microliet", "naam": "Microliet (algemeen)" },
+      { "id": "trapezium", "naam": "Trapezium" },
+      { "id": "segment", "naam": "Segment (halve maan)" },
+      { "id": "microkling", "naam": "Microkling" },
+      { "id": "gepolijste-bijl", "naam": "Gepolijste bijl" },
+      { "id": "aardewerk", "naam": "Aardewerk" },
+      { "id": "bot-gewei", "naam": "Bot- en geweibewerking" },
+      { "id": "harpoen", "naam": "Harpoenpunt" },
+      { "id": "berkenpek", "naam": "Berkenpek / samengestelde technologie" },
+      { "id": "menselijk", "naam": "Menselijke resten" },
+      { "id": "vuursteen-alg", "naam": "Bewerkt vuursteen (algemeen)" }
+    ],
+    "paleontologie": [
+      { "id": "mammoet", "naam": "Mammoet" },
+      { "id": "megafauna", "naam": "Overige megafauna" },
+      { "id": "bot-kies", "naam": "Fossiele botten en kiezen (algemeen)" },
+      { "id": "fossiel-overig", "naam": "Overige fossiele resten" }
+    ]
+  }
+}

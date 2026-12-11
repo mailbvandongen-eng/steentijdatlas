@@ -1,0 +1,159 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.742321,
+     52.346814
+    ]
+   },
+   "properties": {
+    "id": "VP-0001",
+    "gebied_id": "GB-0001",
+    "naam": "Hulshorst, stuifzandvindplaats (Oppenheim 1929)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gebiedsniveau; exacte plek onbekend",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.133,
+     51.467
+    ]
+   },
+   "properties": {
+    "id": "VP-0002",
+    "gebied_id": "GB-0005",
+    "naam": "Esbeek, midden-paleolithische vondstspreiding",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gegeneraliseerd naar dorpskern",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.5649,
+     52.9947
+    ]
+   },
+   "properties": {
+    "id": "VP-0003",
+    "gebied_id": "GB-0006",
+    "naam": "Omgeving Assen, Neanderthalerkampement",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gegeneraliseerd naar stad",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.1836,
+     52.0519
+    ]
+   },
+   "properties": {
+    "id": "VP-0004",
+    "gebied_id": "GB-0009",
+    "naam": "Zandmotor, strand",
+    "context": "opgezogen",
+    "locatie_nauwkeurigheid": "gebiedsniveau",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Oorspronkelijke herkomst: zandwingebied in de Noordzee."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.98162,
+     51.92768
+    ]
+   },
+   "properties": {
+    "id": "VP-0005",
+    "gebied_id": "GB-0010",
+    "naam": "Maasvlakte 2, strand en zandwingebied",
+    "context": "opgezogen",
+    "locatie_nauwkeurigheid": "gebiedsniveau",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.55,
+     52.0
+    ]
+   },
+   "properties": {
+    "id": "VP-0006",
+    "gebied_id": "GB-0008",
+    "naam": "Groeve Kwintelooijen",
+    "context": "verspoeld",
+    "locatie_nauwkeurigheid": "onnauwkeurig (zie gebied)",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.682897,
+     51.8893
+    ]
+   },
+   "properties": {
+    "id": "VP-0007",
+    "gebied_id": "GB-0007",
+    "naam": "Zandwinning Geertjesgolf",
+    "context": "opgezogen",
+    "locatie_nauwkeurigheid": "projectcoördinaat",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "De archeologische vindplaatsen uit RAAP 269/353 zijn nog niet afzonderlijk ingevoerd."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0008",
+    "gebied_id": "GB-0011",
+    "naam": "Zeeland Ridges, zandwingebied",
+    "context": "opgezogen",
+    "locatie_nauwkeurigheid": "geen kaartlocatie",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null
+   }
+  }
+ ]
+}

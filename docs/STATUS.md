@@ -1,0 +1,53 @@
+# Wat werkt en wat ontbreekt (stand 11 december 2026)
+
+## Werkt en is getest
+
+Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-emulatie; nog niet op fysieke toestellen).
+
+- Interactieve kaart van Nederland met zoomen, schaal en vijf categorieën plus de Doggerland-laag, elk aan/uit te zetten.
+- Filters op categorie, bewijsstatus, periode, provincie, vondsttype en vrije tekst; tellers per categorie; filters worden onthouden.
+- Legenda die altijd zichtbaar is (inklapbaar op mobiel), met categorie én bewijsstatus.
+- Gebiedspagina's met ID, ligging en nauwkeurigheid, toestand, toegankelijkheid, perioden, tijdlijn van landschap en mens, beweringen per onderwerp met status, betrouwbaarheid, bron en onzekerheid, archeologische en paleontologische vondsten apart, open vragen, ontbrekende onderwerpen en bronnen.
+- Gevoelige vindplaatsen alleen als gegeneraliseerde cirkel, zonder coördinaat.
+- Bronnenregister met zoeken, filter op type en per bron de gebieden en vondsten die hem gebruiken.
+- Mobiel: onderblad met drie standen (tikken of slepen), kaart schaalt mee, geen horizontale overloop.
+- Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
+- Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.
+- Gegevenscontrole (`npm run validate`): 0 fouten, 4 waarschuwingen (ontbrekende jaartallen bij 4 bronnen).
+
+## Nog niet getest
+
+- **PDOK- en OSM-achtergrondkaarten en de WMS-lagen (AHN, geomorfologie, bodem).** De ontwikkelomgeving had geen toegang tot die servers. De URL's volgen de PDOK-documentatie, maar zijn gemarkeerd als *ongetest*. Controleer ze na publicatie; laadt een laag niet, dan toont de app een melding.
+- De gepubliceerde GitHub Pages-versie: er is nog geen repository. De workflow staat klaar.
+- Fysieke iPhone en Android (alleen emulatie).
+
+## Data: bewust klein
+
+11 voorbeeldregistraties, 8 vindplaatsen, 22 vondsten, 41 bronnen. Alles staat op *voorbeeld*.
+
+| Gebied | Categorie | Status | Opmerking |
+|---|---|---|---|
+| Hulshorsterzand | 1 | A (laag) | Microlithen alleen uit een amateurbron van 1929 |
+| Kootwijkerzand | 1 | C | Archeologie nog niet geïnventariseerd |
+| Loonse en Drunense Duinen | 1 | C | Archeologie nog niet geïnventariseerd |
+| Den Hout (Oosterhout) | 4 | **O** | Geen bron gevonden voor steentijdvondsten; mogelijke verwarring met een andere vindplaats 'Oosterhout' |
+| Esbeek | 4 | A | Gevoelig, gegeneraliseerd |
+| Omgeving Assen | 4 | A | Gevoelig, gegeneraliseerd |
+| Geertjesgolf / Westplas | 5 | A | Mammoetresten alleen uit nieuwsbericht |
+| Kwintelooijen | 5 | A | Puntlocatie onnauwkeurig (typefout in bron) |
+| Zandmotor | Doggerland | A | Berkenpek-vondst, PNAS 2019, met tegenreactie |
+| Maasvlakte 2 | Doggerland | A | Paleontologie deels uit nieuwsberichten |
+| Zeeland Ridges ('Krijn') | Doggerland | A | Geen kaartlocatie |
+
+Te verifiëren bronnen: auteurs van B-004 en B-016, titels van B-007, B-014, B-039 en B-040, reeksnummer van B-002, jaartallen van B-012, B-038 en B-043.
+
+## Ontbreekt nog
+
+- **Echte begrenzingen (vlakken).** Alle gebieden zijn nu indicatieve punten. Het datamodel en de kaart ondersteunen vlakken al.
+- Categorie 2 (gefixeerde stuifzanden) en 3 (stuifzandrelicten) zijn nog leeg.
+- Historische kaartlaag (bijv. TMK 1850): open bron nog kiezen.
+- Datering van Laat-Paleolithicum, Mesolithicum en Neolithicum: bewust leeg tot er een bron (ABR van de RCE) is gekoppeld.
+- Culturen zonder bron (Hamburg, Federmesser/Tjonger, Ahrensburg, neolithische culturen) staan als `bron_nodig`.
+- Afbeeldingen: nog geen afbeeldingen met vrije licentie.
+- Puntclustering en opsplitsing per provincie (pas nodig bij honderden records).
+- Publicatie vanuit de beheeromgeving gaat nu via export → commit. Rechtstreeks publiceren kan later via de GitHub API.

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nederlandse Steentijdatlas</title>
+<meta name="claude:search" content="Interactieve atlas van het Nederlandse steentijdlandschap: een kaart met stuifzanden, vondstrijke zandgebieden, zand- en grindwinningen en Doggerland-vondsten. Per gebied staan landschap, perioden, vondsten, tijdlijn en bronnen, elk met bewijsstatus. Rustige topografische kaart met filterpaneel, legenda en bronnenregister.">
+<meta name="description" content="Kaart en kennisbank van stuifzanden, vindplaatsen en vondsten uit het Paleolithicum tot en met het Neolithicum in Nederland, met bronvermelding per bewering.">
+<meta name="theme-color" content="#2f5d50">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<a class="skip" href="#paneel">Naar de inhoud</a>
+
+<header class="balk">
+  <a class="merk" href="#kaart" aria-label="Steentijdatlas, naar de kaart">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 25 L13 6 L19 15 L23 10 L28 25 Z" fill="var(--accent)" opacity=".18"/><path d="M9 24c2-7 5-12 8-14 2 3 3 6 3 9-2 3-6 5-11 5z" fill="var(--accent)"/><path d="M13 21c1-3 2.5-5.5 4-7" stroke="var(--bg)" stroke-width="1.3" fill="none"/></svg>
+    <span><b>Steentijdatlas</b><small>Nederland · Paleolithicum t/m Neolithicum</small></span>
+  </a>
+  <nav class="tabs" aria-label="Weergave">
+    <a href="#kaart" data-tab="kaart">Kaart</a>
+    <a href="#gebieden" data-tab="gebieden">Gebieden</a>
+    <a href="#bronnen" data-tab="bronnen">Bronnen</a>
+    <a href="#over" data-tab="over">Over</a>
+  </nav>
+</header>
+
+<main class="werk">
+  <div id="kaartvlak" class="kaartvlak" role="region" aria-label="Kaart van Nederland"></div>
+
+  <aside id="paneel" class="paneel" aria-live="polite" data-stand="half">
+    <button class="greep" id="greep" type="button" aria-label="Paneel groter of kleiner maken"><span></span></button>
+    <div id="paneel-inhoud" class="paneel-inhoud">
+      <p class="laden" id="laden">Atlas laden…</p>
+    </div>
+  </aside>
+
+  <section class="legenda" id="legenda" aria-label="Legenda">
+    <button type="button" class="legenda-kop" id="legenda-knop" aria-expanded="true">Legenda</button>
+    <div class="legenda-inhoud" id="legenda-inhoud"></div>
+  </section>
+
+  <div class="melding" id="melding" role="status" hidden></div>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
