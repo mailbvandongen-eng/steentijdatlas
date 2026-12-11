@@ -1,4 +1,7 @@
-# Wat werkt en wat ontbreekt (stand 11 december 2026)
+# Wat werkt en wat ontbreekt (stand 11 december 2026, versie 1.1.0)
+
+**Nieuw in 1.1.0:** 1.342 stuifzandgebieden uit landelijke kaarten (fase 2) en zes uitgewerkte stuifzanden (fase 3). Alle kaartlagen getest. Zie CHANGELOG.md.
+
 
 ## Werkt en is getest
 
@@ -17,7 +20,8 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 
 ## Nog niet getest
 
-- **PDOK- en OSM-achtergrondkaarten en de WMS-lagen (AHN, geomorfologie, bodem).** De ontwikkelomgeving had geen toegang tot die servers. De URL's volgen de PDOK-documentatie, maar zijn gemarkeerd als *ongetest*. Controleer ze na publicatie; laadt een laag niet, dan toont de app een melding.
+- ~~PDOK- en OSM-achtergrondkaarten en de WMS-lagen~~: getest op 11-12-2026, werken (geomorfologie had een verkeerde laagnaam, gerepareerd).
+- (oud) **PDOK- en OSM-achtergrondkaarten en de WMS-lagen (AHN, geomorfologie, bodem).** De ontwikkelomgeving had geen toegang tot die servers. De URL's volgen de PDOK-documentatie, maar zijn gemarkeerd als *ongetest*. Controleer ze na publicatie; laadt een laag niet, dan toont de app een melding.
 - De gepubliceerde GitHub Pages-versie: er is nog geen repository. De workflow staat klaar.
 - Fysieke iPhone en Android (alleen emulatie).
 
@@ -43,8 +47,7 @@ Te verifiëren bronnen: auteurs van B-004 en B-016, titels van B-007, B-014, B-0
 
 ## Ontbreekt nog
 
-- **Echte begrenzingen (vlakken).** Alle gebieden zijn nu indicatieve punten. Het datamodel en de kaart ondersteunen vlakken al.
-- Categorie 2 (gefixeerde stuifzanden) en 3 (stuifzandrelicten) zijn nog leeg.
+- Categorie 3 (stuifzandrelicten) heeft pas 5 gebieden: alleen wat de GMK als afgegraven/geëgaliseerd aanduidt. Historische kaarten (HGN 1900) nog niet gebruikt.
 - Historische kaartlaag (bijv. TMK 1850): open bron nog kiezen.
 - Datering van Laat-Paleolithicum, Mesolithicum en Neolithicum: bewust leeg tot er een bron (ABR van de RCE) is gekoppeld.
 - Culturen zonder bron (Hamburg, Federmesser/Tjonger, Ahrensburg, neolithische culturen) staan als `bron_nodig`.

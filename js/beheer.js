@@ -1,8 +1,8 @@
 // Beheeromgeving van de Steentijdatlas.
 // Werkt op een lokale werkkopie in de browser. Publiceren = exporteren en de bestanden in data/ vervangen (zie docs/BEHEER.md).
-import { laadRuweData, esc, labelTabellen } from './data.js';
-import { valideer, maakProvincieZoeker } from './validatie.js';
-import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, rijNaarBron } from './csv.js';
+import { laadRuweData, esc, labelTabellen } from './data.js?v=1.1.0';
+import { valideer, maakProvincieZoeker } from './validatie.js?v=1.1.0';
+import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, rijNaarBron } from './csv.js?v=1.1.0';
 
 {
 const $ = s => document.querySelector(s);

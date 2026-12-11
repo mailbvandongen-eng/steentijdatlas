@@ -4,7 +4,9 @@
 
 Werkende app, kaart, categorieën, filters, legenda, datamodel, gebiedspagina's, bronnenregister, beheeromgeving, tests.
 
-## Fase 2: Landelijke stuifzandinventarisatie (categorie 1, 2 en 3)
+## Fase 2: Landelijke stuifzandinventarisatie (categorie 1, 2 en 3) — afgerond in 1.1.0
+
+Gedaan met de habitattypenkaart en de Geomorfologische Kaart (zie docs/FASE2.md). Nog open: historische relicten via HGN 1900 (download vraagt naam en e-mail) of de Topotijdreis-kaarten (RD-tegels, vraagt Proj4Leaflet).
 
 Aanpak per provincie, alle twaalf, niet alleen de bekende natuurgebieden:
 
@@ -13,7 +15,9 @@ Aanpak per provincie, alle twaalf, niet alleen de bekende natuurgebieden:
 3. **Historische relicten**: stuifzand op de Topografische Militaire Kaart (ca. 1850) en Bonnebladen vergelijken met nu; waar het verdwenen is → categorie 3.
 4. Een importscript (`scripts/`) dat WFS-resultaten omzet naar GeoJSON in het atlasformaat, met de dienst als bron en status C.
 
-## Fase 3: Archeologische verdieping per stuifzandgebied
+## Fase 3: Archeologische verdieping per stuifzandgebied — eerste zes afgerond in 1.1.0
+
+Gedaan: Hulshorsterzand, Kootwijkerzand, Loonse en Drunense Duinen, Wekeromse Zand, Aekingerzand, Drouwenerzand. Volgende kandidaten: Harskampsche Zand, Wapserzand, Beekhuizerzand, Mantingerzand, Buurserzand, Lutterzand.
 
 Per gebied: ARCHIS-onderzoeksmeldingen en -waarnemingen, DANS-rapporten, provinciale verwachtingskaarten, publicaties (Paleo-aktueel, Grondboor & Hamer, Westerheem, Archeologie in Nederland), AWN-afdelingen en PAN. Eerst de bekende stuifzanden: Kootwijkerzand, Loonse en Drunense Duinen, Hulshorsterzand, Aekingerzand, Drouwenerzand, Wekeromse Zand.
 

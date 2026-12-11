@@ -1,5 +1,5 @@
 // Nederlandse Steentijdatlas — publieksapplicatie
-import { laadRuweData, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js';
+import { laadRuweData, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.1.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -10,10 +10,12 @@ const mobiel = () => matchMedia('(max-width:800px)').matches;
 const OPSLAG = 'steentijdatlas.filters.v1';
 
 let D;               // geïndexeerde data
-let kaart, basislaag, provLaag, gebiedLaag, vpLaag;
+let kaart, basislaag, provLaag, gebiedLaag, vpLaag, vlakLaag, ankerLaag, tekenaar;
+const VLAK_ZOOM = 11; // vanaf dit zoomniveau de echte begrenzing, daaronder een stip
 const themaLagen = new Map();
 const markers = new Map(); // gebied-id -> leaflet-laag
 let geselecteerd = null;
+let selectieVlak = null; // geopend gebied: altijd met echte begrenzing, ook ver uitgezoomd
 
 const standaardFilters = () => ({ cats: null, status: ['A', 'B', 'C', 'O'], perioden: [], provincie: '', vondsttype: '', zoek: '', vindplaatsen: false, basis: null, thema: [] });
 let F = standaardFilters();
@@ -50,10 +52,19 @@ function maakKaart() {
   zetBasislaag(F.basis || D.ruw.lagen.achtergronden.find(l => l.standaard).id);
   F.thema.forEach(id => zetThema(id, true));
 
+  tekenaar = L.canvas({ padding: 0.4, tolerance: 8 }); // canvas: vlot met >1000 gebieden; tolerance = ruimer tikdoel
   gebiedLaag = L.layerGroup().addTo(kaart);
+  vlakLaag = L.layerGroup();
+  ankerLaag = L.layerGroup();
   vpLaag = L.layerGroup();
   tekenGebieden();
-  kaart.on('zoomend', () => werk.classList.toggle('dichtbij', kaart.getZoom() >= 10));
+  let vorigeZoom = kaart.getZoom();
+  kaart.on('zoomend', () => {
+    werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); wisselVlakken();
+    const z = kaart.getZoom(), grens = x => (x < 8 ? 0 : x < 9.5 ? 1 : 2);
+    if (grens(z) !== grens(vorigeZoom)) for (const [id, lagen] of markers) { const f = D.gebied.get(id); if (f.geometry.type !== 'Point' && !f.properties.locatie?.gevoelig) lagen.forEach(l => { if (!(l instanceof L.GeoJSON)) l.setStyle(ankerStijl(f, id === geselecteerd)); }); }
+    vorigeZoom = z;
+  });
 }
 
 function zoomNaarNederland(anim = true) {
@@ -117,28 +128,54 @@ function stijl(f, actief = false) {
   return { ...basis, fillOpacity: 0, dashArray: '1 4' };
 }
 
+function wisselVlakken() {
+  const dichtbij = kaart.getZoom() >= VLAK_ZOOM;
+  document.getElementById('kaartvlak').dataset.weergave = dichtbij ? 'vlakken' : 'stippen';
+  if (dichtbij) { gebiedLaag.removeLayer(ankerLaag); gebiedLaag.addLayer(vlakLaag); }
+  else { gebiedLaag.removeLayer(vlakLaag); gebiedLaag.addLayer(ankerLaag); }
+}
+
+function vlakStijl(f, actief = false) {
+  const st = hoofdstatus(f.properties), c = kleur(f);
+  return { renderer: tekenaar, color: c, weight: actief ? 3.5 : 1.5, opacity: actief ? 1 : .9, fillColor: c,
+    fillOpacity: st === 'A' ? .45 : .25, dashArray: st === 'B' ? '4 3' : st === 'O' ? '1 4' : null };
+}
+
+// stip voor een vlak bij lage zoom: klein voor afgeleide gebieden, groter voor uitgewerkte
+function ankerStijl(f, actief = false) {
+  const z = kaart.getZoom(), uitgewerkt = f.properties.registratie !== 'afgeleid';
+  const r = uitgewerkt ? (z < 8 ? 6 : 7) : (z < 8 ? 2.5 : z < 9.5 ? 3.5 : 5);
+  return { ...stijl(f, actief), renderer: tekenaar, radius: actief ? r + 3 : r, weight: uitgewerkt ? 2 : .5,
+    fillOpacity: uitgewerkt ? .9 : .75, color: uitgewerkt ? '#ffffff' : kleur(f) };
+}
+
 function tekenGebieden() {
-  gebiedLaag.clearLayers(); markers.clear(); vpLaag.clearLayers();
+  gebiedLaag.clearLayers(); vlakLaag.clearLayers(); ankerLaag.clearLayers(); markers.clear(); vpLaag.clearLayers();
   for (const f of D.gebieden) {
     if (!f.geometry || !zichtbaar(f)) continue;
     const p = f.properties;
-    let laag;
+    const lagen = [];
     if (p.locatie?.gevoelig) {
       // kwetsbare vindplaats: alleen een gegeneraliseerde cirkel, geen exacte stip
       const [lon, lat] = f.geometry.coordinates;
-      laag = L.circle([lat, lon], { radius: 4000, color: kleur(f), weight: 1.5, dashArray: '5 4', fillColor: kleur(f), fillOpacity: .12 });
+      lagen.push([gebiedLaag, L.circle([lat, lon], { radius: 4000, color: kleur(f), weight: 1.5, dashArray: '5 4', fillColor: kleur(f), fillOpacity: .12 })]);
     } else if (f.geometry.type === 'Point') {
       const [lon, lat] = f.geometry.coordinates;
-      laag = L.circleMarker([lat, lon], stijl(f, geselecteerd === p.id));
+      lagen.push([gebiedLaag, L.circleMarker([lat, lon], stijl(f, geselecteerd === p.id))]);
     } else {
-      laag = L.geoJSON(f, { style: () => ({ ...stijl(f, geselecteerd === p.id), fillOpacity: .25 }) });
+      lagen.push([vlakLaag, L.geoJSON(f, { style: () => vlakStijl(f, geselecteerd === p.id) })]);
+      if (p.punt) lagen.push([ankerLaag, L.circleMarker([p.punt[1], p.punt[0]], ankerStijl(f, geselecteerd === p.id))]);
     }
-    laag.bindTooltip(esc(p.naam), { direction: 'top', offset: [0, -6], className: 'lbl' });
-    laag.on('click', () => { location.hash = 'gebied-' + p.id; });
-    laag.on('keypress', e => { if (e.originalEvent.key === 'Enter') location.hash = 'gebied-' + p.id; });
-    laag.addTo(gebiedLaag);
-    markers.set(p.id, laag);
+    for (const [doel, laag] of lagen) {
+      laag.bindTooltip(esc(p.naam), { direction: 'top', offset: [0, -6], className: 'lbl' });
+      laag.on('click', () => { location.hash = 'gebied-' + p.id; });
+      laag.on('keypress', e => { if (e.originalEvent.key === 'Enter') location.hash = 'gebied-' + p.id; });
+      laag.addTo(doel);
+    }
+    markers.set(p.id, lagen.map(x => x[1]));
   }
+  document.getElementById('kaartvlak').dataset.getekend = markers.size; // voor de tests: aantal getekende gebieden
+  wisselVlakken();
   if (F.vindplaatsen) {
     for (const vp of D.ruw.vindplaatsen.features) {
       const g = D.gebied.get(vp.properties.gebied_id);
@@ -221,7 +258,7 @@ function toonKaartpaneel(alleenTellers = false) {
     <div id="flt">
       <h1>Steentijd in het Nederlandse landschap</h1>
       <p class="lead">Stuifzanden, vondstrijke zandgebieden, winningen en Doggerland. Elke bewering heeft een bewijsstatus en een bron.</p>
-      <div class="kader waarsch" style="font-size:14px"><b>Opbouwfase.</b> Alle registraties zijn voorbeeldregistraties die nog door een deskundige gecontroleerd moeten worden. Een lege kaart betekent: nog niet geïnventariseerd, niet: niets gevonden.</div>
+      <div class="kader waarsch" style="font-size:14px"><b>Opbouwfase.</b> De stuifzanden komen uit landelijke kaarten. Vondsten en verhalen zijn voorbeeldregistraties die een deskundige nog moet controleren. Geen vondsten betekent: nog niet onderzocht, niet: niets gevonden.</div>
       <div class="zoek"><label class="veld" for="zoek">Zoek gebied</label>
         <input type="search" id="zoek" placeholder="Naam, plaats of ID" value="${esc(F.zoek)}" autocomplete="off"></div>
       <p class="teller" id="teller">${tellerTekst(n, zonderLocatie)}</p>
@@ -254,6 +291,7 @@ function toonKaartpaneel(alleenTellers = false) {
         <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen als aparte punten tonen</label></fieldset>
         <p class="ontbreekt">Gepland: ${D.ruw.lagen.gepland.map(esc).join('; ')}.</p>
       </details>
+      <p><button type="button" class="versie" data-versie>Versie ${esc(window.steentijdatlasVersie || '')}</button></p>
     </div>`, 'half');
 
   const zoek = $('#zoek');
@@ -290,15 +328,25 @@ function itemHtml(f) {
   const p = f.properties, st = hoofdstatus(p);
   const ps = [...periodenVanGebied(D, f)].map(x => D.periode.get(x)?.naam).filter(Boolean).join(', ');
   return `<li><a class="item" href="#gebied-${p.id}"><span class="sym ${st}" style="--c:${kleur(f)}"></span><b>${esc(p.naam)}</b><span class="badge st-${st}">${st}</span>
-    <small>${esc(p.provincie)}${ps ? ' · ' + esc(ps) : ''}${f.geometry ? '' : ' · geen kaartlocatie'}${p.locatie?.gevoelig ? ' · locatie gegeneraliseerd' : ''}</small></a></li>`;
+    <small>${esc(p.provincie)}${p.oppervlakte_ha ? ' · ' + Math.round(p.oppervlakte_ha).toLocaleString('nl-NL') + ' ha' : ''}${ps ? ' · ' + esc(ps) : ''}${f.geometry ? '' : ' · geen kaartlocatie'}${p.locatie?.gevoelig ? ' · locatie gegeneraliseerd' : ''}</small></a></li>`;
 }
 
 // ---------- gebiedspagina ----------
 function selecteer(id) {
   const oud = geselecteerd; geselecteerd = id;
+  if (selectieVlak) { kaart.removeLayer(selectieVlak); selectieVlak = null; }
+  const sf = id && D.gebied.get(id);
+  if (sf?.geometry && sf.geometry.type !== 'Point' && !sf.properties.locatie?.gevoelig) {
+    selectieVlak = L.geoJSON(sf, { interactive: false, style: () => ({ ...vlakStijl(sf, true), renderer: undefined }) }).addTo(kaart);
+  }
+  document.getElementById('kaartvlak').dataset.selectie = selectieVlak ? 'vlak' : '';
   for (const k of [oud, id]) {
-    const m = k && markers.get(k), f = k && D.gebied.get(k);
-    if (m && m.setStyle && !f.properties.locatie?.gevoelig && f.geometry.type === 'Point') m.setStyle(stijl(f, k === id));
+    const f = k && D.gebied.get(k);
+    if (!f || f.properties.locatie?.gevoelig) continue;
+    for (const m of markers.get(k) || []) {
+      if (m instanceof L.GeoJSON) m.setStyle(vlakStijl(f, k === id));
+      else if (m.setStyle) m.setStyle(f.geometry.type === 'Point' ? stijl(f, k === id) : ankerStijl(f, k === id));
+    }
   }
 }
 
@@ -345,7 +393,7 @@ function toonGebied(id) {
   zetInhoud(`
     <a class="terug" href="#gebieden">‹ Alle gebieden</a>
     <div class="rij" style="margin-top:6px"><span class="badge" style="background:${cat.kleur}22;color:inherit"><span class="sym" style="--c:${cat.kleur};width:10px;height:10px"></span>${esc(cat.naam)}</span>
-      ${p.registratie === 'voorbeeld' ? '<span class="badge voorbeeld">Voorbeeldregistratie, nog te controleren</span>' : '<span class="badge st-A">Gecontroleerd</span>'}
+      ${p.registratie === 'voorbeeld' ? '<span class="badge voorbeeld">Voorbeeldregistratie, nog te controleren</span>' : p.registratie === 'afgeleid' ? '<span class="badge">Afgeleid uit landelijke kaarten</span>' : '<span class="badge st-A">Gecontroleerd</span>'}
       ${p.locatie?.gevoelig ? '<span class="badge gev">Kwetsbare vindplaats</span>' : ''}</div>
     <h1>${esc(p.naam)}</h1>
     <p class="lead">${esc(p.samenvatting)}</p>
@@ -354,6 +402,7 @@ function toonGebied(id) {
       <dt>Provincie</dt><dd>${esc(p.provincie)}${p.gemeente ? ' · ' + esc(p.gemeente) : ''}</dd>
       <dt>Regio</dt><dd>${esc(p.regio || 'onbekend')}</dd>
       <dt>Bewijs</dt><dd>${statusBadge(st)}</dd>
+      ${p.oppervlakte_ha ? `<dt>Oppervlakte</dt><dd>ca. ${Math.round(p.oppervlakte_ha).toLocaleString('nl-NL')} ha stuifzand</dd>` : ''}
       <dt>Ligging</dt><dd>${coord ? coord + '<br>' : ''}<small>${esc(p.locatie?.nauwkeurigheid)}${p.locatie?.bronnen?.length ? ' · ' + ref(p.locatie.bronnen) : ''}</small></dd>
       <dt>Toestand</dt><dd>${esc(p.toestand || 'onbekend')}</dd>
       <dt>Toegang</dt><dd>${esc(p.toegankelijkheid || 'onbekend')}</dd>
@@ -437,6 +486,7 @@ function toonOver() {
     <h2>Gegevens</h2>
     <p>Alle gegevens zijn open en staan als JSON/GeoJSON in de map <code>data/</code>: <a href="data/gebieden.geojson">gebieden</a>, <a href="data/vindplaatsen.geojson">vindplaatsen</a>, <a href="data/vondsten.json">vondsten</a>, <a href="data/bronnen.json">bronnen</a>, <a href="data/classificatie.json">classificatie</a>.</p>
     <p><a class="knop" href="beheer.html">Naar de beheeromgeving</a></p>
+    <p><a href="#" data-versie>Versie ${esc(window.steentijdatlasVersie || '')} · wat is er nieuw?</a></p>
     <h2>Wijzigingslogboek</h2>
     <table class="stack"><thead><tr><th>Datum</th><th>Door</th><th>Object</th><th>Toelichting</th></tr></thead><tbody>${D.ruw.wijzigingen.slice().reverse().map(w => `<tr><td>${esc(w.datum)}</td><td>${esc(w.door)}</td><td>${esc(w.object)}</td><td>${esc(w.toelichting)}</td></tr>`).join('')}</tbody></table>
     <h2>Kaartgegevens</h2>

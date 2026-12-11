@@ -1,4 +1,51 @@
 [
-  { "datum": "2026-12-11", "door": "Claude (opbouw fase 1)", "object": "*", "actie": "aangemaakt",
-    "toelichting": "Eerste datamodel en 11 voorbeeldregistraties met bronnen. Alle registraties staan op 'voorbeeld' tot een deskundige ze controleert." }
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (opbouw fase 1)",
+  "object": "*",
+  "actie": "aangemaakt",
+  "toelichting": "Eerste datamodel en 11 voorbeeldregistraties met bronnen. Alle registraties staan op 'voorbeeld' tot een deskundige ze controleert."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (import fase 2)",
+  "object": "fase 2",
+  "toelichting": "Landelijke stuifzandinventarisatie: 1342 gebieden afgeleid uit de habitattypenkaart (H2310/H2320/H2330) en de Geomorfologische Kaart (L54/M54); namen uit TOP10NL. Bestaande gebieden GB-0001, GB-0002, GB-0003 kregen een echte begrenzing."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0001",
+  "toelichting": "Archeologische verdieping Hulshorsterzand: 12 beweringen, 2 vindplaatsen, 16 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0002",
+  "toelichting": "Archeologische verdieping Kootwijkerzand: 16 beweringen, 5 vindplaatsen, 13 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0003",
+  "toelichting": "Archeologische verdieping Loonse en Drunense Duinen: 20 beweringen, 9 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0112",
+  "toelichting": "Archeologische verdieping Aekingerzand (Kale Duinen): 13 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0154",
+  "toelichting": "Archeologische verdieping Drouwenerzand: 18 beweringen, 5 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-11",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0185",
+  "toelichting": "Archeologische verdieping Wekeromse Zand: 17 beweringen, 4 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ }
 ]

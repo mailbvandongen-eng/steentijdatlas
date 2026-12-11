@@ -57,7 +57,12 @@ export function valideer(ruw, { provincieVan } = {}) {
     if (!p.naam) fout(o, 'naam ontbreekt');
     if (!cats.has(p.categorie)) fout(o, `onbekende categorie ${p.categorie}`);
     if (!p.provincie) fout(o, 'provincie ontbreekt');
-    if (!['voorbeeld', 'gecontroleerd'].includes(p.registratie)) fout(o, 'registratie moet voorbeeld of gecontroleerd zijn');
+    if (!['voorbeeld', 'gecontroleerd', 'afgeleid'].includes(p.registratie)) fout(o, 'registratie moet voorbeeld, gecontroleerd of afgeleid zijn');
+    if (p.registratie === 'afgeleid' && !p.import) fout(o, 'afgeleid gebied zonder vermelding van de import');
+    if (f.geometry && f.geometry.type !== 'Point') {
+      if (!Array.isArray(p.punt) || p.punt.length !== 2) fout(o, 'vlak zonder ankerpunt (punt)');
+      else checkGeom(o, { type: 'Point', coordinates: p.punt });
+    }
     if (!p.locatie) fout(o, 'locatieblok ontbreekt');
     else {
       if (f.geometry) checkBronnen(o, p.locatie.bronnen, 'locatie');
@@ -65,8 +70,9 @@ export function valideer(ruw, { provincieVan } = {}) {
       if (!p.locatie.nauwkeurigheid) fout(o, 'locatie.nauwkeurigheid ontbreekt');
     }
     checkGeom(o, f.geometry);
-    if (f.geometry && provincieVan && f.geometry.type === 'Point' && !p.locatie?.gevoelig) {
-      const pv = provincieVan(f.geometry.coordinates);
+    const anker = f.geometry?.type === 'Point' ? f.geometry.coordinates : p.punt;
+    if (f.geometry && anker && provincieVan && !p.locatie?.gevoelig) {
+      const pv = provincieVan(anker);
       if (pv && !String(p.provincie).includes(pv)) waarsch(o, `punt ligt in ${pv}, maar provincie is ${p.provincie}`);
     }
     (p.beweringen || []).forEach((b, i) => {
@@ -87,6 +93,7 @@ export function valideer(ruw, { provincieVan } = {}) {
     if (p.registratie === 'gecontroleerd' && !(p.beweringen || []).length) waarsch(o, 'gecontroleerd gebied zonder beweringen');
   }
 
+  const gebiedOpId = new Map(ruw.gebieden.features.map(x => [x.properties.id, x]));
   const vpIds = new Set();
   for (const f of ruw.vindplaatsen.features) {
     const p = f.properties;
@@ -96,7 +103,7 @@ export function valideer(ruw, { provincieVan } = {}) {
     if (!gebiedIds.has(p.gebied_id)) fout(p.id, `verwijst naar onbekend gebied ${p.gebied_id}`);
     if (!ctxs.has(p.context)) fout(p.id, `onbekende context ${p.context}`);
     if (typeof p.gevoelig !== 'boolean') fout(p.id, 'gevoelig moet true of false zijn');
-    const g = ruw.gebieden.features.find(x => x.properties.id === p.gebied_id);
+    const g = gebiedOpId.get(p.gebied_id);
     if (g?.properties.locatie?.gevoelig && !p.gevoelig) fout(p.id, 'vindplaats in gevoelig gebied moet ook gevoelig zijn');
     checkGeom(p.id, f.geometry);
   }

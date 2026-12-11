@@ -176,3 +176,21 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .paneel table{font-size:13px}.paneel .stack thead{display:none}.paneel .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.paneel .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.paneel .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}.paneel .stack td:empty{display:none}
 @media (max-width:420px){.merk span{display:none}.merk svg{display:block}.tabs{margin-left:auto}.tabs a{padding:10px 8px}}
 @media (max-width:800px){.werk[data-stand=vol] .melding{display:none}}
+
+/* ---------- versie, wijzigingen en update (1.1.0) ---------- */
+.versie{min-height:44px;margin:8px 0 0;padding:0 6px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.update-knop{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:8px 12px 0;padding:10px 14px;border:0;border-radius:10px;background:#f97316;color:#111;font:inherit;font-weight:700;cursor:pointer}
+.update-knop::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.tabs a.heeft-update{position:relative}
+.tabs a.heeft-update::after{content:"";position:absolute;top:6px;right:2px;width:10px;height:10px;border-radius:50%;background:#f97316;box-shadow:0 0 0 2px var(--bg)}
+.versievenster{max-width:min(520px,calc(100vw - 24px));max-height:min(80vh,640px);padding:18px 18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:var(--schaduw)}
+.versievenster::backdrop{background:rgba(0,0,0,.45)}
+.versievenster h2{margin:0 0 8px;font-size:20px}
+.versievenster h3{margin:14px 0 2px;font-size:16px}.versievenster h3 small{color:var(--muted);font-weight:400}
+.versievenster ul{padding-left:20px;margin:4px 0}.versievenster p{margin:2px 0}
+.versielijst{overflow:auto;max-height:calc(min(80vh,640px) - 130px)}
+.versieknoppen{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+/* kaartknoppen ook in donker */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-bar a,:root:not([data-theme=light]) .leaflet-control-attribution,:root:not([data-theme=light]) .leaflet-control-scale-line{background:var(--bg);color:var(--ink);border-color:var(--line)}
+:root:not([data-theme=light]) .leaflet-control-attribution a{color:var(--accent)}}

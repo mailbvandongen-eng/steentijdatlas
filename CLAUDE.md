@@ -25,7 +25,12 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 - Publicatie: push naar `main` → GitHub Actions (`.github/workflows/pages.yml`) valideert en publiceert naar GitHub Pages. Pages-bron moet op "GitHub Actions" staan.
 - Na publicatie de live site controleren, vooral de PDOK-achtergrondkaarten en WMS-lagen in `data/lagen.json` (status nog "ongetest"; zet op "getest" als ze werken).
 
-## Openstaande eerste taken
-1. Live site controleren (kaarttegels, WMS-lagen) en `lagen.json` bijwerken.
+## Versie en publicatie
+- Versienummer staat alleen in `js/release-notes.js` (bovenste item). Bij een nieuwe versie ook `?v=` in index.html, beheer.html, js/app.js, js/beheer.js en package.json gelijk zetten (de test controleert dat).
+- Tests lokaal zonder eigen Playwright-browser: `CHROMIUM_PAD=/usr/bin/chromium npm test`.
+- Fase 2/3-scripts: zie docs/FASE2.md.
+
+## Openstaande eerste taken (oud, fase 1)
+1. ~~Live site controleren en `lagen.json` bijwerken~~ (gedaan 1.1.0).
 2. Te verifiëren bronnen afwerken (lijst in docs/STATUS.md).
-3. Fase 2 starten: stuifzandbegrenzingen (H2330, Geomorfologische Kaart) als vlakken importeren.
+3. ~~Fase 2~~ (gedaan 1.1.0). Volgende: fase 3 voor meer stuifzanden, HGN 1900 voor categorie 3.

@@ -154,6 +154,390 @@
     "registratie": "voorbeeld",
     "opmerking": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0009",
+    "gebied_id": "GB-0001",
+    "naam": "Hulshorsterzand, AMK-terrein 3222 (amateurwaarnemingen 1945-1979)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gebiedsniveau; meerdere waarnemingen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "In de uitgestoven laagten van het open stuifzand.; ARCHIS-waarnemingsnummers volgens N1 p. 10: 13511, 6924, 10131, 40847, 40855, 40857, 40858, 40862, 40864, 40865, 42707, 43134 (en 4742, aardewerk Nieuwe tijd)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0010",
+    "gebied_id": "GB-0001",
+    "naam": "Hulshorsterzand, vondsten Ten Pierick",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gebiedsniveau",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Uitgestoven laagte in het midden van het stuifzand.; Gedetermineerd door E. Drenth (ArcheoSpecialisten) voor N1."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0011",
+    "gebied_id": "GB-0002",
+    "naam": "Kootwijkerzand, steentijdvindplaatsen (inventarisatie Barneveld 2008)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gebiedsniveau; tientallen afzonderlijke vindplaatsen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Verspreid over het Kootwijkerzand en de directe omgeving.; Verzamelrecord voor vindplaatsen 37-75 uit N1 bijlage 6. Liggingen staan op figuur 13 van N1; bewust niet overgenomen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0012",
+    "gebied_id": "GB-0002",
+    "naam": "Kootwijk 2 (opgraving IPP), neolithische vondsten",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "gebiedsniveau",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Noordelijk deel van het Kootwijkerzand.; N3 geeft een centrumcoördinaat van het opgravingsterrein. Die is niet overgenomen: het terrein ligt in een rijksmonument en de helft van elk spoor is bewaard voor later onderzoek. Context 'in-situ' geldt voor de VL-pot (waarschijnlijk begraven); de overige neolithische vondsten zijn losse vondsten."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0013",
+    "gebied_id": "GB-0002",
+    "naam": "Kootwijk 3 en Kootwijk 4 (opgravingen IPP), laat-neolithisch aardewerk",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gebiedsniveau",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "In het Kootwijkerzand, bij de opgegraven dorpen.; In ARCHIS als 'losse vondst' uit de opgraving geregistreerd."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0014",
+    "gebied_id": "GB-0002",
+    "naam": "Kootwijkerzand, ARCHIS-meldingen van steentijdvondsten",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gebiedsniveau; meerdere meldingen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "In en rond het Kootwijkerzand en Radio Kootwijk.; ARCHIS-zaaknummers volgens N1 bijlage 5: 2745944100 (vp1), 2785894100 (vp3), 2819451100 (vp7), 2922629100 (vp18), 2938879100 (vp19), 2938887100 (vp20), 2938919100 (vp21), 3281734100 (vp32)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0015",
+    "gebied_id": "GB-0002",
+    "naam": "Klokbekervindplaats bij het voormalige Schelmeer",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "onzeker; ARCHIS-ligging is een administratieve coördinaat",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Ten noorden van Radio Kootwijk, buiten het stuifzand, bij een vroeger ven.; ARCHIS-zaaknummer 3095994100 (N1 bijlage 5, vp25); geregistreerd als 'begraving'."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0016",
+    "gebied_id": "GB-0003",
+    "naam": "Zuidrand stuifzand bij Loon op Zand (AMK-terrein 4296)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gegeneraliseerd; ARCHIS-terrein, exacte ligging niet openbaar",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Zuidrand van het stuifzand, tussen Loon op Zand en Udenhout.; Bevat ARCHIS-waarneming 34901 (vuursteenconcentratie in stuifzandgebied). RAAP 6603 plaatst het terrein ruim 600 m ten noorden van de Loonse Molenstraat."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0017",
+    "gebied_id": "GB-0003",
+    "naam": "Zuidrand bij Udenhout–Biezenmortel (AMK-terrein 4292)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gegeneraliseerd; ARCHIS-terrein op basis van een oude CAA-kaart",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Zuidrand van de duinen, ten noorden van Udenhout en Biezenmortel.; Laatpaleolithische vindplaatsen (Tjongercultuur), naar verluidt gekarteerd door Ds. Van der Vlugt."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0018",
+    "gebied_id": "GB-0003",
+    "naam": "Udenhout, west van Bosch en Duin (ARCHIS-zaak 2897309100)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gegeneraliseerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Zuidrand van de duinen bij Udenhout.; Gevonden bij een veldkartering."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0019",
+    "gebied_id": "GB-0003",
+    "naam": "Omgeving De Brand / Udenhout (ARCHIS-waarnemingen 14386, 14387, 17833, 34886)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gegeneraliseerd; meerdere meldingen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Zuidkant van de duinen, rond het natuurgebied De Brand.; Vier losse ARCHIS-meldingen samengenomen; vondstomstandigheden deels onbekend."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0020",
+    "gebied_id": "GB-0003",
+    "naam": "Stuifzand ten zuidoosten van Drunen (ARCHIS-waarneming 34713)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gegeneraliseerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Noordkant van het stuifzand, ten zuidoosten van de Duinweg in Drunen.; Vondsten op een uitgestoven vlakte ('desert pavement')."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0021",
+    "gebied_id": "GB-0003",
+    "naam": "Giersbergen, groep steentijdvindplaatsen (ARCHIS-waarneming 34766)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "administratief geplaatst; meerdere vindplekken",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Noordkant van het stuifzand bij Giersbergen.; Melding uit 1966."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0022",
+    "gebied_id": "GB-0003",
+    "naam": "Giersbergen, booronderzoek 2010",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "plangebied; exacte boring niet overgenomen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Noordelijke uitloper van het stuifzand bij Giersbergen.; Afslag in een menglaag van A- en B-horizont; volgens het rapport oorspronkelijk uit de B-horizont."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0023",
+    "gebied_id": "GB-0003",
+    "naam": "N261 bij Loon op Zand (AMK-terrein 4295, waarneming 17239)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gegeneraliseerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Westrand van de duinen, langs de N261 bij Loon op Zand.; Losse vondst buiten de opgravingsputten van 1987."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0024",
+    "gebied_id": "GB-0003",
+    "naam": "Loon op Zand, akker Kasteellaan (amateurcollectie)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "dorpsniveau",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Akker in Loon op Zand, ten zuidwesten van de duinen.; Raapvondsten bij aardappel- en aspergeteelt."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0025",
+    "gebied_id": "GB-0112",
+    "naam": "Aekingerzand, vuursteenvondst (ARCHIS-waarneming 1102740)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gebiedsniveau; exacte plek niet gepubliceerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Op het Aekingerzand, ten zuiden van Appelscha.; Waarschijnlijk een oppervlaktevondst; context niet vermeld."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0026",
+    "gebied_id": "GB-0112",
+    "naam": "Omgeving Appelscha, laat-paleolithische losse vondsten",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "dorpsniveau; relatie met het Aekingerzand onbekend",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "'Bij Appelscha' (gemeente Ooststellingwerf).; Niet opnemen als vindplaats van het Aekingerzand zolang de ligging niet bekend is."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0027",
+    "gebied_id": "GB-0154",
+    "naam": "Drouwen, nederzettingsterrein aan de zuidrand van het Drouwenerzand (AMK-terrein 12G-A73)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "gegeneraliseerd: zuidrand van het stuifzand, bij het recreatiecentrum",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Zuidrand van het Drouwenerzand, ten westen van het dorp Drouwen.; Vooral oppervlaktevondsten uit karteringen (1960–1980) en ARCHIS-meldingen. Exacte coördinaten staan in N2 maar zijn bewust weggelaten."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7855,
+     52.952
+    ]
+   },
+   "properties": {
+    "id": "VP-0028",
+    "gebied_id": "GB-0154",
+    "naam": "Hunebedden D19 en D20 (Drouwen)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "monumentniveau",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Westrand van Drouwen, ten zuiden van de Steenhopenweg, direct naast het Drouwenerzand.; Opgegraven in 1912 en 1961–1962."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0029",
+    "gebied_id": "GB-0154",
+    "naam": "Drouwen, terrein met urnenveld en steentijdsporen ten oosten van de hunebedden",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "gegeneraliseerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Zuidrand van het Drouwenerzand, ten oosten van de hunebedden.; Nederzettingssporen Mesolithicum–Midden-Neolithicum en een urnenveld uit de late bronstijd en ijzertijd."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0030",
+    "gebied_id": "GB-0154",
+    "naam": "Drouwen, Steenhopenweg 3",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "gegeneraliseerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Westrand van Drouwen, nabij de hunebedden.; Paalsporen en een brandkuil zonder vondsten (2020)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0031",
+    "gebied_id": "GB-0154",
+    "naam": "Drouwen, vindplaats vuistbijl (1978)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "dorpsniveau",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "In het dorp Drouwen.; Losse vondst uit keizand; de proefopgraving leverde niets meer op. Ligt buiten het stuifzand."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0032",
+    "gebied_id": "GB-0185",
+    "naam": "Wekeromse Zand, Federmesser-vindplaats (vindplaats 238, CHW Ede)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "gegeneraliseerd; exacte ligging niet openbaar",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Midden in het stuifzandgebied, bij de hoge stuifzandruggen.; Volgens RAAP 'deels nog intact'. In 2013 vond men hier ook een mesolithische spits (losse vondst)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0033",
+    "gebied_id": "GB-0185",
+    "naam": "Wekeromse Zand, mesolithische vuursteenvindplaatsen (vindplaatsen 259, 260, 732, 733, CHW Ede)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gegeneraliseerd; meerdere vindplaatsen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "In de directe omgeving van de Federmesser-vindplaats.; Alleen bekend via RAAP 2734."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0034",
+    "gebied_id": "GB-0185",
+    "naam": "Wekeromse Zand, deelgebied A3 stuifzandherstel 2012",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "plangebied; vondstpunt niet overgenomen",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Uitgestoven vlakte in het stuifzand.; Restvondst op afgestoven dekzand."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0035",
+    "gebied_id": "GB-0185",
+    "naam": "Celtic field Wekerom/Lunteren, De Vijfsprong (opgraving RUG 2011)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "gegeneraliseerd",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "Ten westen van het stuifzand, bij de Vijfsprong.; Scherven zaten als 'opspit' in een akkerwal: door mensen verplaatst."
+   }
   }
  ]
 }
