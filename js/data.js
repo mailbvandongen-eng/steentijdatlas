@@ -12,17 +12,39 @@ export const BESTANDEN = {
   wijzigingen: 'data/wijzigingen.json'
 };
 
-export async function laadRuweData(basis = '', voortgang = () => {}) {
+// snel = true (publiekssite): gebieden uit het kleine kernbestand; de begrenzingen van de afgeleide
+// stuifzandvlakken komen daarna met laadVlakken(). Zie scripts/kaartbestanden.mjs.
+export const KERN = 'data/gebieden-kern.geojson', VLAKKEN = 'data/gebieden-vlakken.json';
+
+export async function laadRuweData(basis = '', voortgang = () => {}, { snel = false } = {}) {
   const sleutels = Object.keys(BESTANDEN);
   let klaar = 0;
   const uit = {};
+  const haal = async pad => {
+    const r = await fetch(basis + pad, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`Kon ${pad} niet laden (${r.status})`);
+    return r.json();
+  };
   await Promise.all(sleutels.map(async k => {
-    const r = await fetch(basis + BESTANDEN[k], { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`Kon ${BESTANDEN[k]} niet laden (${r.status})`);
-    uit[k] = await r.json();
+    if (snel && k === 'gebieden') {
+      try { uit[k] = await haal(KERN); } catch { uit[k] = await haal(BESTANDEN[k]); } // vangnet: het volledige bestand
+    } else uit[k] = await haal(BESTANDEN[k]);
     voortgang(++klaar, sleutels.length);
   }));
   return uit;
+}
+
+// Zet de begrenzingen terug in de gebieden uit het kernbestand. Geeft het aantal aangevulde gebieden.
+export async function laadVlakken(gebieden, basis = '') {
+  const r = await fetch(basis + VLAKKEN, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`Kon ${VLAKKEN} niet laden (${r.status})`);
+  const v = await r.json();
+  let n = 0;
+  for (const f of gebieden.features) {
+    const g = v[f.properties.id];
+    if (g && !f.geometry) { f.geometry = g; delete f.bbox; n++; }
+  }
+  return n;
 }
 
 // Bouwt opzoektabellen en afgeleide velden. Muteert de ruwe data niet.

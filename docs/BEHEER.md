@@ -7,7 +7,7 @@ De beheeromgeving (`beheer.html`) werkt in de browser op een **lokale werkkopie*
 1. Open `beheer.html` (lokaal via `npm run serve`, of op de gepubliceerde site).
 2. Voeg gebieden, vondsten, vindplaatsen of bronnen toe of wijzig ze. Bij opslaan draait meteen de controle; een bewering zonder bron, een onbekende bron-ID of een coördinaat buiten Nederland wordt geweigerd.
 3. Ga naar **Import/export** en exporteer de gewijzigde bestanden (`gebieden.geojson`, `vondsten.json`, `bronnen.json`, `vindplaatsen.geojson`, `wijzigingen.json`).
-4. Vervang de bestanden in `data/`, draai `npm run validate` en commit. Na een push publiceert GitHub Pages de nieuwe versie.
+4. Vervang de bestanden in `data/`. Is `gebieden.geojson` veranderd, draai dan `npm run kaartbestanden` (maakt de snelle kaartbestanden van de site opnieuw). Draai `npm run validate` en commit. Na een push publiceert GitHub Pages de nieuwe versie.
 
 De werkkopie staat alleen in de browser waarin je werkt. Verwerp hem na publicatie (knop bovenaan).
 

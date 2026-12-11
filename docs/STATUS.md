@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 11 december 2026, versie 1.2.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.4.0)
+
+**Nieuw in 1.4.0:** op het beginscherm te zetten (manifest, iconen), opent offline (service worker), laadt sneller (kernbestand eerst, vlakken later), namen binnen beeld, rustiger gebiedspagina met bronknopjes en snel-naar-knopjes, bronnen als lijst met eigen bronpagina's, teller op Kaartlagen. Zie CHANGELOG.md.
 
 **Nieuw in 1.3.0:** geen onderblad meer. Telefoon: kaart over het hele scherm of een volledige pagina, tabbalk onderin, vast kaartje bij een tik op een gebied, terugknop en "Op de kaart" op gebiedspagina's. Zie CHANGELOG.md.
 
@@ -17,7 +19,8 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 - Legenda achter een knop op de kaart (compact blok), met categorie én bewijsstatus.
 - Gebiedspagina's met ID, ligging en nauwkeurigheid, toestand, toegankelijkheid, perioden, tijdlijn van landschap en mens, beweringen per onderwerp met status, betrouwbaarheid, bron en onzekerheid, archeologische en paleontologische vondsten apart, open vragen, ontbrekende onderwerpen en bronnen.
 - Gevoelige vindplaatsen alleen als gegeneraliseerde cirkel, zonder coördinaat.
-- Bronnenregister met zoeken, filter op type en per bron de gebieden en vondsten die hem gebruiken.
+- Bronnenregister: compacte lijst met zoeken en filter op type; elke bron een eigen pagina (`#bron-<id>`) met de gebieden en vondsten die hem gebruiken.
+- Beginscherm-app en offline (1.4.0): manifest, iconen, service worker met cache per versie; getest in Chromium (Playwright), niet op een echte iPhone.
 - Telefoon (1.3.0): tabbalk onderin, kaart over het hele scherm met zoekbalk en filterknop, vast kaartje bij een tik op een gebied, volledige pagina's met terugknop, browser-terug/veeg-terug via adressen per scherm, geen overlap en geen horizontale overloop.
 - Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
 - Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.

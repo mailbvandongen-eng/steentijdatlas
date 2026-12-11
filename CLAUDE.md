@@ -22,8 +22,13 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 ## Indeling (sinds 1.3.0, Bobs wens: volledige schermen)
 - Telefoon (≤ 800 px): óf de kaart over het hele scherm, óf een volledige pagina (`.werk[data-scherm]`). Tabbalk onderin. Nooit een onderblad, sleepvenster of half scherm terugbrengen.
 - Op de kaart alleen: zoekbalk + filterknop bovenin, kaartknoppen rechts, legenda als compact blok achter een knop, vast kaartje onderin na een tik op een gebied.
-- Elk scherm heeft een adres: `#kaart`, `#kaart-<id>` (kaartje), `#gebied-<id>`, `#gebieden`, `#zoeken`, `#filters`, `#lagen`, `#bronnen`, `#bron-<id>`, `#over`. De terugknop gebruikt de browsergeschiedenis.
+- Elk scherm heeft een adres: `#kaart`, `#kaart-<id>` (kaartje), `#gebied-<id>`, `#gebieden`, `#zoeken`, `#filters`, `#lagen`, `#bronnen`, `#bron-<id>` (bronpagina), `#over`. De terugknop gebruikt de browsergeschiedenis.
 - Desktop/iPad (> 800 px): bovenbalk met tabs en een vast zijpaneel links naast de kaart (geen overlap).
+
+## Snel laden en offline (sinds 1.4.0)
+- `data/gebieden.geojson` is de enige bron (beheer, scripts). De site laadt `data/gebieden-kern.geojson` en daarna `data/gebieden-vlakken.json`. Na elke wijziging van gebieden.geojson: `npm run kaartbestanden` (validate faalt anders).
+- `sw.js`: cache per versie, versie uit `sw.js?v=` (door app-update.js uit release-notes.js). Nooit vanzelf herladen. Nieuwe bestanden die de app nodig heeft offline: toevoegen aan `SCHIL` of `DATA` in sw.js én aan de `cp`-regel in `.github/workflows/pages.yml`.
+- Iconen opnieuw maken: `CHROMIUM_PAD=/usr/bin/chromium node scripts/iconen.mjs` (uit het favicon-ontwerp).
 
 ## Werkwijze
 - Na elke datawijziging: `npm run validate` (moet 0 fouten geven).

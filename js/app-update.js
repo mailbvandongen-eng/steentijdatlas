@@ -4,6 +4,7 @@
 // - Kijkt bij openen, bij terugkomen en elk halfuur of er een nieuwere versie online staat.
 //   Dan een oranje bolletje op "Over" (tabbalk en bovenbalk) en bovenaan elke pagina "Nieuwe versie · bijwerken".
 // - Herlaadt nooit vanzelf. Bijwerken wist niets: filters en kaartkeuze staan in localStorage.
+// - Registreert sw.js (offline openen); de versie in dat adres komt uit release-notes.js.
 (function () {
   'use strict';
   const RELEASES = window.STEENTIJDATLAS_RELEASES || [];
@@ -80,5 +81,9 @@
   }
   kijk();
   document.addEventListener('visibilitychange', kijk);
+  // offline openen en sneller tweede bezoek (sw.js). Geen herladen bij een nieuwe service worker.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    addEventListener('load', () => navigator.serviceWorker.register(`sw.js?v=${huidig}`, { scope: './' }).catch(() => {}));
+  }
   setInterval(kijk, 30 * 60 * 1000);
 })();

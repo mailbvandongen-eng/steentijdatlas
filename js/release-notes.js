@@ -2,6 +2,19 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.4.0',
+    date: '2026-12-12',
+    title: 'Als app op je beginscherm, en sneller',
+    notes: [
+      'Zet de atlas op je beginscherm (Safari: deel-knop, "Zet op beginscherm"). Hij opent dan als eigen app, ook zonder internet.',
+      'De kaart staat er sneller: eerst de stippen, de vlakken komen er vanzelf bij.',
+      'Namen op de kaart vallen niet meer achter de knoppen.',
+      'Een bron opent als eigen pagina, met de gebieden die hem gebruiken.',
+      'Op een gebiedspagina spring je met één tik naar Tijdlijn, Vondsten of Bronnen.',
+      'Op de knop Kaartlagen zie je hoeveel lagen aan staan.',
+    ],
+  },
+  {
     version: '1.3.0',
     date: '2026-12-11',
     title: 'Elk scherm helemaal, zonder schuivende vensters',

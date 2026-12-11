@@ -26,7 +26,7 @@ jobs:
       - name: Site samenstellen
         run: |
           mkdir _site
-          cp -r index.html beheer.html favicon.svg css js data vendor .nojekyll _site/
+          cp -r index.html beheer.html favicon.svg manifest.webmanifest sw.js icons css js data vendor .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deployment

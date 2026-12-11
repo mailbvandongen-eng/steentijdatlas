@@ -1,7 +1,8 @@
 // Nederlandse Steentijdatlas — publieksapplicatie
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
-import { laadRuweData, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.3.0';
+// 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.4.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -42,7 +43,7 @@ const bewaar = () => { try { localStorage.setItem(OPSLAG, JSON.stringify(F)); } 
 start();
 async function start() {
   try {
-    const ruw = await laadRuweData('', (n, t) => { $('#laden').textContent = `Atlas laden… ${n} van ${t} bestanden`; });
+    const ruw = await laadRuweData('', (n, t) => { $('#laden').textContent = `Atlas laden… ${n} van ${t} bestanden`; }, { snel: true });
     D = indexeer(ruw);
     if (!F.cats) F.cats = D.ruw.classificatie.categorieen.map(c => c.id);
     maakKaart();
@@ -50,11 +51,29 @@ async function start() {
     window.addEventListener('hashchange', route);
     matchMedia('(max-width:800px)').addEventListener('change', () => { route(true); setTimeout(() => kaart.invalidateSize(), 50); });
     route();
+    vlakkenLaden();
   } catch (e) {
     werk.dataset.scherm = 'pagina';
     inhoud.innerHTML = `<div class="kader waarsch"><b>De atlas kon niet laden.</b><br>${esc(e.message)}<br><small>Open de site via een webserver (zie README), niet als los bestand.</small></div>`;
   }
 }
+
+// begrenzingen van de afgeleide stuifzanden op de achtergrond bijladen (de kaart staat dan al)
+let vlakkenKlaar = false;
+async function vlakkenLaden(poging = 1) {
+  const kv = document.getElementById('kaartvlak');
+  if (D.ruw.gebieden.features.every(f => !f.bbox || f.geometry)) { vlakkenKlaar = true; kv.dataset.vlakken = 'geladen'; return; }
+  try {
+    await laadVlakken(D.ruw.gebieden);
+    vlakkenKlaar = true;
+    tekenGebieden();
+    if (geselecteerd) selecteer(geselecteerd);
+    kv.dataset.vlakken = 'geladen';
+  } catch {
+    if (poging < 3) setTimeout(() => vlakkenLaden(poging + 1), 4000 * poging); // stippen blijven staan tot het lukt
+  }
+}
+const heeftLocatie = f => !!(f.geometry || f.bbox);
 
 // ---------- kaart ----------
 function maakKaart() {
@@ -73,19 +92,21 @@ function maakKaart() {
   // knoppen: kaartlagen en legenda
   const Extra = L.Control.extend({ onAdd() {
     const d = L.DomUtil.create('div', 'leaflet-bar');
-    d.innerHTML = `<a href="#lagen" role="button" id="lagenknop" title="Kaartlagen" aria-label="Kaartlagen kiezen">${ICO.lagen}</a>
+    d.innerHTML = `<a href="#lagen" role="button" id="lagenknop" title="Kaartlagen" aria-label="Kaartlagen kiezen">${ICO.lagen}<b class="tel" hidden></b></a>
       <a href="#" role="button" id="legendaknop" title="Legenda" aria-label="Legenda tonen" aria-expanded="false">${ICO.legenda}</a>`;
     L.DomEvent.disableClickPropagation(d);
     d.querySelector('#legendaknop').onclick = e => { e.preventDefault(); zetLegenda(!legendaOpen); };
     return d;
   } });
   new Extra({ position: 'topright' }).addTo(kaart);
+  setTimeout(zetLagenTeller);
   kaart.on('click', () => { if (legendaOpen && mobiel()) zetLegenda(false); if (huidig().startsWith('kaart-')) vervang('kaart'); });
   kaart.createPane('thema').style.zIndex = 250; // WMS-lagen apart, zodat het donkerfilter alleen de achtergrond raakt
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(kaart);
   kaart.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   zoomNaarNederland(false);
   zetLabels();
+  kaart.on('moveend resize', plaatsLabels);
 
   provLaag = L.geoJSON(D.ruw.provincies, { interactive: false, style: { color: '#8b928d', weight: .8, opacity: .45, fill: false } }).addTo(kaart);
   zetBasislaag(F.basis || D.ruw.lagen.achtergronden.find(l => l.standaard).id);
@@ -101,13 +122,26 @@ function maakKaart() {
   kaart.on('zoomend', () => {
     werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); wisselVlakken(); zetLabels();
     const z = kaart.getZoom(), grens = x => (x < 8 ? 0 : x < 9.5 ? 1 : 2);
-    if (grens(z) !== grens(vorigeZoom)) for (const [id, lagen] of markers) { const f = D.gebied.get(id); if (f.geometry.type !== 'Point' && !f.properties.locatie?.gevoelig) lagen.forEach(l => { if (!(l instanceof L.GeoJSON) && l.setStyle) l.setStyle(ankerStijl(f, id === geselecteerd)); }); }
+    if (grens(z) !== grens(vorigeZoom)) for (const [id, lagen] of markers) { const f = D.gebied.get(id); if (f.geometry?.type !== 'Point' && !f.properties.locatie?.gevoelig) lagen.forEach(l => { if (!(l instanceof L.GeoJSON) && l.setStyle) l.setStyle(ankerStijl(f, id === geselecteerd)); }); }
     vorigeZoom = z;
   });
 }
 
 // namen van uitgewerkte gebieden pas vanaf zoom 9, anders vallen ze over elkaar
-function zetLabels() { document.getElementById('kaartvlak').dataset.labels = kaart.getZoom() >= 9 ? 'aan' : 'uit'; }
+function zetLabels() { document.getElementById('kaartvlak').dataset.labels = kaart.getZoom() >= 9 ? 'aan' : 'uit'; plaatsLabels(); }
+
+// Een naam staat rechts van zijn speld. Zou hij rechts achter de kaartknoppen of buiten beeld vallen, dan links.
+function plaatsLabels() {
+  const vak = document.getElementById('kaartvlak').getBoundingClientRect();
+  const knoppen = document.querySelector('.leaflet-top.leaflet-right')?.getBoundingClientRect();
+  const grens = knoppen && knoppen.width ? knoppen.left - 6 : vak.right - 8;
+  for (const el of document.querySelectorAll('#kaartvlak .speld-ico')) {
+    const r = el.getBoundingClientRect(), naam = el.querySelector('.speld-naam');
+    const breed = naam.offsetWidth || naam.textContent.length * 7.6; // verborgen: schatting (13px vet)
+    const links = r.right + 3 + breed > grens && r.left - 3 - breed > vak.left + 4;
+    el.classList.toggle('naam-links', links);
+  }
+}
 
 function zoomNaarNederland(anim = true) {
   const m = mobiel();
@@ -145,6 +179,13 @@ function zetThema(id, aan) {
     kaart.removeLayer(themaLagen.get(id)); themaLagen.delete(id); verbergMelding('thema-' + id);
   }
   F.thema = [...themaLagen.keys()]; bewaar();
+  zetLagenTeller();
+}
+function zetLagenTeller() {
+  const t = document.querySelector('#lagenknop .tel'); if (!t) return;
+  const n = themaLagen.size + (F.vindplaatsen ? 1 : 0);
+  t.textContent = n || ''; t.hidden = !n;
+  document.getElementById('lagenknop').setAttribute('aria-label', n ? `Kaartlagen kiezen (${n} aan)` : 'Kaartlagen kiezen');
 }
 
 const meldingen = new Map();
@@ -172,7 +213,7 @@ function stijl(f, actief = false) {
 }
 
 function wisselVlakken() {
-  const dichtbij = kaart.getZoom() >= VLAK_ZOOM;
+  const dichtbij = kaart.getZoom() >= VLAK_ZOOM && vlakkenKlaar;
   document.getElementById('kaartvlak').dataset.weergave = dichtbij ? 'vlakken' : 'stippen';
   if (dichtbij) { gebiedLaag.removeLayer(ankerLaag); gebiedLaag.addLayer(vlakLaag); }
   else { gebiedLaag.removeLayer(vlakLaag); gebiedLaag.addLayer(ankerLaag); }
@@ -205,10 +246,13 @@ function speld(f, latlng) {
 function tekenGebieden() {
   gebiedLaag.clearLayers(); vlakLaag.clearLayers(); ankerLaag.clearLayers(); markers.clear(); vpLaag.clearLayers();
   for (const f of D.gebieden) {
-    if (!f.geometry || !zichtbaar(f)) continue;
+    if (!heeftLocatie(f) || !zichtbaar(f)) continue;
     const p = f.properties;
     const lagen = [];
-    if (p.locatie?.gevoelig) {
+    if (!f.geometry) {
+      // begrenzing nog niet binnen: alvast de stip
+      if (p.punt) lagen.push([ankerLaag, L.circleMarker([p.punt[1], p.punt[0]], { ...ankerStijl(f, geselecteerd === p.id), bubblingMouseEvents: false })]);
+    } else if (p.locatie?.gevoelig) {
       // kwetsbare vindplaats: alleen een gegeneraliseerde cirkel (de openbare coördinaat is al gegeneraliseerd)
       const [lon, lat] = f.geometry.coordinates;
       lagen.push([gebiedLaag, L.circle([lat, lon], { bubblingMouseEvents: false, radius: 4000, color: kleur(f), weight: 1.5, dashArray: '5 4', fillColor: kleur(f), fillOpacity: .12 })]);
@@ -230,6 +274,7 @@ function tekenGebieden() {
     markers.set(p.id, lagen.map(x => x[1]));
   }
   document.getElementById('kaartvlak').dataset.getekend = markers.size; // voor de tests: aantal getekende gebieden
+  requestAnimationFrame(plaatsLabels);
   zetFilterTellers();
   wisselVlakken();
   if (F.vindplaatsen) {
@@ -367,12 +412,15 @@ function zetInhoud(html, pagina) {
 // bovenrand van een subpagina: terugknop links, eventueel een knop rechts
 function paginakop(rechts = '', titel = '') {
   const doel = { kaart: 'kaart', gebieden: 'gebieden', bronnen: 'bronnen', over: 'over' }[herkomst] || 'kaart';
-  const label = { kaart: 'Kaart', gebieden: 'Gebieden', bronnen: 'Bronnen', over: 'Over' }[doel];
+  // de knop gaat terug in de geschiedenis: noem dan ook het scherm waar je echt naartoe gaat
+  const vorige = geschiedenis.length > 1 ? soortVan(geschiedenis[geschiedenis.length - 2]) : doel;
+  const label = { kaart: 'Kaart', gebieden: 'Gebieden', bronnen: 'Bronnen', over: 'Over', zoeken: 'Zoeken', gebied: 'Terug', filters: 'Filters', lagen: 'Kaartlagen' }[vorige] || 'Terug';
   return `<div class="paginakop"><button type="button" class="terugknop" data-terug="${doel}" aria-label="Terug naar ${label}">${ICO.terug}<span>${label}</span></button>
     ${titel ? `<b class="kop-titel">${esc(titel)}</b>` : ''}<span class="kop-rechts">${rechts}</span></div>`;
 }
 
 function vliegNaar(f) {
+  if (f && !f.geometry && f.bbox) { const [w, s, o, n] = f.bbox; kaart.flyToBounds([[s, w], [n, o]], mobiel() ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 140], duration: .6 } : { padding: [30, 30], duration: .6 }); return; }
   if (!f?.geometry) return;
   const m = mobiel();
   const opties = m ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 140], duration: .6 } : { padding: [30, 30], duration: .6 };
@@ -391,6 +439,7 @@ function vliegNaar(f) {
 function toonKaartje(id) {
   const el = $('#kaartje');
   const f = id && D.gebied.get(id);
+  werk.classList.toggle('kaartje-open', !!f);
   if (!f) { el.hidden = true; el.innerHTML = ''; return; }
   if (legendaOpen) zetLegenda(false);
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
@@ -474,14 +523,14 @@ function itemHtml(f) {
   const p = f.properties, st = hoofdstatus(p);
   const ps = [...periodenVanGebied(D, f)].map(x => D.periode.get(x)?.naam).filter(Boolean).map(kortPeriode).join(', ');
   return `<li><a class="item" href="#gebied-${p.id}"><span class="sym ${st}" style="--c:${kleur(f)}"></span><b>${esc(p.naam)}</b><span class="badge st-${st}">${st}</span>
-    <small>${esc(p.provincie)}${p.oppervlakte_ha ? ' · ' + Math.round(p.oppervlakte_ha).toLocaleString('nl-NL') + ' ha' : ''}${ps ? ' · ' + esc(ps) : ''}${f.geometry ? '' : ' · geen kaartlocatie'}${p.locatie?.gevoelig ? ' · locatie gegeneraliseerd' : ''}</small></a></li>`;
+    <small>${esc(p.provincie)}${p.oppervlakte_ha ? ' · ' + Math.round(p.oppervlakte_ha).toLocaleString('nl-NL') + ' ha' : ''}${ps ? ' · ' + esc(ps) : ''}${heeftLocatie(f) ? '' : ' · geen kaartlocatie'}${p.locatie?.gevoelig ? ' · locatie gegeneraliseerd' : ''}</small></a></li>`;
 }
 
 // ---------- filterpagina ----------
 function toonFilters(alleenTellers = false) {
   const c = D.ruw.classificatie;
   const n = D.gebieden.filter(f => zichtbaar(f)).length;
-  const zonderLocatie = D.gebieden.filter(f => !f.geometry && zichtbaar(f)).length;
+  const zonderLocatie = D.gebieden.filter(f => !heeftLocatie(f) && zichtbaar(f)).length;
   if (alleenTellers && inhoud.querySelector('#flt')) {
     inhoud.querySelectorAll('[data-cat]').forEach(b => { b.querySelector('.n').textContent = D.gebieden.filter(f => f.properties.categorie === b.dataset.cat && zichtbaar(f, 'cat')).length; b.setAttribute('aria-pressed', F.cats.includes(b.dataset.cat)); });
     inhoud.querySelectorAll('[data-status]').forEach(b => b.setAttribute('aria-pressed', F.status.includes(b.dataset.status)));
@@ -550,7 +599,7 @@ function toonLagen() {
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value));
   inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => zetThema(r.value, r.checked));
-  $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenGebieden(); tekenLegenda(); };
+  $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenGebieden(); tekenLegenda(); zetLagenTeller(); };
   $('#klaar').onclick = () => terug('kaart');
 }
 
@@ -569,7 +618,7 @@ function selecteer(id) {
     for (const m of markers.get(k) || []) {
       if (m instanceof L.GeoJSON) m.setStyle(vlakStijl(f, k === id));
       else if (m instanceof L.Marker) m.getElement()?.querySelector('.speld')?.classList.toggle('actief', k === id);
-      else if (m.setStyle) m.setStyle(f.geometry.type === 'Point' ? stijl(f, k === id) : ankerStijl(f, k === id));
+      else if (m.setStyle) m.setStyle(f.geometry?.type === 'Point' ? stijl(f, k === id) : ankerStijl(f, k === id));
     }
   }
 }
@@ -584,6 +633,7 @@ function toonGebied(id) {
   const vps = D.vindplaatsenPerGebied.get(id) || [];
   const bronnen = new Set();
   const ref = lijst => (lijst || []).map(r => { bronnen.add(r.id); const b = D.bron.get(r.id); return `<a class="bref" href="#bron-${r.id}" title="${esc(b?.titel)}">${esc(bronKort(b))}${r.pagina ? ', p. ' + esc(r.pagina) : ''} [${r.id}]</a>`; }).join('; ');
+  const kortRef = lijst => (lijst || []).map(r => { bronnen.add(r.id); const b = D.bron.get(r.id); return `<a class="bref kort" href="#bron-${r.id}" title="${esc(bronKort(b))}: ${esc(b?.titel)}">${r.id}</a>`; }).join(' ');
   const statusBadge = (s, b) => `<span class="badge st-${s}" title="${esc(D.status.get(s)?.omschrijving)}">${s} · ${esc(D.status.get(s)?.naam)}</span>${b ? `<span>betrouwbaarheid: ${esc(b)}</span>` : ''}`;
   const bewering = b => `<div class="bewering"><p>${esc(b.tekst)}</p><div class="meta">${statusBadge(b.status, b.betrouwbaarheid)}${b.bronnen?.length ? `<span>Bron: ${ref(b.bronnen)}</span>` : '<span>Geen bron</span>'}</div>${b.onzekerheid ? `<p class="onzeker">${esc(b.onzekerheid)}</p>` : ''}</div>`;
 
@@ -602,17 +652,19 @@ function toonGebied(id) {
     <td>${esc(D.determinatie.get(v.determinatie)?.naam)}</td><td><span class="badge st-${v.status}">${v.status}</span> <small>${esc(v.betrouwbaarheid)}</small></td><td>${ref(v.bronnen)}</td></tr>`).join('')}</tbody></table>` : '<p class="ontbreekt">Nog geen vondsten geregistreerd.</p>';
 
   const tl = [...(p.tijdlijn || [])].sort((a, b) => a.t - b.t);
+  const spring = [['tijdlijn', 'Tijdlijn', tl.length], ['vondsten', 'Vondsten', vondsten.length], ['bronnen', 'Bronnen', 1]].filter(x => x[2]);
   const tlHtml = tl.length ? `<ol class="tijdlijn">${tl.map((x, i) => {
     const breuk = i > 0 && tl[i - 1].t < 0 && x.t > 0 ? '<li class="breuk">… tienduizenden jaren later …</li>' : '';
     return `${breuk}<li class="${esc(x.soort)}"><span class="wanneer">${esc(x.label)}</span><span class="soort">${{ mens: 'mens', landschap: 'landschap', onderzoek: 'onderzoek' }[x.soort] || ''}${x.onzeker ? ' · onzeker' : ''}</span><br>${esc(x.tekst)} <small>${ref(x.bronnen)}</small></li>`;
   }).join('')}</ol>` : '<p class="ontbreekt">Nog geen tijdlijn: er zijn nog geen gedateerde landschaps- of bewoningsfasen met bron vastgelegd.</p>';
 
   zetInhoud(`
-    ${paginakop(f.geometry ? `<a class="knop opkaart" href="#kaart-${esc(p.id)}" id="opkaart">${ICO.pin}<span>Op de kaart</span></a>` : '')}
+    ${paginakop(heeftLocatie(f) ? `<a class="knop opkaart" href="#kaart-${esc(p.id)}" id="opkaart">${ICO.pin}<span>Op de kaart</span></a>` : '')}
     <div class="rij" style="margin-top:6px"><span class="badge" style="background:${cat.kleur}22;color:inherit"><span class="sym" style="--c:${cat.kleur};width:10px;height:10px"></span>${esc(cat.naam)}</span>
       ${p.registratie === 'voorbeeld' ? '<span class="badge voorbeeld">Voorbeeldregistratie, nog te controleren</span>' : p.registratie === 'afgeleid' ? '<span class="badge">Afgeleid uit landelijke kaarten</span>' : '<span class="badge st-A">Gecontroleerd</span>'}
       ${p.locatie?.gevoelig ? '<span class="badge gev">Kwetsbare vindplaats</span>' : ''}</div>
     <h1>${esc(p.naam)}</h1>
+    ${spring.length > 1 ? `<nav class="springrij" aria-label="Naar onderdeel">${spring.map(([k, n]) => `<button type="button" class="chip" data-naar="sec-${k}">${n}${k === 'vondsten' ? ` <span class="n">${vondsten.length}</span>` : ''}</button>`).join('')}</nav>` : ''}
     <p class="lead">${esc(p.samenvatting)}</p>
     <dl class="feiten">
       <dt>ID</dt><dd>${esc(p.id)}</dd>
@@ -620,7 +672,7 @@ function toonGebied(id) {
       <dt>Regio</dt><dd>${esc(p.regio || 'onbekend')}</dd>
       <dt>Bewijs</dt><dd>${statusBadge(st)}</dd>
       ${p.oppervlakte_ha ? `<dt>Oppervlakte</dt><dd>ca. ${Math.round(p.oppervlakte_ha).toLocaleString('nl-NL')} ha stuifzand</dd>` : ''}
-      <dt>Ligging</dt><dd>${coord ? coord + '<br>' : ''}<small>${esc(p.locatie?.nauwkeurigheid)}${p.locatie?.bronnen?.length ? ' · ' + ref(p.locatie.bronnen) : ''}</small></dd>
+      <dt>Ligging</dt><dd>${coord ? coord + '<br>' : ''}<small class="ligging">${esc(p.locatie?.nauwkeurigheid)}</small>${p.locatie?.bronnen?.length ? `<span class="refs">${kortRef(p.locatie.bronnen)}</span>` : ''}</dd>
       <dt>Toestand</dt><dd>${esc(p.toestand || 'onbekend')}</dd>
       <dt>Toegang</dt><dd>${esc(p.toegankelijkheid || 'onbekend')}</dd>
     </dl>
@@ -630,13 +682,13 @@ function toonGebied(id) {
     ${(p.perioden || []).length ? `<div class="rij">${p.perioden.map(x => `<span class="chip" style="cursor:default">${esc(D.periode.get(x.periode)?.naam)}${x.cultuur ? ' · ' + esc(D.cultuur.get(x.cultuur)?.naam) : ''} <span class="badge st-${x.status}">${x.status}</span></span>`).join('')}</div>
       ${p.perioden.filter(x => x.opmerking).map(x => `<p class="onzeker">${esc(x.opmerking)}</p>`).join('')}` : '<p class="ontbreekt">Nog geen archeologische perioden vastgesteld.</p>'}
 
-    <h2>Tijdlijn van landschap en mens</h2>
+    <h2 id="sec-tijdlijn">Tijdlijn van landschap en mens</h2>
     ${tlHtml}
 
     ${SECTIES.filter(([k]) => per[k].length && k !== 'toestand').map(([k, n]) => `<h2>${n}</h2>${per[k].map(bewering).join('')}`).join('')}
     ${per.toestand.length ? `<h2>Huidige toestand</h2>${per.toestand.map(bewering).join('')}` : ''}
 
-    <h2>Vondsten</h2>
+    <h2 id="sec-vondsten">Vondsten</h2>
     ${vps.length ? `<p class="ontbreekt">${vps.length} vindplaats${vps.length > 1 ? 'en' : ''}: ${vps.map(v => `${esc(v.properties.naam)} <small>(${esc(D.context.get(v.properties.context)?.naam)})</small>`).join('; ')}</p>` : ''}
     <h3>Archeologisch</h3>${vtab(arch, true)}
     <h3>Paleontologisch</h3>${vtab(pal, false)}
@@ -647,9 +699,10 @@ function toonGebied(id) {
     ${(p.open_vragen || []).length ? `<h2>Open onderzoeksvragen</h2><ul>${p.open_vragen.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
     ${ontbreekt.length ? `<p class="ontbreekt"><b>Nog niet beschreven:</b> ${ontbreekt.map(esc).join(', ')}.</p>` : ''}
 
-    <h2>Bronnen bij dit gebied</h2>
+    <h2 id="sec-bronnen">Bronnen bij dit gebied</h2>
     ${[...bronnen].sort().map(bid => bronHtml(D.bron.get(bid), false)).join('') || '<p class="ontbreekt">Geen bronnen.</p>'}
   `, 'gebied');
+  inhoud.querySelectorAll('[data-naar]').forEach(b => b.onclick = () => document.getElementById(b.dataset.naar)?.scrollIntoView({ block: 'start' })); // direct: soepel scrollen over duizenden pixels duurt te lang
 }
 // ---------- bronnenregister ----------
 function bronHtml(b, metGebruik = true) {
@@ -665,21 +718,59 @@ function bronHtml(b, metGebruik = true) {
 }
 
 function toonBronnen(focus) {
+  if (focus) return toonBron(focus);
   const typen = [...new Set(D.ruw.bronnen.map(b => b.type))].sort();
   zetInhoud(`
     <h1 class="paginatitel">Bronnen</h1>
-    <p class="lead">${D.ruw.bronnen.length} bronnen. Eén bron kan bij meerdere gebieden en vondsten horen. Wetenschappelijke publicaties en onderzoeksrapporten wegen zwaarder dan websites en nieuws.</p>
-    <div class="zoek"><label class="veld" for="bzoek">Zoek in bronnen</label><input type="search" id="bzoek" placeholder="Auteur, titel, jaar of ID"></div>
-    <label class="veld" for="btype">Type bron</label>
-    <select id="btype"><option value="">Alle typen</option>${typen.map(t => `<option value="${esc(t)}">${esc(t.replace(/-/g, ' '))}</option>`).join('')}</select>
-    <div id="blijst"></div>`, 'bronnen');
+    <div class="zoekrij bronzoek">
+      <label class="sr" for="bzoek">Zoek in bronnen</label>
+      <input type="search" id="bzoek" placeholder="Auteur, titel, jaar of ID" autocomplete="off" enterkeyhint="search">
+      <label class="sr" for="btype">Type bron</label>
+      <select id="btype"><option value="">Alle typen</option>${typen.map(t => `<option value="${esc(t)}">${esc(t.replace(/-/g, ' '))}</option>`).join('')}</select>
+    </div>
+    <p class="teller" id="bteller"></p>
+    <ul class="lijst" id="blijst"></ul>
+    <p class="ontbreekt">Wetenschappelijke publicaties en onderzoeksrapporten wegen zwaarder dan websites en nieuws.</p>`, 'bronnen');
   const teken = () => {
-    const q = $('#bzoek').value.toLowerCase(), t = $('#btype').value;
+    const q = $('#bzoek').value.trim().toLowerCase(), t = $('#btype').value;
     const lijst = D.ruw.bronnen.filter(b => (!t || b.type === t) && (!q || JSON.stringify(b).toLowerCase().includes(q)));
-    $('#blijst').innerHTML = lijst.map(b => bronHtml(b)).join('') || '<p class="leeg">Geen bronnen gevonden.</p>';
+    $('#bteller').innerHTML = `<b>${lijst.length}</b> van ${D.ruw.bronnen.length} bronnen`;
+    $('#blijst').innerHTML = lijst.map(bronItem).join('') || '<li class="leeg">Geen bronnen gevonden.</li>';
   };
-  $('#bzoek').oninput = teken; $('#btype').onchange = teken; teken();
-  if (focus) { const el = document.getElementById('b-' + focus); if (el) { el.scrollIntoView({ block: 'start' }); el.style.background = 'var(--soft)'; } }
+  let w; $('#bzoek').oninput = () => { clearTimeout(w); w = setTimeout(teken, 120); };
+  $('#bzoek').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+  $('#btype').onchange = teken; teken();
+}
+
+// één regel per bron in de lijst; tik = de hele bron met de gebieden die hem gebruiken
+function bronItem(b) {
+  const n = [...(D.bronGebruik.get(b.id) || [])].filter(x => x.startsWith('GB-')).length;
+  return `<li><a class="item bron-item bron" href="#bron-${esc(b.id)}" data-bron="${esc(b.id)}">
+    <span class="bron-titel">${esc(b.titel)}</span>
+    <small><span class="bron-id">${esc(b.id)}</span> · ${esc(bronKort(b))} · ${esc(b.type.replace(/-/g, ' '))}${n ? ` · ${n.toLocaleString('nl-NL')} gebied${n > 1 ? 'en' : ''}` : ''}</small></a></li>`;
+}
+
+function toonBron(id) {
+  const b = D.bron.get(id);
+  if (!b) return zetInhoud(`${paginakop()}<p class="leeg">Bron ${esc(id)} bestaat niet.</p>`, 'bron');
+  const gebruik = [...(D.bronGebruik.get(b.id) || [])];
+  const gb = gebruik.filter(x => x.startsWith('GB-')).map(x => D.gebied.get(x)).filter(Boolean).sort((x, y) => x.properties.naam.localeCompare(y.properties.naam, 'nl'));
+  const uit = gb.filter(uitgewerkt), rest = gb.filter(f => !uitgewerkt(f));
+  const nv = gebruik.filter(x => x.startsWith('V-')).length;
+  zetInhoud(`${paginakop()}
+    <div class="bronpagina" id="b-${esc(b.id)}">
+      <div class="rij" style="margin-top:6px"><span class="badge">${esc(b.id)}</span><span class="badge">${esc(b.type.replace(/-/g, ' '))}</span><span class="badge">betrouwbaarheid: ${esc(b.betrouwbaarheid)}</span></div>
+      <h1>${esc(b.titel)}</h1>
+      <p class="lead">${esc(b.auteurs)}${b.jaar ? ` (${esc(b.jaar)})` : ''}${b.uitgave ? '. ' + esc(b.uitgave) : ''}${b.pagina ? ', p. ' + esc(b.pagina) : ''}</p>
+      ${b.url ? `<p><a class="knop breed-knop" href="${esc(b.url)}" rel="noopener" target="_blank">${b.doi ? 'doi:' + esc(b.doi) : 'Open de bron'}</a></p>` : ''}
+      ${b.opmerking ? `<p class="onzeker">${esc(b.opmerking)}</p>` : ''}
+      <h2>Gebruikt bij</h2>
+      ${uit.length ? `<ul class="kaartjes">${uit.map(kaartje).join('')}</ul>` : ''}
+      ${rest.length ? `<details class="groep" id="bron-rest"><summary>Stuifzanden uit landelijke kaarten<span class="n">${rest.length.toLocaleString('nl-NL')}</span></summary><ul class="lijst"></ul></details>` : ''}
+      ${nv ? `<p class="teller">en bij ${nv} vondst${nv > 1 ? 'en' : ''}</p>` : ''}
+      ${!gb.length && !nv ? '<p class="ontbreekt">Nog niet gebruikt bij een gebied of vondst.</p>' : ''}
+    </div>`, 'bron');
+  $('#bron-rest')?.addEventListener('toggle', e => { const ul = e.target.querySelector('ul'); if (e.target.open && !ul.childElementCount) ul.innerHTML = rest.map(itemHtml).join(''); });
 }
 
 // ---------- over ----------

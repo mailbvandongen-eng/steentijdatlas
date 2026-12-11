@@ -1,5 +1,20 @@
 # Changelog Steentijdatlas
 
+## 1.4.0 — 12 december 2026: beginscherm-app, sneller, gladder op de telefoon
+
+Waarom: Bob: "Ontwikkel de rest van de nacht verder." Binnen het akkoord (bruikbaarheid en indeling; geen foto's, geen nieuwe gebieden).
+
+- **Beginscherm-app:** `manifest.webmanifest` (Steentijdatlas / korte naam "Steentijd", standalone, relatieve start en scope, dus ook onder bobvindt.nl/steentijdatlas), apple-touch-icon 180 px en iconen 192/512 + maskable, gemaakt van het bestaande favicon (`scripts/iconen.mjs`). theme-color voor licht en donker, statusbalk "default".
+- **Offline openen:** `sw.js`. Per versie een eigen cache (`steentijdatlas-<versie>`; versie uit het adres `sw.js?v=`, dat app-update.js uit release-notes.js haalt). Pagina en gegevens: netwerk eerst, cache als vangnet. Bestanden met `?v=`: uit de cache. De versiecontrole (`?t=`) gaat er altijd langs. Herlaadt nooit vanzelf; oude caches worden bij het overnemen opgeruimd; localStorage blijft. Kaarttegels en beheer.html blijven buiten de service worker.
+- **Sneller laden:** `data/gebieden.geojson` blijft de enige bron, maar de site laadt eerst `data/gebieden-kern.geojson` (142 KB gzip: alle gebieden met eigenschappen, afgeleide vlakken zonder begrenzing maar met bbox en stip) en daarna op de achtergrond `data/gebieden-vlakken.json` (572 KB gzip, begrenzingen ongewijzigd). Gemaakt met `npm run kaartbestanden`; `npm run validate` faalt als ze niet gelijk lopen. Gemeten (trage 4G 1,6 Mbit/s, 150 ms, CPU ×4, gzip): spelden na 2,7 s in plaats van 5,9 s. Geen scherpte ingeleverd.
+- **Namen binnen beeld:** een naam die rechts achter de kaartknoppen zou vallen, staat links van zijn speld.
+- **Kaartje en schaalbalk:** de schaalbalk verdwijnt zolang het kaartje open is.
+- **Gebiedspagina:** "Ligging" met korte bronknopjes (B-044) in plaats van lange verwijzingen; knopjes bovenaan om direct naar Tijdlijn, Vondsten of Bronnen te gaan (alleen als er meer dan één is).
+- **Bronnen:** compacte lijst (titel, ID, auteur en jaar, soort, aantal gebieden), zoeken en soort op één regel, teller. Tik op een bron = eigen pagina (`#bron-<id>`) met "Open de bron" en de gebieden die hem gebruiken; terug werkt (ook vanaf een gebiedspagina).
+- **Terugknop** noemt het scherm waar je echt naartoe gaat (bijv. "Zoeken").
+- **Kaartlagen:** teller op de knop met het aantal lagen dat aan staat; gekozen lagen gemarkeerd op de lagenpagina.
+- **Getest:** `npm run validate` 0 fouten; `CHROMIUM_PAD=/usr/bin/chromium npm test` twee keer achter elkaar groen (326 controles), met nieuwe tests voor manifest en iconen, kernbestand eerst en vlakken later, kaartje/schaalbalk, namen binnen beeld, bronknopjes en bronpagina, kaartlagen-teller, en de service worker (offline herladen met lege browsercache, oranje bolletje, nieuwe versie ruimt oude cache op zonder herladen, filters blijven). De service-workertest draait tegen `tests/pages-server.mjs` (apart proces, gzip en max-age zoals GitHub Pages).
+
 ## 1.3.0 — 11 december 2026: volledige schermen, tabbalk onderin
 
 Waarom: Bob na 1.2.0: "Ik wil het liefst een volledige pagina, zeker op telefoon. Ik zit maar te klooien met dat halve scherm eronder. Schuivende vensters over elkaar: kap daarmee."

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, devices } from 'playwright';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/geo+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/geo+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
   const pad = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
   try { const body = await readFile(join(ROOT, pad || 'index.html')); res.writeHead(200, { 'content-type': TYPES[extname(pad)] || 'application/octet-stream' }); res.end(body); }
@@ -33,7 +33,8 @@ const PROFIELEN = [
 const browser = await chromium.launch(process.env.CHROMIUM_PAD ? { executablePath: process.env.CHROMIUM_PAD, args: ['--no-sandbox'] } : {});
 for (const [naam, profiel] of PROFIELEN) {
   console.log(`\n— ${naam}`);
-  const ctx = await browser.newContext({ ...profiel, defaultBrowserType: undefined });
+  // service worker hier uit: de tests onderscheppen verzoeken (pg.route); de service worker heeft een eigen test
+  const ctx = await browser.newContext({ ...profiel, defaultBrowserType: undefined, serviceWorkers: 'block' });
   // externe kaarttegels blokkeren: test moet ook zonder netwerk werken
   await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   const pg = await ctx.newPage();
@@ -212,7 +213,8 @@ for (const [naam, profiel] of PROFIELEN) {
   await pg.waitForSelector('#paneel-inhoud h1');
   ok(await pg.locator('.badge:has-text("Afgeleid uit landelijke kaarten")').count() === 1, 'afgeleid gebied gemarkeerd');
   ok(/ha stuifzand/.test(await pg.locator('.feiten').textContent()), 'oppervlakte getoond');
-  ok(await pg.getAttribute('#kaartvlak', 'data-selectie') === 'vlak', 'geopend gebied toont zijn echte begrenzing');
+  const vlakOk = await pg.waitForFunction(() => document.querySelector('#kaartvlak').dataset.selectie === 'vlak', null, { timeout: 8000 }).then(() => true, () => false);
+  ok(vlakOk, 'geopend gebied toont zijn echte begrenzing (ook als de vlakken pas later binnenkomen)');
   ok(await actieveTab() === 'gebieden', 'deeplink naar gebied: tab Gebieden actief');
   await pg.click('.paginakop .terugknop');
   await pg.waitForTimeout(200);
@@ -289,13 +291,169 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await pg.locator('.tabbalk a[data-tab="over"].heeft-update').count() === 1, 'nieuwe versie: oranje bolletje op Over in de tabbalk');
     ok(await pg.evaluate(() => location.hash) === '#kaart', 'nieuwe versie: niet vanzelf herladen of weggestuurd');
     await pg.click('.tabbalk a[data-tab="over"]');
-    ok(await pg.locator('.update-knop').isVisible(), 'nieuwe versie: knop "Nieuwe versie · bijwerken" bovenaan');
+    ok(await pg.locator('.update-knop').waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false), 'nieuwe versie: knop "Nieuwe versie · bijwerken" bovenaan');
     const hoogte = await pg.locator('.update-knop').evaluate(e => e.getBoundingClientRect().height);
     ok(hoogte >= 44, `update-knop minstens 44 px (${hoogte})`);
     await pg.unroute('**/js/release-notes.js?t=*');
   }
   ok(paginaFouten.length === 0, `geen scriptfouten${paginaFouten.length ? ': ' + paginaFouten.join(' | ') : ''}`);
   await ctx.close();
+}
+
+// 1.4.0: beginscherm-app, snel laden, namen binnen beeld, kaartje en schaalbalk, bronpagina's, kaartlagen-teller
+{
+  console.log('\n— 1.4.0 (iPhone 13)');
+  const html = await readFile(join(ROOT, 'index.html'), 'utf8');
+  ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(html) && /rel="apple-touch-icon" href="icons\/apple-touch-icon\.png"/.test(html), 'index.html verwijst naar manifest en beginscherm-icoon');
+  ok(/apple-mobile-web-app-capable" content="yes"/.test(html) && /viewport-fit=cover/.test(html), 'beginscherm-app: volledig scherm en safe areas');
+  const man = JSON.parse(await readFile(join(ROOT, 'manifest.webmanifest'), 'utf8'));
+  ok(man.name === 'Steentijdatlas' && man.display === 'standalone' && man.start_url === './' && man.scope === './', 'manifest: naam, standalone en relatieve start (werkt ook onder bobvindt.nl/steentijdatlas)');
+  for (const i of man.icons.concat({ src: 'icons/apple-touch-icon.png', sizes: '180x180' })) {
+    const b = await readFile(join(ROOT, i.src)).catch(() => null);
+    const [w, h] = b ? [b.readUInt32BE(16), b.readUInt32BE(20)] : [0, 0];
+    ok(b && `${w}x${h}` === i.sizes, `icoon ${i.src} bestaat (${w}x${h})`);
+  }
+  ok(man.icons.some(i => i.purpose === 'maskable'), 'manifest heeft een maskable icoon');
+
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const fout = []; pg.on('pageerror', e => fout.push(e.message));
+  const getAttr = (p, a) => p.getAttribute('#kaartvlak', a);
+  const actieveTab = () => pg.evaluate(() => [...document.querySelectorAll('.tabbalk a')].filter(a => a.getAttribute('aria-current') === 'page').map(a => a.dataset.tab).join(','));
+  const geladen = [];
+  pg.on('request', r => geladen.push(new URL(r.url()).pathname));
+  await pg.goto(BASIS + 'index.html');
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+  ok(geladen.includes('/data/gebieden-kern.geojson') && !geladen.includes('/data/gebieden.geojson'), 'snel laden: eerst het kleine kernbestand');
+  ok(await getAttr(pg, 'data-getekend') == metLocatie, 'alle gebieden staan meteen als stip op de kaart');
+  await pg.waitForFunction(() => document.querySelector('#kaartvlak').dataset.vlakken === 'geladen', null, { timeout: 10000 });
+  ok(geladen.includes('/data/gebieden-vlakken.json'), 'begrenzingen komen op de achtergrond binnen');
+  ok(await getAttr(pg, 'data-getekend') == metLocatie, 'na de vlakken nog steeds alle gebieden op de kaart');
+
+  // kaartje open: schaalbalk weg, geen overlap
+  await pg.evaluate(() => { location.hash = 'kaart-GB-0002'; });
+  await pg.waitForSelector('#kaartje:not([hidden])'); await pg.waitForTimeout(900);
+  const kaartjeRect = await pg.locator('#kaartje').evaluate(e => e.getBoundingClientRect());
+  const schaal = await pg.locator('.leaflet-control-scale').evaluate(e => ({ r: e.getBoundingClientRect(), zicht: getComputedStyle(e).visibility }));
+  const raakt = !(schaal.r.bottom <= kaartjeRect.top || schaal.r.top >= kaartjeRect.bottom || schaal.r.right <= kaartjeRect.left || schaal.r.left >= kaartjeRect.right);
+  ok(schaal.zicht === 'hidden' || !raakt, 'kaartje en schaalbalk overlappen niet');
+  ok(await pg.getAttribute('#kaartvlak', 'data-weergave') === 'vlakken', 'ingezoomd: echte begrenzingen');
+  await pg.evaluate(() => { location.hash = 'kaart'; }); await pg.waitForTimeout(200);
+  ok(await pg.locator('.leaflet-control-scale').evaluate(e => getComputedStyle(e).visibility) === 'visible', 'kaartje dicht: schaalbalk weer zichtbaar');
+
+  // naam van een speld vlak bij de rechterrand: niet achter de kaartknoppen
+  const vak = await pg.locator('#kaartvlak').evaluate(e => e.getBoundingClientRect().width);
+  // pak de speld die het dichtst bij het midden staat en sleep de kaart tot hij onder de kaartknoppen rechts staat
+  const speldX = await pg.evaluate(() => { const W = document.querySelector('#kaartvlak').getBoundingClientRect(); const m = [W.width / 2, W.height / 2]; return [...document.querySelectorAll('#kaartvlak .speld-ico')].map(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }).sort((a, b) => Math.hypot(a[0] - m[0], a[1] - m[1]) - Math.hypot(b[0] - m[0], b[1] - m[1]))[0][0]; });
+  const y0 = 420, doelX = (await pg.locator('.leaflet-top.leaflet-right').evaluate(e => e.getBoundingClientRect().left)) + 2;
+  await pg.mouse.move(150, y0); await pg.mouse.down(); await pg.mouse.move(170, y0, { steps: 3 }); await pg.mouse.move(150 + (doelX - speldX), y0, { steps: 10 }); await pg.mouse.up();
+  await pg.waitForTimeout(500);
+  const knopLinks = await pg.locator('.leaflet-top.leaflet-right').evaluate(e => e.getBoundingClientRect().left);
+  const labels = await pg.evaluate(() => { const W = document.querySelector('#kaartvlak').getBoundingClientRect(); return [...document.querySelectorAll('#kaartvlak .speld-ico')].filter(e => { const s = e.getBoundingClientRect(); const K = document.querySelector('.leaflet-top.leaflet-right').getBoundingClientRect(); return s.left >= W.left && s.right <= K.left && s.top >= W.top && s.bottom <= W.bottom; }).map(e => { const n = e.querySelector('.speld-naam'); const r = n.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width, links: e.classList.contains('naam-links') }; }).filter(x => x.w > 0); });
+  const teVer = labels.filter(x => x.r > knopLinks + 1 || x.l < 0);
+  const omgedraaid = await pg.locator('#kaartvlak .speld-ico.naam-links').count();
+  ok(await pg.getAttribute('#kaartvlak', 'data-labels') === 'aan' && omgedraaid > 0, `naam bij de rechterrand staat links van de speld (${omgedraaid} omgedraaid)`);
+  ok(teVer.length === 0, `geen namen achter de kaartknoppen of buiten beeld${teVer.length ? ' ' + JSON.stringify(teVer) + ' knoppen ' + knopLinks : ''}`);
+
+  // gebiedspagina: korte bronverwijzingen en snel naar een onderdeel
+  await pg.evaluate(() => { location.hash = 'gebied-GB-0002'; });
+  await pg.waitForSelector('h1:has-text("Kootwijkerzand")');
+  ok(await pg.locator('.feiten .refs .bref.kort').count() >= 1 && !/\[B-0\d\d\]/.test(await pg.locator('.feiten dd .refs').first().textContent()), 'ligging: bronnen als korte verwijzingen');
+  ok(await pg.locator('.springrij .chip').count() === 3, 'snel naar Tijdlijn, Vondsten en Bronnen');
+  await pg.click('.springrij [data-naar="sec-vondsten"]'); await pg.waitForTimeout(700);
+  const vTop = await pg.locator('#sec-vondsten').evaluate(e => e.getBoundingClientRect().top);
+  ok(vTop >= 40 && vTop < 160, `knop Vondsten springt naar de vondsten (${Math.round(vTop)} px van boven)`);
+  const bid = await pg.locator('.feiten .refs .bref.kort').first().textContent();
+  await pg.evaluate(() => { document.querySelector('#paneel-inhoud').scrollTop = 0; });
+  await pg.click('.feiten .refs .bref.kort >> nth=0');
+  await pg.waitForSelector('.bronpagina h1');
+  ok(await pg.evaluate(() => location.hash) === '#bron-' + bid, `tik op ${bid} opent die bron als eigen pagina`);
+  ok(await pg.locator('.bronpagina .kaartje:has-text("Kootwijkerzand")').count() === 1, 'bronpagina toont de gebieden die hem gebruiken');
+  ok((await pg.locator('.terugknop').textContent()).includes('Terug'), 'terugknop op de bronpagina');
+  await pg.click('.terugknop');
+  await pg.waitForSelector('h1:has-text("Kootwijkerzand")');
+  ok(true, 'terug van de bron komt weer op de gebiedspagina');
+
+  // bronnenlijst: zoeken, tik, terug
+  await pg.click('.tabbalk a[data-tab="bronnen"]');
+  await pg.waitForSelector('#blijst .bron');
+  await pg.fill('#bzoek', 'Zandmotor'); await pg.waitForTimeout(300);
+  const nZoek = await pg.locator('#blijst .bron').count();
+  ok(nZoek > 0 && nZoek < bronnen.length && /van \d+ bronnen/.test(await pg.locator('#bteller').textContent()), `zoeken in bronnen werkt (${nZoek})`);
+  await pg.click('#blijst .bron >> nth=0'); await pg.waitForSelector('.bronpagina h1');
+  ok(await actieveTab() === 'bronnen', 'bron geopend vanuit de lijst: tab Bronnen blijft actief');
+  await pg.goBack(); await pg.waitForSelector('#blijst');
+  ok(true, 'browser-terug gaat naar de bronnenlijst');
+  const kleinB = await pg.evaluate(() => [...document.querySelectorAll('#blijst a, #bzoek, #btype')].filter(e => e.getBoundingClientRect().height < 44).length);
+  ok(kleinB === 0, 'bronnenlijst: alles minstens 44 px hoog');
+
+  // kaartlagen: teller op de knop
+  await pg.click('.tabbalk a[data-tab="kaart"]'); await pg.waitForTimeout(200);
+  ok(await pg.locator('#lagenknop .tel').isHidden(), 'geen laag aan: geen teller op Kaartlagen');
+  await pg.click('#lagenknop'); await pg.waitForSelector('#lagenpagina');
+  await pg.click('input[name=thema] >> nth=0');
+  ok(await pg.locator('#lagenpagina label:has(input:checked)').count() >= 2, 'kaartlagen: gekozen lagen gemarkeerd');
+  await pg.click('#klaar'); await pg.waitForTimeout(250);
+  ok(await pg.locator('#lagenknop .tel').textContent() === '1', 'laag aan: teller 1 op de knop Kaartlagen');
+  ok(await pg.locator('.leaflet-thema-pane .leaflet-layer').count() === 1 && await pg.evaluate(() => JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')).thema.length) === 1, 'gekozen laag staat op de kaart en blijft bewaard');
+  await pg.click('#lagenknop'); await pg.click('input[name=thema] >> nth=0'); await pg.click('#klaar'); await pg.waitForTimeout(200);
+  ok(await pg.locator('#lagenknop .tel').isHidden(), 'laag uit: teller weg');
+  ok(fout.length === 0, `geen scriptfouten${fout.length ? ': ' + fout.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// service worker: offline openen, nieuwe versie wel melden maar nooit vanzelf herladen, oude cache weg, gegevens blijven
+{
+  console.log('\n— Service worker (iPhone 13)');
+  // aparte server als eigen proces, zoals GitHub Pages (zie tests/pages-server.mjs)
+  const { spawn } = await import('node:child_process');
+  const proc = spawn(process.execPath, [join(ROOT, 'tests/pages-server.mjs'), ROOT], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const SWBASIS = await new Promise(ja => proc.stdout.on('data', d => { const m = /poort (\d+)/.exec(String(d)); if (m) ja(`http://localhost:${m[1]}/`); }));
+  const BASIS = SWBASIS;
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'allow' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const fout = []; pg.on('pageerror', e => fout.push(e.message));
+  await pg.goto(BASIS + 'index.html');
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+  const actief = await pg.evaluate(async () => { const r = await navigator.serviceWorker.ready; return r.active?.scriptURL || ''; });
+  const versie = /version:\s*'([\d.]+)'/.exec(await readFile(join(ROOT, 'js/release-notes.js'), 'utf8'))[1];
+  ok(actief.endsWith('sw.js?v=' + versie), `service worker actief met de versie uit release-notes.js (${actief.split('/').pop()})`);
+  await pg.waitForFunction(async v => { const c = await caches.open('steentijdatlas-' + v); return !!(await c.match('data/gebieden-vlakken.json')) && !!(await c.match('data/gebieden-kern.geojson')); }, versie, { timeout: 15000 });
+  ok(true, 'app en gegevens staan in de cache van deze versie');
+  await pg.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
+  await pg.evaluate(() => localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify({ cats: ['cat1', 'cat2', 'cat3', 'cat4', 'cat5'] })));
+  await ctx.setOffline(true);
+  const cdp = await ctx.newCDPSession(pg);
+  await cdp.send('Network.clearBrowserCache'); // gewone browsercache leeg: wat nu nog laadt, komt uit de service worker
+  await pg.reload();
+  const offlineOk = await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 15000 }).then(() => true, () => false);
+  ok(offlineOk, 'zonder internet: de atlas opent met alle gebieden (na het eerste bezoek)');
+  ok(offlineOk && await pg.locator('#kaartvlak .speld').count() > 0, 'zonder internet: spelden op de kaart');
+  await pg.evaluate(() => { location.hash = 'gebied-GB-0002'; });
+  ok(await pg.waitForSelector('h1:has-text("Kootwijkerzand")', { timeout: 5000 }).then(() => true, () => false), 'zonder internet: gebiedspagina opent');
+  await ctx.setOffline(false);
+
+  // nieuwere versie online: bolletje, niet vanzelf herladen (de versiecontrole gaat langs de service worker heen)
+  await ctx.route('**/js/release-notes.js?t=*', r => r.fulfill({ contentType: 'text/javascript', body: "const RELEASES = [ { version: '9.9.9' } ];" }));
+  await pg.goto(BASIS + 'index.html#kaart'); await pg.reload();
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+  await pg.evaluate(() => { window.__nietHerladen = true; });
+  const bol = await pg.waitForSelector('.tabbalk a[data-tab="over"].heeft-update', { timeout: 6000 }).then(() => true, () => false);
+  ok(bol, 'met service worker: nieuwe versie geeft het oranje bolletje');
+
+  // een nieuwe service worker (nieuwe versie) neemt over: oude cache weg, pagina niet herladen, gegevens blijven
+  await pg.evaluate(() => navigator.serviceWorker.register('sw.js?v=9.9.9', { scope: './' }));
+  const nieuw = await pg.waitForFunction(async () => (await caches.keys()).join() === 'steentijdatlas-9.9.9', null, { timeout: 15000 }).then(() => true, () => false);
+  ok(nieuw, 'nieuwe versie: oude cache opgeruimd, alleen de nieuwe over');
+  await pg.waitForTimeout(800);
+  ok(await pg.evaluate(() => window.__nietHerladen === true), 'nieuwe service worker herlaadt de pagina niet vanzelf');
+  ok(await pg.evaluate(() => JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')).cats.length) === 5, 'bijwerken bewaart de opgeslagen filters');
+  ok(fout.length === 0, `geen scriptfouten${fout.length ? ': ' + fout.join(' | ') : ''}`);
+  await ctx.unroute('**/js/release-notes.js?t=*');
+  await ctx.close();
+  proc.kill();
 }
 
 // regressie: kaartlagen en versienummers
@@ -306,6 +464,8 @@ for (const [naam, profiel] of PROFIELEN) {
   const rel = await readFile(join(ROOT, 'js/release-notes.js'), 'utf8');
   const versie = /version:\s*'([\d.]+)'/.exec(rel)[1];
   const html = await readFile(join(ROOT, 'index.html'), 'utf8') + await readFile(join(ROOT, 'beheer.html'), 'utf8') + await readFile(join(ROOT, 'js/app.js'), 'utf8') + await readFile(join(ROOT, 'js/beheer.js'), 'utf8');
+  const pub = await readFile(join(ROOT, '.github/workflows/pages.yml'), 'utf8');
+  ok(['manifest.webmanifest', 'sw.js', 'icons'].every(x => pub.includes(x)), 'publicatiestap neemt manifest, service worker en iconen mee');
   const fout = [...html.matchAll(/\.(?:js|css)\?v=([\d.]+)/g)].map(m => m[1]).filter(v => v !== versie && v !== '1.9.4');
   ok(fout.length === 0, `alle eigen bestanden hebben ?v=${versie}${fout.length ? ' (afwijkend: ' + fout.join(', ') + ')' : ''}`);
   const pkg = JSON.parse(await readFile(join(ROOT, 'package.json')));
@@ -315,7 +475,7 @@ for (const [naam, profiel] of PROFIELEN) {
 // beheeromgeving
 console.log('\n— Beheeromgeving (desktop)');
 {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' });
   await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   const pg = await ctx.newPage();
   const paginaFouten = [];
