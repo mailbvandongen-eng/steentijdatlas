@@ -18,9 +18,9 @@
   "auteurs": "Niekus, M.J.L.Th., K.M. Cohen, L. Johansen & D. Stapert",
   "titel": "Opgezogen, opgespoten en opgeraapt: vuurstenen en hardstenen artefacten van de Zandmotor en hun sedimentaire context",
   "jaar": 2023,
-  "uitgave": "Rijksdienst voor het Cultureel Erfgoed, Amersfoort",
-  "url": "https://research-portal.uu.nl/en/publications/middle-paleolithic-complex-technology-and-a-neandertal-tar-backed/",
-  "opmerking": "Reeksnummer (vermoedelijk Rapportage Archeologische Monumentenzorg 276) en directe link naar de PDF nog te verifiëren. De URL is de pagina waar het rapport wordt vermeld."
+  "uitgave": "Rapportage Archeologische Monumentenzorg 276, Rijksdienst voor het Cultureel Erfgoed, Amersfoort",
+  "url": "https://www.cultureelerfgoed.nl/documenten/2023/01/01/ram-276-opgezogen-opgespoten-opgeraapt",
+  "opmerking": "Reeksnummer (RAM 276), auteurs en jaar (april 2023) gecontroleerd in het colofon van de pdf (12-12-2026). De vorige link wees naar een andere publicatie."
  },
  {
   "id": "B-003",
@@ -36,14 +36,14 @@
   "id": "B-004",
   "type": "wetenschappelijk-artikel",
   "betrouwbaarheid": "hoog",
-  "auteurs": "Auteurs nog te verifiëren (reactie in PNAS)",
+  "auteurs": "Schmidt, P., M. Rageot, M. Blessing & C. Tennie",
   "titel": "The Zandmotor data do not resolve the question whether Middle Paleolithic birch tar making was complex or not",
   "jaar": 2020,
   "uitgave": "Proceedings of the National Academy of Sciences 117(9)",
   "pagina": "4456–4457",
   "doi": "10.1073/pnas.1919564117",
   "url": "https://doi.org/10.1073/pnas.1919564117",
-  "opmerking": "Kritische reactie op B-001: betwist dat de productiemethode van het pek 'complex' moet zijn geweest."
+  "opmerking": "Kritische reactie op B-001: betwist dat de productiemethode van het pek 'complex' moet zijn geweest. Auteurs uit de DOI-gegevens (Crossref, 12-12-2026)."
  },
  {
   "id": "B-005",
@@ -71,12 +71,12 @@
   "id": "B-007",
   "type": "wetenschappelijk-artikel",
   "betrouwbaarheid": "hoog",
-  "auteurs": "Niekus, M.J.L.Th. e.a.",
-  "titel": "Artikel over een midden-paleolithische vuistbijl van Wommersom-kwartsiet van de Maasvlakte 2",
+  "auteurs": "Niekus, M.J.L.Th., L.W.S.W. Amkreutz, L. Johansen & D. Stapert",
+  "titel": "Een bijzondere vuistbijl uit de Noordzee gevonden op Maasvlakte 2 bij Rotterdam",
   "jaar": 2017,
   "uitgave": "Grondboor & Hamer 2017 nr. 5-6",
   "url": "https://natuurtijdschriften.nl/pub/1020245/G-H2017nr5-6_art545-Niekus-WommersomVuistbijlen.pdf",
-  "opmerking": "Exacte titel en auteurslijst nog overnemen uit de PDF."
+  "opmerking": "Titel en auteurs overgenomen uit de pdf (12-12-2026)."
  },
  {
   "id": "B-008",
@@ -126,9 +126,9 @@
   "auteurs": "Omroep Gelderland",
   "titel": "Bij dit mega-zandwinproject komen ook mammoetbotten naar boven",
   "jaar": 2023,
-  "uitgave": "Publicatiedatum te verifiëren (ca. 2023)",
+  "uitgave": "Omroep Gelderland, 26 februari 2023",
   "url": "https://www.gld.nl/nieuws/7889661/bij-dit-mega-zandwinproject-komen-ook-mammoetbotten-naar-boven",
-  "opmerking": "Uitspraak van de directeur van het zandwinbedrijf; geen paleontologische determinatie."
+  "opmerking": "Uitspraak van de directeur van het zandwinbedrijf; geen paleontologische determinatie. Datum uit de pagina (12-12-2026)."
  },
  {
   "id": "B-013",
@@ -146,12 +146,13 @@
   "type": "wetenschappelijk-artikel",
   "betrouwbaarheid": "hoog",
   "auteurs": "Van Balen, R.T. & F.S. Busschers",
-  "titel": "Artikel over de ouderdom van de Rhenen-artefacten (late Saalien, MIS 6)",
+  "titel": "Human presence in the central Netherlands during early MIS 6 (~170-190 ka): evidence from early Middle Palaeolithic artefacts in ice-pushed Rhine-Meuse sediments",
   "jaar": 2010,
   "uitgave": "Netherlands Journal of Geosciences 89(1)",
   "doi": "10.1017/S0016774600000834",
   "url": "https://doi.org/10.1017/S0016774600000834",
-  "opmerking": "Exacte titel nog overnemen uit de publicatie."
+  "opmerking": "Titel en pagina's uit de DOI-gegevens (Crossref, 12-12-2026).",
+  "pagina": "77–83"
  },
  {
   "id": "B-015",
@@ -168,11 +169,13 @@
   "id": "B-016",
   "type": "wetenschappelijk-artikel",
   "betrouwbaarheid": "hoog",
-  "auteurs": "Auteur(s) nog te verifiëren",
+  "auteurs": "Stapert, D., M.J.L.Th. Niekus & L. Johansen",
   "titel": "Curieuze vuistbijlachtigen van Rhenen (Utr.). Ook eens iets voor kinderen?",
-  "jaar": null,
-  "uitgave": "Paleo-aktueel (Groninger Instituut voor Archeologie)",
-  "url": "https://ugp.rug.nl/Paleo-aktueel/article/view/36359"
+  "jaar": 2005,
+  "uitgave": "Paleo-aktueel 17 (Groninger Instituut voor Archeologie)",
+  "url": "https://ugp.rug.nl/Paleo-aktueel/article/view/36359",
+  "pagina": "18–26",
+  "opmerking": "Auteurs, jaar, nummer en pagina's uit de gegevens van het tijdschrift (12-12-2026)."
  },
  {
   "id": "B-017",
@@ -204,7 +207,8 @@
   "titel": "After-LIFE Conservation Plan Hulshorsterzand",
   "jaar": 2018,
   "uitgave": "Natuurmonumenten",
-  "url": "https://res.cloudinary.com/natuurmonumenten/raw/upload/v1543848452/2018-12/NM_After-Life-Conservation-Plan-Hulshorsterzand.pdf"
+  "url": "https://web.archive.org/web/20240624140650/https://res.cloudinary.com/natuurmonumenten/raw/upload/v1543848452/2018-12/NM_After-Life-Conservation-Plan-Hulshorsterzand.pdf",
+  "opmerking": "De oorspronkelijke link bij Natuurmonumenten werkt niet meer (gecontroleerd 12-12-2026); de link gaat naar de kopie in het Internet Archive (juni 2024)."
  },
  {
   "id": "B-020",
@@ -274,8 +278,8 @@
   "titel": "Een midden-paleolithische vindplaats bij Esbeek (gem. Hilvarenbeek). Archeologisch bureauonderzoek van een grote en rijke vondstspreiding",
   "jaar": 2017,
   "uitgave": "Rapportage Archeologische Monumentenzorg 243, Rijksdienst voor het Cultureel Erfgoed",
-  "url": "https://archisarchief.cultureelerfgoed.nl/Archis3/Zaakdocumenten/404/4044324/afm/27367348-afm-1513150481138-ram_243_een_midden-paleolithische_vindplaats_bij_esbeek_a.pdf",
-  "opmerking": "Jaartal afgeleid uit het colofon (december 2017); te controleren."
+  "url": "https://www.cultureelerfgoed.nl/documenten/2017/01/01/een-midden-paleolithische-vindplaats-bij-esbeek-gem-hilvarenbeek",
+  "opmerking": "Jaartal 2017 gecontroleerd in het colofon van de pdf (12-12-2026). De oude link (archisarchief) gaf een certificaatfout; vervangen door de pagina van de RCE."
  },
  {
   "id": "B-027",
@@ -380,30 +384,32 @@
   "auteurs": "De Maas en Waler",
   "titel": "Geertjesgolf moet groter en mooier, maar het duurt dan langer",
   "jaar": 2025,
-  "uitgave": "Publicatiedatum te verifiëren",
-  "url": "https://www.demaasenwaler.nl/algemeen/algemeen/55540/geertjesgolf-moet-groter-en-mooier-maar-het-duurt-dan-langer"
+  "uitgave": "De Maas en Waler, 12 februari 2025",
+  "url": "https://www.demaasenwaler.nl/algemeen/algemeen/55540/geertjesgolf-moet-groter-en-mooier-maar-het-duurt-dan-langer",
+  "opmerking": "Datum uit de pagina (12-12-2026)."
  },
  {
   "id": "B-039",
   "type": "wetenschappelijk-artikel",
   "betrouwbaarheid": "middel",
-  "auteurs": "Auteur(s) nog te verifiëren",
-  "titel": "Studie naar fossielen van grote zoogdieren uit de groeven Leccius de Ridder, Vogelenzang en Kwintelooijen (gemeente Rhenen)",
-  "jaar": null,
-  "uitgave": "Via CORE (Universiteit Utrecht)",
+  "auteurs": "Kolfschoten, T. van",
+  "titel": "On the Holsteinian? And Saalian mammal fauna from the ice-pushed ridge near Rhenen (The Netherlands)",
+  "jaar": 1981,
+  "uitgave": "Via CORE (Universiteit Leiden, Scholarly Publications)",
   "url": "https://core.ac.uk/download/388707247.pdf",
-  "opmerking": "Titel, auteurs en jaar nog overnemen uit de PDF."
+  "opmerking": "Titel, auteur en jaar uit de catalogusgegevens van CORE en de Universiteit Leiden (hdl.handle.net/1887/10014, 12-12-2026). De pdf zelf weigert geautomatiseerde verzoeken; dat de groeven Leccius de Ridder, Vogelenzang en Kwintelooijen erin genoemd worden, is daarom niet opnieuw nagelezen."
  },
  {
   "id": "B-040",
   "type": "onderzoeksrapport",
   "betrouwbaarheid": "middel",
-  "auteurs": "Wageningen University & Research",
-  "titel": "Rapport over de Zandmotor (megasuppletie)",
-  "jaar": null,
-  "uitgave": "edepot.wur.nl",
+  "auteurs": "Wijsman, J., D. van den Ende & E. Brummelhuis",
+  "titel": "Bodemdiergemeenschap in de vooroever en op het natte strand van de Zandmotor in het najaar 2017. Datarapport",
+  "jaar": 2018,
+  "uitgave": "Wageningen Marine Research rapport C073/18",
   "url": "https://edepot.wur.nl/461892",
-  "opmerking": "Vermeldt aanleg als haakvormig schiereiland met ca. 21,5 miljoen m³ zand. Titel nog over te nemen."
+  "opmerking": "Titel, auteurs en jaar uit de pdf (12-12-2026). Vermeldt aanleg als schiereiland in de vorm van een haak, met ongeveer 21,5 miljoen m³ zand.",
+  "doi": "10.18174/461892"
  },
  {
   "id": "B-041",
@@ -432,10 +438,10 @@
   "betrouwbaarheid": "middel",
   "auteurs": "NOS",
   "titel": "Natuurgebieden op de Veluwe afgesloten tijdens broedseizoen",
-  "jaar": null,
+  "jaar": 2021,
   "uitgave": "NOS.nl",
   "url": "https://nos.nl/artikel/2401448-natuurgebieden-op-de-veluwe-afgesloten-tijdens-broedseizoen",
-  "opmerking": "Publicatiejaar nog te verifiëren; sluitingsperioden kunnen per jaar veranderen."
+  "opmerking": "Publicatiedatum 12 oktober 2021 uit de pagina (12-12-2026); sluitingsperioden kunnen per jaar veranderen."
  },
  {
   "id": "B-044",
@@ -1022,8 +1028,8 @@
   "jaar": 2014,
   "uitgave": "Grondsporen 18, Groninger Instituut voor Archeologie",
   "doi": "10.17026/DANS-XPV-GE4D",
-  "url": "https://archisarchief.cultureelerfgoed.nl/Archis2/Archeorapporten/36/AR32055/Arnoldussen_Scheele_2014_Wekerom_Celtic_fields_GS18.pdf",
-  "opmerking": "Niet zelf ingezien; Niet geopend: de pdf in DANS is afgeschermd en de archisarchief-server gaf een certificaatfout. De DANS-metadata noemen o.a. 'Laat Neolithicum B' in de dekking. Alleen gebruiken na inzage."
+  "url": "https://doi.org/10.17026/DANS-XPV-GE4D",
+  "opmerking": "Niet zelf ingezien; Niet geopend: de pdf in DANS is afgeschermd en de archisarchief-server gaf een certificaatfout. De link gaat nu naar de DANS-gegevens. De DANS-metadata noemen o.a. 'Laat Neolithicum B' in de dekking. Alleen gebruiken na inzage."
  },
  {
   "id": "B-097",

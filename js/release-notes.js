@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.4.1',
+    date: '2026-12-12',
+    title: 'Bronnen nagelopen',
+    notes: [
+      'Alle bronlinks gecontroleerd. Vier links werkten niet of wezen naar de verkeerde publicatie; die gaan nu naar de goede plek.',
+      'Ontbrekende auteurs, titels en jaartallen aangevuld, overgenomen uit de bronnen zelf.',
+      'De atlas controleert voortaan elke week of de bronnen en kaartlagen nog werken.',
+    ],
+  },
+  {
     version: '1.4.0',
     date: '2026-12-12',
     title: 'Als app op je beginscherm, en sneller',

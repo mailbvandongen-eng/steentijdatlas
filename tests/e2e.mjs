@@ -472,6 +472,34 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(pkg.version === versie, 'package.json heeft dezelfde versie');
 }
 
+// bronnenbewaking: een bron met een kapotte link krijgt een rustig kenmerk
+console.log('\n— Bronnen: kapotte link (iPhone 13)');
+{
+  const ruwB = JSON.parse(await readFile(join(ROOT, 'data/bronnen.json')));
+  ok(/ram-276/.test(ruwB.find(b => b.id === 'B-002').url), 'B-002 linkt naar RAM 276 zelf (niet meer naar het PNAS-artikel)');
+  ok(!ruwB.some(b => /archisarchief\.cultureelerfgoed\.nl/.test(b.url || '')), 'geen links meer naar archisarchief (certificaatfout)');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  await ctx.route('**/data/bronnen.json*', async r => {
+    const res = await r.fetch(); const lijst = await res.json();
+    lijst.find(b => b.id === 'B-019').linkStatus = { werkt: false, gecontroleerd: '2026-12-12' };
+    await r.fulfill({ response: res, json: lijst });
+  });
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  await pg.goto(BASIS + 'index.html#bron-B-019');
+  await pg.waitForSelector('.bronpagina h1');
+  ok(await pg.locator('.bronpagina .badge.link-kapot').count() === 1, 'bronpagina toont "link werkt niet"');
+  await pg.goto(BASIS + 'index.html#bron-B-001');
+  await pg.waitForSelector('.bronpagina h1');
+  ok(await pg.locator('.bronpagina .badge.link-kapot').count() === 0, 'werkende bron zonder kenmerk');
+  await pg.goto(BASIS + 'index.html#bronnen');
+  await pg.waitForSelector('#blijst .bron');
+  ok(await pg.locator('#blijst .badge.link-kapot').count() === 1, 'bronnenlijst toont het kenmerk één keer');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // beheeromgeving
 console.log('\n— Beheeromgeving (desktop)');
 {

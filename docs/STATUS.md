@@ -24,7 +24,8 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 - Telefoon (1.3.0): tabbalk onderin, kaart over het hele scherm met zoekbalk en filterknop, vast kaartje bij een tik op een gebied, volledige pagina's met terugknop, browser-terug/veeg-terug via adressen per scherm, geen overlap en geen horizontale overloop.
 - Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
 - Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.
-- Gegevenscontrole (`npm run validate`): 0 fouten, 4 waarschuwingen (ontbrekende jaartallen bij 4 bronnen).
+- Gegevenscontrole (`npm run validate`): 0 fouten, 9 waarschuwingen (7 bronnen zonder online versie, 2 zonder jaartal).
+- Bronnenbewaking (1.4.1): `npm run bewaak` en elke maandag via GitHub Actions; kapotte bron of kaartlaag → issue met label `storing`.
 
 ## Nog niet getest
 
@@ -51,7 +52,7 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 | Maasvlakte 2 | Doggerland | A | Paleontologie deels uit nieuwsberichten |
 | Zeeland Ridges ('Krijn') | Doggerland | A | Geen kaartlocatie |
 
-Te verifiëren bronnen: auteurs van B-004 en B-016, titels van B-007, B-014, B-039 en B-040, reeksnummer van B-002, jaartallen van B-012, B-038 en B-043.
+Te verifiëren bronnen: afgewerkt op 12-12-2026 (zie CHANGELOG 1.4.1). Nog open: jaartal van B-069 en B-086 (staat niet in de pdf); B-039 inhoudelijk nalezen (pdf weigert robots); geen online versie van B-051, B-052, B-053, B-058, B-059, B-097, B-098.
 
 ## Ontbreekt nog
 

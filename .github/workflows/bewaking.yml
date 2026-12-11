@@ -1,0 +1,44 @@
+name: Bronnen en kaartlagen bewaken
+# Elke maandagnacht: werken alle bronlinks en kaartlagen nog?
+# Kapot → GitHub-issue met label "storing" (Bob krijgt daarvan een mail, net als bij de bobvindt-controle).
+# Werkt alles weer → het issue gaat vanzelf dicht.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  bewaak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Controleer bronnen en kaartlagen
+        id: controle
+        continue-on-error: true
+        run: node scripts/bewaak.mjs --uit bewaking.json | tee bewaking.txt
+      - name: Melden of afsluiten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UITKOMST: ${{ steps.controle.outcome }}
+        run: |
+          TITEL="Steentijdatlas: bron of kaartlaag werkt niet"
+          gh label create storing --color d93f0b --description "Automatische melding: iets werkt niet" -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          NR=$(gh issue list -R "$GITHUB_REPOSITORY" --label storing --state open --json number,title --jq ".[] | select(.title == \"$TITEL\") | .number")
+          LOG="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          { echo '```'; cat bewaking.txt; echo '```'; echo; echo "Logboek: $LOG"; } > bericht.md
+          if [ "$UITKOMST" != "success" ]; then
+            if [ -z "$NR" ]; then gh issue create -R "$GITHUB_REPOSITORY" --label storing --title "$TITEL" --body-file bericht.md
+            else gh issue comment "$NR" -R "$GITHUB_REPOSITORY" --body-file bericht.md; fi
+          elif [ -n "$NR" ]; then
+            gh issue close "$NR" -R "$GITHUB_REPOSITORY" --comment "Alles werkt weer."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bewaking
+          path: bewaking.json

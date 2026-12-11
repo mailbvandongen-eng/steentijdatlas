@@ -1,5 +1,30 @@
 # Changelog Steentijdatlas
 
+## 1.4.1 — 12 december 2026: bronnen nagelopen en bewaakt
+
+Waarom: gegevenskwaliteit en standaard §7 (apps met externe bronnen bewaken hun bronnen). Geen nieuwe gebieden, vondsten of teksten.
+
+**Links gerepareerd** (alle 89 bron-URL's gecontroleerd)
+- B-002: wees naar het PNAS-artikel (B-001). Nu naar RAM 276 bij de RCE; reeksnummer, auteurs en jaar uit het colofon.
+- B-026 (RAM 243 Esbeek): archisarchief.cultureelerfgoed.nl geeft een certificaatfout (certificaat van een ander domein). Nu de documentpagina van de RCE; jaar 2017 uit het colofon.
+- B-096: zelfde certificaatfout; nu de DOI (DANS).
+- B-019 (After-LIFE plan Hulshorsterzand): 404 bij Natuurmonumenten; nu de kopie in het Internet Archive (juni 2024).
+
+**Aangevuld uit de bron zelf**
+- B-004 auteurs (Schmidt, Rageot, Blessing & Tennie; Crossref). B-014 titel en pagina's (Crossref). B-007 titel en auteurs (pdf). B-016 auteurs, jaar 2005, nr. 17, p. 18–26 (tijdschriftgegevens). B-039 auteur, titel, jaar 1981 (CORE/Universiteit Leiden). B-040 titel, auteurs, jaar 2018, rapportnummer en DOI (pdf). Datums B-012 (26-2-2023), B-038 (12-2-2025), B-043 (12-10-2021) uit de pagina's.
+- Niet te vinden en dus open gelaten: jaar B-069 en B-086 (staat niet in de pdf); geen online versie van B-051, B-052, B-053, B-058, B-059, B-097, B-098.
+- B-039: de pdf weigert geautomatiseerde verzoeken; dat de genoemde groeven erin staan, is niet opnieuw nagelezen (vermeld bij de bron).
+
+**Bewaking**
+- `scripts/bewaak.mjs` (`npm run bewaak`): controleert alle bron-URL's en alle kaartlagen (één tegel of één WMS-kaartje) en schrijft een rapport. 403 (site weigert robots) telt als onzeker, niet als kapot.
+- `.github/workflows/bewaking.yml`: elke maandag 03:17 UTC. Kapot → GitHub-issue met label `storing` (mail naar Bob, zelfde route als de bobvindt-controle); alles weer goed → issue dicht.
+- Nieuw veld `linkStatus` (`werkt`, `gecontroleerd`) in bronnen.json; de app toont dan een rustig kenmerk "link werkt niet". Validate controleert het veld.
+- Melding bij een kaartlaag die niet laadt: bij een geteste laag "laadt nu niet. Probeer het later opnieuw." (eerst stond er altijd "nog niet getest").
+
+**Fout gerepareerd**: een lange link zonder spaties in een bronblok gaf horizontale overloop op de gebiedspagina (regressietest bestond al en sloeg aan).
+
+**Getest**: validate 0 fouten (9 waarschuwingen: bronnen zonder online versie of jaartal); `tests/bewaak.test.mjs` met nep-server (13 controles); Playwright groen (333 controles, nieuw: B-002/archisarchief, kenmerk "link werkt niet" op bronpagina en lijst).
+
 ## 1.4.0 — 12 december 2026: beginscherm-app, sneller, gladder op de telefoon
 
 Waarom: Bob: "Ontwikkel de rest van de nacht verder." Binnen het akkoord (bruikbaarheid en indeling; geen foto's, geen nieuwe gebieden).

@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.4.0';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.4.1';
 
 {
 const $ = s => document.querySelector(s);
@@ -173,7 +173,7 @@ function zetThema(id, aan) {
     let geladen = 0, fouten = 0;
     const laag = L.tileLayer.wms(def.url, { pane: 'thema', layers: def.layers, format: 'image/png', transparent: true, opacity: def.opacity ?? .6, attribution: def.attributie, version: '1.3.0' });
     laag.on('tileload', () => geladen++);
-    laag.on('tileerror', () => { if (!geladen && ++fouten === 3) toonMelding('thema-' + id, `De kaartlaag “${def.naam}” laadt niet. Deze laag is nog niet getest.`); });
+    laag.on('tileerror', () => { if (!geladen && ++fouten === 3) toonMelding('thema-' + id, def.status === 'getest' ? `De kaartlaag “${def.naam}” laadt nu niet. Probeer het later opnieuw.` : `De kaartlaag “${def.naam}” laadt niet. Deze laag is nog niet getest.`); });
     themaLagen.set(id, laag.addTo(kaart));
   } else if (!aan && themaLagen.has(id)) {
     kaart.removeLayer(themaLagen.get(id)); themaLagen.delete(id); verbergMelding('thema-' + id);
@@ -710,7 +710,7 @@ function bronHtml(b, metGebruik = true) {
   const gebruik = [...(D.bronGebruik.get(b.id) || [])].sort();
   const gebieden = gebruik.filter(x => x.startsWith('GB-')).map(x => `<a href="#gebied-${x}">${esc(D.gebied.get(x)?.properties.naam || x)}</a>`);
   const vondsten = gebruik.filter(x => x.startsWith('V-'));
-  return `<div class="bron" id="b-${esc(b.id)}"><div class="rij"><b>${esc(b.id)}</b><span class="badge">${esc(b.type.replace(/-/g, ' '))}</span><span class="badge">betrouwbaarheid: ${esc(b.betrouwbaarheid)}</span></div>
+  return `<div class="bron" id="b-${esc(b.id)}"><div class="rij"><b>${esc(b.id)}</b><span class="badge">${esc(b.type.replace(/-/g, ' '))}</span><span class="badge">betrouwbaarheid: ${esc(b.betrouwbaarheid)}</span>${linkKapot(b) ? '<span class="badge link-kapot">link werkt niet</span>' : ''}</div>
     <div>${esc(b.auteurs)}${b.jaar ? ` (${esc(b.jaar)})` : ''}. <i>${esc(b.titel)}</i>. ${esc(b.uitgave || '')}${b.pagina ? ', p. ' + esc(b.pagina) : ''}.</div>
     ${b.url ? `<div class="cit"><a href="${esc(b.url)}" rel="noopener" target="_blank">${esc(b.doi ? 'doi:' + b.doi : b.url.replace(/^https:\/\//, '').slice(0, 70) + (b.url.length > 78 ? '…' : ''))}</a></div>` : ''}
     ${b.opmerking ? `<p class="onzeker">${esc(b.opmerking)}</p>` : ''}
@@ -743,11 +743,14 @@ function toonBronnen(focus) {
 }
 
 // één regel per bron in de lijst; tik = de hele bron met de gebieden die hem gebruiken
+// bron waarvan de bewaking vond dat de link niet meer werkt (data/bronnen.json: linkStatus.werkt === false)
+const linkKapot = b => b.linkStatus?.werkt === false;
+
 function bronItem(b) {
   const n = [...(D.bronGebruik.get(b.id) || [])].filter(x => x.startsWith('GB-')).length;
   return `<li><a class="item bron-item bron" href="#bron-${esc(b.id)}" data-bron="${esc(b.id)}">
     <span class="bron-titel">${esc(b.titel)}</span>
-    <small><span class="bron-id">${esc(b.id)}</span> · ${esc(bronKort(b))} · ${esc(b.type.replace(/-/g, ' '))}${n ? ` · ${n.toLocaleString('nl-NL')} gebied${n > 1 ? 'en' : ''}` : ''}</small></a></li>`;
+    <small><span class="bron-id">${esc(b.id)}</span>${linkKapot(b) ? ' <span class="badge link-kapot">link werkt niet</span>' : ''} · ${esc(bronKort(b))} · ${esc(b.type.replace(/-/g, ' '))}${n ? ` · ${n.toLocaleString('nl-NL')} gebied${n > 1 ? 'en' : ''}` : ''}</small></a></li>`;
 }
 
 function toonBron(id) {
@@ -759,7 +762,7 @@ function toonBron(id) {
   const nv = gebruik.filter(x => x.startsWith('V-')).length;
   zetInhoud(`${paginakop()}
     <div class="bronpagina" id="b-${esc(b.id)}">
-      <div class="rij" style="margin-top:6px"><span class="badge">${esc(b.id)}</span><span class="badge">${esc(b.type.replace(/-/g, ' '))}</span><span class="badge">betrouwbaarheid: ${esc(b.betrouwbaarheid)}</span></div>
+      <div class="rij" style="margin-top:6px"><span class="badge">${esc(b.id)}</span><span class="badge">${esc(b.type.replace(/-/g, ' '))}</span><span class="badge">betrouwbaarheid: ${esc(b.betrouwbaarheid)}</span>${linkKapot(b) ? '<span class="badge link-kapot">link werkt niet</span>' : ''}</div>
       <h1>${esc(b.titel)}</h1>
       <p class="lead">${esc(b.auteurs)}${b.jaar ? ` (${esc(b.jaar)})` : ''}${b.uitgave ? '. ' + esc(b.uitgave) : ''}${b.pagina ? ', p. ' + esc(b.pagina) : ''}</p>
       ${b.url ? `<p><a class="knop breed-knop" href="${esc(b.url)}" rel="noopener" target="_blank">${b.doi ? 'doi:' + esc(b.doi) : 'Open de bron'}</a></p>` : ''}

@@ -30,6 +30,10 @@ export function valideer(ruw, { provincieVan } = {}) {
     if (!b.url) waarsch(b.id, 'bron zonder directe URL');
     else if (!/^https:\/\//.test(b.url)) fout(b.id, 'URL moet met https:// beginnen');
     if (b.jaar == null && !['website', 'overheid'].includes(b.type)) waarsch(b.id, 'jaar ontbreekt');
+    if (b.linkStatus != null) {
+      if (typeof b.linkStatus.werkt !== 'boolean' || !/^\d{4}-\d{2}-\d{2}$/.test(b.linkStatus.gecontroleerd || '')) fout(b.id, 'linkStatus vraagt werkt (true/false) en gecontroleerd (JJJJ-MM-DD)');
+      else if (b.linkStatus.werkt === false) waarsch(b.id, `link werkt niet (gecontroleerd ${b.linkStatus.gecontroleerd})`);
+    }
   }
 
   const checkBronnen = (obj, lijst, wat, verplicht = true) => {
