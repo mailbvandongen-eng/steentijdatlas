@@ -1,13 +1,26 @@
 // Nederlandse Steentijdatlas — publieksapplicatie
-import { laadRuweData, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.2.0';
+// Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
+// Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
+import { laadRuweData, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.3.0';
 
 {
 const $ = s => document.querySelector(s);
 const inhoud = $('#paneel-inhoud');
-const paneel = $('#paneel');
 const werk = document.querySelector('.werk');
 const mobiel = () => matchMedia('(max-width:800px)').matches;
 const OPSLAG = 'steentijdatlas.filters.v1';
+
+// iconen: Lucide (ISC-licentie), inline
+const svg = (d, n = 20) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  terug: svg('<path d="m15 18-6-6 6-6"/>', 24),
+  sluit: svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 22),
+  pin: svg('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>', 18),
+  lagen: svg('<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>'),
+  legenda: svg('<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>'),
+  filter: svg('<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>'),
+  verder: svg('<path d="m9 18 6-6-6-6"/>', 20),
+};
 
 let D;               // geïndexeerde data
 let kaart, basislaag, provLaag, gebiedLaag, vpLaag, vlakLaag, ankerLaag, tekenaar;
@@ -16,10 +29,13 @@ const themaLagen = new Map();
 const markers = new Map(); // gebied-id -> leaflet-laag
 let geselecteerd = null;
 let selectieVlak = null; // geopend gebied: altijd met echte begrenzing, ook ver uitgezoomd
+let legendaOpen = false;
+let zoekterm = '';    // zoeken geeft een lijst; het filtert de kaart niet
 
 const standaardFilters = () => ({ cats: null, status: ['A', 'B', 'C', 'O'], perioden: [], provincie: '', vondsttype: '', zoek: '', vindplaatsen: false, basis: null, thema: [] });
 let F = standaardFilters();
 try { Object.assign(F, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch { /* geen opslag beschikbaar */ }
+F.zoek = ''; // 1.2.0 bewaarde een zoekterm als kaartfilter; die telt niet meer mee
 const bewaar = () => { try { localStorage.setItem(OPSLAG, JSON.stringify(F)); } catch { /* negeren */ } };
 
 // ---------- start ----------
@@ -29,12 +45,13 @@ async function start() {
     const ruw = await laadRuweData('', (n, t) => { $('#laden').textContent = `Atlas laden… ${n} van ${t} bestanden`; });
     D = indexeer(ruw);
     if (!F.cats) F.cats = D.ruw.classificatie.categorieen.map(c => c.id);
-    werk.dataset.stand = paneel.dataset.stand;
     maakKaart();
     tekenLegenda();
     window.addEventListener('hashchange', route);
+    matchMedia('(max-width:800px)').addEventListener('change', () => { route(true); setTimeout(() => kaart.invalidateSize(), 50); });
     route();
   } catch (e) {
+    werk.dataset.scherm = 'pagina';
     inhoud.innerHTML = `<div class="kader waarsch"><b>De atlas kon niet laden.</b><br>${esc(e.message)}<br><small>Open de site via een webserver (zie README), niet als los bestand.</small></div>`;
   }
 }
@@ -53,6 +70,17 @@ function maakKaart() {
     return d;
   } });
   new NL({ position: 'topright' }).addTo(kaart);
+  // knoppen: kaartlagen en legenda
+  const Extra = L.Control.extend({ onAdd() {
+    const d = L.DomUtil.create('div', 'leaflet-bar');
+    d.innerHTML = `<a href="#lagen" role="button" id="lagenknop" title="Kaartlagen" aria-label="Kaartlagen kiezen">${ICO.lagen}</a>
+      <a href="#" role="button" id="legendaknop" title="Legenda" aria-label="Legenda tonen" aria-expanded="false">${ICO.legenda}</a>`;
+    L.DomEvent.disableClickPropagation(d);
+    d.querySelector('#legendaknop').onclick = e => { e.preventDefault(); zetLegenda(!legendaOpen); };
+    return d;
+  } });
+  new Extra({ position: 'topright' }).addTo(kaart);
+  kaart.on('click', () => { if (legendaOpen && mobiel()) zetLegenda(false); if (huidig().startsWith('kaart-')) vervang('kaart'); });
   kaart.createPane('thema').style.zIndex = 250; // WMS-lagen apart, zodat het donkerfilter alleen de achtergrond raakt
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(kaart);
   kaart.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -82,8 +110,8 @@ function maakKaart() {
 function zetLabels() { document.getElementById('kaartvlak').dataset.labels = kaart.getZoom() >= 9 ? 'aan' : 'uit'; }
 
 function zoomNaarNederland(anim = true) {
-  const pad = mobiel() ? [10, 10] : [20, 20];
-  kaart.fitBounds([[50.75, 3.36], [53.55, 7.23]], { padding: pad, animate: anim });
+  const m = mobiel();
+  kaart.fitBounds([[50.75, 3.36], [53.55, 7.23]], m ? { paddingTopLeft: [10, 70], paddingBottomRight: [56, 10], animate: anim } : { padding: [20, 20], animate: anim });
 }
 
 function zetBasislaag(id) {
@@ -183,25 +211,26 @@ function tekenGebieden() {
     if (p.locatie?.gevoelig) {
       // kwetsbare vindplaats: alleen een gegeneraliseerde cirkel (de openbare coördinaat is al gegeneraliseerd)
       const [lon, lat] = f.geometry.coordinates;
-      lagen.push([gebiedLaag, L.circle([lat, lon], { radius: 4000, color: kleur(f), weight: 1.5, dashArray: '5 4', fillColor: kleur(f), fillOpacity: .12 })]);
+      lagen.push([gebiedLaag, L.circle([lat, lon], { bubblingMouseEvents: false, radius: 4000, color: kleur(f), weight: 1.5, dashArray: '5 4', fillColor: kleur(f), fillOpacity: .12 })]);
       lagen.push([gebiedLaag, speld(f, [lat, lon])]);
     } else if (f.geometry.type === 'Point') {
       const [lon, lat] = f.geometry.coordinates;
-      lagen.push([gebiedLaag, uitgewerkt(f) ? speld(f, [lat, lon]) : L.circleMarker([lat, lon], stijl(f, geselecteerd === p.id))]);
+      lagen.push([gebiedLaag, uitgewerkt(f) ? speld(f, [lat, lon]) : L.circleMarker([lat, lon], { ...stijl(f, geselecteerd === p.id), bubblingMouseEvents: false })]);
     } else {
-      lagen.push([vlakLaag, L.geoJSON(f, { style: () => vlakStijl(f, geselecteerd === p.id) })]);
+      lagen.push([vlakLaag, L.geoJSON(f, { bubblingMouseEvents: false, style: () => vlakStijl(f, geselecteerd === p.id) })]);
       if (uitgewerkt(f)) { const c = p.punt || L.geoJSON(f).getBounds().getCenter(); lagen.push([gebiedLaag, speld(f, Array.isArray(c) ? [c[1], c[0]] : c)]); }
-      else if (p.punt) lagen.push([ankerLaag, L.circleMarker([p.punt[1], p.punt[0]], ankerStijl(f, geselecteerd === p.id))]);
+      else if (p.punt) lagen.push([ankerLaag, L.circleMarker([p.punt[1], p.punt[0]], { ...ankerStijl(f, geselecteerd === p.id), bubblingMouseEvents: false })]);
     }
     for (const [doel, laag] of lagen) {
       if (!(laag instanceof L.Marker)) laag.bindTooltip(esc(p.naam), { direction: 'top', offset: [0, -6], className: 'lbl' });
-      laag.on('click', () => { location.hash = 'gebied-' + p.id; });
-      laag.on('keypress', e => { if (e.originalEvent.key === 'Enter') location.hash = 'gebied-' + p.id; });
+      laag.on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); kiesOpKaart(p.id); });
+      laag.on('keypress', e => { if (e.originalEvent.key === 'Enter') kiesOpKaart(p.id); });
       laag.addTo(doel);
     }
     markers.set(p.id, lagen.map(x => x[1]));
   }
   document.getElementById('kaartvlak').dataset.getekend = markers.size; // voor de tests: aantal getekende gebieden
+  zetFilterTellers();
   wisselVlakken();
   if (F.vindplaatsen) {
     for (const vp of D.ruw.vindplaatsen.features) {
@@ -210,7 +239,7 @@ function tekenGebieden() {
       const [lon, lat] = vp.geometry.coordinates;
       L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<span class="sym vp"></span>', iconSize: [9, 9] }), keyboard: false, zIndexOffset: 500 })
         .bindTooltip(esc(vp.properties.naam), { direction: 'bottom', className: 'lbl' })
-        .on('click', () => { location.hash = 'gebied-' + g.properties.id; })
+        .on('click', () => kiesOpKaart(g.properties.id))
         .addTo(vpLaag);
     }
     vpLaag.addTo(kaart);
@@ -228,80 +257,183 @@ function zichtbaar(f, negeer = '') {
     if (!F.perioden.some(x => ps.has(x))) return false;
   }
   if (F.vondsttype && !vondstenVanGebied(D, p.id).some(v => v.vondsttype === F.vondsttype)) return false;
-  if (F.zoek) {
-    const q = F.zoek.toLowerCase();
-    const tekst = [p.naam, p.id, p.provincie, p.gemeente, p.regio, p.samenvatting].join(' ').toLowerCase();
-    if (!tekst.includes(q)) return false;
-  }
   return true;
 }
-
+// zoeken filtert de kaart niet (meer): het geeft een lijst met resultaten
+function past(f, q) {
+  const p = f.properties;
+  return [p.naam, p.id, p.provincie, p.gemeente, p.regio, p.samenvatting].join(' ').toLowerCase().includes(q);
+}
 function filtersGewijzigd() { bewaar(); tekenGebieden(); if (inhoud.querySelector('#flt')) toonFilters(true); else tekenResultaat(); }
 
-// ---------- routes ----------
-let vorigeHash = '', dezeHash = '';
-function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  vorigeHash = dezeHash; dezeHash = h;
-  document.querySelectorAll('.tabs a').forEach(a => a.removeAttribute('aria-current'));
-  const tab = h.startsWith('gebied-') ? 'gebieden' : h.startsWith('bron') ? 'bronnen' : h === 'filters' ? 'kaart' : (h || 'kaart');
-  document.querySelector(`.tabs a[data-tab="${tab}"]`)?.setAttribute('aria-current', 'page');
-  werk.classList.toggle('breed', h.startsWith('gebied-') || tab === 'bronnen' || tab === 'over');
-  setTimeout(() => kaart.invalidateSize(), 260);
-  if (h.startsWith('gebied-')) return toonGebied(h.slice(7));
-  selecteer(null);
-  if (tab === 'gebieden') return toonLijst();
-  if (tab === 'bronnen') return toonBronnen(h.startsWith('bron-') ? h.slice(5) : null);
-  if (tab === 'over') return toonOver();
-  if (h === 'filters') return toonFilters();
-  toonStart();
-}
-
-function zetInhoud(html, stand) {
-  inhoud.innerHTML = html;
-  labelTabellen(inhoud);
-  inhoud.scrollTop = 0;
-  if (mobiel() && stand) zetStand(stand);
-}
-function zetStand(stand) {
-  paneel.dataset.stand = stand; werk.dataset.stand = stand;
-  setTimeout(() => kaart?.invalidateSize({ pan: false }), 280);
-}
-
-// ---------- startscherm: zoeken + uitgewerkte gebieden ----------
 // Hoeveel filtergroepen staan anders dan standaard? (voor de teller op de knop "Filters")
 function aantalFilters() {
   const alle = D.ruw.classificatie.categorieen.length;
   return (F.cats.length !== alle) + (F.status.length !== 4) + (F.perioden.length > 0) + !!F.provincie + !!F.vondsttype;
 }
-function wisFilters() { const b = F.basis, th = F.thema, z = F.zoek, vp = F.vindplaatsen; F = { ...standaardFilters(), cats: D.ruw.classificatie.categorieen.map(c => c.id), basis: b, thema: th, zoek: z, vindplaatsen: vp }; bewaar(); tekenGebieden(); }
+function zetFilterTellers() {
+  const n = aantalFilters();
+  document.querySelectorAll('[data-filtertel]').forEach(t => { t.textContent = n || ''; t.hidden = !n; });
+}
+function wisFilters() { const b = F.basis, th = F.thema, vp = F.vindplaatsen; F = { ...standaardFilters(), cats: D.ruw.classificatie.categorieen.map(c => c.id), basis: b, thema: th, vindplaatsen: vp }; bewaar(); tekenGebieden(); }
 
-function toonStart() {
+// ---------- routes en geschiedenis ----------
+// Elk scherm heeft een eigen adres (#kaart, #kaart-GB-0002, #gebieden, #gebied-GB-0002, #zoeken, #filters, #lagen, #bronnen, #over).
+// Zo werken de terugknop van de browser, veeg-terug op de iPhone en deeplinks vanzelf.
+const geschiedenis = [];        // adressen binnen deze sessie, voor de eigen terugknop
+const scrollPos = new Map();    // scrollstand per adres, zodat terug weer op dezelfde plek uitkomt
+let vervangVolgende = false, geenVlucht = false, herkomst = null;
+const huidig = () => decodeURIComponent(location.hash.slice(1)) || 'kaart';
+
+function vervang(h) {
+  if (huidig() === h) return;
+  vervangVolgende = true;
+  location.replace('#' + h);
+}
+function terug(standaard) {
+  if (geschiedenis.length > 1) history.back();
+  else location.hash = standaard || 'kaart';
+}
+// tik op een gebied op de kaart: op de telefoon een vast kaartje onderin, op desktop meteen de gebiedspagina
+function kiesOpKaart(id) {
+  if (!mobiel()) { location.hash = 'gebied-' + id; return; }
+  geenVlucht = true;
+  if (huidig().startsWith('kaart-')) vervang('kaart-' + id); else location.hash = 'kaart-' + id;
+}
+
+function soortVan(h) {
+  if (h === 'kaart' || h.startsWith('kaart-')) return 'kaart';
+  if (h.startsWith('gebied-')) return 'gebied';
+  if (h === 'bronnen' || h.startsWith('bron-')) return 'bronnen';
+  if (['gebieden', 'over', 'filters', 'lagen', 'zoeken'].includes(h)) return h;
+  return 'kaart';
+}
+
+function route(alleenOpnieuw = false) {
+  const h = huidig();
+  if (alleenOpnieuw !== true) {
+    const vorige = geschiedenis[geschiedenis.length - 1];
+    if (vorige !== undefined) scrollPos.set(vorige, inhoud.scrollTop);
+    var terugGegaan = geschiedenis.length > 1 && geschiedenis[geschiedenis.length - 2] === h;
+    if (terugGegaan) geschiedenis.pop();
+    else if (vervangVolgende && geschiedenis.length) geschiedenis[geschiedenis.length - 1] = h;
+    else if (vorige !== h) geschiedenis.push(h);
+    vervangVolgende = false;
+  }
+  const soort = soortVan(h);
+  // welke tab hoort erbij? subpagina's (gebied, filters, lagen) houden de tab waar je vandaan kwam
+  let tab = { kaart: 'kaart', zoeken: 'kaart', gebieden: 'gebieden', bronnen: 'bronnen', over: 'over' }[soort];
+  if (!tab) tab = herkomst || (soort === 'gebied' ? 'gebieden' : 'kaart');
+  herkomst = tab;
+  document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab));
+  document.querySelectorAll('[data-tab][aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
+
+  const m = mobiel();
+  werk.dataset.scherm = soort === 'kaart' && m ? 'kaart' : 'pagina';
+  werk.classList.toggle('breed', ['gebied', 'bronnen', 'over'].includes(soort));
+  if (!m) kaart.invalidateSize({ pan: false }); // paneelbreedte kan net veranderd zijn; vóór het vliegen bijwerken
+
+  const vlucht = !geenVlucht; geenVlucht = false;
+  if (soort !== 'kaart') toonKaartje(null);
+  if (soort === 'kaart') {
+    const id = h.startsWith('kaart-') ? h.slice(6) : null;
+    const f = id && D.gebied.get(id);
+    selecteer(f ? id : null);
+    if (f && vlucht) vliegNaar(f);
+    if (m) toonKaartje(f ? id : null);
+    else if (f) toonGebied(id);
+    else if (inhoud.dataset.pagina !== 'start' || alleenOpnieuw === true) toonLijst('start');
+  } else {
+    if (soort !== 'gebied') selecteer(null);
+    if (soort === 'gebied') toonGebied(h.slice(7));
+    else if (soort === 'gebieden') toonLijst('lijst');
+    else if (soort === 'zoeken') toonLijst('zoek');
+    else if (soort === 'bronnen') toonBronnen(h.startsWith('bron-') ? h.slice(5) : null);
+    else if (soort === 'over') toonOver();
+    else if (soort === 'filters') toonFilters();
+    else if (soort === 'lagen') toonLagen();
+  }
+  if (terugGegaan && scrollPos.has(h)) inhoud.scrollTop = scrollPos.get(h);
+}
+
+function zetInhoud(html, pagina) {
+  inhoud.innerHTML = html;
+  inhoud.dataset.pagina = pagina || '';
+  labelTabellen(inhoud);
+  inhoud.scrollTop = 0;
+  inhoud.querySelectorAll('[data-terug]').forEach(b => b.onclick = () => terug(b.dataset.terug));
+}
+
+// bovenrand van een subpagina: terugknop links, eventueel een knop rechts
+function paginakop(rechts = '', titel = '') {
+  const doel = { kaart: 'kaart', gebieden: 'gebieden', bronnen: 'bronnen', over: 'over' }[herkomst] || 'kaart';
+  const label = { kaart: 'Kaart', gebieden: 'Gebieden', bronnen: 'Bronnen', over: 'Over' }[doel];
+  return `<div class="paginakop"><button type="button" class="terugknop" data-terug="${doel}" aria-label="Terug naar ${label}">${ICO.terug}<span>${label}</span></button>
+    ${titel ? `<b class="kop-titel">${esc(titel)}</b>` : ''}<span class="kop-rechts">${rechts}</span></div>`;
+}
+
+function vliegNaar(f) {
+  if (!f?.geometry) return;
+  const m = mobiel();
+  const opties = m ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 140], duration: .6 } : { padding: [30, 30], duration: .6 };
+  const g = f.geometry;
+  if (g.type === 'Point') {
+    const z = f.properties.locatie?.gevoelig ? 11 : 12;
+    const ll = L.latLng(g.coordinates[1], g.coordinates[0]);
+    if (m) { // gebied iets boven het midden, want onderin staat het kaartje
+      const p = kaart.project(ll, z).add([0, 50]);
+      kaart.flyTo(kaart.unproject(p, z), z, { duration: .6 });
+    } else kaart.flyTo(ll, z, { duration: .6 });
+  } else kaart.flyToBounds(L.geoJSON(g).getBounds(), opties);
+}
+
+// ---------- vast kaartje onderin (telefoon) ----------
+function toonKaartje(id) {
+  const el = $('#kaartje');
+  const f = id && D.gebied.get(id);
+  if (!f) { el.hidden = true; el.innerHTML = ''; return; }
+  if (legendaOpen) zetLegenda(false);
+  const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
+  const n = vondstenVanGebied(D, id).length;
+  el.innerHTML = `<a class="kaartje-link" href="#gebied-${esc(id)}" style="--c:${cat.kleur}">
+      <span class="kaartje-kop"><b>${esc(p.naam)}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
+      <small>${esc(cat.kort)} · ${esc(String(p.provincie || '').split(/[,;/]/)[0])}${n ? ` · <b>${n}</b> vondst${n > 1 ? 'en' : ''}` : ''}</small>
+      <span class="kaartje-meer">Bekijk gebied ${ICO.verder}</span></a>
+    <button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
+  el.hidden = false;
+  $('#kaartje-sluit').onclick = () => vervang('kaart');
+}
+
+// ---------- gebiedenlijst (ook zoeken, en het startpaneel op desktop) ----------
+const kortPeriode = naam => naam === 'Steentijd, niet nader gedateerd' ? 'Steentijd (ongedateerd)' : naam;
+
+function toonLijst(modus) {
+  const kop = modus === 'zoek' ? paginakop('', 'Zoeken')
+    : modus === 'start' ? '<h1 class="paginatitel start-kop">Steentijd in het Nederlandse landschap</h1>'
+    : '<h1 class="paginatitel">Gebieden</h1>';
   zetInhoud(`
-    <div id="start">
-      <h1 class="start-kop">Steentijd in het Nederlandse landschap</h1>
+    <div id="lijstpagina" data-modus="${modus}">
+      ${kop}
       <div class="zoekrij">
         <label class="sr" for="zoek">Zoek gebied</label>
-        <input type="search" id="zoek" placeholder="Gebied of plaats" value="${esc(F.zoek)}" autocomplete="off" enterkeyhint="search">
-        <a class="knop filterknop" href="#filters" id="filterknop" aria-label="Filters">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>
-          <span>Filters</span><b class="tel" id="filtertel"></b></a>
+        <input type="search" id="zoek" placeholder="Gebied of plaats" value="${esc(zoekterm)}" autocomplete="off" enterkeyhint="search">
+        <a class="knop filterknop" href="#filters" id="filterknop" aria-label="Filters">${ICO.filter}<span>Filters</span><b class="tel" data-filtertel hidden></b></a>
       </div>
       <div id="resultaat"></div>
-      <p class="voet"><span class="badge voorbeeld">In opbouw</span> <span class="voet-tekst">vondsten worden nog gecontroleerd</span>
-        <button type="button" class="versie" data-versie>Versie ${esc(window.steentijdatlasVersie || '')}</button></p>
-    </div>`, 'half');
+    </div>`, modus === 'start' ? 'start' : modus);
   const zoek = $('#zoek');
-  let t; zoek.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { F.zoek = zoek.value.trim(); filtersGewijzigd(); }, 180); });
-  zoek.addEventListener('focus', () => { if (mobiel() && paneel.dataset.stand === 'klein') zetStand('half'); });
+  let t; zoek.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { zoekterm = zoek.value.trim(); tekenResultaat(); }, 160); });
+  zoek.addEventListener('keydown', e => { if (e.key === 'Enter') zoek.blur(); });
   tekenResultaat();
+  zetFilterTellers();
+  if (modus === 'zoek') setTimeout(() => zoek.focus({ preventScroll: true }), 50);
 }
 
 function kaartje(f) {
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
   const n = vondstenVanGebied(D, p.id).length;
   const volg = D.ruw.classificatie.perioden.map(x => x.id);
-  const ps = [...periodenVanGebied(D, f)].filter(x => D.periode.has(x)).sort((a, b) => volg.indexOf(a) - volg.indexOf(b)).map(x => D.periode.get(x).naam);
+  const ps = [...periodenVanGebied(D, f)].filter(x => D.periode.has(x)).sort((a, b) => volg.indexOf(a) - volg.indexOf(b)).map(x => kortPeriode(D.periode.get(x).naam));
   return `<li><a class="kaartje" href="#gebied-${p.id}" style="--c:${cat.kleur}">
     <span class="kaartje-kop"><b>${esc(p.naam)}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
     <small>${esc(cat.kort)} · ${esc(String(p.provincie || '').split(/[,;/]/)[0])}${n ? ` · <b>${n}</b> vondst${n > 1 ? 'en' : ''}` : ''}</small>
@@ -312,24 +444,40 @@ function tekenResultaat() {
   const vak = $('#resultaat'); if (!vak) return;
   const zicht = D.gebieden.filter(f => zichtbaar(f));
   const nf = aantalFilters();
-  const tel = $('#filtertel'); if (tel) { tel.textContent = nf || ''; tel.hidden = !nf; }
-  const filterRegel = nf ? `<p class="teller" id="teller"><b>${zicht.length.toLocaleString('nl-NL')}</b> van ${D.gebieden.length.toLocaleString('nl-NL')} zichtbaar · <button type="button" class="linkknop" id="wis">Filters wissen</button></p>` : '';
-  if (F.zoek) {
-    const lijst = zicht.slice().sort((a, b) => (uitgewerkt(b) - uitgewerkt(a)) || a.properties.naam.localeCompare(b.properties.naam, 'nl'));
+  const filterRegel = nf ? `<p class="teller" id="teller"><b>${zicht.length.toLocaleString('nl-NL')}</b> van ${D.gebieden.length.toLocaleString('nl-NL')} gebieden zichtbaar · <button type="button" class="linkknop" id="wis">Filters wissen</button></p>` : '';
+  if (zoekterm) {
+    const q = zoekterm.toLowerCase();
+    // eerst gebieden waarvan de naam past (begin van de naam vóór ergens in de naam), daarna plaats en omschrijving
+    const score = f => { const n = f.properties.naam.toLowerCase(); return n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2; };
+    const lijst = zicht.filter(f => past(f, q)).sort((a, b) => (score(a) - score(b)) || (uitgewerkt(b) - uitgewerkt(a)) || a.properties.naam.localeCompare(b.properties.naam, 'nl'));
     vak.innerHTML = `${filterRegel}<h2 class="sectie">${lijst.length ? `${lijst.length} gevonden` : 'Niets gevonden'}</h2>
-      ${lijst.length ? `<ul class="lijst">${lijst.slice(0, 40).map(itemHtml).join('')}</ul>${lijst.length > 40 ? `<p><a class="knop klein" href="#gebieden">Alle ${lijst.length} als lijst</a></p>` : ''}` : `<p class="leeg">Probeer een andere naam of plaats${nf ? ', of wis de filters' : ''}.</p>`}`;
+      ${lijst.length ? `<ul class="lijst">${lijst.slice(0, 80).map(itemHtml).join('')}</ul>${lijst.length > 80 ? `<p class="teller">en nog ${lijst.length - 80}: typ verder om te verfijnen</p>` : ''}` : `<p class="leeg">Probeer een andere naam of plaats${nf ? ', of wis de filters' : ''}.</p>`}`;
   } else {
     const uit = zicht.filter(uitgewerkt).sort((a, b) => vondstenVanGebied(D, b.properties.id).length - vondstenVanGebied(D, a.properties.id).length || a.properties.naam.localeCompare(b.properties.naam, 'nl'));
-    const rest = zicht.length - uit.length;
+    const rest = zicht.filter(f => !uitgewerkt(f));
+    const perCat = D.ruw.classificatie.categorieen.map(c => [c, rest.filter(f => f.properties.categorie === c.id)]).filter(([, l]) => l.length);
     vak.innerHTML = `${filterRegel}
       <h2 class="sectie">Uitgewerkte gebieden <span class="n">${uit.length}</span></h2>
       ${uit.length ? `<ul class="kaartjes">${uit.map(kaartje).join('')}</ul>` : '<p class="leeg">Geen uitgewerkte gebieden met deze filters.</p>'}
-      ${rest ? `<a class="knop breed-knop" href="#gebieden"><span class="sym" style="--c:${D.categorie.get('cat2')?.kleur || '#7f8a4a'};width:10px;height:10px"></span>Alle ${zicht.length.toLocaleString('nl-NL')} gebieden als lijst</a>` : ''}`;
+      ${perCat.length ? `<h2 class="sectie">Overige gebieden <span class="n">${rest.length.toLocaleString('nl-NL')}</span></h2>
+        ${perCat.map(([c, l]) => `<details class="groep" data-groep="${c.id}"><summary><span class="sym" style="--c:${c.kleur}"></span>${esc(c.naam)}<span class="n">${l.length.toLocaleString('nl-NL')}</span></summary><ul class="lijst"></ul></details>`).join('')}` : ''}`;
+    // lange lijsten pas opbouwen als je de groep opent
+    vak.querySelectorAll('details.groep').forEach(d => d.addEventListener('toggle', () => {
+      const ul = d.querySelector('ul');
+      if (d.open && !ul.childElementCount) ul.innerHTML = rest.filter(f => f.properties.categorie === d.dataset.groep).sort((a, b) => a.properties.naam.localeCompare(b.properties.naam, 'nl')).map(itemHtml).join('');
+    }));
   }
   $('#wis')?.addEventListener('click', () => { wisFilters(); tekenResultaat(); });
 }
 
-// ---------- filterscherm ----------
+function itemHtml(f) {
+  const p = f.properties, st = hoofdstatus(p);
+  const ps = [...periodenVanGebied(D, f)].map(x => D.periode.get(x)?.naam).filter(Boolean).map(kortPeriode).join(', ');
+  return `<li><a class="item" href="#gebied-${p.id}"><span class="sym ${st}" style="--c:${kleur(f)}"></span><b>${esc(p.naam)}</b><span class="badge st-${st}">${st}</span>
+    <small>${esc(p.provincie)}${p.oppervlakte_ha ? ' · ' + Math.round(p.oppervlakte_ha).toLocaleString('nl-NL') + ' ha' : ''}${ps ? ' · ' + esc(ps) : ''}${f.geometry ? '' : ' · geen kaartlocatie'}${p.locatie?.gevoelig ? ' · locatie gegeneraliseerd' : ''}</small></a></li>`;
+}
+
+// ---------- filterpagina ----------
 function toonFilters(alleenTellers = false) {
   const c = D.ruw.classificatie;
   const n = D.gebieden.filter(f => zichtbaar(f)).length;
@@ -347,16 +495,16 @@ function toonFilters(alleenTellers = false) {
   const gebruikteTypen = new Set(D.ruw.vondsten.map(v => v.vondsttype));
   const opt = (lijst) => lijst.map(t => `<option value="${esc(t.id)}" ${F.vondsttype === t.id ? 'selected' : ''}>${esc(t.naam)}${gebruikteTypen.has(t.id) ? '' : ' (nog geen vondsten)'}</option>`).join('');
   zetInhoud(`
-    <div id="flt">
-      <div class="filterkop"><a class="terug" href="#kaart">‹ Terug</a><button type="button" class="linkknop" id="reset">Wissen</button></div>
-      <h1>Filters</h1>
+    <div id="flt" class="volpagina">
+      <div class="paginakop sluitkop"><b class="kop-titel">Filters</b><button type="button" class="linkknop" id="reset">Wissen</button>
+        <button type="button" class="sluit" data-terug="kaart" aria-label="Filters sluiten">${ICO.sluit}</button></div>
       <p class="teller" id="teller">${tellerTekst(n, zonderLocatie)}</p>
 
       <label class="veld">Soort gebied</label>
       <div class="rij">${c.categorieen.map(k => `<button type="button" class="chip" data-cat="${k.id}" aria-pressed="${F.cats.includes(k.id)}"><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)} <span class="n">${D.gebieden.filter(f => f.properties.categorie === k.id && zichtbaar(f, 'cat')).length}</span></button>`).join('')}</div>
 
       <label class="veld">Periode</label>
-      <div class="rij">${c.perioden.map(p => `<button type="button" class="chip" data-per="${p.id}" aria-pressed="${F.perioden.includes(p.id)}">${esc(p.naam)}</button>`).join('')}</div>
+      <div class="rij">${c.perioden.map(p => `<button type="button" class="chip" data-per="${p.id}" aria-pressed="${F.perioden.includes(p.id)}">${esc(kortPeriode(p.naam))}</button>`).join('')}</div>
 
       <label class="veld">Bewijs</label>
       <div class="rij">${c.statussen.map(s => `<button type="button" class="chip" data-status="${s.id}" aria-pressed="${F.status.includes(s.id)}" title="${esc(s.omschrijving)}"><span class="sym ${s.id}" style="--c:var(--ink)"></span>${s.id} · ${esc(s.naam)}</button>`).join('')}</div>
@@ -369,17 +517,9 @@ function toonFilters(alleenTellers = false) {
           <optgroup label="Archeologie">${opt(vt.archeologie)}</optgroup>
           <optgroup label="Paleontologie">${opt(vt.paleontologie)}</optgroup></select></div>
       </div>
-
-      <details class="uitklap lagen"><summary>Kaartlagen</summary>
-        <fieldset><legend>Achtergrond</legend>
-        ${D.ruw.lagen.achtergronden.map(l => `<label><input type="radio" name="basis" value="${l.id}" ${F.basis === l.id ? 'checked' : ''}> ${esc(l.naam)}</label>`).join('')}</fieldset>
-        <fieldset><legend>Landschapslagen</legend>
-        ${D.ruw.lagen.themalagen.map(l => `<label><input type="checkbox" name="thema" value="${l.id}" ${themaLagen.has(l.id) ? 'checked' : ''}> ${esc(l.naam)} ${l.status !== 'getest' ? '<span class="st">(ongetest)</span>' : ''}</label>`).join('')}</fieldset>
-        <fieldset><legend>Vindplaatsen</legend>
-        <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen als aparte punten tonen</label></fieldset>
-      </details>
-      <div class="klaar-rij"><a class="knop primair" href="#kaart" id="klaar">Toon ${n.toLocaleString('nl-NL')} gebieden</a></div>
-    </div>`, 'vol');
+      <p><a class="knop breed-knop" href="#lagen">${ICO.lagen}<span>Kaartlagen</span></a></p>
+      <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Toon ${n.toLocaleString('nl-NL')} gebieden</button></div>
+    </div>`, 'filters');
 
   inhoud.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { schakel(F.cats, b.dataset.cat); filtersGewijzigd(); });
   inhoud.querySelectorAll('[data-status]').forEach(b => b.onclick = () => { schakel(F.status, b.dataset.status); filtersGewijzigd(); });
@@ -387,36 +527,34 @@ function toonFilters(alleenTellers = false) {
   $('#prov').onchange = e => { F.provincie = e.target.value; filtersGewijzigd(); };
   $('#vtype').onchange = e => { F.vondsttype = e.target.value; filtersGewijzigd(); };
   $('#reset').onclick = () => { wisFilters(); toonFilters(); };
-  inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value));
-  inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => zetThema(r.value, r.checked));
-  $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenGebieden(); tekenLegenda(); };
+  $('#klaar').onclick = () => terug('kaart');
 }
 function schakel(lijst, w) { const i = lijst.indexOf(w); i < 0 ? lijst.push(w) : lijst.splice(i, 1); }
 function tellerTekst(n, z) {
   return `<b>${n.toLocaleString('nl-NL')}</b> van ${D.gebieden.length.toLocaleString('nl-NL')} gebieden zichtbaar${z ? ` · ${z} zonder kaartlocatie (zie <a href="#gebieden">lijst</a>)` : ''}`;
 }
 
-// ---------- lijst ----------
-function toonLijst() {
-  const zicht = D.gebieden.filter(f => zichtbaar(f));
-  const perCat = D.ruw.classificatie.categorieen.map(c => [c, zicht.filter(f => f.properties.categorie === c.id).sort((a, b) => a.properties.naam.localeCompare(b.properties.naam, 'nl'))]);
+// ---------- kaartlagen ----------
+function toonLagen() {
   zetInhoud(`
-    <h1>Gebieden</h1>
-    <p class="lead">${zicht.length.toLocaleString('nl-NL')} van ${D.gebieden.length.toLocaleString('nl-NL')} gebieden${aantalFilters() ? ' (gefilterd)' : ''}. <a href="#filters">Filters</a></p>
-    ${perCat.map(([c, lijst]) => `
-      <h2><span class="sym" style="--c:${c.kleur}"></span> ${esc(c.naam)}</h2>
-      ${lijst.length ? `<ul class="lijst">${lijst.map(f => itemHtml(f)).join('')}</ul>` : `<p class="leeg">Nog geen registraties in deze categorie${F.cats.includes(c.id) ? '' : ' (categorie staat uit)'}.</p>`}
-    `).join('')}`, 'half');
-}
-function itemHtml(f) {
-  const p = f.properties, st = hoofdstatus(p);
-  const ps = [...periodenVanGebied(D, f)].map(x => D.periode.get(x)?.naam).filter(Boolean).join(', ');
-  return `<li><a class="item" href="#gebied-${p.id}"><span class="sym ${st}" style="--c:${kleur(f)}"></span><b>${esc(p.naam)}</b><span class="badge st-${st}">${st}</span>
-    <small>${esc(p.provincie)}${p.oppervlakte_ha ? ' · ' + Math.round(p.oppervlakte_ha).toLocaleString('nl-NL') + ' ha' : ''}${ps ? ' · ' + esc(ps) : ''}${f.geometry ? '' : ' · geen kaartlocatie'}${p.locatie?.gevoelig ? ' · locatie gegeneraliseerd' : ''}</small></a></li>`;
+    <div id="lagenpagina" class="volpagina lagen">
+      <div class="paginakop sluitkop"><b class="kop-titel">Kaartlagen</b>
+        <button type="button" class="sluit" data-terug="kaart" aria-label="Kaartlagen sluiten">${ICO.sluit}</button></div>
+      <fieldset><legend>Achtergrond</legend>
+      ${D.ruw.lagen.achtergronden.map(l => `<label><input type="radio" name="basis" value="${l.id}" ${F.basis === l.id ? 'checked' : ''}> ${esc(l.naam)}</label>`).join('')}</fieldset>
+      <fieldset><legend>Landschapslagen</legend>
+      ${D.ruw.lagen.themalagen.map(l => `<label><input type="checkbox" name="thema" value="${l.id}" ${themaLagen.has(l.id) ? 'checked' : ''}> ${esc(l.naam)} ${l.status !== 'getest' ? '<span class="st">(ongetest)</span>' : ''}</label>`).join('')}</fieldset>
+      <fieldset><legend>Vindplaatsen</legend>
+      <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen als aparte punten tonen</label></fieldset>
+      <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
+    </div>`, 'lagen');
+  inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value));
+  inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => zetThema(r.value, r.checked));
+  $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenGebieden(); tekenLegenda(); };
+  $('#klaar').onclick = () => terug('kaart');
 }
 
 // ---------- gebiedspagina ----------
-function terugDoel() { return vorigeHash && !vorigeHash.startsWith('gebied-') ? vorigeHash : 'kaart'; }
 function selecteer(id) {
   const oud = geselecteerd; geselecteerd = id;
   if (selectieVlak) { kaart.removeLayer(selectieVlak); selectieVlak = null; }
@@ -438,17 +576,10 @@ function selecteer(id) {
 
 function toonGebied(id) {
   const f = D.gebied.get(id);
-  if (!f) return zetInhoud(`<a class="terug" href="#gebieden">‹ Alle gebieden</a><p class="leeg">Gebied ${esc(id)} bestaat niet.</p>`);
+  if (!f) return zetInhoud(`${paginakop()}<p class="leeg">Gebied ${esc(id)} bestaat niet.</p>`, 'gebied');
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
   selecteer(id);
-  if (f.geometry) {
-    const g = f.geometry;
-    if (g.type === 'Point') {
-      const ll = [g.coordinates[1], g.coordinates[0]];
-      const z = p.locatie?.gevoelig ? 11 : 12;
-      kaart.flyTo(ll, z, { duration: .6 });
-    } else kaart.flyToBounds(L.geoJSON(g).getBounds(), { padding: [30, 30] });
-  }
+  if (!mobiel()) vliegNaar(f); // op de telefoon ligt de kaart achter de pagina: pas vliegen bij 'Op de kaart'
   const vondsten = vondstenVanGebied(D, id);
   const vps = D.vindplaatsenPerGebied.get(id) || [];
   const bronnen = new Set();
@@ -477,7 +608,7 @@ function toonGebied(id) {
   }).join('')}</ol>` : '<p class="ontbreekt">Nog geen tijdlijn: er zijn nog geen gedateerde landschaps- of bewoningsfasen met bron vastgelegd.</p>';
 
   zetInhoud(`
-    <a class="terug" href="#${esc(terugDoel())}">‹ ${terugDoel() === 'gebieden' ? 'Alle gebieden' : terugDoel().startsWith('bron') ? 'Bronnen' : 'Terug'}</a>
+    ${paginakop(f.geometry ? `<a class="knop opkaart" href="#kaart-${esc(p.id)}" id="opkaart">${ICO.pin}<span>Op de kaart</span></a>` : '')}
     <div class="rij" style="margin-top:6px"><span class="badge" style="background:${cat.kleur}22;color:inherit"><span class="sym" style="--c:${cat.kleur};width:10px;height:10px"></span>${esc(cat.naam)}</span>
       ${p.registratie === 'voorbeeld' ? '<span class="badge voorbeeld">Voorbeeldregistratie, nog te controleren</span>' : p.registratie === 'afgeleid' ? '<span class="badge">Afgeleid uit landelijke kaarten</span>' : '<span class="badge st-A">Gecontroleerd</span>'}
       ${p.locatie?.gevoelig ? '<span class="badge gev">Kwetsbare vindplaats</span>' : ''}</div>
@@ -518,9 +649,8 @@ function toonGebied(id) {
 
     <h2>Bronnen bij dit gebied</h2>
     ${[...bronnen].sort().map(bid => bronHtml(D.bron.get(bid), false)).join('') || '<p class="ontbreekt">Geen bronnen.</p>'}
-  `, 'half');
+  `, 'gebied');
 }
-
 // ---------- bronnenregister ----------
 function bronHtml(b, metGebruik = true) {
   if (!b) return '';
@@ -537,12 +667,12 @@ function bronHtml(b, metGebruik = true) {
 function toonBronnen(focus) {
   const typen = [...new Set(D.ruw.bronnen.map(b => b.type))].sort();
   zetInhoud(`
-    <h1>Bronnenregister</h1>
+    <h1 class="paginatitel">Bronnen</h1>
     <p class="lead">${D.ruw.bronnen.length} bronnen. Eén bron kan bij meerdere gebieden en vondsten horen. Wetenschappelijke publicaties en onderzoeksrapporten wegen zwaarder dan websites en nieuws.</p>
     <div class="zoek"><label class="veld" for="bzoek">Zoek in bronnen</label><input type="search" id="bzoek" placeholder="Auteur, titel, jaar of ID"></div>
     <label class="veld" for="btype">Type bron</label>
     <select id="btype"><option value="">Alle typen</option>${typen.map(t => `<option value="${esc(t)}">${esc(t.replace(/-/g, ' '))}</option>`).join('')}</select>
-    <div id="blijst"></div>`, 'vol');
+    <div id="blijst"></div>`, 'bronnen');
   const teken = () => {
     const q = $('#bzoek').value.toLowerCase(), t = $('#btype').value;
     const lijst = D.ruw.bronnen.filter(b => (!t || b.type === t) && (!q || JSON.stringify(b).toLowerCase().includes(q)));
@@ -556,7 +686,9 @@ function toonBronnen(focus) {
 function toonOver() {
   const c = D.ruw.classificatie;
   zetInhoud(`
-    <h1>Over deze atlas</h1>
+    <h1 class="paginatitel">Over deze atlas</h1>
+    <p class="voet"><span class="badge voorbeeld">In opbouw</span> <span class="voet-tekst">vondsten worden nog gecontroleerd</span>
+      <button type="button" class="versie" data-versie>Versie ${esc(window.steentijdatlasVersie || '')} · wat is er nieuw?</button></p>
     <p class="lead">De Steentijdatlas verbindt het landschap met de archeologie: hoe Nederland eruitzag, waar mensen leefden en welke sporen we nu terugvinden.</p>
     <h2>Bewijsstatus</h2>
     <dl class="feiten">${c.statussen.map(s => `<dt><span class="badge st-${s.id}">${s.id}</span></dt><dd><b>${esc(s.naam)}</b>: ${esc(s.omschrijving)}</dd>`).join('')}</dl>
@@ -572,55 +704,32 @@ function toonOver() {
     <h2>Gegevens</h2>
     <p>Alle gegevens zijn open en staan als JSON/GeoJSON in de map <code>data/</code>: <a href="data/gebieden.geojson">gebieden</a>, <a href="data/vindplaatsen.geojson">vindplaatsen</a>, <a href="data/vondsten.json">vondsten</a>, <a href="data/bronnen.json">bronnen</a>, <a href="data/classificatie.json">classificatie</a>.</p>
     <p><a class="knop" href="beheer.html">Naar de beheeromgeving</a></p>
-    <p><a href="#" data-versie>Versie ${esc(window.steentijdatlasVersie || '')} · wat is er nieuw?</a></p>
     <h2>Wijzigingslogboek</h2>
     <table class="stack"><thead><tr><th>Datum</th><th>Door</th><th>Object</th><th>Toelichting</th></tr></thead><tbody>${D.ruw.wijzigingen.slice().reverse().map(w => `<tr><td>${esc(w.datum)}</td><td>${esc(w.door)}</td><td>${esc(w.object)}</td><td>${esc(w.toelichting)}</td></tr>`).join('')}</tbody></table>
     <h2>Kaartgegevens</h2>
-    <p class="ontbreekt">Achtergrond: BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'vol');
+    <p class="ontbreekt">Achtergrond: BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
 }
-
-// ---------- legenda ----------
+// ---------- legenda: compact vast blok, open en dicht met de knop op de kaart ----------
+function zetLegenda(open) {
+  legendaOpen = open;
+  $('#legenda').hidden = !open;
+  document.getElementById('legendaknop')?.setAttribute('aria-expanded', String(open));
+  if (open && mobiel() && huidig().startsWith('kaart-')) vervang('kaart'); // niet tegelijk met het kaartje
+}
 function tekenLegenda() {
   const c = D.ruw.classificatie;
   $('#legenda-inhoud').innerHTML = `
     <h4>Op de kaart</h4><ul>
       <li><span class="sym speld-sym" style="--c:var(--accent)"></span>Uitgewerkt gebied</li>
       <li><span class="sym klein" style="--c:var(--ink)"></span>Stuifzand uit landelijke kaart</li></ul>
-    <h4>Gebiedscategorie</h4><ul>${c.categorieen.map(k => `<li><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)}</li>`).join('')}</ul>
-    <h4>Bewijs (vulling van het symbool)</h4><ul>
+    <h4>Soort gebied</h4><ul>${c.categorieen.map(k => `<li><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)}</li>`).join('')}</ul>
+    <h4>Bewijs (vulling)</h4><ul>
       <li><span class="sym A" style="--c:var(--ink)"></span>A · bevestigde vondst</li>
       <li><span class="sym B" style="--c:var(--ink)"></span>B · verwachting</li>
       <li><span class="sym C" style="--c:var(--ink)"></span>C · landschapscontext</li>
       <li><span class="sym O"></span>O · onvoldoende onderbouwd</li>
       <li><span class="sym gev" style="--c:var(--ink)"></span>Kwetsbaar: gegeneraliseerd</li>
       ${F.vindplaatsen ? '<li><span class="sym vp"></span>Vindplaats</li>' : ''}</ul>`;
-  const knop = $('#legenda-knop');
-  if (!knop.dataset.klaar) {
-    knop.dataset.klaar = 1;
-    if (mobiel()) knop.setAttribute('aria-expanded', 'false');
-    knop.onclick = () => knop.setAttribute('aria-expanded', knop.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
-  }
-}
-
-// ---------- mobiel onderblad ----------
-{
-  const standen = ['klein', 'half', 'vol'];
-  const greep = $('#greep');
-  let startY = null, startH = 0, bewogen = false;
-  greep.addEventListener('pointerdown', e => { startY = e.clientY; startH = paneel.getBoundingClientRect().height; bewogen = false; greep.setPointerCapture(e.pointerId); paneel.style.transition = 'none'; });
-  greep.addEventListener('pointermove', e => {
-    if (startY == null) return;
-    const dy = e.clientY - startY; if (Math.abs(dy) > 6) bewogen = true;
-    if (bewogen) paneel.style.height = Math.max(100, Math.min(werk.clientHeight - 8, startH - dy)) + 'px';
-  });
-  greep.addEventListener('pointerup', e => {
-    paneel.style.transition = '';
-    if (startY == null) return;
-    const h = paneel.getBoundingClientRect().height, H = werk.clientHeight;
-    paneel.style.height = '';
-    if (!bewogen) zetStand(standen[(standen.indexOf(paneel.dataset.stand) + 1) % 3]);
-    else zetStand(h < H * .3 ? 'klein' : h < H * .72 ? 'half' : 'vol');
-    startY = null;
-  });
+  $('#legenda-sluit').onclick = () => zetLegenda(false);
 }
 }

@@ -1,5 +1,7 @@
 # Wat werkt en wat ontbreekt (stand 11 december 2026, versie 1.2.0)
 
+**Nieuw in 1.3.0:** geen onderblad meer. Telefoon: kaart over het hele scherm of een volledige pagina, tabbalk onderin, vast kaartje bij een tik op een gebied, terugknop en "Op de kaart" op gebiedspagina's. Zie CHANGELOG.md.
+
 **Nieuw in 1.2.0:** nieuw startscherm (zoeken, filterknop, kaartjes van uitgewerkte gebieden), spelden voor uitgewerkte gebieden, lichte stippen voor de rest, donkere kaart. Zie CHANGELOG.md.
 
 **Nieuw in 1.1.0:** 1.342 stuifzandgebieden uit landelijke kaarten (fase 2) en zes uitgewerkte stuifzanden (fase 3). Alle kaartlagen getest. Zie CHANGELOG.md.
@@ -12,11 +14,11 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 - Interactieve kaart van Nederland met zoomen, schaal en vijf categorieën plus de Doggerland-laag, elk aan/uit te zetten.
 - Startscherm met zoekveld, knop Filters (met teller) en kaartjes van de uitgewerkte gebieden.
 - Filters op categorie, bewijsstatus, periode, provincie, vondsttype (eigen scherm `#filters`) en vrije tekst; tellers per categorie; filters worden onthouden.
-- Legenda die altijd zichtbaar is (inklapbaar op mobiel), met categorie én bewijsstatus.
+- Legenda achter een knop op de kaart (compact blok), met categorie én bewijsstatus.
 - Gebiedspagina's met ID, ligging en nauwkeurigheid, toestand, toegankelijkheid, perioden, tijdlijn van landschap en mens, beweringen per onderwerp met status, betrouwbaarheid, bron en onzekerheid, archeologische en paleontologische vondsten apart, open vragen, ontbrekende onderwerpen en bronnen.
 - Gevoelige vindplaatsen alleen als gegeneraliseerde cirkel, zonder coördinaat.
 - Bronnenregister met zoeken, filter op type en per bron de gebieden en vondsten die hem gebruiken.
-- Mobiel: onderblad met drie standen (tikken of slepen), kaart schaalt mee, geen horizontale overloop.
+- Telefoon (1.3.0): tabbalk onderin, kaart over het hele scherm met zoekbalk en filterknop, vast kaartje bij een tik op een gebied, volledige pagina's met terugknop, browser-terug/veeg-terug via adressen per scherm, geen overlap en geen horizontale overloop.
 - Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
 - Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.
 - Gegevenscontrole (`npm run validate`): 0 fouten, 4 waarschuwingen (ontbrekende jaartallen bij 4 bronnen).

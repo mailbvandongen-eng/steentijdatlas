@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nederlandse Steentijdatlas</title>
-<meta name="claude:search" content="Interactieve atlas van het Nederlandse steentijdlandschap: een kaart met stuifzanden, vondstrijke zandgebieden, zand- en grindwinningen en Doggerland-vondsten. Per gebied staan landschap, perioden, vondsten, tijdlijn en bronnen, elk met bewijsstatus. Rustige topografische kaart met filterpaneel, legenda en bronnenregister.">
+<meta name="claude:search" content="Interactieve atlas van het Nederlandse steentijdlandschap: een kaart met stuifzanden, vondstrijke zandgebieden, zand- en grindwinningen en Doggerland-vondsten. Per gebied staan landschap, perioden, vondsten, tijdlijn en bronnen, elk met bewijsstatus. Kaart over het hele scherm met zoekbalk en filterknop, tabbalk onderin en volledige pagina's voor gebieden, filters en bronnen.">
 <meta name="description" content="Kaart en kennisbank van stuifzanden, vindplaatsen en vondsten uit het Paleolithicum tot en met het Neolithicum in Nederland, met bronvermelding per bewering.">
 <meta name="theme-color" content="#2f5d50">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="css/atlas.css?v=1.2.0">
+<link rel="stylesheet" href="css/atlas.css?v=1.3.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -27,27 +27,40 @@
   </nav>
 </header>
 
-<main class="werk">
+<main class="werk" data-scherm="kaart">
   <div id="kaartvlak" class="kaartvlak" role="region" aria-label="Kaart van Nederland"></div>
 
-  <aside id="paneel" class="paneel" aria-live="polite" data-stand="half">
-    <button class="greep" id="greep" type="button" aria-label="Paneel groter of kleiner maken"><span></span></button>
+  <div class="kaartzoek" id="kaartzoek">
+    <a class="zoekbalk" href="#zoeken" id="zoekbalk"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Gebied of plaats</span></a>
+    <a class="filterknop rond" href="#filters" id="kaartfilter" aria-label="Filters"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg><b class="tel" data-filtertel hidden></b></a>
+  </div>
+
+  <section class="legenda" id="legenda" aria-label="Legenda" hidden>
+    <div class="legenda-kop"><b>Legenda</b><button type="button" class="sluit" id="legenda-sluit" aria-label="Legenda sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="legenda-inhoud" id="legenda-inhoud"></div>
+  </section>
+
+  <div class="kaartje-vast" id="kaartje" role="region" aria-label="Gekozen gebied" hidden></div>
+
+  <aside id="paneel" class="paneel" aria-live="polite">
     <div id="paneel-inhoud" class="paneel-inhoud">
       <p class="laden" id="laden">Atlas laden…</p>
     </div>
   </aside>
 
-  <section class="legenda" id="legenda" aria-label="Legenda">
-    <button type="button" class="legenda-kop" id="legenda-knop" aria-expanded="true">Legenda</button>
-    <div class="legenda-inhoud" id="legenda-inhoud"></div>
-  </section>
-
   <div class="melding" id="melding" role="status" hidden></div>
 </main>
 
+<nav class="tabbalk" aria-label="Hoofdmenu">
+  <a href="#kaart" data-tab="kaart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span>Kaart</span></a>
+  <a href="#gebieden" data-tab="gebieden"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg><span>Gebieden</span></a>
+  <a href="#bronnen" data-tab="bronnen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Bronnen</span></a>
+  <a href="#over" data-tab="over"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Over</span></a>
+</nav>
+
 <script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="js/release-notes.js?v=1.2.0"></script>
-<script src="js/app-update.js?v=1.2.0"></script>
-<script type="module" src="js/app.js?v=1.2.0"></script>
+<script src="js/release-notes.js?v=1.3.0"></script>
+<script src="js/app-update.js?v=1.3.0"></script>
+<script type="module" src="js/app.js?v=1.3.0"></script>
 </body>
 </html>

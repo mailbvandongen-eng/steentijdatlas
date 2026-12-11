@@ -1,5 +1,22 @@
 # Changelog Steentijdatlas
 
+## 1.3.0 — 11 december 2026: volledige schermen, tabbalk onderin
+
+Waarom: Bob na 1.2.0: "Ik wil het liefst een volledige pagina, zeker op telefoon. Ik zit maar te klooien met dat halve scherm eronder. Schuivende vensters over elkaar: kap daarmee."
+
+- **Onderblad weg.** Op de telefoon zie je óf de kaart over het hele scherm, óf een volledige pagina. Geen slepen, geen halve vensters.
+- **Tabbalk onderin** (Kaart · Gebieden · Bronnen · Over) met Lucide-iconen en label, 60 px hoog plus de iPhone-thuisbalk. De bovenbalk is op de telefoon weg; op iPad en desktop blijft de bovenbalk met een vast zijpaneel naast de kaart.
+- **Kaart:** zwevende zoekbalk en filterknop (met teller) bovenin; rechts zoomen, heel Nederland, kaartlagen en legenda. De legenda is een compact blok achter een knop.
+- **Tik op een gebied:** vast kaartje onderin (naam, soort, provincie, vondsten, bewijs). Tik erop voor de gebiedspagina; kruisje of tik op de kaart sluit het.
+- **Gebiedspagina:** volledig scherm, terugknop linksboven (noemt waar je vandaan kwam) en "Op de kaart" rechtsboven. Elk scherm heeft een eigen adres, dus browser-terug en veeg-terug werken, deeplinks ook. Terug komt op dezelfde scrollplek uit.
+- **Zoeken, filters en kaartlagen** zijn eigen pagina's. Zoeken filtert de kaart niet meer, maar geeft een lijst (namen die beginnen met de zoekterm eerst). Een oude zoekterm uit 1.2.0 telt niet meer als filter.
+- **Gebieden-tab:** uitgewerkte gebieden als kaartjes, daaronder de overige gebieden per soort in openklapbare groepen.
+- Kleine punten: de actieve tab klopt altijd (een gebied via de kaart houdt Kaart actief, via de lijst Gebieden); "Steentijd, niet nader gedateerd" heet op kaartjes en in filters "Steentijd (ongedateerd)" (data ongewijzigd); wijzigingen-venster is op de telefoon een volledig scherm; update-bolletje op Over in de tabbalk, "Nieuwe versie · bijwerken" bovenaan elke pagina.
+- Reparaties tijdens het bouwen: gesloten wijzigingen-venster ving tikken op (CSS); melding over de achtergrondkaart lag over de legenda; kaart werd na het wisselen van paneelbreedte niet bijgewerkt vóór het vliegen (iPad).
+
+**Getest:** `npm test`: validatie 0 fouten; Playwright 281 controles groen op iPhone 13, Pixel 7, iPad, desktop en beheer. Nieuwe tests: tabbalk wisselt schermen, speld → kaartje → gebiedspagina → terug, kruisje en tik op kaart sluiten het kaartje, browser-terug/vooruit, "Op de kaart" zoomt in, zoekpagina, kaartlagenpagina, filterpagina, herladen, oude opslag (ook oude zoekterm), geen overlap kaart/tabbalk, kaartje boven de tabbalk, terugknop blijft staan bij scrollen, geen horizontale overloop. Schermafbeeldingen iPhone 13 licht en donker beoordeeld.
+
+
 ## 1.2.0 — 11 december 2026: kaart en startscherm opgeknapt
 
 Waarom: Bob vond de app niet lekker ingedeeld en niet intuïtief ("ik kan er als gebruiker weinig mee").

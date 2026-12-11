@@ -2,6 +2,18 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.3.0',
+    date: '2026-12-11',
+    title: 'Elk scherm helemaal, zonder schuivende vensters',
+    notes: [
+      'Op de telefoon zie je de kaart over het hele scherm, of een volledige pagina. Het halve venster onderin is weg.',
+      'Onderin staat een vaste balk met Kaart, Gebieden, Bronnen en Over.',
+      'Tik op een gebied op de kaart: onderin verschijnt een klein kaartje. Tik erop voor de hele pagina.',
+      'Op een gebiedspagina staat linksboven een terugknop en rechtsboven "Op de kaart". Veeg-terug werkt ook.',
+      'Zoeken, filters en kaartlagen openen als eigen pagina. De legenda zit achter een knop op de kaart.',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-12-11',
     title: 'Overzichtelijke kaart en startscherm',

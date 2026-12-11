@@ -19,6 +19,12 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 5. Archeologie en paleontologie gescheiden; Levallois is een techniek, geen cultuur.
 6. Geen backend, geen buildstap. Statische site (Leaflet, vanilla ES-modules).
 
+## Indeling (sinds 1.3.0, Bobs wens: volledige schermen)
+- Telefoon (≤ 800 px): óf de kaart over het hele scherm, óf een volledige pagina (`.werk[data-scherm]`). Tabbalk onderin. Nooit een onderblad, sleepvenster of half scherm terugbrengen.
+- Op de kaart alleen: zoekbalk + filterknop bovenin, kaartknoppen rechts, legenda als compact blok achter een knop, vast kaartje onderin na een tik op een gebied.
+- Elk scherm heeft een adres: `#kaart`, `#kaart-<id>` (kaartje), `#gebied-<id>`, `#gebieden`, `#zoeken`, `#filters`, `#lagen`, `#bronnen`, `#bron-<id>`, `#over`. De terugknop gebruikt de browsergeschiedenis.
+- Desktop/iPad (> 800 px): bovenbalk met tabs en een vast zijpaneel links naast de kaart (geen overlap).
+
 ## Werkwijze
 - Na elke datawijziging: `npm run validate` (moet 0 fouten geven).
 - Voor UI-wijzigingen: `npm run e2e` (Playwright; eenmalig `npx playwright install chromium`).

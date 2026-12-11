@@ -1,8 +1,8 @@
 // Versie, wijzigingen en update-bolletje (zoals in de andere apps van deze server).
-// - Versienummer onderaan het paneel en op de pagina Over; erop tikken opent de wijzigingen.
+// - Versienummer bovenaan de pagina Over; erop tikken opent de wijzigingen.
 // - Na een update verschijnen de wijzigingen één keer vanzelf, met "Niet meer tonen".
 // - Kijkt bij openen, bij terugkomen en elk halfuur of er een nieuwere versie online staat.
-//   Dan een oranje bolletje op "Over" en bovenaan het paneel "Nieuwe versie · bijwerken".
+//   Dan een oranje bolletje op "Over" (tabbalk en bovenbalk) en bovenaan elke pagina "Nieuwe versie · bijwerken".
 // - Herlaadt nooit vanzelf. Bijwerken wist niets: filters en kaartkeuze staan in localStorage.
 (function () {
   'use strict';
@@ -62,7 +62,7 @@
   let getoond = false;
   function toonUpdate(v) {
     if (getoond) return; getoond = true;
-    document.querySelector('.tabs a[data-tab="over"]')?.classList.add('heeft-update');
+    document.querySelectorAll('[data-tab="over"]').forEach(a => a.classList.add('heeft-update'));
     const knop = document.createElement('button');
     knop.type = 'button'; knop.className = 'update-knop';
     knop.textContent = 'Nieuwe versie · bijwerken';
