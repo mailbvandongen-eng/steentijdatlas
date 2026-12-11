@@ -1,5 +1,18 @@
 # Changelog Steentijdatlas
 
+## 1.2.0 — 11 december 2026: kaart en startscherm opgeknapt
+
+Waarom: Bob vond de app niet lekker ingedeeld en niet intuïtief ("ik kan er als gebruiker weinig mee").
+
+- Kaart: de 14 uitgewerkte gebieden als duidelijke spelden (kleur = categorie, vulling = bewijsstatus), met naam vanaf zoom 9. De ruim 1.300 afgeleide stuifzanden als kleine, lichte stippen en dunne vlakken: geen groene vlek meer.
+- Startscherm: zoekveld + knop Filters bovenaan, daaronder kaartjes van de uitgewerkte gebieden (categorie, provincie, aantal vondsten, perioden). Tik → kaart vliegt erheen + gebiedspagina. Zoeken toont direct een lijst met resultaten.
+- Filters en kaartlagen op een eigen scherm (`#filters`) met "Toon N gebieden"; de knop Filters telt de actieve filters. Filters wissen kan ook vanaf het startscherm.
+- De lange opbouwfase-uitleg is ingekort tot het label "In opbouw".
+- Donker: de topografische achtergrond wordt omgekeerd en gedimd (luchtfoto niet); WMS-lagen staan in een eigen laag zodat ze niet mee-omkeren.
+- Kaartknoppen 44 px, nieuwe knop "Heel Nederland". Terugknop op de gebiedspagina gaat terug naar waar je vandaan kwam.
+
+**Getest**: `npm test` (validatie 0 fouten; Playwright iPhone 13, Pixel 7, iPad, desktop + beheer: alles groen; nieuwe tests voor spelden, kaartjes, filterscherm, filterteller, herladen, oude opgeslagen filters, knopmaten). Schermafbeeldingen iPhone licht/donker en desktop zelf beoordeeld.
+
 ## 1.1.0 — 11 december 2026: fase 2 en 3
 
 **Fase 2: landelijke stuifzandinventarisatie**

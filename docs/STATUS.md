@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 11 december 2026, versie 1.1.0)
+# Wat werkt en wat ontbreekt (stand 11 december 2026, versie 1.2.0)
+
+**Nieuw in 1.2.0:** nieuw startscherm (zoeken, filterknop, kaartjes van uitgewerkte gebieden), spelden voor uitgewerkte gebieden, lichte stippen voor de rest, donkere kaart. Zie CHANGELOG.md.
 
 **Nieuw in 1.1.0:** 1.342 stuifzandgebieden uit landelijke kaarten (fase 2) en zes uitgewerkte stuifzanden (fase 3). Alle kaartlagen getest. Zie CHANGELOG.md.
 
@@ -8,7 +10,8 @@
 Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-emulatie; nog niet op fysieke toestellen).
 
 - Interactieve kaart van Nederland met zoomen, schaal en vijf categorieën plus de Doggerland-laag, elk aan/uit te zetten.
-- Filters op categorie, bewijsstatus, periode, provincie, vondsttype en vrije tekst; tellers per categorie; filters worden onthouden.
+- Startscherm met zoekveld, knop Filters (met teller) en kaartjes van de uitgewerkte gebieden.
+- Filters op categorie, bewijsstatus, periode, provincie, vondsttype (eigen scherm `#filters`) en vrije tekst; tellers per categorie; filters worden onthouden.
 - Legenda die altijd zichtbaar is (inklapbaar op mobiel), met categorie én bewijsstatus.
 - Gebiedspagina's met ID, ligging en nauwkeurigheid, toestand, toegankelijkheid, perioden, tijdlijn van landschap en mens, beweringen per onderwerp met status, betrouwbaarheid, bron en onzekerheid, archeologische en paleontologische vondsten apart, open vragen, ontbrekende onderwerpen en bronnen.
 - Gevoelige vindplaatsen alleen als gegeneraliseerde cirkel, zonder coördinaat.

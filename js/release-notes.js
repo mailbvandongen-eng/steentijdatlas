@@ -2,6 +2,19 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.2.0',
+    date: '2026-12-11',
+    title: 'Overzichtelijke kaart en startscherm',
+    notes: [
+      'De uitgezochte gebieden staan als duidelijke stippen op de kaart. Zoom je in, dan zie je hun naam.',
+      'De andere stuifzanden zijn lichter, zodat de kaart niet meer één groene vlek is.',
+      'Het startscherm begint met zoeken en een lijst van de uitgezochte gebieden. Tik erop en de kaart gaat erheen.',
+      'Filters en kaartlagen zitten achter de knop Filters.',
+      'De kaart is in de donkere stand ook donker.',
+      'Grotere kaartknoppen, en een knop om weer heel Nederland te zien.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-11',
     title: 'Alle stuifzanden van Nederland',

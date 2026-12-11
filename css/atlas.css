@@ -194,3 +194,69 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 /* kaartknoppen ook in donker */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-bar a,:root:not([data-theme=light]) .leaflet-control-attribution,:root:not([data-theme=light]) .leaflet-control-scale-line{background:var(--bg);color:var(--ink);border-color:var(--line)}
 :root:not([data-theme=light]) .leaflet-control-attribution a{color:var(--accent)}}
+
+/* ---------- 1.2.0: kaart en startscherm ---------- */
+:root{--landvlak:#dfe3dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--landvlak:#2a322e}}
+:root[data-theme=dark]{--landvlak:#2a322e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* donker: topografische achtergrond dimmen en omkeren (luchtfoto blijft zoals hij is) */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kaartvlak[data-basis=kaart] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.98) contrast(.82) saturate(.5)}}
+:root[data-theme=dark] .kaartvlak[data-basis=kaart] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.98) contrast(.82) saturate(.5)}
+
+/* kaartknoppen: 44 px tikdoel */
+.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important;display:flex!important;align-items:center;justify-content:center}
+.leaflet-bar{border-radius:10px!important;overflow:hidden;box-shadow:var(--schaduw)!important;border:1px solid var(--line)!important}
+.leaflet-touch .leaflet-bar{border:1px solid var(--line)!important}
+.leaflet-bar a,.leaflet-bar a:hover{background:var(--bg);color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-right .leaflet-control{margin-right:10px}
+.leaflet-top .leaflet-control{margin-top:10px}
+
+/* speld voor uitgewerkte gebieden */
+.speld-ico{background:none;border:0}
+.speld{position:absolute;inset:3px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 1px 4px rgb(0 0 0 / .45),0 0 0 1px rgb(0 0 0 / .18);transition:transform .15s ease}
+.speld.st-B{background:color-mix(in srgb,var(--c) 35%,#fff);border-style:dashed;border-color:var(--c)}
+.speld.st-C{background:color-mix(in srgb,var(--c) 35%,#fff)}
+.speld.st-O{background:#fff;border:3px dotted #8b8f8c}
+.speld.actief{transform:scale(1.35);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),0 2px 6px rgb(0 0 0 / .5)}
+.speld-naam{display:none;position:absolute;left:29px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg);pointer-events:none}
+.kaartvlak[data-labels=aan] .speld-naam{display:block}
+.leaflet-marker-icon.speld-ico:hover .speld-naam,.leaflet-marker-icon.speld-ico:focus .speld-naam{display:block}
+
+/* startscherm */
+.paneel .start-kop{font-size:21px;margin:2px 0 10px}
+.zoekrij{display:flex;gap:8px;align-items:center;position:sticky;top:-18px;z-index:3;background:var(--bg);padding:6px 0 10px}
+.zoekrij input{flex:1;border-radius:12px;padding-left:38px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%23889089' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px 50%;border-color:transparent}
+.zoekrij input:focus{border-color:var(--accent);background-color:var(--bg)}
+.filterknop{position:relative;flex:none;border-radius:12px;padding:8px 12px;gap:6px;font-weight:600}
+.filterknop .tel{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px}
+.filterknop .tel[hidden]{display:none}
+.paneel h2.sectie{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 8px;font-weight:700}
+h2.sectie .n{font-variant-numeric:tabular-nums;font-weight:600;opacity:.8}
+.kaartjes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media (min-width:520px) and (max-width:800px){.kaartjes{grid-template-columns:1fr 1fr}}
+.kaartje{display:grid;gap:3px;padding:11px 12px 11px 16px;min-height:56px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg);position:relative;overflow:hidden}
+.kaartje::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.kaartje:active{background:var(--soft)}
+@media (hover:hover){.kaartje:hover{border-color:var(--c)}}
+.kaartje-kop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kaartje-kop b{font-size:16px;font-weight:650;line-height:1.25}
+.kaartje small{color:var(--muted);font-size:13px}.kaartje small b{color:var(--ink)}
+.perioden{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.perioden span{font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.breed-knop{display:flex;width:100%;margin-top:10px;border-radius:12px;justify-content:center}
+.voet{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;font-size:13px;color:var(--muted)}
+.voet .versie{margin:0 0 0 auto}
+.linkknop{border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.teller .linkknop{min-height:32px;font-size:14px}
+
+/* filterscherm */
+.filterkop{display:flex;justify-content:space-between;align-items:center}
+.filterkop .terug,.filterkop .linkknop{min-height:44px}
+#flt .chip{min-height:40px}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.klaar-rij{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom));margin:16px -20px calc(-28px - env(safe-area-inset-bottom));padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.klaar-rij .knop{width:100%;border-radius:12px;font-weight:700}
+.legenda .sym.speld-sym{width:16px;height:16px;border:2.5px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .25)}
+.legenda .sym.klein{width:7px;height:7px;opacity:.6;margin:0 3.5px}
