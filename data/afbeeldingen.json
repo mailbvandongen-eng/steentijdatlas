@@ -252,6 +252,90 @@
   "bewerking": "verkleind en omgezet naar WebP"
  },
  {
+  "id": "IMG-gb-0138",
+  "soort": "gebied",
+  "onderwerp": "GB-0138",
+  "bestand": "img/gb-0138-800.webp",
+  "varianten": {
+   "400": "img/gb-0138-400.webp",
+   "800": "img/gb-0138-800.webp",
+   "1600": "img/gb-0138-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 534,
+  "beschrijving": "Bloeiende heide en een zandpad op de Strabrechtse Heide",
+  "titel": "Strabrechtse Heide P1100045.jpg",
+  "maker": "G.Lanting",
+  "licentie": "CC BY 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AStrabrechtse_Heide_P1100045.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0106",
+  "soort": "gebied",
+  "onderwerp": "GB-0106",
+  "bestand": "img/gb-0106-800.webp",
+  "varianten": {
+   "400": "img/gb-0106-400.webp",
+   "800": "img/gb-0106-800.webp",
+   "1600": "img/gb-0106-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Ven bij de Leisloot in het Dwingelderveld",
+  "titel": "20180607 Dwingelderveld6.jpg",
+  "maker": "Gouwenaar",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3A20180607_Dwingelderveld6.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0160",
+  "soort": "gebied",
+  "onderwerp": "GB-0160",
+  "bestand": "img/gb-0160-800.webp",
+  "varianten": {
+   "400": "img/gb-0160-400.webp",
+   "800": "img/gb-0160-800.webp",
+   "1600": "img/gb-0160-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Schotse hooglander op een zandpad in het Holtingerveld",
+  "titel": "20210419 Holtingerveld1.jpg",
+  "maker": "Gouwenaar",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3A20210419_Holtingerveld1.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0545",
+  "soort": "gebied",
+  "onderwerp": "GB-0545",
+  "bestand": "img/gb-0545-800.webp",
+  "varianten": {
+   "400": "img/gb-0545-400.webp",
+   "800": "img/gb-0545-800.webp",
+   "1600": "img/gb-0545-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 450,
+  "beschrijving": "Begroeide duinhelling in De Malpie bij Valkenswaard",
+  "titel": "Hoogte verschil in de malpie.jpg",
+  "maker": "Dennal",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AHoogte_verschil_in_de_malpie.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
   "id": "IMG-vuistbijl",
   "soort": "vondsttype",
   "onderwerp": "vuistbijl",

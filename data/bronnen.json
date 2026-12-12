@@ -1160,5 +1160,85 @@
   "doi": "10.17026/DANS-XZY-HA59",
   "url": "https://archaeology.datastations.nl/api/access/datafile/998901",
   "opmerking": "Versie 12-03-2021. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-108",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Schrijer, E. & Jelsma, J.",
+  "titel": "Dwingeloo, Dwingelderveld (Drenthe). Archeologische waarnemingen",
+  "jaar": 2006,
+  "uitgave": "Steekproefrapport 2006-08/17, De Steekproef, Zuidhorn",
+  "doi": "10.17026/DANS-XGQ-T89J",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/888635",
+  "opmerking": "De vindplaatsen komen uit het Centraal Archeologisch Archief (CAA) en het Centraal Monumenten Archief (CMA) van de RACM, zoals opgesomd in tabel 3 van het rapport."
+ },
+ {
+  "id": "B-109",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Ellenkamp, G.R., Ruijters, M.H.P.M., Dijk, X.C.C. van, Keijers, D.M.G. & Roymans, J.A.M.",
+  "titel": "Afgeplagd en afgezocht. Provincies Limburg en Noord-Brabant; archeologisch onderzoek: oppervlaktekarteringen na plagwerken in verschillende projectgebieden",
+  "jaar": 2016,
+  "uitgave": "RAAP-rapport 2942",
+  "doi": "10.17026/DANS-286-XY96",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/3369844"
+ },
+ {
+  "id": "B-110",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Gaauw, P.G. van der",
+  "titel": "Aanvullende archeologische inventarisatie \"Strabrechtse Heide\"",
+  "jaar": 1989,
+  "uitgave": "RAAP-rapport 31, Amsterdam",
+  "doi": "10.17026/DANS-ZTN-E7QZ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1215308",
+  "opmerking": "Gescande pdf met OCR-tekst."
+ },
+ {
+  "id": "B-111",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Dijk, X.C.C. van",
+  "titel": "Strabrechtse Heide, gemeenten Someren en Heeze-Leende; archeologisch vooronderzoek: een karterend veldonderzoek en een begeleiding",
+  "jaar": 2014,
+  "uitgave": "RAAP-rapport 2902",
+  "doi": "10.17026/DANS-X76-7G7G",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/3336476"
+ },
+ {
+  "id": "B-112",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Wieske, M.",
+  "titel": "Havelterberg, Holtingerveld (Gemeente Westerveld, Dr.). Een archeologisch bureauonderzoek",
+  "jaar": 2025,
+  "uitgave": "Steekproefrapport 2024-12/14, De Steekproef, Zuidhorn",
+  "doi": "10.17026/AR/HTPMRZ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/4114976",
+  "opmerking": "Bureauonderzoek; vat oudere literatuur samen (vooral Jager 1992 en 2013)."
+ },
+ {
+  "id": "B-113",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Berg, D. van den & Kroft, P. van der",
+  "titel": "Plangebied Havelterberg, gemeente Westerveld; archeologisch vooronderzoek: een bureau- en inventariserend veldonderzoek",
+  "jaar": 2010,
+  "uitgave": "RAAP-notitie 3482",
+  "doi": "10.17026/DANS-XFN-SMC5",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1392970"
+ },
+ {
+  "id": "B-114",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Schamp, C.R.C.",
+  "titel": "Uffelte, Uffelterzand (Gemeente Westerveld, Dr.). Een archeologisch bureauonderzoek en inventariserend veldonderzoek (IVO-O), waarderende fase",
+  "jaar": 2018,
+  "uitgave": "Steekproefrapport 2018-09/07, De Steekproef, Zuidhorn",
+  "doi": "10.17026/DANS-XF8-TZ9K",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/712496"
  }
 ]

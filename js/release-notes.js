@@ -2,6 +2,17 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.8.0',
+    date: '2026-12-12',
+    title: 'Zes gebieden erbij en meer plekken op de kaart',
+    notes: [
+      'Zes gebieden zijn uitgewerkt: Strabrechtse Heide, Dwingelderveld, Holtingerveld, De Malpie, Meinweg en Geeneindsche Heide. Elke bewering heeft een bron.',
+      'Op de Strabrechtse Heide staan nu ruim twintig vuursteenvindplaatsen langs de Witte Loop op de kaart.',
+      'Zeventien vindplaatsen die eerst geen plek hadden, staan nu ook op de kaart, zoals Kootwijk 3 en 4, het Hulshorsterzand en de vindplaatsen rond De Brand.',
+      "Vier van de nieuwe gebieden hebben een foto.",
+    ],
+  },
+  {
     version: '1.7.0',
     date: '2026-12-12',
     title: 'Vindplaatsen op de kaart',

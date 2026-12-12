@@ -15,9 +15,9 @@ Aanpak per provincie, alle twaalf, niet alleen de bekende natuurgebieden:
 3. **Historische relicten**: stuifzand op de Topografische Militaire Kaart (ca. 1850) en Bonnebladen vergelijken met nu; waar het verdwenen is → categorie 3.
 4. Een importscript (`scripts/`) dat WFS-resultaten omzet naar GeoJSON in het atlasformaat, met de dienst als bron en status C.
 
-## Fase 3: Archeologische verdieping per stuifzandgebied — twaalf afgerond (1.1.0 en 1.5.0)
+## Fase 3: Archeologische verdieping per stuifzandgebied — achttien afgerond (1.1.0, 1.5.0 en 1.8.0)
 
-Gedaan in 1.1.0: Hulshorsterzand, Kootwijkerzand, Loonse en Drunense Duinen, Wekeromse Zand, Aekingerzand, Drouwenerzand. Gedaan in 1.5.0: Beekhuizerzand, Harskampsche Zand, Wapserzand, Lutterzand, Mantingerzand, Buurserzand (de laatste twee zonder steentijdvondsten in de bronnen). Volgende kandidaten nog kiezen; bij elk gebied de ligging van vindplaatsen vastleggen zoals de bron die geeft.
+Gedaan in 1.1.0: Hulshorsterzand, Kootwijkerzand, Loonse en Drunense Duinen, Wekeromse Zand, Aekingerzand, Drouwenerzand. Gedaan in 1.5.0: Beekhuizerzand, Harskampsche Zand, Wapserzand, Lutterzand, Mantingerzand, Buurserzand (de laatste twee zonder steentijdvondsten in de bronnen). Gedaan in 1.8.0: Strabrechtse Heide, Dwingelderveld, Holtingerveld, De Malpie, Meinweg, Geeneindsche Heide (gekozen op beschikbare openbare bronnen; Gasselterveld, Elspeet en Weerterheide afgevallen, zie CHANGELOG). Volgende kandidaten: Kamperzand/Holtingerzand (Havelte, o.a. Stapert 1986), overige gebieden uit RAAP-rapport 2942; kies op bronnen, niet op naam; bij elk gebied de ligging van vindplaatsen vastleggen zoals de bron die geeft.
 
 Per gebied: ARCHIS-onderzoeksmeldingen en -waarnemingen, DANS-rapporten, provinciale verwachtingskaarten, publicaties (Paleo-aktueel, Grondboor & Hamer, Westerheem, Archeologie in Nederland), AWN-afdelingen en PAN. Eerst de bekende stuifzanden: Kootwijkerzand, Loonse en Drunense Duinen, Hulshorsterzand, Aekingerzand, Drouwenerzand, Wekeromse Zand.
 

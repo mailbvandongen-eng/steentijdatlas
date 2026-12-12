@@ -582,9 +582,20 @@ for (const [naam, profiel] of PROFIELEN) {
     const f = valideer(kopie).filter(r => r.niveau === 'fout').map(r => r.object + ': ' + r.melding).join(' | ');
     const k2 = structuredClone(ruw);
     const vp12 = k2.vindplaatsen.features.find(x => x.properties.id === 'VP-0012'); vp12.properties.ligging.bronnen = [];
-    const vp13 = k2.vindplaatsen.features.find(x => x.properties.id === 'VP-0013'); vp13.geometry = { type: 'Point', coordinates: [5.79, 52.18] };
+    // 1.8.0: VP-0013 kreeg een ligging (figuur 13); VP-0015 (Schelmeer) heeft nog steeds alleen een gebied
+    const vp15 = k2.vindplaatsen.features.find(x => x.properties.id === 'VP-0015'); vp15.geometry = { type: 'Point', coordinates: [5.79, 52.18] };
     const f2 = valideer(k2).filter(r => r.niveau === 'fout').map(r => r.object + ': ' + r.melding).join(' | ');
-    ok(/VP-0012: ligging: geen bron/.test(f2) && /VP-0013: punt op de kaart terwijl/.test(f2), 'gegevenscontrole: geen punt zonder bron of bij ligging "alleen gebied"');
+    ok(/VP-0012: ligging: geen bron/.test(f2) && /VP-0015: punt op de kaart terwijl/.test(f2), 'gegevenscontrole: geen punt zonder bron of bij ligging "alleen gebied"');
+    // 1.8.0: liggingen aangevuld en zes gebieden extra uitgewerkt
+    const k3 = JSON.parse(JSON.stringify(ruw));
+    const vp = id => k3.vindplaatsen.features.find(x => x.properties.id === id);
+    ok(vp('VP-0013').geometry?.type === 'MultiPoint' && vp('VP-0013').properties.ligging.labels.length === 2 && vp('VP-0009').geometry?.coordinates.length === 11,
+      'liggingen 1.8.0: Kootwijk 3 en 4 (2 punten) en Hulshorst (11 waarnemingen) staan op de kaart');
+    ok(k3.vindplaatsen.features.filter(f => f.geometry).every(f => (f.properties.ligging?.bronnen || []).length > 0), 'elk punt op de kaart heeft een bron bij de ligging');
+    const nieuw6 = ['GB-0138', 'GB-0106', 'GB-0160', 'GB-0545', 'GB-0134', 'GB-0270'];
+    ok(nieuw6.every(id => { const g = k3.gebieden.features.find(f => f.properties.id === id); return g && g.properties.registratie === 'voorbeeld' && (g.properties.verdieping || []).includes('fase3'); }),
+      'zes gebieden uit 1.8.0 zijn uitgewerkt (registratie voorbeeld)');
+    ok(k3.vindplaatsen.features.filter(f => f.properties.gebied_id === 'GB-0138')[0]?.geometry?.coordinates.length === 21, 'Strabrechtse Heide: 21 vindplaatsen uit RAAP-rapport 31 op de kaart');
     ok(/IMG-test-1: licentie/.test(f) && /IMG-test-2: foto zonder maker/.test(f) && /IMG-test-3: GB-0006 is een kwetsbare/.test(f), 'gegevenscontrole weigert foto zonder vrije licentie, zonder maker of van een kwetsbare vindplaats');
   }
   const fout = [...html.matchAll(/\.(?:js|css)\?v=([\d.]+)/g)].map(m => m[1]).filter(v => v !== versie && v !== '1.9.4');

@@ -1,5 +1,24 @@
 # Changelog Steentijdatlas
 
+## 1.8.0 — 12 december 2026: liggingen aangevuld en zes gebieden extra uitgewerkt
+
+**Liggingen** (17 van de 26 vindplaatsen zonder punt kregen een plek; 31 punten erbij):
+- Afgelezen van kaartfiguren met RD-raster (ca. 100 m): Kootwijk 3 en 4 (rode stippen 13 en 14 op figuur 13 van RAAP 7988; bijlage 5 koppelt ze aan de opgravingen), Hulshorsterzand AMK 3222 (11 ARCHIS-waarnemingen op afb. 9 van ADC 1672; 43134 staat niet op de kaart), De Brand (waarnemingen 14386, 14387, 17833, 34886 en 34901 in AMK 4296 op afb. 6), Lutterzand (ster bij label 2701190100 op de waardenkaart van het Dinkeldal).
+- Uit een afstand en richting bij een coördinaat in de bron: Drunen 34713 (1740 m ZO, ca. 1 km), Giersbergen 34766 (580 m ZO, administratieve coördinaat, ca. 1 km), Udenhout 2897309100 (500 m W, ca. 500 m), N261/AMK 4295 (binnen 500 m ten noorden van het plangebied), Harskamp AMK 3080 (vanaf 750 m O van schietbaan Golf), Wekerom 238 (180 m W van deelgebied B; 259/260/732/733 'in de directe nabijheid', ca. 1 km), Aekingerzand 1102740 (binnen 500 m van plangebied Terwisscha).
+- Plangebied uit de bron: Giersbergen booronderzoek 2010, Drouwen Steenhopenweg 3 (hoekcoördinaten B-082). AMK 4292 alleen de zuidrand (ca. 1 km). Kasteellaan Loon op Zand: midden van de straat (PDOK), ca. 1 km.
+- Niet gevonden (blijft 'alleen gebied'): Oppenheim 1929, vondsten Ten Pierick, Schelmeer, 'bij Appelscha', vuistbijl Drouwen, Celtic field De Vijfsprong, Maasvlakte 2, Geertjesgolf, Zeeland Ridges.
+- Alle liggingscitaten teruggevonden in de bronnen.
+
+**Fase 3: zes gebieden** (gekozen op beschikbare openbare bronnen; 35 beweringen, 13 vindplaatsen, 20 vondsten, 7 nieuwe bronnen; alle 55 citaten teruggevonden met citaatcheck):
+- Strabrechtse Heide (GB-0138): RAAP-rapport 31 (1989) met 26 vindplaatsen en RD-coördinaten per vindplaats, RAAP-rapport 2902 (2014, 22 steentijdvindplaatsen). 21 vuursteenvindplaatsen op de kaart. Wommersom-kwartsiet, steker, kernstukje (Mesolithicum), bijlafslagen (Laat-Neolithicum).
+- Dwingelderveld (GB-0106): Steekproefrapport 2006-08/17 met CAA-meldingen en RD-coördinaten: kling van de Hamburgcultuur, vier mesolithische meldingen, standvoetbeker.
+- Holtingerveld (GB-0160): Steekproefrapport 2024-12/14, RAAP-notitie 3482 (2010), Steekproefrapport 2018-09/07 (Uffelterzand): spits van de Havelterberg (Midden-Paleolithicum), microlieten Holtingerhoek, AMK 9513/9542/9543, vuursteen in een begraven podzol.
+- De Malpie (GB-0545), Meinweg (GB-0134), Geeneindsche Heide (GB-0270, Stiphoutse Bossen): RAAP-rapport 2942 (2016, oppervlaktekarteringen na plaggen), met RD-coördinaten per vondst. De Malpie: mesolithische vindplaats in stuifzand (Wommersom-kwartsiet) en neolithische bladspits.
+- Afgevallen kandidaten: Gasselterveld (bronnen liggen 1,8 km buiten het stuifzandvlak), Elspeet I (ligging niet in een stuifzandvlak), Weerterheide (alleen negatieve booronderzoeken).
+- Foto's (Commons, zelfde controle): Strabrechtse Heide, Dwingelderveld, Holtingerveld, De Malpie. Geen passende foto: Meinweg, Geeneindsche Heide.
+
+**Getest:** `npm run validate` 0 fouten (10 bekende waarschuwingen); `npm test` groen (regressietest validatie omgezet naar VP-0015 omdat VP-0013 nu een ligging heeft; nieuwe tests voor de liggingen en de zes gebieden). Schermafbeeldingen iPhone 13 licht en donker van de twaalf gebieden uit 1.5.0 en 1.8.0 (gebiedspagina en kaart): geen overlap, geen horizontale overloop, geen scriptfouten.
+
 ## 1.7.0 — 12 december 2026: vindplaatsen op de kaart (Bob: "als het in openbare bronnen staat, mag het in de kaart, met vermelding")
 
 **Regel** (CLAUDE.md regel 4, README, ARCHITECTUUR, BEHEER, Over-pagina): staat de ligging van een vindplaats in een openbare, vrij toegankelijke bron, dan mag hij op de kaart, met bronvermelding en nauwkeurigheid. Generaliseren alleen als de bron zelf de ligging afschermt. Nooit raden; ARCHIS achter inlog is niet openbaar.

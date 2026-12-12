@@ -229,23 +229,90 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.721073,
+      52.345411
+     ],
+     [
+      5.72622,
+      52.347031
+     ],
+     [
+      5.721797,
+      52.341633
+     ],
+     [
+      5.728271,
+      52.34521
+     ],
+     [
+      5.730449,
+      52.344481
+     ],
+     [
+      5.732085,
+      52.346102
+     ],
+     [
+      5.734287,
+      52.346538
+     ],
+     [
+      5.726223,
+      52.347465
+     ],
+     [
+      5.721962,
+      52.34586
+     ],
+     [
+      5.719467,
+      52.345695
+     ],
+     [
+      5.728097,
+      52.347477
+     ]
+    ]
+   },
    "properties": {
     "id": "VP-0009",
     "gebied_id": "GB-0001",
     "naam": "Hulshorsterzand, AMK-terrein 3222 (amateurwaarnemingen 1945-1979)",
     "context": "oppervlakte",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "In de uitgestoven laagten van het open stuifzand.; ARCHIS-waarnemingsnummers volgens N1 p. 10: 13511, 6924, 10131, 40847, 40855, 40857, 40858, 40862, 40864, 40865, 42707, 43134 (en 4742, aardewerk Nieuwe tijd).",
     "ligging": {
-     "tekst": "In de uitgestoven laagten van het open stuifzand.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "ARCHIS-waarnemingen op afbeelding 9 van ADC-rapport 1672 (kaart met RD-raster). Ligging afgelezen van de kaart. Waarneming 43134 staat niet op de kaart.",
+     "nauwkeurigheid": "ca. 100 m",
      "bronnen": [
       {
-       "id": "B-049"
+       "id": "B-049",
+       "pagina": "23",
+       "figuur": "Afb. 9 (kaart met RD-raster 177500–179000 / 483500–484500)"
+      },
+      {
+       "id": "B-049",
+       "citaat": "De waarnemingen bevinden zich allen in de uitgestoven laagte zonder oud bodemprofiel"
       }
+     ],
+     "labels": [
+      "waarneming 13511",
+      "waarneming 6924",
+      "waarneming 10131",
+      "waarneming 40847",
+      "waarneming 40855",
+      "waarneming 40857",
+      "waarneming 40858",
+      "waarneming 40862",
+      "waarneming 40864",
+      "waarneming 40865",
+      "waarneming 42707"
      ]
     }
    }
@@ -483,26 +550,49 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.789282,
+      52.180549
+     ],
+     [
+      5.793716,
+      52.183221
+     ]
+    ]
+   },
    "properties": {
     "id": "VP-0013",
     "gebied_id": "GB-0002",
     "naam": "Kootwijk 3 en Kootwijk 4 (opgravingen IPP), laat-neolithisch aardewerk",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "In het Kootwijkerzand, bij de opgegraven dorpen.; In ARCHIS als 'losse vondst' uit de opgraving geregistreerd.",
     "ligging": {
-     "tekst": "In het Kootwijkerzand, bij de opgegraven dorpen.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Rode stippen 13 (Kootwijk 3) en 14 (Kootwijk 4) op figuur 13 van RAAP 7988, in de vlakken van de IPP-opgravingen. Ligging afgelezen van de kaart met RD-raster. Bijlage 5 koppelt vindplaats 13 aan Kootwijk 3 en vindplaats 14 aan Kootwijk 4.",
+     "nauwkeurigheid": "ca. 100 m",
      "bronnen": [
       {
-       "id": "B-054"
+       "id": "B-054",
+       "pagina": "25",
+       "figuur": "Figuur 13 (kaart met RD-raster 182000–185000 / 465000–466000)"
       },
       {
-       "id": "B-056"
+       "id": "B-054",
+       "citaat": "opgraving IPP (Kootwijk 3; 1965-1979)"
+      },
+      {
+       "id": "B-054",
+       "citaat": "opgraving IPP (Kootwijk 4; 1978-1979)"
       }
+     ],
+     "labels": [
+      "vp 13 (Kootwijk 3)",
+      "vp 14 (Kootwijk 4)"
      ]
     }
    }
@@ -605,22 +695,34 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.10192,
+     51.63239
+    ]
+   },
    "properties": {
     "id": "VP-0016",
     "gebied_id": "GB-0003",
     "naam": "Zuidrand stuifzand bij Loon op Zand (AMK-terrein 4296)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Zuidrand van het stuifzand, tussen Loon op Zand en Udenhout.; Bevat ARCHIS-waarneming 34901 (vuursteenconcentratie in stuifzandgebied). RAAP 6603 plaatst het terrein ruim 600 m ten noorden van de Loonse Molenstraat.",
     "ligging": {
-     "tekst": "Zuidrand van het stuifzand, tussen Loon op Zand en Udenhout.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Waarneming 34901 binnen AMK-terrein 4296 op afbeelding 6 van het ADC-rapport over De Brand (kaart met RD-raster). Ligging afgelezen van de kaart.",
+     "nauwkeurigheid": "ca. 100 m",
      "bronnen": [
       {
-       "id": "B-061"
+       "id": "B-061",
+       "pagina": "28",
+       "figuur": "Afb. 6 (kaart met RD-raster 135000–139000 / 402000–405000)"
+      },
+      {
+       "id": "B-061",
+       "citaat": "Terrein met (waarschijnlijk Midden- of Laat-) Mesolithische nederzettingssporen (artefactenconcentratie)"
       }
      ]
     }
@@ -628,22 +730,34 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.128625,
+     51.638873
+    ]
+   },
    "properties": {
     "id": "VP-0017",
     "gebied_id": "GB-0003",
     "naam": "Zuidrand bij Udenhout–Biezenmortel (AMK-terrein 4292)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Zuidrand van de duinen, ten noorden van Udenhout en Biezenmortel.; Laatpaleolithische vindplaatsen (Tjongercultuur), naar verluidt gekarteerd door Ds. Van der Vlugt.",
     "ligging": {
-     "tekst": "Zuidrand van de duinen, ten noorden van Udenhout en Biezenmortel.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Zuidrand van AMK-terrein 4292, zoals afgebeeld op afbeelding 6 van het ADC-rapport over De Brand. Het terrein loopt verder naar het noorden, buiten de kaart; de vindplaatsen zelf staan er niet op.",
+     "nauwkeurigheid": "ca. 1 km",
      "bronnen": [
       {
-       "id": "B-061"
+       "id": "B-061",
+       "pagina": "28",
+       "figuur": "Afb. 6 (kaart met RD-raster 135000–139000 / 402000–405000)"
+      },
+      {
+       "id": "B-061",
+       "citaat": "serie van onder meer Laat Paleolithische (Tjongercultuur) sites"
       }
      ]
     }
@@ -651,22 +765,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.101379,
+     51.634477
+    ]
+   },
    "properties": {
     "id": "VP-0018",
     "gebied_id": "GB-0003",
     "naam": "Udenhout, west van Bosch en Duin (ARCHIS-zaak 2897309100)",
     "context": "oppervlakte",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 500 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Zuidrand van de duinen bij Udenhout.; Gevonden bij een veldkartering.",
     "ligging": {
-     "tekst": "Zuidrand van de duinen bij Udenhout.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Ongeveer 500 m ten westen van deelgebied 1 (Bosch en Duin); het rapport geeft de hoekcoördinaten van dat deelgebied.",
+     "nauwkeurigheid": "ca. 500 m",
      "bronnen": [
       {
-       "id": "B-062"
+       "id": "B-062",
+       "citaat": "Ten westen van deelgebied 1 zijn op op circa 500 m afstand twee vondsten gedaan / 135.702 / 405.156 NW"
       }
      ]
     }
@@ -674,45 +795,80 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.098709,
+      51.618168
+     ],
+     [
+      5.097599,
+      51.614467
+     ],
+     [
+      5.10565,
+      51.619982
+     ],
+     [
+      5.097727,
+      51.613658
+     ]
+    ]
+   },
    "properties": {
     "id": "VP-0019",
     "gebied_id": "GB-0003",
     "naam": "Omgeving De Brand / Udenhout (ARCHIS-waarnemingen 14386, 14387, 17833, 34886)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Zuidkant van de duinen, rond het natuurgebied De Brand.; Vier losse ARCHIS-meldingen samengenomen; vondstomstandigheden deels onbekend.",
     "ligging": {
-     "tekst": "Zuidkant van de duinen, rond het natuurgebied De Brand.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "ARCHIS-waarnemingen 14386, 14387, 17833 en 34886 op afbeelding 6 van het ADC-rapport over De Brand (kaart met RD-raster). Ligging afgelezen van de kaart.",
+     "nauwkeurigheid": "ca. 100 m",
      "bronnen": [
       {
-       "id": "B-061"
+       "id": "B-061",
+       "pagina": "28",
+       "figuur": "Afb. 6 (kaart met RD-raster 135000–139000 / 402000–405000)"
       }
+     ],
+     "labels": [
+      "waarneming 14386",
+      "waarneming 14387",
+      "waarneming 17833",
+      "waarneming 34886"
      ]
     }
    }
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.163163,
+     51.653892
+    ]
+   },
    "properties": {
     "id": "VP-0020",
     "gebied_id": "GB-0003",
     "naam": "Stuifzand ten zuidoosten van Drunen (ARCHIS-waarneming 34713)",
     "context": "oppervlakte",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Noordkant van het stuifzand, ten zuidoosten van de Duinweg in Drunen.; Vondsten op een uitgestoven vlakte ('desert pavement').",
     "ligging": {
-     "tekst": "Noordkant van het stuifzand, ten zuidoosten van de Duinweg in Drunen.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Ongeveer 1740 m ten zuidoosten van het plangebied Duinweg; het rapport geeft het centrum van dat plangebied (RD 138.266 / 408.483).",
+     "nauwkeurigheid": "ca. 1 km",
      "bronnen": [
       {
-       "id": "B-066"
+       "id": "B-066",
+       "citaat": "In het stuifzandgebied zijn op circa 1740 m ten zuidoosten van het plangebied vuursteenartefacten"
       }
      ]
     }
@@ -720,25 +876,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.158218,
+     51.654458
+    ]
+   },
    "properties": {
     "id": "VP-0021",
     "gebied_id": "GB-0003",
     "naam": "Giersbergen, groep steentijdvindplaatsen (ARCHIS-waarneming 34766)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Noordkant van het stuifzand bij Giersbergen.; Melding uit 1966.",
     "ligging": {
-     "tekst": "Noordkant van het stuifzand bij Giersbergen.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Ongeveer 580 m ten zuidoosten van het plangebied Giersbergen. Volgens het rapport is dit een administratieve coördinaat in het midden van een groep vindplaatsen.",
+     "nauwkeurigheid": "ca. 1 km",
      "bronnen": [
       {
-       "id": "B-066"
-      },
-      {
-       "id": "B-065"
+       "id": "B-065",
+       "citaat": "Op circa 580 meter ten zuidoosten van het plangebied is waarneming 34.766 geregistreerd / Noordwesthoek: 138.732 / 407.830"
       }
      ]
     }
@@ -746,22 +906,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.152274,
+     51.658131
+    ]
+   },
    "properties": {
     "id": "VP-0022",
     "gebied_id": "GB-0003",
     "naam": "Giersbergen, booronderzoek 2010",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Noordelijke uitloper van het stuifzand bij Giersbergen.; Afslag in een menglaag van A- en B-horizont; volgens het rapport oorspronkelijk uit de B-horizont.",
     "ligging": {
-     "tekst": "Noordelijke uitloper van het stuifzand bij Giersbergen.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Plangebied Giersbergen; het rapport geeft de hoekcoördinaten.",
+     "nauwkeurigheid": "ca. 100 m",
      "bronnen": [
       {
-       "id": "B-065"
+       "id": "B-065",
+       "citaat": "Noordwesthoek: 138.732 / 407.830 / Zuidoosthoek: 138.773 / 407.635"
       }
      ]
     }
@@ -769,22 +936,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.06132,
+     51.637177
+    ]
+   },
    "properties": {
     "id": "VP-0023",
     "gebied_id": "GB-0003",
     "naam": "N261 bij Loon op Zand (AMK-terrein 4295, waarneming 17239)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 500 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Westrand van de duinen, langs de N261 bij Loon op Zand.; Losse vondst buiten de opgravingsputten van 1987.",
     "ligging": {
-     "tekst": "Westrand van de duinen, langs de N261 bij Loon op Zand.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Ten noorden van het plangebied Ecoduct langs de N261, binnen of rond AMK-terrein 4295; het rapport geeft de hoekcoördinaten van het plangebied.",
+     "nauwkeurigheid": "ca. 500 m",
      "bronnen": [
       {
-       "id": "B-063"
+       "id": "B-063",
+       "citaat": "In de nabije omgeving (binnen een straal van 500 m) zijn vier waarnemingen bekend en bevinden zich allen ten noorden van het plangebied / 132.326; 405.368"
       }
      ]
     }
@@ -792,22 +966,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.074093,
+     51.619828
+    ]
+   },
    "properties": {
     "id": "VP-0024",
     "gebied_id": "GB-0003",
     "naam": "Loon op Zand, akker Kasteellaan (amateurcollectie)",
     "context": "oppervlakte",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Akker in Loon op Zand, ten zuidwesten van de duinen.; Raapvondsten bij aardappel- en aspergeteelt.",
     "ligging": {
-     "tekst": "Akker in Loon op Zand, ten zuidwesten van de duinen.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Akker van boerderij Beukenhorst aan de Kasteellaan in Loon op Zand. Punt op het midden van de Kasteellaan (PDOK); de akker zelf is niet aangeduid.",
+     "nauwkeurigheid": "ca. 1 km",
      "bronnen": [
       {
-       "id": "B-069"
+       "id": "B-069",
+       "citaat": "eigenaar van de boerderij Beukenhorst aan de Kasteellaan"
       }
      ]
     }
@@ -815,22 +996,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.30613,
+     52.953017
+    ]
+   },
    "properties": {
     "id": "VP-0025",
     "gebied_id": "GB-0112",
     "naam": "Aekingerzand, vuursteenvondst (ARCHIS-waarneming 1102740)",
     "context": "oppervlakte",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 500 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Op het Aekingerzand, ten zuiden van Appelscha.; Waarschijnlijk een oppervlaktevondst; context niet vermeld.",
     "ligging": {
-     "tekst": "Op het Aekingerzand, ten zuiden van Appelscha.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Binnen 500 m van het plangebied Begraafplaats Terwisscha; het rapport geeft de hoekcoördinaten van het plangebied, niet die van de vondst.",
+     "nauwkeurigheid": "ca. 500 m",
      "bronnen": [
       {
-       "id": "B-072"
+       "id": "B-072",
+       "citaat": "binnen een straal van 500 m, zijn 3 waarnemingen geregistreerd / x: 216.725"
       }
      ]
     }
@@ -951,20 +1139,31 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.774419,
+     52.950015
+    ]
+   },
    "properties": {
     "id": "VP-0030",
     "gebied_id": "GB-0154",
     "naam": "Drouwen, Steenhopenweg 3",
     "context": "in-situ",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Westrand van Drouwen, nabij de hunebedden.; Paalsporen en een brandkuil zonder vondsten (2020).",
     "ligging": {
-     "tekst": "Westrand van Drouwen, nabij de hunebedden.",
-     "nauwkeurigheid": "alleen gebied",
-     "bronnen": []
+     "tekst": "Plangebied Steenhopenweg 3 in Drouwen; het rapport geeft de hoekcoördinaten.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-082",
+       "citaat": "NW 248168,8 / 552408,5"
+      }
+     ]
     }
    }
   },
@@ -993,22 +1192,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.68125,
+     52.098947
+    ]
+   },
    "properties": {
     "id": "VP-0032",
     "gebied_id": "GB-0185",
     "naam": "Wekeromse Zand, Federmesser-vindplaats (vindplaats 238, CHW Ede)",
     "context": "in-situ",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Midden in het stuifzandgebied, bij de hoge stuifzandruggen.; Volgens RAAP 'deels nog intact'. In 2013 vond men hier ook een mesolithische spits (losse vondst).",
     "ligging": {
-     "tekst": "Midden in het stuifzandgebied, bij de hoge stuifzandruggen.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Ongeveer 180 m ten westen van deelgebied B van het stuifzandherstel; het rapport geeft de hoekcoördinaten van deelgebied B.",
+     "nauwkeurigheid": "ca. 100 m",
      "bronnen": [
       {
-       "id": "B-090"
+       "id": "B-090",
+       "citaat": "Zo is er 180 m westelijk van deelgebied B een (deels nog intacte) vuursteenvindplaats / Hoekcoördinaten deelgebied B: 175.318/456.819"
       }
      ]
     }
@@ -1016,22 +1222,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.68125,
+     52.098947
+    ]
+   },
    "properties": {
     "id": "VP-0033",
     "gebied_id": "GB-0185",
     "naam": "Wekeromse Zand, mesolithische vuursteenvindplaatsen (vindplaatsen 259, 260, 732, 733, CHW Ede)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "In de directe omgeving van de Federmesser-vindplaats.; Alleen bekend via RAAP 2734.",
     "ligging": {
-     "tekst": "In de directe omgeving van de Federmesser-vindplaats.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "In de directe nabijheid van vindplaats 238 (ongeveer 180 m ten westen van deelgebied B). Hoe dichtbij, zegt de bron niet.",
+     "nauwkeurigheid": "ca. 1 km",
      "bronnen": [
       {
-       "id": "B-090"
+       "id": "B-090",
+       "citaat": "Ook mesolithische vuursteenvindplaatsen komen in de directe nabijheid voor"
       }
      ]
     }
@@ -1152,22 +1365,29 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.845891,
+     52.156008
+    ]
+   },
    "properties": {
     "id": "VP-0038",
     "gebied_id": "GB-0100",
     "naam": "Harskamp, AMK-terrein 3080 (vuurstenen mes)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 500 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": "Op hetzelfde terrein ook resten van middeleeuwse ijzerproductie.",
     "ligging": {
-     "tekst": "Vanaf ongeveer 750 m ten oosten van schietbaan Golf.",
-     "nauwkeurigheid": "alleen gebied",
+     "tekst": "Vanaf ongeveer 750 m ten oosten van schietbaan Golf (centrum RD 185.639 / 463.192).",
+     "nauwkeurigheid": "ca. 500 m",
      "bronnen": [
       {
-       "id": "B-099"
+       "id": "B-099",
+       "citaat": "Op een afstand vanaf circa 750 meter ten oosten van schietbaan Golf is een AMK-terrein gelegen / Centrumcoördinaten: 185.639/463.192"
       }
      ]
     }
@@ -1242,23 +1462,647 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.031708,
+     52.327933
+    ]
+   },
    "properties": {
     "id": "VP-0041",
     "gebied_id": "GB-0164",
     "naam": "Vuursteenvindplaats Lutterzand (ARCHIS-waarneming 2701190100)",
     "context": "onbekend",
-    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
     "opmerking": null,
     "ligging": {
-     "tekst": "Alleen \"Lutterzand\" genoemd, binnen het plangebied Herinrichting Dinkeldal; geen coördinaat in de bron.",
+     "tekst": "Vondstlocatie bij het label 2701190100 op de Archeologische Waardenkaart van het Dinkeldal (kaart met RD-raster). Ligging afgelezen van de kaart.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-104",
+       "pagina": "52 (kaartbijlage)",
+       "figuur": "Archeologische Waardenkaart Herinrichting Dinkeldal (RD-raster 262000–273000 / 480000–487000)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.44387,
+     52.81384
+    ]
+   },
+   "properties": {
+    "id": "VP-0042",
+    "gebied_id": "GB-0106",
+    "naam": "Dwingelderveld, kling van de Hamburgcultuur (CAA 300332)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Gevonden door een amateurarcheoloog.",
+    "ligging": {
+     "tekst": "RD-coördinaat uit tabel 3 van het rapport (226,240 / 536,810).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-108",
+       "pagina": "5",
+       "citaat": "300332 17CN-32 Paleolithicum vuurstenen kling, Hamburgcultuur 226,240/536,810"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      6.452862,
+      52.805586
+     ],
+     [
+      6.44008,
+      52.829066
+     ],
+     [
+      6.448344,
+      52.814973
+     ],
+     [
+      6.449101,
+      52.809484
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0043",
+    "gebied_id": "GB-0106",
+    "naam": "Dwingelderveld, mesolithische vuursteenvindplaatsen (CAA 300162, 300322, 300331, 300333)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Vier losse meldingen samengenomen; allemaal gevonden door amateurarcheologen.",
+    "ligging": {
+     "tekst": "RD-coördinaten uit tabel 3 van het rapport.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-108",
+       "pagina": "5",
+       "citaat": "300162 17CN-23 Mesolithicum vuursteen 226,860/535,900 / 300322 17AZ-40 Mesolithicum vuurstenen kern, spits, kling 225,960/538,500 / 300331 17CN-31 Mesolithicum vuurstenen kern, kling 226,540/536,940"
+      }
+     ],
+     "labels": [
+      "CAA 300162",
+      "CAA 300322",
+      "CAA 300331",
+      "CAA 300333"
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      6.118357,
+      51.170137
+     ],
+     [
+      6.11824,
+      51.170021
+     ],
+     [
+      6.118484,
+      51.170065
+     ],
+     [
+      6.11847,
+      51.170047
+     ],
+     [
+      6.118041,
+      51.170067
+     ],
+     [
+      6.118355,
+      51.170056
+     ],
+     [
+      6.118513,
+      51.170091
+     ],
+     [
+      6.118647,
+      51.170387
+     ],
+     [
+      6.118485,
+      51.170092
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0044",
+    "gebied_id": "GB-0134",
+    "naam": "Meinweg, vuursteenconcentratie EVZ-west (vindplaats 1, vondstmelding 424781)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Negen vondsten op ongeveer 30 bij 15 m (vondst 8 iets verder weg).",
+    "ligging": {
+     "tekst": "RD-coördinaten per vondst uit tabel 3 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-109",
+       "pagina": "15",
+       "citaat": "1 206136 353667 1 vuursteen afslag 424781"
+      }
+     ],
+     "labels": [
+      "vondst 1",
+      "vondst 2",
+      "vondst 3",
+      "vondst 4",
+      "vondst 5",
+      "vondst 6",
+      "vondst 7",
+      "vondst 8",
+      "vondst 11"
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      6.119782,
+      51.168088
+     ],
+     [
+      6.119797,
+      51.168079
+     ],
+     [
+      6.134333,
+      51.168678
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0045",
+    "gebied_id": "GB-0134",
+    "naam": "Meinweg, losse vuurstenen afslagen (vindplaats 3 en EVZ-oost)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Twee afslagen bij een scherf uit de Late Bronstijd of IJzertijd, en één losse afslag.",
+    "ligging": {
+     "tekst": "RD-coördinaten per vondst uit tabel 3 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-109",
+       "pagina": "15",
+       "citaat": "15 207255 353516 1 vuursteen afslag 424787"
+      }
+     ],
+     "labels": [
+      "vondst 13",
+      "vondst 14",
+      "vondst 15"
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.600539,
+      51.387191
+     ],
+     [
+      5.601402,
+      51.387459
+     ],
+     [
+      5.602409,
+      51.387727
+     ],
+     [
+      5.607588,
+      51.389246
+     ],
+     [
+      5.609036,
+      51.39149
+     ],
+     [
+      5.606003,
+      51.38817
+     ],
+     [
+      5.610637,
+      51.395712
+     ],
+     [
+      5.611497,
+      51.395261
+     ],
+     [
+      5.611638,
+      51.394721
+     ],
+     [
+      5.625582,
+      51.395952
+     ],
+     [
+      5.626007,
+      51.394782
+     ],
+     [
+      5.636639,
+      51.39476
+     ],
+     [
+      5.638808,
+      51.397272
+     ],
+     [
+      5.636369,
+      51.397817
+     ],
+     [
+      5.636533,
+      51.401592
+     ],
+     [
+      5.636379,
+      51.399704
+     ],
+     [
+      5.58222,
+      51.403493
+     ],
+     [
+      5.586517,
+      51.40016
+     ],
+     [
+      5.583796,
+      51.402322
+     ],
+     [
+      5.588951,
+      51.398268
+     ],
+     [
+      5.613542,
+      51.402088
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0046",
+    "gebied_id": "GB-0138",
+    "naam": "Strabrechtse Heide, vuursteenvindplaatsen langs de Witte Loop en de Rieloop (RAAP 1988)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "21 vuursteenvindplaatsen uit de catalogus (SH01–SH23). Niet opgenomen: SH08 en SH19 bij het urnenveld en de mogelijke grafheuvels SH24–SH26. Datering volgens de bron 'waarschijnlijk Mesolithicum'; SH06 ook Laat-Neolithicum.",
+    "ligging": {
+     "tekst": "RD-coördinaten per vindplaats uit de catalogus van RAAP-rapport 31 (op 10 m afgerond).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-110",
+       "pagina": "19-22",
+       "citaat": "169.85/377.58; 169.91/377.61; 169.98/377.64; kaartblad: 51G / 170.55/378.53; 170.61/378.48; 170.62/378.42; kaartblad: 51H / 171.59/378.56; 171.62/378.43; kaartblad: 51H / 172.36/378.43; 172.51/378.71; 172.34/378.77; 172.35/379.19 / 168.57/379.39; 168.87/379.02; 168.68/379.26; 169.04/378.81"
+      }
+     ],
+     "labels": [
+      "SH01",
+      "SH02",
+      "SH03",
+      "SH04",
+      "SH05",
+      "SH07",
+      "SH06",
+      "SH16",
+      "SH17",
+      "SH13",
+      "SH14",
+      "SH09",
+      "SH10",
+      "SH11",
+      "SH12",
+      "SH18",
+      "SH15",
+      "SH20",
+      "SH21",
+      "SH22",
+      "SH23"
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.25285,
+     52.78555
+    ]
+   },
+   "properties": {
+    "id": "VP-0047",
+    "gebied_id": "GB-0160",
+    "naam": "Uffelterzand, terreinen met mesolithische en neolithische bewoningssporen (AMK 9542 en 9543)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Twee AMK-terreinen samengenomen.",
+    "ligging": {
+     "tekst": "200 tot 400 m ten zuiden en zuidwesten van het plangebied Uffelterzand (centrum RD 213,550 / 533,750).",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-114",
+       "pagina": "12",
+       "citaat": "Ten zuiden en zuidwesten van het plangebied, op een afstand van tussen de 200 en 400 m, bevinden zich nog twee terreinen van archeologische waarde / 213,550 / 533,750"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.24994,
+     52.79109
+    ]
+   },
+   "properties": {
+    "id": "VP-0048",
+    "gebied_id": "GB-0160",
+    "naam": "Holtingerhoek; Uffelterzand, cluster van steentijdvindplaatsen (AMK 9513)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van zeer hoge archeologische waarde. Bij een inspectie in 1999 was de bodem vrijwel gaaf.",
+    "ligging": {
+     "tekst": "Ongeveer 500 m ten noordwesten van het plangebied Uffelterzand (centrum RD 213,550 / 533,750).",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-114",
+       "pagina": "12",
+       "citaat": "Op een afstand van 500 m, richting het noordwesten van het plangebied bevindt zich een terrein van zeer hoge archeologische waarde / 213,550 / 533,750"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.2231,
+     52.7861
+    ]
+   },
+   "properties": {
+    "id": "VP-0049",
+    "gebied_id": "GB-0160",
+    "naam": "Havelterberg, vuursteen in een begraven podzol (ARCHIS-vondstmelding 414316)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Vondsten vanaf 2,05 m diepte, in een intacte podzolbodem onder een verstoorde laag.",
+    "ligging": {
+     "tekst": "In deelgebied 1, 2 of 5 van het plangebied Havelterberg; het rapport geeft één centrumcoördinaat voor deze drie deelgebieden.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-113",
+       "pagina": "2",
+       "citaat": "deelgebieden 1, 2 en 5: 211.392/533.528"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0050",
+    "gebied_id": "GB-0160",
+    "naam": "Holtingerhoek, spits van de Havelterberg en microlieten (collectie Voerman)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied (geen ligging in de bron)",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "De schietbaan lag in een stuifzandkom die in 1939 in gebruik kwam; daarbij is een deel van het bodemarchief verloren gegaan.",
+    "ligging": {
+     "tekst": "Bij de Holtingerhoek, op uitgestoven keizand en op de voormalige schietbaan; de bron geeft geen coördinaat.",
      "nauwkeurigheid": "alleen gebied",
      "bronnen": [
       {
-       "id": "B-104"
+       "id": "B-112",
+       "pagina": "17"
       }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.59454,
+     51.4888
+    ]
+   },
+   "properties": {
+    "id": "VP-0051",
+    "gebied_id": "GB-0270",
+    "naam": "Stiphoutse Bossen, verhitte afslag (deelgebied 3, vondstmelding 424863)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Mogelijk een losse vondst.",
+    "ligging": {
+     "tekst": "RD-coördinaat uit tabel 5 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-109",
+       "pagina": "25",
+       "citaat": "24 169400 388883 1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.58933,
+     51.49657
+    ]
+   },
+   "properties": {
+    "id": "VP-0052",
+    "gebied_id": "GB-0270",
+    "naam": "Stiphoutse Bossen, fragment van een kling (deelgebied 6, vondstmelding 424864)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Aan de rand van het geplagde gebied.",
+    "ligging": {
+     "tekst": "RD-coördinaat uit tabel 5 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-109",
+       "pagina": "25",
+       "citaat": "25 169036 389746 1 vuursteen kling 424864"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.451123,
+      51.318965
+     ],
+     [
+      5.451137,
+      51.319001
+     ],
+     [
+      5.451065,
+      51.318893
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0053",
+    "gebied_id": "GB-0545",
+    "naam": "De Malpie, mesolithische vindplaats in stuifzand (vindplaats 4, vondstmelding 424826)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Drie vondsten op ongeveer 13 bij 13 m; mogelijk een kampement.",
+    "ligging": {
+     "tekst": "RD-coördinaten per vondst uit tabel 4 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-109",
+       "pagina": "20",
+       "citaat": "16 159456 369970 1 vuursteen kling 424826"
+      }
+     ],
+     "labels": [
+      "vondst 16",
+      "vondst 17",
+      "vondst 18"
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.453131,
+      51.319162
+     ],
+     [
+      5.453045,
+      51.319198
+     ],
+     [
+      5.453217,
+      51.319198
+     ],
+     [
+      5.453074,
+      51.319153
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0054",
+    "gebied_id": "GB-0545",
+    "naam": "De Malpie, neolithische vindplaats met bladspits (vindplaats 5, vondstmelding 424827)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Vier vondsten op ongeveer 12 bij 12 m; mogelijk een klein kampement.",
+    "ligging": {
+     "tekst": "RD-coördinaten per vondst uit tabel 4 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-109",
+       "pagina": "20",
+       "citaat": "22 159592 369991 1 vuursteen bladspits 424827"
+      }
+     ],
+     "labels": [
+      "vondst 19",
+      "vondst 20",
+      "vondst 21",
+      "vondst 22"
      ]
     }
    }

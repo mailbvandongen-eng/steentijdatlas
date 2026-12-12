@@ -1980,5 +1980,425 @@
   "omschrijving": "Vuurstenen werktuigen, gedateerd Mesolithicum en Vroeg-Neolithicum tot Midden-Bronstijd.",
   "onzekerheid": "Typen en aantal niet beschreven.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0094",
+  "vindplaats_id": "VP-0042",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-108",
+    "pagina": "5"
+   }
+  ],
+  "omschrijving": "Vuurstenen kling, in het archief toegeschreven aan de Hamburgcultuur.",
+  "onzekerheid": "Determinatie uit het archief, niet opnieuw bekeken.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0095",
+  "vindplaats_id": "VP-0043",
+  "domein": "archeologie",
+  "vondsttype": "trapezium",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-108",
+    "pagina": "5"
+   }
+  ],
+  "omschrijving": "Trapezium, samen met een kling, een kern en een spits (CAA 300333).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0096",
+  "vindplaats_id": "VP-0043",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-108",
+    "pagina": "5"
+   }
+  ],
+  "omschrijving": "Vuurstenen kernen en klingen (CAA 300322 en 300331).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0097",
+  "vindplaats_id": "VP-0044",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 6,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "15"
+   }
+  ],
+  "omschrijving": "Zes afslagen, twee ruw bewerkte brokken en mogelijk een halffabricaat van een (blad)spits.",
+  "onzekerheid": "Laat-Paleolithicum tot en met Neolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0098",
+  "vindplaats_id": "VP-0045",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 3,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "16"
+   }
+  ],
+  "omschrijving": "Drie losse vuurstenen afslagen.",
+  "onzekerheid": "Laat-Paleolithicum tot en met Neolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0099",
+  "vindplaats_id": "VP-0046",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-110",
+    "pagina": "11"
+   }
+  ],
+  "omschrijving": "Schrabber van Wommersom-kwartsiet (vindplaats SH-5).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0100",
+  "vindplaats_id": "VP-0046",
+  "domein": "archeologie",
+  "vondsttype": "steker",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-110",
+    "pagina": "11"
+   }
+  ],
+  "omschrijving": "Steker (vindplaats SH-5).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0101",
+  "vindplaats_id": "VP-0046",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-110",
+    "pagina": "11"
+   }
+  ],
+  "omschrijving": "Kernstukje (vindplaats SH-21).",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0102",
+  "vindplaats_id": "VP-0046",
+  "domein": "archeologie",
+  "vondsttype": "bijl",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-110",
+    "pagina": "11"
+   }
+  ],
+  "omschrijving": "Twee afslagen van een vuurstenen bijl, hamer of dissel uit het Laat-Neolithicum (vindplaats SH-6).",
+  "onzekerheid": "De catalogus noemt ze 'bijl-, hamer- of disselrest'.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0103",
+  "vindplaats_id": "VP-0046",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 113,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-110",
+    "pagina": "11"
+   }
+  ],
+  "omschrijving": "In totaal 113 stuks vuursteen van 26 vindplaatsen, vooral afval van vuursteenbewerking.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0104",
+  "vindplaats_id": "VP-0050",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "mp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-112",
+    "pagina": "17"
+   }
+  ],
+  "omschrijving": "'De spits van de Havelterberg', gevonden in 1970 op uitgestoven keizand.",
+  "onzekerheid": "Determinatie uit de literatuur (Jager 1992), niet opnieuw bekeken.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0105",
+  "vindplaats_id": "VP-0050",
+  "domein": "archeologie",
+  "vondsttype": "microliet",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-112",
+    "pagina": "17"
+   }
+  ],
+  "omschrijving": "Verzameling microlieten van de voormalige schietbaan in de Holtingerhoek, gekarteerd door Voerman.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0106",
+  "vindplaats_id": "VP-0048",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-114",
+    "pagina": "12"
+   }
+  ],
+  "omschrijving": "Een transversale spits, samen met een schrabber, een kling, kernen en afslagen (vondsten uit 1941 en 1943).",
+  "onzekerheid": "De bron dateert de afzonderlijke stukken niet; transversale spitsen worden in het Mesolithicum en Neolithicum gebruikt.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0107",
+  "vindplaats_id": "VP-0048",
+  "domein": "archeologie",
+  "vondsttype": "bijl",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-114",
+    "pagina": "12"
+   }
+  ],
+  "omschrijving": "Vuurstenen bijl uit het Neolithicum.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0108",
+  "vindplaats_id": "VP-0049",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 6,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-113",
+    "pagina": "6"
+   }
+  ],
+  "omschrijving": "Zes (fragmenten van) afslagen, waarvan twee verbrand, en een potlid, uit een megaboring.",
+  "onzekerheid": "Niet gedateerd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0109",
+  "vindplaats_id": "VP-0051",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 1,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "24"
+   }
+  ],
+  "omschrijving": "Kleine, verhitte afslag van terrasvuursteen.",
+  "onzekerheid": "Laat-Paleolithicum tot en met Neolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0110",
+  "vindplaats_id": "VP-0052",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 1,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "25"
+   }
+  ],
+  "omschrijving": "Fragment van een kleine kling.",
+  "onzekerheid": "Laat-Paleolithicum of Mesolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0111",
+  "vindplaats_id": "VP-0053",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "19"
+   }
+  ],
+  "omschrijving": "Twee vuurstenen klingen en een afslag van Wommersom-kwartsiet.",
+  "onzekerheid": "Datering alleen op grond van het kwartsiet.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0112",
+  "vindplaats_id": "VP-0054",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "20"
+   }
+  ],
+  "omschrijving": "Bladspits, aan één kant helemaal bijgewerkt (vlakdekkend geretoucheerd), met zwart aankoeksel; mogelijk pek of teer.",
+  "onzekerheid": "Of het aankoeksel pek of teer is, is niet onderzocht.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0113",
+  "vindplaats_id": "VP-0054",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-109",
+    "pagina": "20"
+   }
+  ],
+  "omschrijving": "Afslagkern en twee afslagen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
  }
 ]

@@ -39,6 +39,17 @@ NIEUWE_CODES = {
 }
 
 
+def rd2wgs(x, y):
+    """RD (EPSG:28992) naar WGS84 met de benaderingsformule van Schreutelkamp & Strang van Hees (nauwkeurig op ca. 1 m)."""
+    dX = (x - 155000) * 1e-5; dY = (y - 463000) * 1e-5
+    Kp = [0, 2, 0, 2, 0, 2, 1, 4, 2, 4, 1]; Kq = [1, 0, 2, 1, 3, 2, 0, 0, 3, 1, 1]
+    Kpq = [3235.65389, -32.58297, -0.24750, -0.84978, -0.06550, -0.01709, -0.00738, 0.00530, -0.00039, 0.00033, -0.00012]
+    Lp = [1, 1, 1, 3, 1, 3, 0, 3, 1, 0, 2, 5]; Lq = [0, 1, 2, 0, 3, 1, 1, 2, 4, 2, 0, 0]
+    Lpq = [5260.52916, 105.94684, 2.45656, -0.81885, 0.05594, -0.05607, 0.01199, -0.00256, 0.00128, 0.00022, -0.00022, 0.00026]
+    lat = sum(Kpq[i] * dX ** Kp[i] * dY ** Kq[i] for i in range(11)); lon = sum(Lpq[i] * dX ** Lp[i] * dY ** Lq[i] for i in range(12))
+    return round(52.15517440 + lat / 3600, 6), round(5.38720621 + lon / 3600, 6)
+
+
 def laad(n):
     p = os.path.join(DATA, n)
     if n == 'gebieden.geojson':
@@ -223,8 +234,12 @@ def main():
             vid = f'VP-{vp_nr:04d}'
             vp_map[v['tmp_id']] = vid
             geom = None
+            if v.get('coordinaat_rd') and not v.get('coordinaat'):   # 1.8.0: RD-coördinaat uit de bron
+                la, lo = rd2wgs(*v['coordinaat_rd']); v['coordinaat'] = [lo, la]
             if v.get('coordinaat') and not v.get('gevoelig'):
                 geom = {'type': 'Point', 'coordinates': [round(v['coordinaat'][0], 5), round(v['coordinaat'][1], 5)]}
+            if v.get('punten_rd') and not v.get('gevoelig'):        # 1.8.0: meerdere punten [label, x, y] in RD
+                geom = {'type': 'MultiPoint', 'coordinates': [[round(c, 6) for c in reversed(rd2wgs(x, y))] for _, x, y in v['punten_rd']]}
             opm = '; '.join(x for x in [v.get('ligging_tekst'), v.get('opmerking')] if x) or None
             props = {'id': vid, 'gebied_id': p['id'], 'naam': v['naam'], 'context': v['context'],
                      'locatie_nauwkeurigheid': v['locatie_nauwkeurigheid'], 'gevoelig': bool(v.get('gevoelig')),
@@ -233,6 +248,9 @@ def main():
             if v.get('ligging'):
                 L = v['ligging']
                 props['ligging'] = {'tekst': L['tekst'], 'nauwkeurigheid': L['nauwkeurigheid'], 'bronnen': uniek(ref(L['bronnen']))}
+                if L.get('citaat') and props['ligging']['bronnen']: props['ligging']['bronnen'][0]['citaat'] = L['citaat']
+                if v.get('punten_rd'): props['ligging']['labels'] = [l for l, _, _ in v['punten_rd']]
+                if L['nauwkeurigheid'] == 'alleen gebied': geom = None
             vps['features'].append({'type': 'Feature', 'geometry': geom, 'properties': props})
         for x in d['vondsten']:
             if x['vindplaats_tmp_id'] not in vp_map: continue
