@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.8.0';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.8.1';
 
 {
 const $ = s => document.querySelector(s);
@@ -48,6 +48,7 @@ async function start() {
     D = indexeer(ruw);
     D.vp = new Map(D.ruw.vindplaatsen.features.map(f => [f.properties.id, f]));
     if (!F.cats) F.cats = D.ruw.classificatie.categorieen.map(c => c.id);
+    normaliseerPerioden(); bewaar(); // 1.8.1: oude opslag met alle perioden aan = geen periodefilter
     maakKaart();
     tekenLegenda();
     window.addEventListener('hashchange', route);
@@ -654,7 +655,7 @@ function toonFilters(alleenTellers = false) {
   if (alleenTellers && inhoud.querySelector('#flt')) {
     inhoud.querySelectorAll('[data-cat]').forEach(b => { b.querySelector('.n').textContent = D.gebieden.filter(f => f.properties.categorie === b.dataset.cat && zichtbaar(f, 'cat')).length; b.setAttribute('aria-pressed', F.cats.includes(b.dataset.cat)); });
     inhoud.querySelectorAll('[data-status]').forEach(b => b.setAttribute('aria-pressed', F.status.includes(b.dataset.status)));
-    inhoud.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', F.perioden.includes(b.dataset.per)));
+    inhoud.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === 'alle' ? !F.perioden.length : F.perioden.includes(b.dataset.per)));
     $('#teller').innerHTML = tellerTekst(n, zonderLocatie);
     $('#klaar').textContent = `Toon ${n.toLocaleString('nl-NL')} gebieden`;
     return;
@@ -673,7 +674,7 @@ function toonFilters(alleenTellers = false) {
       <div class="rij">${c.categorieen.map(k => `<button type="button" class="chip" data-cat="${k.id}" aria-pressed="${F.cats.includes(k.id)}"><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)} <span class="n">${D.gebieden.filter(f => f.properties.categorie === k.id && zichtbaar(f, 'cat')).length}</span></button>`).join('')}</div>
 
       <label class="veld">Periode</label>
-      <div class="rij">${c.perioden.map(p => `<button type="button" class="chip" data-per="${p.id}" aria-pressed="${F.perioden.includes(p.id)}">${esc(kortPeriode(p.naam))}</button>`).join('')}</div>
+      <div class="rij"><button type="button" class="chip" data-per="alle" aria-pressed="${!F.perioden.length}">Alle</button>${c.perioden.map(p => `<button type="button" class="chip" data-per="${p.id}" aria-pressed="${F.perioden.includes(p.id)}">${esc(kortPeriode(p.naam))}</button>`).join('')}</div>
 
       <label class="veld">Bewijs</label>
       <div class="rij">${c.statussen.map(s => `<button type="button" class="chip" data-status="${s.id}" aria-pressed="${F.status.includes(s.id)}" title="${esc(s.omschrijving)}"><span class="sym ${s.id}" style="--c:var(--ink)"></span>${s.id} · ${esc(s.naam)}</button>`).join('')}</div>
@@ -692,15 +693,25 @@ function toonFilters(alleenTellers = false) {
 
   inhoud.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { schakel(F.cats, b.dataset.cat); filtersGewijzigd(); });
   inhoud.querySelectorAll('[data-status]').forEach(b => b.onclick = () => { schakel(F.status, b.dataset.status); filtersGewijzigd(); });
-  inhoud.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { schakel(F.perioden, b.dataset.per); filtersGewijzigd(); });
+  inhoud.querySelectorAll('[data-per]').forEach(b => b.onclick = () => {
+    if (b.dataset.per === 'alle') F.perioden = []; else { schakel(F.perioden, b.dataset.per); normaliseerPerioden(); }
+    filtersGewijzigd();
+  });
   $('#prov').onchange = e => { F.provincie = e.target.value; filtersGewijzigd(); };
   $('#vtype').onchange = e => { F.vondsttype = e.target.value; filtersGewijzigd(); };
   $('#reset').onclick = () => { wisFilters(); toonFilters(); };
   $('#klaar').onclick = () => terug('kaart');
 }
+// Alle perioden aan is hetzelfde als geen periodefilter. Anders zou "alles aan" juist alle gebieden
+// zonder bekende periode verbergen (de 1.300+ stuifzanden uit landelijke kaarten).
+function normaliseerPerioden() {
+  const alle = D.ruw.classificatie.perioden.map(x => x.id);
+  F.perioden = F.perioden.filter(x => alle.includes(x));
+  if (F.perioden.length && alle.every(x => F.perioden.includes(x))) F.perioden = [];
+}
 function schakel(lijst, w) { const i = lijst.indexOf(w); i < 0 ? lijst.push(w) : lijst.splice(i, 1); }
 function tellerTekst(n, z) {
-  return `<b>${n.toLocaleString('nl-NL')}</b> van ${D.gebieden.length.toLocaleString('nl-NL')} gebieden zichtbaar${z ? ` · ${z} zonder kaartlocatie (zie <a href="#gebieden">lijst</a>)` : ''}`;
+  return `<b>${n.toLocaleString('nl-NL')}</b> van ${D.gebieden.length.toLocaleString('nl-NL')} gebieden zichtbaar${F.perioden.length ? ' · alleen gebieden met de gekozen periode' : ''}${z ? ` · ${z} zonder kaartlocatie (zie <a href="#gebieden">lijst</a>)` : ''}`;
 }
 
 // ---------- kaartlagen ----------

@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.8.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.8.1)
+
+**Nieuw in 1.8.1:** filters duidelijker; alle perioden aan = geen periodefilter (zie CHANGELOG).
 
 **Nieuw in 1.8.0:** 17 vindplaatsen zonder punt kregen een ligging (kaartfiguren met RD-raster afgelezen, of afstand en richting bij een coördinaat in de bron); 43 van de 54 vindplaatsen staan nu met een ligging uit de bron op de kaart (138 punten). Zes gebieden extra uitgewerkt: Strabrechtse Heide, Dwingelderveld, Holtingerveld, De Malpie, Meinweg, Geeneindsche Heide (26 uitgewerkte gebieden, 113 vondsten, 112 bronnen). Vier nieuwe gebiedsfoto's. Zie CHANGELOG 1.8.0.
 

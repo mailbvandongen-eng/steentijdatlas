@@ -147,7 +147,10 @@ details.groep .lijst{margin:0}
 .lead{color:var(--muted);margin:0 0 14px}
 .rij{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:14px;user-select:none}
-.chip[aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip[aria-pressed=true]::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.chip[aria-pressed=true] .n{color:inherit;opacity:.8}
+.chip[aria-pressed=true] .sym{box-shadow:0 0 0 1.5px var(--accent-ink)}
 .chip[aria-pressed=false]{color:var(--muted)}
 .chip .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
 label.veld{display:block;margin:12px 0 4px;font-size:13px;color:var(--muted);font-weight:600}
@@ -301,7 +304,7 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .teller .linkknop{min-height:32px;font-size:14px}
 
 /* filter- en lagenpagina */
-#flt .chip{min-height:40px}
+#flt .chip{min-height:44px}
 .twee{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .klaar-rij{position:sticky;bottom:-32px;margin:20px -20px -32px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 @media (max-width:800px){.klaar-rij{padding-bottom:14px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left)))}}

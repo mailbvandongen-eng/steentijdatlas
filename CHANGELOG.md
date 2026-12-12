@@ -1,5 +1,13 @@
 # Changelog Steentijdatlas
 
+
+## 1.8.1 — 12 december 2026: filters duidelijker (spoedreparatie)
+- Fout: alle perioden aantikken liet maar ~23 van de 1.353 gebieden zien. Elke gekozen periode filterde op gebieden mét die periode, dus "alles aan" verborg alle stuifzanden zonder bekende periode. Nu: alle perioden aan = geen periodefilter, en een nieuwe eerste knop "Alle".
+- Opgeslagen filters van vóór 1.8.1 met alle perioden aan worden bij het openen rechtgezet.
+- Gekozen filterknoppen zijn gevuld met de accentkleur en hebben een vinkje, in licht én donker (eerst zag je in donker niet wat aan stond). Filterknoppen 44 px hoog.
+- De teller zegt kort "alleen gebieden met de gekozen periode" als een periodefilter aan staat.
+- Getest: nieuwe regressietests (oude opslag genormaliseerd, alle perioden aan = alle gebieden, contrast gekozen/niet-gekozen in donker ≥ 3, vinkje, 44 px); `npm test` groen; schermafbeeldingen iPhone 13 licht en donker.
+
 ## 1.8.0 — 12 december 2026: liggingen aangevuld en zes gebieden extra uitgewerkt
 
 **Liggingen** (17 van de 26 vindplaatsen zonder punt kregen een plek; 31 punten erbij):

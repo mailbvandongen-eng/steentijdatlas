@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.8.1',
+    date: '2026-12-12',
+    title: 'Filters duidelijker',
+    notes: [
+      'Bij Filters zie je nu goed welke keuzes aan staan: die zijn gekleurd en hebben een vinkje, ook in de donkere stand.',
+      'Bij Periode staat een nieuwe knop "Alle". Tik je alle perioden aan, dan zie je weer alle gebieden. Eerst verdwenen dan juist de stuifzanden waarvan de periode nog niet bekend is.',
+    ],
+  },
+  {
     version: '1.8.0',
     date: '2026-12-12',
     title: 'Zes gebieden erbij en meer plekken op de kaart',

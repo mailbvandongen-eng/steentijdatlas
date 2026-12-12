@@ -604,6 +604,47 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(pkg.version === versie, 'package.json heeft dezelfde versie');
 }
 
+// 1.8.1: alle perioden aan = geen periodefilter; gekozen chips duidelijk zichtbaar (ook donker); oude opslag genormaliseerd
+{
+  console.log('\n— 1.8.1 filters (iPhone 13, donker)');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], colorScheme: 'dark', serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const fout = []; pg.on('pageerror', e => fout.push(e.message));
+  const perioden = JSON.parse(await readFile(join(ROOT, 'data/classificatie.json'))).perioden.map(p => p.id);
+  // oude opslag: alle perioden aangetikt
+  await pg.goto(BASIS + 'index.html');
+  await pg.evaluate(ps => localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify({ perioden: ps, status: ['A', 'B', 'C', 'O'] })), perioden);
+  await pg.reload();
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+  ok(await pg.evaluate(() => JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')).perioden.length) === 0, 'oude opslag met alle perioden aan wordt genormaliseerd tot geen periodefilter');
+  ok(Number(await pg.getAttribute('#kaartvlak', 'data-getekend')) === metLocatie, `na laden met oude opslag: alle ${metLocatie} gebieden met locatie op de kaart`);
+  await pg.evaluate(() => { location.hash = 'filters'; }); await pg.waitForSelector('#flt');
+  const telTekst = async () => (await pg.locator('#teller b').textContent()).replace(/\D/g, '');
+  ok(await telTekst() === String(gebieden.length), `filters: ${gebieden.length} van ${gebieden.length} zichtbaar`);
+  ok(await pg.getAttribute('[data-per="alle"]', 'aria-pressed') === 'true', 'periode: chip "Alle" staat aan');
+  // één periode kiezen, dan alle andere erbij
+  for (const p of perioden) await pg.click(`[data-per="${p}"]`);
+  ok(await telTekst() === String(gebieden.length) && await pg.getAttribute('[data-per="alle"]', 'aria-pressed') === 'true', 'alle perioden aangetikt: weer alle gebieden zichtbaar en "Alle" aan');
+  await pg.click(`[data-per="${perioden[2]}"]`);
+  const n1 = Number(await telTekst());
+  ok(n1 > 0 && n1 < gebieden.length && /gekozen periode/.test(await pg.locator('#teller').textContent()), `één periode: ${n1} zichtbaar, teller zegt dat de periode filtert`);
+  // gekozen en niet-gekozen chip zien er duidelijk anders uit (donker)
+  const stijl = sel => pg.$eval(sel, e => { const c = getComputedStyle(e); return { bg: c.backgroundColor, kleur: c.color, voor: getComputedStyle(e, '::before').content }; });
+  const aan = await stijl(`[data-per="${perioden[2]}"]`), uit = await stijl(`[data-per="${perioden[0]}"]`);
+  const lum = s => { const [r, g, b] = s.match(/[\d.]+/g).map(Number).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  ok(aan.bg !== uit.bg && contrast(aan.bg, uit.bg) >= 3, `gekozen chip heeft een duidelijk andere achtergrond in donker (contrast ${contrast(aan.bg, uit.bg).toFixed(1)})`);
+  ok(contrast(aan.bg, aan.kleur) >= 4.5, `tekst op een gekozen chip is goed leesbaar (contrast ${contrast(aan.bg, aan.kleur).toFixed(1)})`);
+  ok(aan.voor !== 'none' && uit.voor === 'none', 'gekozen chip heeft een vinkje');
+  ok(await pg.getAttribute('[data-cat="cat1"]', 'aria-pressed') === 'true' && (await stijl('[data-cat="cat1"]')).bg === aan.bg, 'soort gebied: gekozen chip in dezelfde duidelijke stijl');
+  await pg.click('[data-per="alle"]');
+  ok(await telTekst() === String(gebieden.length), '"Alle" zet het periodefilter weer uit');
+  ok(await pg.evaluate(() => [...document.querySelectorAll('#flt .chip')].every(e => e.getBoundingClientRect().height >= 44)), 'alle filterchips minstens 44 px hoog');
+  ok(fout.length === 0, `geen scriptfouten${fout.length ? ': ' + fout.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // bronnenbewaking: een bron met een kapotte link krijgt een rustig kenmerk
 console.log('\n— Bronnen: kapotte link (iPhone 13)');
 {
