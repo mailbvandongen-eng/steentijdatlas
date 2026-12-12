@@ -1240,5 +1240,27 @@
   "uitgave": "Steekproefrapport 2018-09/07, De Steekproef, Zuidhorn",
   "doi": "10.17026/DANS-XF8-TZ9K",
   "url": "https://archaeology.datastations.nl/api/access/datafile/712496"
+ },
+ {
+  "id": "B-115",
+  "type": "overheid",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Wageningen Environmental Research",
+  "titel": "Historisch Grondgebruik Nederland 1900 (HGN 1900), raster 50 m",
+  "jaar": 2004,
+  "uitgave": "Wageningen Environmental Research, download via lgn.nl (open data, CC BY 4.0)",
+  "url": "https://www.wur.nl/nl/onderzoek/producten-diensten/historisch-grondgebruik-nederland",
+  "opmerking": "Afgeleid uit de Bonnekaarten 1:25.000. Gebruikt: klasse 9 \"stuifzanden en zandplaten\", zonder kust en rivierplaten (zie docs/FASE2.md). Licentie CC BY 4.0, naamsvermelding: CC BY 4.0 Wageningen Environmental Research. Bewerkt: gevectoriseerd, kust en rivier verwijderd, randen afgerond."
+ },
+ {
+  "id": "B-116",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Knol, W.C., H. Kramer & H. Gijsbertse",
+  "titel": "Historisch Grondgebruik Nederland: een landelijke reconstructie van het grondgebruik rond 1900",
+  "jaar": 2004,
+  "uitgave": "Alterra-rapport 573, Alterra, Wageningen",
+  "url": "https://www.wur.nl/nl/onderzoek/producten-diensten/historisch-grondgebruik-nederland",
+  "opmerking": "Meegeleverd als pdf bij de download van HGN 1900. Klasse 9 op p. 32; jaren van verkenning op p. 15."
  }
 ]

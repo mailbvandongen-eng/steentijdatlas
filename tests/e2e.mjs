@@ -495,6 +495,26 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(await pg.locator('.leaflet-thema-pane .leaflet-layer').count() === 1 && await pg.evaluate(() => JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')).thema.length) === 1, 'gekozen laag staat op de kaart en blijft bewaard');
   await pg.click('#lagenknop'); await pg.click('input[name=thema] >> nth=0'); await pg.click('#klaar'); await pg.waitForTimeout(200);
   ok(await pg.locator('#lagenknop .tel').isHidden(), 'laag uit: teller weg');
+
+  // kaartlaag stuifzand rond 1900 (eigen bestand, HGN 1900)
+  await pg.click('#lagenknop'); await pg.waitForSelector('#lagenpagina');
+  await pg.check('input[name=thema][value="stuifzand-1900"]'); await pg.click('#klaar');
+  await pg.waitForFunction(() => document.querySelectorAll('.leaflet-thema-pane path').length > 100, null, { timeout: 8000 });
+  ok(true, `laag stuifzand rond 1900 tekent vlakken (${await pg.locator('.leaflet-thema-pane path').count()})`);
+  ok((await pg.locator('#legenda-inhoud').textContent()).includes('Stuifzand rond 1900'), 'legenda noemt de laag stuifzand rond 1900');
+  ok((await pg.locator('.leaflet-control-attribution').textContent()).includes('HGN 1900'), 'naamsvermelding HGN 1900 bij de kaart');
+  await pg.click('#lagenknop'); await pg.uncheck('input[name=thema][value="stuifzand-1900"]'); await pg.click('#klaar'); await pg.waitForTimeout(200);
+  ok(await pg.locator('.leaflet-thema-pane path').count() === 0, 'laag stuifzand rond 1900 uit: vlakken weg');
+
+  // verdwenen stuifzand (categorie 3 uit HGN 1900): gebiedspagina met bron
+  {
+    const hgnBron = bronnen.find(b => b.titel.startsWith('Historisch Grondgebruik Nederland 1900'));
+    const v = gebieden.find(f => f.properties.import === 'hgn1900');
+    await pg.evaluate(h => { location.hash = h; }, 'gebied-' + v.properties.id); await pg.waitForSelector(`#paneel-inhoud h1:has-text("${v.properties.naam}")`);
+    const tekst = await pg.locator('#paneel-inhoud').textContent();
+    ok(tekst.includes(v.properties.naam) && tekst.includes('Rond 1900') && tekst.includes(hgnBron.id), `verdwenen stuifzand ${v.properties.id} opent met "Rond 1900" en bron ${hgnBron.id}`);
+    await pg.click('.tabbalk a[data-tab="kaart"]'); await pg.waitForTimeout(200);
+  }
   ok(fout.length === 0, `geen scriptfouten${fout.length ? ': ' + fout.join(' | ') : ''}`);
   await ctx.close();
 }
@@ -556,6 +576,18 @@ for (const [naam, profiel] of PROFIELEN) {
   await ctx.unroute('**/js/release-notes.js?t=*');
   await ctx.close();
   proc.kill();
+}
+
+// regressie: verdwenen stuifzanden uit HGN 1900
+{
+  const hgnBron = bronnen.find(b => b.titel.startsWith('Historisch Grondgebruik Nederland 1900'));
+  const hgn = gebieden.filter(f => f.properties.import === 'hgn1900');
+  ok(!!hgnBron && hgnBron.url.startsWith('https://'), `HGN 1900 staat als bron in het register (${hgnBron?.id})`);
+  ok(hgn.length >= 50 && hgn.every(f => f.properties.categorie === 'cat3' && f.properties.locatie.bronnen.some(r => r.id === hgnBron.id)), `${hgn.length} verdwenen stuifzanden in categorie 3, elk met HGN 1900 als bron`);
+  ok(gebieden.filter(f => f.properties.categorie === 'cat3').length === hgn.length + 5, 'de vijf cat3-gebieden uit fase 2 blijven bestaan');
+  const laag = JSON.parse(await readFile(join(ROOT, 'data/stuifzand1900.geojson')));
+  const kust = laag.features.filter(f => { const c = JSON.stringify(f.geometry.coordinates).match(/-?\d+\.\d+/g).map(Number); return c[0] < 4.75 && c[1] > 51.8; });
+  ok(laag.features.length > 300 && kust.length === 0, `laag stuifzand rond 1900: ${laag.features.length} vlakken, geen kustduinen in Holland`);
 }
 
 // regressie: kaartlagen en versienummers

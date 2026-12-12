@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.8.1';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.9.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -172,7 +172,15 @@ function zetBasislaag(id) {
 function zetThema(id, aan) {
   const def = D.ruw.lagen.themalagen.find(l => l.id === id);
   if (!def) return;
-  if (aan && !themaLagen.has(id)) {
+  if (aan && !themaLagen.has(id) && def.type === 'geojson') {
+    // eigen vlakkenbestand (bijv. stuifzand rond 1900): pas ophalen als de laag aangaat
+    const laag = L.geoJSON(null, { pane: 'thema', interactive: false, attribution: def.attributie,
+      style: { color: def.kleur, weight: 1.2, opacity: .9, fillColor: def.kleur, fillOpacity: .28, dashArray: '4 3' } });
+    themaLagen.set(id, laag.addTo(kaart));
+    fetch(def.url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => { if (themaLagen.get(id) === laag) laag.addData(d); })
+      .catch(() => toonMelding('thema-' + id, `De kaartlaag “${def.naam}” laadt nu niet. Probeer het later opnieuw.`));
+  } else if (aan && !themaLagen.has(id)) {
     let geladen = 0, fouten = 0;
     const laag = L.tileLayer.wms(def.url, { pane: 'thema', layers: def.layers, format: 'image/png', transparent: true, opacity: def.opacity ?? .6, attribution: def.attributie, version: '1.3.0' });
     laag.on('tileload', () => geladen++);
@@ -729,7 +737,7 @@ function toonLagen() {
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value));
-  inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => zetThema(r.value, r.checked));
+  inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => { zetThema(r.value, r.checked); tekenLegenda(); });
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
 }
@@ -815,6 +823,7 @@ function toonGebied(id, focusVp = null) {
       <dt>Regio</dt><dd>${esc(p.regio || 'onbekend')}</dd>
       <dt>Bewijs</dt><dd>${statusBadge(st)}</dd>
       ${p.oppervlakte_ha ? `<dt>Oppervlakte</dt><dd>ca. ${Math.round(p.oppervlakte_ha).toLocaleString('nl-NL')} ha stuifzand</dd>` : ''}
+      ${p.stuifzand1900_ha ? `<dt>Rond 1900</dt><dd>ca. ${Math.round(p.stuifzand1900_ha).toLocaleString('nl-NL')} ha kaal stuifzand</dd>` : ''}
       <dt>Ligging</dt><dd>${coord ? coord + '<br>' : ''}<small class="ligging">${esc(p.locatie?.nauwkeurigheid)}</small>${p.locatie?.bronnen?.length ? `<span class="refs">${kortRef(p.locatie.bronnen)}</span>` : ''}</dd>
       <dt>Toestand</dt><dd>${esc(p.toestand || 'onbekend')}</dd>
       <dt>Toegang</dt><dd>${esc(p.toegankelijkheid || 'onbekend')}</dd>
@@ -945,7 +954,7 @@ function toonOver() {
     <p class="ontbreekt">Alle foto's komen van Wikimedia Commons en hebben een vrije licentie. Foto's van vondsten zijn voorbeelden van het vondsttype, niet de vondsten uit de gebieden zelf.</p>
     <ul class="lijst fotolijst">${D.ruw.afbeeldingen.map(a => `<li><button type="button" class="foto-type" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '112px' })}</button><span>${esc(a.beschrijving)}<br><small>${fotoVermelding(a)}${a.licentieUrl ? ` · <a href="${esc(a.licentieUrl)}" rel="noopener" target="_blank">licentie</a>` : ''}</small></span></li>`).join('')}</ul>` : ''}
     <h2>Kaartgegevens</h2>
-    <p class="ontbreekt">Achtergrond: BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
+    <p class="ontbreekt">Achtergrond: BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Stuifzand rond 1900 en de verdwenen stuifzanden: HGN 1900, CC BY 4.0 Wageningen Environmental Research (bewerkt). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
 }
 // ---------- legenda: compact vast blok, open en dicht met de knop op de kaart ----------
 function zetLegenda(open) {
@@ -968,6 +977,7 @@ function tekenLegenda() {
       <li><span class="sym O"></span>O · onvoldoende onderbouwd</li>
       <li><span class="sym gev" style="--c:var(--ink)"></span>Kwetsbaar: gegeneraliseerd</li>
       </ul>
+    ${themaLagen.has('stuifzand-1900') ? `<h4>Kaartlaag</h4><ul><li><span class="sym sz1900-sym"></span>Stuifzand rond 1900</li></ul>` : ''}
     ${F.vindplaatsen ? `<h4>Vindplaatsen (vanaf zoom ${VP_ZOOM})</h4><ul>
       <li><span class="vp-sym st-A"></span>Vindplaats met vondst (A)</li>
       <li><span class="vp-sym st-C"></span>Andere vindplaats</li>

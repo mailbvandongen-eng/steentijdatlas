@@ -394,6 +394,7 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .vp-sym.actief{width:16px;height:16px;outline:3px solid var(--accent);outline-offset:2px}
 .leaflet-interactive.vp-cirkel,path.vp-cirkel{stroke:var(--ink);fill:var(--ink)}
 .legenda .vp-sym{margin:0 4px 0 1px}
+.legenda .sym.sz1900-sym{background:color-mix(in srgb,#d9822b 28%,transparent);border:1.5px dashed #d9822b}
 .legenda .sym.vp-cirkel-sym{background:color-mix(in srgb,var(--ink) 8%,transparent);border:1.5px dashed var(--ink)}
 .vp-kaartje{cursor:default}
 .vp-kaartje .vp-typen{color:var(--muted)}

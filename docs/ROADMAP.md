@@ -6,7 +6,7 @@ Werkende app, kaart, categorieën, filters, legenda, datamodel, gebiedspagina's,
 
 ## Fase 2: Landelijke stuifzandinventarisatie (categorie 1, 2 en 3) — afgerond in 1.1.0
 
-Gedaan met de habitattypenkaart en de Geomorfologische Kaart (zie docs/FASE2.md). Nog open: historische relicten via HGN 1900 (download vraagt naam en e-mail) of de Topotijdreis-kaarten (RD-tegels, vraagt Proj4Leaflet).
+Gedaan met de habitattypenkaart en de Geomorfologische Kaart (zie docs/FASE2.md). Historische relicten via HGN 1900: gedaan in 1.9.0 (84 verdwenen stuifzanden, laag "Stuifzand rond 1900"). Nog open: oudere kaarten (TMK ca. 1850) voor stuifzand dat vóór 1900 al verdween.
 
 Aanpak per provincie, alle twaalf, niet alleen de bekende natuurgebieden:
 

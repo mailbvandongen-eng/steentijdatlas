@@ -71,6 +71,15 @@
       "attributie": "BRO Bodemkaart © WUR (PDOK)"
     },
     {
+      "id": "stuifzand-1900",
+      "naam": "Stuifzand rond 1900 (HGN 1900)",
+      "type": "geojson",
+      "status": "getest",
+      "url": "data/stuifzand1900.geojson",
+      "kleur": "#d9822b",
+      "attributie": "HGN 1900 (CC BY 4.0 WUR, bewerkt)"
+    },
+    {
       "id": "habitat-stuifzand",
       "naam": "Habitattypen duinen en stuifzand (Natura 2000)",
       "type": "wms",

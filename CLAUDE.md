@@ -57,4 +57,4 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 ## Openstaande eerste taken (oud, fase 1)
 1. ~~Live site controleren en `lagen.json` bijwerken~~ (gedaan 1.1.0).
 2. Te verifiëren bronnen afwerken (lijst in docs/STATUS.md).
-3. ~~Fase 2~~ (gedaan 1.1.0). Volgende: fase 3 voor meer stuifzanden, HGN 1900 voor categorie 3.
+3. ~~Fase 2~~ (gedaan 1.1.0). ~~HGN 1900 voor categorie 3~~ (gedaan 1.9.0, `scripts/fase2/bouw_hgn1900.py`, draai na `bouw_stuifzand.py`). Volgende: fase 3 voor meer stuifzanden.

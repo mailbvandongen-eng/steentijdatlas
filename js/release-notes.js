@@ -2,6 +2,17 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.9.0',
+    date: '2026-12-12',
+    title: 'Stuifzand rond 1900',
+    notes: [
+      'Nieuwe kaartlaag "Stuifzand rond 1900": waar rond 1900 nog kaal stuifzand lag. Zet hem aan bij Kaartlagen.',
+      'Er zijn 84 verdwenen stuifzanden bij gekomen. Die lagen rond 1900 nog open en zijn nu ontgonnen, bebost, bebouwd of afgegraven.',
+      'Bij elk stuifzandgebied staat nu hoeveel kaal zand er rond 1900 lag.',
+      'De gegevens komen uit de kaart Historisch Grondgebruik Nederland 1900 van Wageningen. Kustduinen en zandplaten in rivieren zijn eruit gehaald.',
+    ],
+  },
+  {
     version: '1.8.1',
     date: '2026-12-12',
     title: 'Filters duidelijker',

@@ -1,6 +1,15 @@
 # Changelog Steentijdatlas
 
 
+
+## 1.9.0 — 12 december 2026: stuifzand rond 1900 (HGN 1900)
+- Nieuwe kaartlaag "Stuifzand rond 1900": 446 vlakken, samen ca. 14.450 ha kaal zand in het binnenland, uit Historisch Grondgebruik Nederland 1900 (Wageningen Environmental Research, CC BY 4.0). Laadt pas als je hem aanzet; in de legenda en met naamsvermelding.
+- 84 verdwenen stuifzanden toegevoegd als categorie 3 (samen ca. 1.380 ha): rond 1900 open stuifzand, nu op geen enkele huidige kaart meer stuifzand. De vijf cat3-gebieden uit fase 2 blijven.
+- Kust en rivier objectief verwijderd met de Geomorfologische Kaart (mariene landvormen, kustduinen, stuifdijken, afgegraven duinen; stukken binnen 1 km daarvan; zand buiten de GMK dicht bij zee of open water; fluviatiele landvormen). Zie docs/FASE2.md.
+- Elk stuifzandgebied krijgt "Rond 1900: ca. X ha kaal stuifzand" en een automatische bewering met bron (B-115 HGN 1900, B-116 Alterra-rapport 573, met citaat p. 32 en de kanttekening over de verkenningsjaren 1880–1925, p. 15).
+- Script: `scripts/fase2/bouw_hgn1900.py` (herhaalbaar, vaste ID's). Bewaakscript slaat lagen uit een eigen bestand over.
+- Getest: validatie 0 fouten; `npm test` groen met nieuwe tests (laag aan/uit, legenda, naamsvermelding, cat3-gebied opent met bron HGN, telling cat3, geen kustduinen in de laag); schermafbeeldingen iPhone 13 licht en donker.
+
 ## 1.8.1 — 12 december 2026: filters duidelijker (spoedreparatie)
 - Fout: alle perioden aantikken liet maar ~23 van de 1.353 gebieden zien. Elke gekozen periode filterde op gebieden mét die periode, dus "alles aan" verborg alle stuifzanden zonder bekende periode. Nu: alle perioden aan = geen periodefilter, en een nieuwe eerste knop "Alle".
 - Opgeslagen filters van vóór 1.8.1 met alle perioden aan worden bij het openen rechtgezet.

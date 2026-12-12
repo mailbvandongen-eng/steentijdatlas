@@ -119,5 +119,11 @@
   "door": "Claude (bronnenonderzoek fase 3)",
   "object": "GB-0545",
   "toelichting": "Archeologische verdieping De Malpie: 4 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (import HGN 1900)",
+  "object": "HGN 1900",
+  "toelichting": "Stuifzand rond 1900 uit HGN 1900: 446 vlakken, samen ca. 14447 ha kaal zand in het binnenland. 84 verdwenen stuifzanden toegevoegd als categorie 3; 0 gekoppeld aan bestaande cat3-gebieden."
  }
 ]

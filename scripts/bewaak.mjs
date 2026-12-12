@@ -124,7 +124,8 @@ export async function bewaak({ bronnenPad, lagenPad, alleenLagen = false } = {})
     });
   }
 
-  const alleLagen = [...(lagen.achtergronden || []), ...(lagen.themalagen || [])];
+  // lagen uit een eigen bestand (type geojson) staan in de repo zelf: die bewaken we niet als externe bron
+  const alleLagen = [...(lagen.achtergronden || []), ...(lagen.themalagen || [])].filter(l => l.type !== 'geojson');
   rapport.lagen = await inPartijen(alleLagen, 4, async def => {
     const url = def.type === 'wms' ? wmsUrl(def) : tegelUrl(def.url);
     const res = await haal(url);

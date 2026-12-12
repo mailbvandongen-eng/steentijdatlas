@@ -17,4 +17,23 @@ Werking:
 3. Restjes binnen 100 m bij het dichtstbijzijnde gebied; de rest groeperen en "Stuifzand bij <plaats>" noemen. Kleiner dan 3 ha valt weg.
 4. Bestaande ID's blijven: koppeling op naam (`top10_naam`) en anders op overlap. Handwerk (beweringen zonder `auto`) blijft staan.
 
+## Stuifzand rond 1900 en verdwenen stuifzanden (HGN 1900, versie 1.9.0)
+
+`scripts/fase2/bouw_hgn1900.py` (draai ná `bouw_stuifzand.py`, want dat script vervangt automatische beweringen; daarna `npm run kaartbestanden`). Nodig: `pip install rasterio scipy shapely pyproj`.
+
+| Bestand | Bron |
+|---|---|
+| `hgn1900/1900/HGN_1900.tif` | HGN 1900, Wageningen Environmental Research, via lgn.nl/bestanden (zip met raster, legenda en Alterra-rapport 573). CC BY 4.0, naamsvermelding "CC BY 4.0 Wageningen Environmental Research". Bob heeft de download aangevraagd (12-12-2026). |
+| `gmk/…gpkg`, `plaatsen.json`, `gemeenten.json` | zoals hierboven |
+
+Werking:
+1. Klasse 9 "stuifzanden en zandplaten" (58.858 ha). Volgens het rapport (p. 32) zitten daar ook kustduinen, rivierduinen, zandplaten in de rivier en stranden in.
+2. Kust eruit, met de GMK als objectieve grens: cellen op mariene landvormen (genese 7), kustduin (L53, H52), stuifdijk (B59) of afgegraven duin/strandwal (M92); elk aaneengesloten stuk binnen 1 km daarvan; en stukken die voor meer dan de helft buiten de GMK liggen binnen 2 km van open water dat met zee verbonden is (strand, opgespoten land).
+3. Rivier eruit: stukken voor meer dan de helft op fluviatiele landvormen (genese 4), of voor meer dan de helft buiten de GMK en binnen 100 m van open water.
+4. Over blijft ca. 14.450 ha kaal zand in het binnenland: de laag `data/stuifzand1900.geojson` (446 vlakken ≥ 1 ha, trapjesrand afgerond met +25/−50/+25 m, vereenvoudigd tot 10 m).
+5. Wat rond 1900 stuifzand was en nu buiten elk huidig stuifzandgebied valt (50 m speling), stukken binnen 100 m samen en ≥ 3 ha, wordt categorie 3: 84 gebieden, samen ca. 1.380 ha, met naam "Voormalig stuifzand bij <plaats>". De meeste stuifzand van rond 1900 ligt nog binnen de huidige gebieden: de GMK kartert de landvorm, ook onder bos.
+6. Elk bestaand stuifzandgebied krijgt `stuifzand1900_ha` en een automatische bewering (`auto: "hgn1900"`).
+
+Let op: de kaartbladen achter HGN 1900 zijn verkend tussen ongeveer 1880 en 1925, gemiddeld 1888 (rapport p. 15). Brabant en Drenthe rond 1900, West- en Midden-Nederland rond 1880, Friesland rond 1925. Niet geschikt op perceelniveau.
+
 Fase 3 (`scripts/fase3/importeer.py`) leest `werk/fase3/*.json` (bronnenonderzoek met citaten; niet in git omdat de citaten coördinaten uit rapporten kunnen bevatten; kopie in `/root/gisdata/steentijd/werk-fase3`).

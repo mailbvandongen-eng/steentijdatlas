@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.8.1)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.9.0)
+
+**Nieuw in 1.9.0:** kaartlaag "Stuifzand rond 1900" en 84 verdwenen stuifzanden (categorie 3) uit HGN 1900; bij elk stuifzandgebied de oppervlakte kaal zand rond 1900. Zie docs/FASE2.md.
 
 **Nieuw in 1.8.1:** filters duidelijker; alle perioden aan = geen periodefilter (zie CHANGELOG).
 
@@ -70,7 +72,7 @@ Te verifiëren bronnen: afgewerkt op 12-12-2026 (zie CHANGELOG 1.4.1). Nog open:
 
 ## Ontbreekt nog
 
-- Categorie 3 (stuifzandrelicten) heeft pas 5 gebieden: alleen wat de GMK als afgegraven/geëgaliseerd aanduidt. Historische kaarten (HGN 1900) nog niet gebruikt.
+- Categorie 3 (stuifzandrelicten): 89 gebieden (5 uit de GMK, 84 uit HGN 1900). Stuifzand dat vóór ca. 1890 al verdween (TMK 1850) ontbreekt nog.
 - Historische kaartlaag (bijv. TMK 1850): open bron nog kiezen.
 - Datering van Laat-Paleolithicum, Mesolithicum en Neolithicum: bewust leeg tot er een bron (ABR van de RCE) is gekoppeld.
 - Culturen zonder bron (Hamburg, Federmesser/Tjonger, Ahrensburg, neolithische culturen) staan als `bron_nodig`.
