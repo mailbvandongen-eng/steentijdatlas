@@ -2400,5 +2400,383 @@
   "omschrijving": "Afslagkern en twee afslagen.",
   "onzekerheid": null,
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0114",
+  "vindplaats_id": "VP-0055",
+  "domein": "archeologie",
+  "vondsttype": "trapezium",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-117",
+    "pagina": "319"
+   }
+  ],
+  "omschrijving": "Trapeziumvormige spitsjes met steilretouche, het grootste deel van de werktuigen.",
+  "onzekerheid": "Determinatie van een amateur uit 1934.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0115",
+  "vindplaats_id": "VP-0055",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-117",
+    "pagina": "319"
+   }
+  ],
+  "omschrijving": "Pijlpunt met retouche uit de eerste helft van het Neolithicum (volgens de vinder).",
+  "onzekerheid": "Determinatie van een amateur uit 1934.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0116",
+  "vindplaats_id": "VP-0056",
+  "domein": "archeologie",
+  "vondsttype": "microliet",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-120",
+    "pagina": "53"
+   }
+  ],
+  "omschrijving": "Een aantal mesolithische microlieten.",
+  "onzekerheid": "Aantal en typen niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0117",
+  "vindplaats_id": "VP-0057",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-120",
+    "pagina": "179"
+   }
+  ],
+  "omschrijving": "Vuurstenen artefacten uit het Laat-Paleolithicum.",
+  "onzekerheid": "Typen en aantal niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0118",
+  "vindplaats_id": "VP-0057",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-120",
+    "pagina": "179"
+   }
+  ],
+  "omschrijving": "Vuurstenen artefacten uit het Mesolithicum.",
+  "onzekerheid": "Typen en aantal niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0119",
+  "vindplaats_id": "VP-0057",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-120",
+    "pagina": "179"
+   }
+  ],
+  "omschrijving": "Vuurstenen artefacten uit het Neolithicum.",
+  "onzekerheid": "Typen en aantal niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0120",
+  "vindplaats_id": "VP-0058",
+  "domein": "archeologie",
+  "vondsttype": "aardewerk",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "stb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-121",
+    "pagina": "29"
+   }
+  ],
+  "omschrijving": "Slanke EGK-bekers als grafgift onder heuvels 3 en 6.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0121",
+  "vindplaats_id": "VP-0058",
+  "domein": "archeologie",
+  "vondsttype": "steen-alg",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "stb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-121",
+    "pagina": "29"
+   }
+  ],
+  "omschrijving": "Hamerbijlen als grafgift onder heuvels 3 en 6.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0122",
+  "vindplaats_id": "VP-0060",
+  "domein": "archeologie",
+  "vondsttype": "aardewerk",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "kb",
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-121",
+    "pagina": "29"
+   }
+  ],
+  "omschrijving": "Scherven van klokbekers, een potbeker en wikkeldraadaardewerk.",
+  "onzekerheid": "Het wikkeldraadaardewerk is volgens het rapport uit de Vroege Bronstijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0123",
+  "vindplaats_id": "VP-0061",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 2000,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "ahrensburg",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-122",
+    "pagina": "25"
+   }
+  ],
+  "omschrijving": "Ongeveer 2000 artefacten uit de stortgrond van de opgraving van 1948, verzameld in 1974.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0124",
+  "vindplaats_id": "VP-0062",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-122",
+    "pagina": "25"
+   }
+  ],
+  "omschrijving": "Enkele honderden stuks vuursteen, Laat-Paleolithicum en/of Mesolithicum.",
+  "onzekerheid": "Laat-Paleolithicum of Mesolithicum; niet nader bepaald.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0125",
+  "vindplaats_id": "VP-0063",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-122",
+    "pagina": "26"
+   }
+  ],
+  "omschrijving": "Mesolithische vuursteenvindplaatsen, ontdekt bij ploegwerk in 1949.",
+  "onzekerheid": "Aantal en typen niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0126",
+  "vindplaats_id": "VP-0064",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 21,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-124",
+    "pagina": "3"
+   }
+  ],
+  "omschrijving": "21 klingschrabbers, het meest voorkomende werktuig.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0127",
+  "vindplaats_id": "VP-0064",
+  "domein": "archeologie",
+  "vondsttype": "steker",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-124",
+    "pagina": "3"
+   }
+  ],
+  "omschrijving": "Krombekstekers, een gidsartefact van de Hamburgcultuur.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0128",
+  "vindplaats_id": "VP-0064",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-124",
+    "pagina": "3"
+   }
+  ],
+  "omschrijving": "Fragmenten van Havelter-steelspitsen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0129",
+  "vindplaats_id": "VP-0064",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 259,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-124",
+    "pagina": "3"
+   }
+  ],
+  "omschrijving": "In totaal 259 stenen artefacten (25 vóór en 234 tijdens het onderzoek), waarvan 59 werktuigen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0130",
+  "vindplaats_id": "VP-0065",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 9,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-124",
+    "pagina": "8"
+   }
+  ],
+  "omschrijving": "Negen losse vuurstenen artefacten, vermoedelijk Mesolithicum en/of Neolithicum.",
+  "onzekerheid": "Datering 'vermoedelijk'; typen niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0131",
+  "vindplaats_id": "VP-0067",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-125",
+    "pagina": "15"
+   }
+  ],
+  "omschrijving": "Vuurstenen werktuigen en afslagen.",
+  "onzekerheid": "Aantal en typen niet beschreven.",
+  "registratie": "voorbeeld"
  }
 ]

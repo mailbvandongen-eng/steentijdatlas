@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.11.0',
+    date: '2026-12-12',
+    title: 'Zes stuifzanden erbij',
+    notes: [
+      'Zes actieve stuifzanden zijn uitgewerkt: Kootwijksche Veld (een kampje van de Hamburgcultuur), Lange Duinen, Boshoverheide, Zuiderheide, Oirschotse Heide (een kamp van de Ahrensburgcultuur) en Schaopedobbe.',
+      'Dertien andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+    ],
+  },
+  {
     version: '1.10.0',
     date: '2026-12-13',
     title: 'Nieuwe achtergrondkaart',

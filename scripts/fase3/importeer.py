@@ -135,6 +135,7 @@ def main():
     for fn in sorted(os.listdir(WERK)):
         if not fn.endswith('.json'): continue
         d = json.load(open(os.path.join(WERK, fn), encoding='utf-8'))
+        if 'gebied_id' not in d: continue   # bv. wachtrij.json
         gid = d['gebied_id']
         if gid in NIEUW_NAAR_TOP10:
             f = opnaam.get(NIEUW_NAAR_TOP10[gid]) or next((x for x in geb['features'] if x['properties'].get('top10_naam') == NIEUW_NAAR_TOP10[gid]), None)

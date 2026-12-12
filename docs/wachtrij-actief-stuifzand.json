@@ -1,0 +1,1941 @@
+{
+ "toelichting": "Wachtrij fase 3: alle actieve stuifzanden (categorie 1) die nog niet uitgewerkt waren op 12-12-2026. Volgorde van open gebieden: eerst gebieden met aanwijzingen in bronnen, dan het aantal steentijdvermeldingen bij de naam in DANS-rapporten, dan oppervlakte. Doorzoeken = DANS (naam in de metadata, daarna de volledige tekst van de gevonden rapporten) plus een webzoekopdracht. Bob (12-12-2026): eerst alle actieve stuifzanden, daarna alleen plekken waar echt zand op de kaart ligt.",
+ "bijgewerkt": "2026-12-12",
+ "gebieden": [
+  {
+   "id": "GB-0213",
+   "naam": "Oirschotse Heide",
+   "oppervlakte_ha": 163.6,
+   "gemeente": "Oirschot",
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Oirschotse Heide: BAAC V-22.0464, RAAP 1394."
+  },
+  {
+   "id": "GB-0192",
+   "naam": "Lange Duinen",
+   "oppervlakte_ha": 197.6,
+   "gemeente": "Soest",
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Lange Duinen: verzameling Bouwman (1934), Hamburg/Tjonger (ADC 4116)."
+  },
+  {
+   "id": "GB-0210",
+   "naam": "Zuiderheide",
+   "oppervlakte_ha": 165.8,
+   "gemeente": "Laren",
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Zuiderheide: RAM 271."
+  },
+  {
+   "id": "GB-0215",
+   "naam": "Kootwijksche Veld",
+   "oppervlakte_ha": 161.9,
+   "gemeente": "Barneveld",
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Kootwijksche Veld: RAM 184 (Hamburgcultuur bij Stroe)."
+  },
+  {
+   "id": "GB-0423",
+   "naam": "Schaopedobbe",
+   "oppervlakte_ha": 69.9,
+   "gemeente": "Ooststellingwerf",
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Schaopedobbe: Steekproef 2010-05/09 en 2003-11/1."
+  },
+  {
+   "id": "GB-0206",
+   "naam": "Boshoverheide",
+   "oppervlakte_ha": 167.8,
+   "gemeente": "Weert",
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Boshoverheide: RAM 209."
+  },
+  {
+   "id": "GB-0105",
+   "naam": "Nieuwe Heide",
+   "oppervlakte_ha": 722.8,
+   "gemeente": "Son en Breugel",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd op de Nieuwe Heide zelf."
+  },
+  {
+   "id": "GB-0146",
+   "naam": "Oud-Reemsterzand",
+   "oppervlakte_ha": 277.3,
+   "gemeente": "Ede",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS (dataset Oud Reemsterzand) en web: geen steentijd."
+  },
+  {
+   "id": "GB-0175",
+   "naam": "Doldersummerveld",
+   "oppervlakte_ha": 221.4,
+   "gemeente": "Westerveld",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd (alleen sporen van akkers, niet gedateerd)."
+  },
+  {
+   "id": "GB-0224",
+   "naam": "Hollandsche Veld",
+   "oppervlakte_ha": 150.7,
+   "gemeente": "Hoogeveen",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets in het gebied; wel mesolithisch vuursteen ca. 400 m buiten (Landgoed De Hummelhof)."
+  },
+  {
+   "id": "GB-0282",
+   "naam": "Ter Horsterzand",
+   "oppervlakte_ha": 116.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0306",
+   "naam": "Mepperdennen",
+   "oppervlakte_ha": 104.3,
+   "gemeente": "Coevorden",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0381",
+   "naam": "Wildakker",
+   "oppervlakte_ha": 78.7,
+   "gemeente": "Ede",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0407",
+   "naam": "Boswachterij Ruinen, noordelijk deel",
+   "oppervlakte_ha": 72.9,
+   "gemeente": "De Wolden",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0529",
+   "naam": "Gastelsche Heide",
+   "oppervlakte_ha": 49.6,
+   "gemeente": "Cranendonck",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0552",
+   "naam": "De Bieze",
+   "oppervlakte_ha": 46.3,
+   "gemeente": "Apeldoorn",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0729",
+   "naam": "Geeserveld",
+   "oppervlakte_ha": 27.5,
+   "gemeente": "Coevorden",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0795",
+   "naam": "Boswachterij Ruinen, zuidelijk deel",
+   "oppervlakte_ha": 23.9,
+   "gemeente": "De Wolden",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0797",
+   "naam": "Nuilerveld",
+   "oppervlakte_ha": 23.9,
+   "gemeente": "Hoogeveen",
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: geen steentijd."
+  },
+  {
+   "id": "GB-0420",
+   "naam": "Lemelerberg",
+   "oppervlakte_ha": 71.1,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "DANS: vuurstenen dolk (Laat-Neolithicum t/m Midden-Bronstijd) op de Lemelerberg."
+  },
+  {
+   "id": "GB-0114",
+   "naam": "Weerterheide",
+   "oppervlakte_ha": 524.7,
+   "gemeente": "Weert",
+   "status": "open",
+   "datum": null,
+   "notitie": "RAM 209: Mildner 1996 beschreef steentijdsites in de Weerter- en Budelerbergen."
+  },
+  {
+   "id": "GB-0332",
+   "naam": "Westerzand",
+   "oppervlakte_ha": 94.8,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "Oud artikel in De Levende Natuur (natuurtijdschriften.nl DLN0411721776): honderden artefacten, ook Paleolithicum, op het Westerzand."
+  },
+  {
+   "id": "GB-0396",
+   "naam": "Heuvingerzand",
+   "oppervlakte_ha": 75.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "De Levende Natuur (DLN0361051134): urn met 12 pijlspitsen, gevonden rond 1880 op het Heuvingerzand."
+  },
+  {
+   "id": "GB-0513",
+   "naam": "Cadettenkamp",
+   "oppervlakte_ha": 51.9,
+   "gemeente": "Breda",
+   "status": "open",
+   "datum": null,
+   "notitie": "Breda-erfgoedrapporten (Cadettenkamp 2010, Teteringen): vooral mesolithische vindplaatsen genoemd."
+  },
+  {
+   "id": "GB-0574",
+   "naam": "Postiljon",
+   "oppervlakte_ha": 42.5,
+   "gemeente": "Laren",
+   "status": "open",
+   "datum": null,
+   "notitie": "RAM 271: Trechterbeker-nederzetting aan de Postiljon (rijksmonument 45641)."
+  },
+  {
+   "id": "GB-0548",
+   "naam": "Zuiderveld (Westerveld)",
+   "oppervlakte_ha": 46.5,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "28 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0994",
+   "naam": "Gasselterveld",
+   "oppervlakte_ha": 14.2,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "11 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0721",
+   "naam": "Oosterveld",
+   "oppervlakte_ha": 28.1,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "10 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0363",
+   "naam": "Leggelderveld",
+   "oppervlakte_ha": 83.1,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "8 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0387",
+   "naam": "Beerzerveld",
+   "oppervlakte_ha": 77.4,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "6 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0909",
+   "naam": "Het Reestdal",
+   "oppervlakte_ha": 17.5,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "6 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0566",
+   "naam": "Berg en Dal",
+   "oppervlakte_ha": 43.8,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "5 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0400",
+   "naam": "Molenheide (Heeze-Leende)",
+   "oppervlakte_ha": 74.8,
+   "gemeente": "Heeze-Leende",
+   "status": "open",
+   "datum": null,
+   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0908",
+   "naam": "Balloërveld",
+   "oppervlakte_ha": 17.6,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1069",
+   "naam": "Steenbergeroosterveld",
+   "oppervlakte_ha": 11.1,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1185",
+   "naam": "Het Zand (Aa en Hunze)",
+   "oppervlakte_ha": 8.1,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0183",
+   "naam": "Oosterzand",
+   "oppervlakte_ha": 217.3,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "3 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0437",
+   "naam": "Zuursche Duinen",
+   "oppervlakte_ha": 65.7,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "3 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0633",
+   "naam": "Westerveld",
+   "oppervlakte_ha": 35.6,
+   "gemeente": "Tynaarlo",
+   "status": "open",
+   "datum": null,
+   "notitie": "3 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0104",
+   "naam": "De Hoge Veluwe",
+   "oppervlakte_ha": 780.3,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "2 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0521",
+   "naam": "Trimunt",
+   "oppervlakte_ha": 50.8,
+   "gemeente": "Westerkwartier",
+   "status": "open",
+   "datum": null,
+   "notitie": "2 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0123",
+   "naam": "Spelderholt",
+   "oppervlakte_ha": 382.6,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0374",
+   "naam": "Mantingerveld",
+   "oppervlakte_ha": 80.0,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0463",
+   "naam": "Zinkgat",
+   "oppervlakte_ha": 59.0,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0508",
+   "naam": "De Pollen",
+   "oppervlakte_ha": 53.4,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0622",
+   "naam": "Benderse Heide",
+   "oppervlakte_ha": 36.9,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1162",
+   "naam": "Molenveen",
+   "oppervlakte_ha": 8.6,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1412",
+   "naam": "Holtesch",
+   "oppervlakte_ha": 3.4,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0110",
+   "naam": "Stroesche Zand",
+   "oppervlakte_ha": 644.1,
+   "gemeente": "Barneveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0113",
+   "naam": "Gertenkamp",
+   "oppervlakte_ha": 556.0,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0115",
+   "naam": "Nieuw Milligsche Zand",
+   "oppervlakte_ha": 494.8,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0124",
+   "naam": "Beerzerzand",
+   "oppervlakte_ha": 363.6,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0125",
+   "naam": "Planken Wambuis",
+   "oppervlakte_ha": 362.0,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0129",
+   "naam": "Boschhuizerbergen",
+   "oppervlakte_ha": 336.5,
+   "gemeente": "Venray",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0131",
+   "naam": "Doornspijksche Heide",
+   "oppervlakte_ha": 335.6,
+   "gemeente": "Elburg",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0135",
+   "naam": "Kriekelareduinen",
+   "oppervlakte_ha": 322.7,
+   "gemeente": "Woensdrecht",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0137",
+   "naam": "Dieverzand",
+   "oppervlakte_ha": 316.2,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0148",
+   "naam": "Boswachterij Sleenerzand",
+   "oppervlakte_ha": 268.4,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0150",
+   "naam": "Otterlose Zand",
+   "oppervlakte_ha": 263.5,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0155",
+   "naam": "Quin",
+   "oppervlakte_ha": 253.8,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0158",
+   "naam": "Boswachterij Ommen",
+   "oppervlakte_ha": 244.6,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0162",
+   "naam": "Worth-Rhederzand",
+   "oppervlakte_ha": 240.9,
+   "gemeente": "Rheden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0165",
+   "naam": "Lheederzand",
+   "oppervlakte_ha": 236.1,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0181",
+   "naam": "Leuvenhorst (Nunspeet)",
+   "oppervlakte_ha": 218.4,
+   "gemeente": "Nunspeet",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0190",
+   "naam": "Paddenhoek",
+   "oppervlakte_ha": 199.6,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0191",
+   "naam": "Willemsbosch",
+   "oppervlakte_ha": 198.7,
+   "gemeente": "Nunspeet",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0193",
+   "naam": "Bakelsbosch",
+   "oppervlakte_ha": 197.6,
+   "gemeente": "Helmond",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0196",
+   "naam": "Gemeenteheide",
+   "oppervlakte_ha": 194.3,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0200",
+   "naam": "Braamsveldje",
+   "oppervlakte_ha": 181.7,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0207",
+   "naam": "Vierhoutensche Heide",
+   "oppervlakte_ha": 167.2,
+   "gemeente": "Nunspeet",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0219",
+   "naam": "De Heetdelle",
+   "oppervlakte_ha": 159.3,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0220",
+   "naam": "Gebergten",
+   "oppervlakte_ha": 158.4,
+   "gemeente": "Someren",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0222",
+   "naam": "Grote Zand (Midden-Drenthe)",
+   "oppervlakte_ha": 154.8,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0225",
+   "naam": "Echtenerzand",
+   "oppervlakte_ha": 150.1,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0245",
+   "naam": "Zeegserduinen",
+   "oppervlakte_ha": 132.9,
+   "gemeente": "Tynaarlo",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0247",
+   "naam": "Caitwickerzand",
+   "oppervlakte_ha": 129.5,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0248",
+   "naam": "Langeloër Duinen",
+   "oppervlakte_ha": 129.3,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0257",
+   "naam": "Bosserheide",
+   "oppervlakte_ha": 126.4,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0259",
+   "naam": "Ossendrechtse Duinen",
+   "oppervlakte_ha": 125.8,
+   "gemeente": "Woensdrecht",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0263",
+   "naam": "Rozendaalsche Zand",
+   "oppervlakte_ha": 125.0,
+   "gemeente": "Rozendaal",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0273",
+   "naam": "Deelense Zand",
+   "oppervlakte_ha": 120.2,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0280",
+   "naam": "Mosselse Zand",
+   "oppervlakte_ha": 117.6,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0285",
+   "naam": "Hijkerveld",
+   "oppervlakte_ha": 114.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0288",
+   "naam": "Kamperzand",
+   "oppervlakte_ha": 113.5,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0290",
+   "naam": "Hoog Buurlosche Heide",
+   "oppervlakte_ha": 111.2,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0291",
+   "naam": "Heukelomsche Heide",
+   "oppervlakte_ha": 110.2,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0294",
+   "naam": "Uddelsche Buurtveld",
+   "oppervlakte_ha": 109.2,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0311",
+   "naam": "Loozerheide",
+   "oppervlakte_ha": 103.1,
+   "gemeente": "Cranendonck",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0313",
+   "naam": "Rheder- en Worth-Rhederheide",
+   "oppervlakte_ha": 101.7,
+   "gemeente": "Rheden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0322",
+   "naam": "Middenzand",
+   "oppervlakte_ha": 98.3,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0323",
+   "naam": "Waterse Veld",
+   "oppervlakte_ha": 97.9,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0328",
+   "naam": "Zeven Kolken",
+   "oppervlakte_ha": 96.4,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0330",
+   "naam": "Kootwijkerduinen",
+   "oppervlakte_ha": 96.0,
+   "gemeente": "Barneveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0331",
+   "naam": "Lheebroekerzand",
+   "oppervlakte_ha": 95.9,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0334",
+   "naam": "Molenduinen",
+   "oppervlakte_ha": 94.6,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0342",
+   "naam": "Echtenerveld",
+   "oppervlakte_ha": 89.3,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0360",
+   "naam": "Orvelterzand",
+   "oppervlakte_ha": 84.1,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0362",
+   "naam": "Bergerheide (Bergen (L))",
+   "oppervlakte_ha": 83.6,
+   "gemeente": "Bergen (L)",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0373",
+   "naam": "Gasterse Duinen",
+   "oppervlakte_ha": 80.2,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0416",
+   "naam": "Klein Zwitserland (De Wolden)",
+   "oppervlakte_ha": 71.6,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0428",
+   "naam": "Nieuw-Reemsterveld",
+   "oppervlakte_ha": 68.7,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0432",
+   "naam": "Kraloërheide",
+   "oppervlakte_ha": 67.2,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0435",
+   "naam": "Hart van Drenthe|Boswachterij Grolloo",
+   "oppervlakte_ha": 65.9,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0439",
+   "naam": "Schoonloërveld",
+   "oppervlakte_ha": 65.1,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0447",
+   "naam": "Noorderduinen",
+   "oppervlakte_ha": 63.5,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0451",
+   "naam": "Turfberg",
+   "oppervlakte_ha": 62.0,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0459",
+   "naam": "Boerbosch",
+   "oppervlakte_ha": 59.6,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0464",
+   "naam": "Zwiggelterveld",
+   "oppervlakte_ha": 58.9,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0465",
+   "naam": "Hooge Stoep",
+   "oppervlakte_ha": 58.5,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0466",
+   "naam": "Hulshorsterheide",
+   "oppervlakte_ha": 58.4,
+   "gemeente": "Nunspeet",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0474",
+   "naam": "Junnerkoeland",
+   "oppervlakte_ha": 57.7,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0477",
+   "naam": "De Strubben-Kniphorstbosch",
+   "oppervlakte_ha": 57.3,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0478",
+   "naam": "Klein Zandplaat",
+   "oppervlakte_ha": 57.2,
+   "gemeente": "Barneveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0485",
+   "naam": "Zilvense Heide",
+   "oppervlakte_ha": 56.6,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0502",
+   "naam": "Oosterduinen",
+   "oppervlakte_ha": 54.1,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0505",
+   "naam": "Noordlaarderbosch",
+   "oppervlakte_ha": 53.6,
+   "gemeente": "Groningen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0517",
+   "naam": "Junnerbelten",
+   "oppervlakte_ha": 51.7,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0526",
+   "naam": "Voorste Zandduinen",
+   "oppervlakte_ha": 49.7,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0527",
+   "naam": "Langbosch",
+   "oppervlakte_ha": 49.6,
+   "gemeente": "Cranendonck",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0528",
+   "naam": "De Zanding",
+   "oppervlakte_ha": 49.6,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0531",
+   "naam": "Bedafsche Bergen",
+   "oppervlakte_ha": 49.5,
+   "gemeente": "Maashorst",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0547",
+   "naam": "De Riegels",
+   "oppervlakte_ha": 46.5,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0550",
+   "naam": "Teesselinksveld",
+   "oppervlakte_ha": 46.3,
+   "gemeente": "Hellendoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0556",
+   "naam": "Pampelse Zand",
+   "oppervlakte_ha": 46.0,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0576",
+   "naam": "Sickesze Dennen",
+   "oppervlakte_ha": 42.3,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0586",
+   "naam": "Balingerzand",
+   "oppervlakte_ha": 40.9,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0594",
+   "naam": "Brunstingerveld",
+   "oppervlakte_ha": 40.0,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0599",
+   "naam": "Blesdijkerheide of Friesche Veld",
+   "oppervlakte_ha": 39.1,
+   "gemeente": "Weststellingwerf",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0601",
+   "naam": "Havezathe De Klencke",
+   "oppervlakte_ha": 38.9,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0606",
+   "naam": "Mooi Zeegse",
+   "oppervlakte_ha": 38.4,
+   "gemeente": "Tynaarlo",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0635",
+   "naam": "De Moraine",
+   "oppervlakte_ha": 35.5,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0636",
+   "naam": "Dwingeloosche Heide",
+   "oppervlakte_ha": 35.5,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0658",
+   "naam": "Deelense Straal",
+   "oppervlakte_ha": 34.0,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0659",
+   "naam": "Weerter- en Budelerbergen",
+   "oppervlakte_ha": 33.9,
+   "gemeente": "Weert",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0685",
+   "naam": "De Moere",
+   "oppervlakte_ha": 31.4,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0687",
+   "naam": "Holtingerzand",
+   "oppervlakte_ha": 31.1,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0699",
+   "naam": "Uffelterveen",
+   "oppervlakte_ha": 29.8,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0701",
+   "naam": "Voorste Veen",
+   "oppervlakte_ha": 29.5,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0718",
+   "naam": "Cyriasische Veld",
+   "oppervlakte_ha": 28.4,
+   "gemeente": "Harderwijk",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0723",
+   "naam": "Meersche Duinen",
+   "oppervlakte_ha": 27.8,
+   "gemeente": "Woensdrecht",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0724",
+   "naam": "'t Rieselo",
+   "oppervlakte_ha": 27.7,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0736",
+   "naam": "Appelbergen",
+   "oppervlakte_ha": 27.2,
+   "gemeente": "Groningen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0742",
+   "naam": "Mosselsche Veld",
+   "oppervlakte_ha": 26.9,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0747",
+   "naam": "Limitische Heide",
+   "oppervlakte_ha": 26.7,
+   "gemeente": "Huizen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0748",
+   "naam": "Holtherzand",
+   "oppervlakte_ha": 26.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0750",
+   "naam": "Noordbargerbos",
+   "oppervlakte_ha": 26.6,
+   "gemeente": "Emmen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0753",
+   "naam": "Klenckerveld",
+   "oppervlakte_ha": 26.6,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0761",
+   "naam": "Boswachterij Gees",
+   "oppervlakte_ha": 26.0,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0774",
+   "naam": "Noord Hijkerzand",
+   "oppervlakte_ha": 25.3,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0778",
+   "naam": "Wildenberg",
+   "oppervlakte_ha": 25.0,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0793",
+   "naam": "Hart van Drenthe|Boswachterij Schoonloo",
+   "oppervlakte_ha": 24.0,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0802",
+   "naam": "Noetseleres",
+   "oppervlakte_ha": 23.5,
+   "gemeente": "Hellendoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0827",
+   "naam": "Marke van Een",
+   "oppervlakte_ha": 22.2,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0838",
+   "naam": "Witte Veen (Aa en Hunze)",
+   "oppervlakte_ha": 21.8,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0839",
+   "naam": "Sahara",
+   "oppervlakte_ha": 21.7,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0840",
+   "naam": "Kremboong",
+   "oppervlakte_ha": 21.6,
+   "gemeente": "Hoogeveen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0842",
+   "naam": "De Koekoek",
+   "oppervlakte_ha": 21.5,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0851",
+   "naam": "Schoonloër Strubben",
+   "oppervlakte_ha": 21.1,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0858",
+   "naam": "Spaarbankbosch (Hoogeveen)",
+   "oppervlakte_ha": 20.8,
+   "gemeente": "Hoogeveen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0861",
+   "naam": "Achterste Zandduinen",
+   "oppervlakte_ha": 20.6,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0878",
+   "naam": "Het Koeverzand",
+   "oppervlakte_ha": 19.3,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0910",
+   "naam": "Zuid Hijkerzand",
+   "oppervlakte_ha": 17.5,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0913",
+   "naam": "Krolsbergen",
+   "oppervlakte_ha": 17.4,
+   "gemeente": "Steenwijkerland",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0929",
+   "naam": "Adderbergen",
+   "oppervlakte_ha": 16.6,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0933",
+   "naam": "Klateresch",
+   "oppervlakte_ha": 16.5,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0950",
+   "naam": "Hullenzand",
+   "oppervlakte_ha": 15.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0980",
+   "naam": "Rederijk",
+   "oppervlakte_ha": 14.6,
+   "gemeente": "Heeze-Leende",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1000",
+   "naam": "Zandslagen",
+   "oppervlakte_ha": 13.7,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1018",
+   "naam": "Eikenheg",
+   "oppervlakte_ha": 13.0,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1027",
+   "naam": "Uilenbergjes",
+   "oppervlakte_ha": 12.7,
+   "gemeente": "Hilversum",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1114",
+   "naam": "De Stoevert",
+   "oppervlakte_ha": 10.1,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1134",
+   "naam": "Het Prisma",
+   "oppervlakte_ha": 9.4,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1140",
+   "naam": "Kruiponder",
+   "oppervlakte_ha": 9.2,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1148",
+   "naam": "Noordseveld",
+   "oppervlakte_ha": 8.9,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1183",
+   "naam": "Van Tienhovenpark",
+   "oppervlakte_ha": 8.2,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1252",
+   "naam": "Grasbos",
+   "oppervlakte_ha": 6.7,
+   "gemeente": "Ede",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1254",
+   "naam": "Het Zwarte Gat",
+   "oppervlakte_ha": 6.6,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1258",
+   "naam": "Gasselterdennen",
+   "oppervlakte_ha": 6.6,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1263",
+   "naam": "Hamstukken",
+   "oppervlakte_ha": 6.5,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1269",
+   "naam": "Alberta",
+   "oppervlakte_ha": 6.3,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1280",
+   "naam": "Martensplek",
+   "oppervlakte_ha": 6.1,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1286",
+   "naam": "Bokkenleegte",
+   "oppervlakte_ha": 6.0,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1289",
+   "naam": "Witte bergen",
+   "oppervlakte_ha": 5.9,
+   "gemeente": "Laren",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1302",
+   "naam": "Ter Horsteresch",
+   "oppervlakte_ha": 5.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1311",
+   "naam": "De Mars, oostelijk deel",
+   "oppervlakte_ha": 5.2,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1398",
+   "naam": "Tonckensbosch",
+   "oppervlakte_ha": 3.6,
+   "gemeente": "Noordenveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-1426",
+   "naam": "Brummelkamer",
+   "oppervlakte_ha": 3.2,
+   "gemeente": "Apeldoorn",
+   "status": "open",
+   "datum": null,
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+  },
+  {
+   "id": "GB-0232",
+   "naam": "Stuifzand bij Gastel",
+   "oppervlakte_ha": 142.7,
+   "gemeente": "Heeze-Leende",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0520",
+   "naam": "Stuifzand ten westen van Westerbork",
+   "oppervlakte_ha": 50.9,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0546",
+   "naam": "Stuifzand bij Spier",
+   "oppervlakte_ha": 46.8,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0579",
+   "naam": "Stuifzand bij Grolloo",
+   "oppervlakte_ha": 41.7,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0646",
+   "naam": "Stuifzand ten zuidwesten van Zuidlaren",
+   "oppervlakte_ha": 34.9,
+   "gemeente": "Aa en Hunze",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0693",
+   "naam": "Stuifzand bij Nieuw-Balinge",
+   "oppervlakte_ha": 30.2,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0704",
+   "naam": "Stuifzand ten zuiden van Vledder",
+   "oppervlakte_ha": 29.4,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0719",
+   "naam": "Stuifzand bij Ruinen",
+   "oppervlakte_ha": 28.2,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0766",
+   "naam": "Stuifzand ten noordwesten van Aalden",
+   "oppervlakte_ha": 25.5,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0790",
+   "naam": "Stuifzand bij Holsloot",
+   "oppervlakte_ha": 24.3,
+   "gemeente": "Coevorden",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0800",
+   "naam": "Stuifzand ten westen van Vledder",
+   "oppervlakte_ha": 23.6,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-0873",
+   "naam": "Stuifzand bij Blijham",
+   "oppervlakte_ha": 19.8,
+   "gemeente": "Westerwolde",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1031",
+   "naam": "Stuifzand ten noordoosten van Pesse",
+   "oppervlakte_ha": 12.4,
+   "gemeente": "Hoogeveen",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1044",
+   "naam": "Stuifzand ten zuidoosten van Pesse",
+   "oppervlakte_ha": 11.9,
+   "gemeente": "Hoogeveen",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1052",
+   "naam": "Stuifzand ten noordwesten van Wittelte",
+   "oppervlakte_ha": 11.6,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1095",
+   "naam": "Stuifzand bij Hijken",
+   "oppervlakte_ha": 10.5,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1103",
+   "naam": "Stuifzand ten oosten van Westerbork",
+   "oppervlakte_ha": 10.3,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1132",
+   "naam": "Stuifzand tussen Eursinge en Pesse",
+   "oppervlakte_ha": 9.4,
+   "gemeente": "De Wolden",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1218",
+   "naam": "Stuifzand bij Stuifzand",
+   "oppervlakte_ha": 7.4,
+   "gemeente": "Hoogeveen",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1237",
+   "naam": "Stuifzand bij Taarlo",
+   "oppervlakte_ha": 7.0,
+   "gemeente": "Assen",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1239",
+   "naam": "Stuifzand ten noordoosten van Wittelte",
+   "oppervlakte_ha": 6.9,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1246",
+   "naam": "Stuifzand ten zuidwesten van Lierop",
+   "oppervlakte_ha": 6.8,
+   "gemeente": "Someren",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1255",
+   "naam": "Stuifzand bij Zorgvlied",
+   "oppervlakte_ha": 6.6,
+   "gemeente": "Westerveld",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1283",
+   "naam": "Stuifzand tussen Eursinge en Westerbork",
+   "oppervlakte_ha": 6.0,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1315",
+   "naam": "Stuifzand bij Hooghalen",
+   "oppervlakte_ha": 5.2,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1320",
+   "naam": "Stuifzand bij Tiendeveen",
+   "oppervlakte_ha": 5.1,
+   "gemeente": "Hoogeveen",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1361",
+   "naam": "Stuifzand bij Arriën",
+   "oppervlakte_ha": 4.4,
+   "gemeente": "Ommen",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  },
+  {
+   "id": "GB-1397",
+   "naam": "Stuifzand bij Beilen",
+   "oppervlakte_ha": 3.6,
+   "gemeente": "Midden-Drenthe",
+   "status": "open",
+   "datum": null,
+   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+  }
+ ]
+}

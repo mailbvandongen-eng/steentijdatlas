@@ -2106,6 +2106,343 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0055",
+    "gebied_id": "GB-0192",
+    "naam": "Lange Duinen, vuursteenateliers (verzameling Bouwman)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'de Lange Duinen' genoemd, begrensd door de spoorlijnen Utrecht–Amersfoort en Utrecht–Baarn; geen plek per atelier.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-117",
+       "pagina": "317",
+       "citaat": "is een mooi, tamelijk uitgestrekt verstuivingsterrein"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0056",
+    "gebied_id": "GB-0206",
+    "naam": "Boshoverheide, mesolithische microlieten (gebroeders Houben, nr. 36)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Op de stuifzandvlakte; alleen op een oud kaartje in het RCE-archief aangegeven, geen coördinaat in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-120",
+       "pagina": "53",
+       "citaat": "Het gaat om ontdekkingen die vooral op de stuifzandvlakte zijn gedaan"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0057",
+    "gebied_id": "GB-0206",
+    "naam": "Boshoverheide, verzameling P. Slenders",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'op de Boshoverheide' genoemd.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-120",
+       "pagina": "179",
+       "citaat": "Dit vondstmateriaal, waaronder vuurstenen artefacten uit het Laat-Paleolithicum, Mesolithicum en Neolithicum en een urngraf"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0058",
+    "gebied_id": "GB-0210",
+    "naam": "Zuiderheide, grafheuvels 3 en 6 (Laat-Neolithicum A)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Grafheuvels; zichtbaar in het landschap.",
+    "ligging": {
+     "tekst": "Op de zuidflank van de stuwwal op de Zuiderheide; alleen op een kaart in het rapport, geen coördinaat in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-121",
+       "pagina": "29",
+       "citaat": "De andere drie heuvels zijn nog wel als zichtbare landschapselementen op de heide te herkennen; heuvel 8 op de Westerheide en heuvels 3 en 6 op de Zuiderheide"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0059",
+    "gebied_id": "GB-0210",
+    "naam": "Zuiderheide, klokbekergraven (heuvels 2 en 10)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Op de Zuiderheide; geen coördinaat in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-121",
+       "pagina": "29",
+       "citaat": "Interessant is dat de overledenen van zowel heuvel 1 op de Westerheide als die onder heuvel 10 op de Zuiderheide een koperen tongdolk in het graf heeft meegekregen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0060",
+    "gebied_id": "GB-0210",
+    "naam": "Zuiderheide, vondsten ten oosten van het waterwinningsterrein (begin jaren zestig)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "'Even ten oosten van het waterwinningsterrein' op de Zuiderheide.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-121",
+       "pagina": "29",
+       "citaat": "In het gebied op de Zuiderheide, even ten oosten van het waterwinningsterrein, zijn in het begin van de jaren zestig interessante vondsten aangetroffen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0061",
+    "gebied_id": "GB-0213",
+    "naam": "Oirschotse Heide, vindplaats van de Ahrensburgcultuur (AMK 1516, 2989, 3013)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Deels uitgestoven en weer afgedekt door stuifzand.",
+    "ligging": {
+     "tekst": "In het zuidwesten van het oefenterrein; alleen op een kaart in het rapport, geen coördinaat in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-122",
+       "pagina": "25",
+       "citaat": "betreffen alle drie een vindplaats uit het laat paleolithicum (Ahrensbergcultuur)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0062",
+    "gebied_id": "GB-0213",
+    "naam": "Oirschotse Heide, vuursteenvindplaats AMK 2987",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Beschadigd door tanks.",
+    "ligging": {
+     "tekst": "Centraal in het zuiden van het oefenterrein; geen coördinaat in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-122",
+       "pagina": "24",
+       "citaat": "Centraal in het zuiden van het plangebied ligt AMK-terrein 2987"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0063",
+    "gebied_id": "GB-0213",
+    "naam": "Oirschotse Heide, mesolithische vuursteenvindplaatsen AMK 1515",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "In het uiterste zuidwesten van het oefenterrein; geen coördinaat in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-122",
+       "pagina": "26",
+       "citaat": "In het uiterste zuidwesten ligt AMK-terrein 1515"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.71216,
+     52.18632
+    ]
+   },
+   "properties": {
+    "id": "VP-0064",
+    "gebied_id": "GB-0215",
+    "naam": "Stroe, kampje van de Hamburgcultuur (Kootwijksche Veld)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "exact",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Gevonden aan het afgegraven maaiveld; de vondsten lagen niet meer op hun oorspronkelijke plek.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vindplaats in voetnoot 11 van het rapport.",
+     "nauwkeurigheid": "exact",
+     "bronnen": [
+      {
+       "id": "B-124",
+       "pagina": "13",
+       "citaat": "De coördinaten van de door de heer Thomassen aangetroffen vindplaats zijn: 177.222/466.515"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0065",
+    "gebied_id": "GB-0215",
+    "naam": "Kootwijksche Veld, losse vuurstenen artefacten (kartering 2008)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Verspreid in het verschraalde gebied ten zuiden van de Houtbeekweg; geen coördinaten in de tekst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-124",
+       "pagina": "8",
+       "citaat": "Tijdens de kartering zijn aan de oppervlakte negen vuurstenen artefacten verzameld"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.25845,
+     52.95261
+    ]
+   },
+   "properties": {
+    "id": "VP-0066",
+    "gebied_id": "GB-0423",
+    "naam": "Schaopedobbe, mesolithische bewoningssporen (CMA 8228)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Een terreincoördinaat, geen vondstpunt.",
+    "ligging": {
+     "tekst": "RD-coördinaat van het CMA-terrein in tabel 3 van het rapport (niet als administratief geplaatst aangeduid).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-125",
+       "pagina": "16",
+       "citaat": "8228 (11H-012) 213,553 / 552,084 mesolithicum"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0067",
+    "gebied_id": "GB-0423",
+    "naam": "Schaopedobbe, vuurstenen werktuigen en afslagen (melding 12318)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "In het natuurgebied; de coördinaat in de bron is administratief geplaatst.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-125",
+       "pagina": "15",
+       "citaat": "Deze vondsten bevinden zich in het natuurgebied 'Schaopedobbe'"
+      }
+     ]
+    }
+   }
   }
  ]
 }

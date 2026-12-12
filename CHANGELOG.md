@@ -1,5 +1,18 @@
 # Changelog Steentijdatlas
 
+## 1.11.0 — 12 december 2026: actieve stuifzanden, ronde 1
+- Wachtrij voor alle actieve stuifzanden (categorie 1, 215 nog niet uitgewerkt): `docs/wachtrij-actief-stuifzand.json` (kopie in `werk/fase3/wachtrij.json`). Volgorde: eerst gebieden met aanwijzingen in bronnen, dan steentijdvermeldingen bij de naam in DANS-rapporten (metadata + volledige tekst van de gevonden pdf's), dan oppervlakte. Statussen: open / uitgewerkt / doorzocht-niets / later.
+- Zes uitgewerkt, met letterlijke citaten (citaatcheck: 52/52 teruggevonden; liggingscitaten 13/13):
+  - **Kootwijksche Veld**: kampje van de Hamburgcultuur bij Stroe (RAM 184, RCE 2010): 259 artefacten, 59 werktuigen, krombekstekers, Havelter-steelspitsen; exacte RD-coördinaat uit de bron.
+  - **Lange Duinen** (Soest): vuursteenateliers, vooral mesolithisch (Bouwman 1934, De Levende Natuur); Hamburg- en Tjongervindplaatsen (ADC 4116); zeven mesolithische ateliers (gemeente Soest).
+  - **Boshoverheide** (Weert): regelmatig vuursteen uit Laat-Paleolithicum, Mesolithicum en Neolithicum (RAM 209); microlieten (gebroeders Houben), verzameling Slenders.
+  - **Zuiderheide** (Laren): grafheuvels 3 en 6 met EGK-beker en hamerbijl, klokbekergraven (koperen tongdolk, barnstenen knopen), klokbekerscherven op het stuifzand (RAM 271).
+  - **Oirschotse Heide**: Ahrensburgvindplaats (AMK 1516/2989/3013, opgraving 1948, 2000 artefacten uit de stortgrond), AMK 2987 en 2990, mesolithisch AMK 1515 (BAAC V-22.0464, RAAP 1394).
+  - **Schaopedobbe** (Elsloo): mesolithische bewoningssporen (CMA 8228, punt ca. 100 m) en vuursteen (De Steekproef 2010 en 2004).
+- Dertien actieve stuifzanden doorzocht zonder resultaat (DANS + webzoekopdracht): open vraag "Geen steentijdvondsten gevonden in openbare bronnen (doorzocht 12-12-2026)" en een aangepaste samenvatting (`scripts/fase3/doorzocht.py`, herhaalbaar).
+- Foto's (Commons, gecontroleerd op plek): Kootwijksche Veld, Lange Duinen, Boshoverheide, Zuiderheide, Oirschotse Heide, Schaopedobbe.
+- `scripts/fase3/importeer.py` slaat bestanden zonder `gebied_id` over (wachtrij).
+
 ## 1.10.0 — 13 december 2026: Esri lichtgrijs als achtergrondkaart
 - Standaard achtergrond is nu Esri World Light Gray (zoals Detect), met de labellaag World Light Gray Reference in een eigen laag (z-index 450): plaatsnamen boven de gebiedsvlakken, onder spelden en vindplaatsen. Tegels tot niveau 16, daarna vergroot (maxNativeZoom 16, zoals Detect). Naamsvermelding: "© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community".
 - Donker: Esri World Dark Gray (+ Reference) in plaats van de omgekeerde lichte kaart. Wisselt mee als het systeem van licht naar donker gaat.

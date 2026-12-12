@@ -1262,5 +1262,120 @@
   "uitgave": "Alterra-rapport 573, Alterra, Wageningen",
   "url": "https://www.wur.nl/nl/onderzoek/producten-diensten/historisch-grondgebruik-nederland",
   "opmerking": "Meegeleverd als pdf bij de download van HGN 1900. Klasse 9 op p. 32; jaren van verkenning op p. 15."
+ },
+ {
+  "id": "B-117",
+  "type": "populairwetenschappelijk-artikel",
+  "betrouwbaarheid": "laag",
+  "auteurs": "Bouwman, L.A.H.",
+  "titel": "Prehistorica uit de Lange Duinen bij Soest",
+  "jaar": 1934,
+  "uitgave": "De Levende Natuur 38 (10), p. 317–319",
+  "url": "https://natuurtijdschriften.nl/pub/491310/DLN0383173190.pdf",
+  "opmerking": "Verslag van een amateurverzamelaar; determinaties zijn van de auteur zelf."
+ },
+ {
+  "id": "B-118",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Zee, R.M. van der",
+  "titel": "Soest, Birkstraat: bureauonderzoek en inventariserend veldonderzoek",
+  "jaar": 2016,
+  "uitgave": "ADC-rapport 4116, ADC ArcheoProjecten, Amersfoort",
+  "url": "https://www.ruimtelijkeplannen.nl/documents/NL.IMRO.0342.WPSOE0023-0301/b_NL.IMRO.0342.WPSOE0023-0301_Bijlage2A..Onderzoek.pdf",
+  "opmerking": "Noemt de Lange en Korte Duinen als bekende archeologische waarde in de omgeving van het plangebied."
+ },
+ {
+  "id": "B-119",
+  "type": "overheid",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Gemeente Soest",
+  "titel": "Erfgoedkaart Soest, erfgoednummer L13: Lange Duinen en Korte Duinen",
+  "uitgave": "Gemeente Soest",
+  "url": "https://www.soest.nl/fileadmin/documenten/Onemap/L13.pdf"
+ },
+ {
+  "id": "B-120",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Hissel, M.E., Theunissen, E.M., Rooijen, C.A.M. van & Derickx, W.J.B.",
+  "titel": "Cold case in het stuifzand. Het urnenveld van de Boshoverheide bij Weert ontsloten",
+  "jaar": 2012,
+  "uitgave": "Rapportage Archeologische Monumentenzorg 209, Rijksdienst voor het Cultureel Erfgoed, Amersfoort",
+  "doi": "10.17026/DANS-252-DGVZ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2318551",
+  "opmerking": "Gaat vooral over het urnenveld; de steentijd komt kort aan bod. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-121",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Lascaris, M.A., Doesburg, J. van, Kort, J.W. de, Roorda, I., Theunissen, L. & Rensink, E.",
+  "titel": "Voor schaap, soldaat of boer. Een archeologisch bureauonderzoek naar het gebruik van de Wester-, Bussumer- en Zuiderheide door de eeuwen heen",
+  "jaar": 2021,
+  "uitgave": "Rapportage Archeologische Monumentenzorg 271, Rijksdienst voor het Cultureel Erfgoed, Amersfoort",
+  "doi": "10.17026/DANS-ZBQ-ASRC",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/971460",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-122",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Boo van Uijen, E.M. de",
+  "titel": "Plangebied Oirschotse Heide te Oirschot. Archeologisch bureauonderzoek",
+  "jaar": 2023,
+  "uitgave": "BAAC-rapport V-22.0464, BAAC, 's-Hertogenbosch",
+  "doi": "10.17026/AR/URKBOQ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2818380",
+  "opmerking": "Geeft de bekende AMK-terreinen op en rond het oefenterrein (bron: Archis). Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-123",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Jansen, B. & Kort, J.W. de",
+  "titel": "Oirschotse Heide, gemeente Oirschot; een archeologische verwachtings- en advieskaart",
+  "jaar": 2006,
+  "uitgave": "RAAP-rapport 1394, RAAP Archeologisch Adviesbureau",
+  "doi": "10.17026/DANS-XSA-2XCJ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1158841",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-124",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rensink, E. & Kort, J.W. de",
+  "titel": "Prehistorische jagers bij Stroe. Waardestellend onderzoek van een vindplaats van de Hamburgcultuur in het Kootwijksche Veld (gem. Barneveld)",
+  "jaar": 2010,
+  "uitgave": "Rapportage Archeologische Monumentenzorg 184, Rijksdienst voor het Cultureel Erfgoed, Amersfoort",
+  "doi": "10.17026/DANS-X8R-5GZ7",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1485272",
+  "opmerking": "Paginanummers zijn pdf-pagina's (één pdf-pagina is een dubbele bladzijde)."
+ },
+ {
+  "id": "B-125",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Pouille, W.",
+  "titel": "Elsloo, Schaopedobbe (Gemeente Oostellingwerf, Frl.). Een inventariserend archeologisch veldonderzoek",
+  "jaar": 2010,
+  "uitgave": "Steekproefrapport 2010-05/09, De Steekproef, Zuidhorn",
+  "doi": "10.17026/DANS-Z6A-2ZEV",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1178542",
+  "opmerking": "Vondstmeldingen ontleend aan het CMA/CAA. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-126",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Jelsma, J. & Tulp, C.",
+  "titel": "Elsloo; De Bult, Schaopedobbe en Puntersbosje. Een inventariserend archeologisch veldonderzoek",
+  "jaar": 2004,
+  "uitgave": "Steekproefrapport 2003-11/1, De Steekproef, Zuidhorn",
+  "doi": "10.17026/DANS-ZKQ-HE86",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2276620",
+  "opmerking": "Gescande pdf; paginanummers zijn pdf-pagina's."
  }
 ]

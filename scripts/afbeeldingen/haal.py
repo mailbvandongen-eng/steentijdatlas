@@ -35,6 +35,12 @@ KEUZES = [
     ('gebied', 'GB-0106', '20180607 Dwingelderveld6.jpg', 'Ven bij de Leisloot in het Dwingelderveld', []),
     ('gebied', 'GB-0160', '20210419 Holtingerveld1.jpg', 'Schotse hooglander op een zandpad in het Holtingerveld', []),
     ('gebied', 'GB-0545', 'Hoogte verschil in de malpie.jpg', 'Begroeide duinhelling in De Malpie bij Valkenswaard', []),
+    ('gebied', 'GB-0215', 'Houtbeekweg Kootwijksche Veld.jpg', 'De Houtbeekweg door het Kootwijksche Veld bij Stroe', []),
+    ('gebied', 'GB-0192', '2014LangeDuinen07.jpg', 'Open stuifzand met grove dennen in de Lange Duinen bij Soest', []),
+    ('gebied', 'GB-0206', 'Boshoverheide - Weert - 20536819 - RCE.jpg', 'Heide met grafheuvels op de Boshoverheide bij Weert', []),
+    ('gebied', 'GB-0210', 'Zuiderheide-8.jpg', 'Heide en eiken op de Zuiderheide', []),
+    ('gebied', 'GB-0213', 'Een mistige ochtend op de Oirschotse Heide (2021).jpg', 'Zandpad op het oefenterrein van de Oirschotse Heide op een mistige ochtend', []),
+    ('gebied', 'GB-0423', 'Wandeltocht door bloeiende heidevelden en zandverstuivingen van de Schaopedobbe (Schapenpoel) 29.jpg', 'Bloeiende heide op een stuifduin in de Schaopedobbe', []),
     ('vondsttype', 'vuistbijl', 'Vuistbijl Rhenen ± 200.000 v.Chr.jpg', 'Vuistbijl uit oude Maasafzettingen bij Rhenen', []),
     ('vondsttype', 'keilmesser', 'Smac Paläolithikum 034.jpg', 'Keilmesser uit Löbnitz (Duitsland), Staatliches Museum für Archäologie Chemnitz', []),
     ('vondsttype', 'kern', 'Top or Topic (CC, Maastricht), vuursteenknol uit Maastricht - 2.jpg', 'Weer in elkaar gezette vuursteenknol (kern met afslagen) uit Maastricht, ca. 250.000 jaar oud', []),
@@ -53,6 +59,7 @@ KEUZES = [
 # Maker netter schrijven waar Commons een omschrijving geeft in plaats van een naam.
 # Alleen wat in de gegevens van het bestand zelf staat (beschrijving of 'Credit').
 MAKER = {
+    '2014LangeDuinen07.jpg': 'Dick Bos',
     'Zandmotor 16 januari 2016 overzicht naar zuid 5H6A0001.jpg': 'Rijkswaterstaat / Jurriaan Brobbel',
     'Abschläge Deimern Landesmuseum Hannover-20220715.JPG': 'Hajotthu',
     'Klingen Deimern Landesmuseum Hannover-20220715.JPG': 'Hajotthu',

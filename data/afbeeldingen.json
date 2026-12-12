@@ -336,6 +336,132 @@
   "bewerking": "verkleind en omgezet naar WebP"
  },
  {
+  "id": "IMG-gb-0215",
+  "soort": "gebied",
+  "onderwerp": "GB-0215",
+  "bestand": "img/gb-0215-800.webp",
+  "varianten": {
+   "400": "img/gb-0215-400.webp",
+   "800": "img/gb-0215-800.webp",
+   "1600": "img/gb-0215-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 600,
+  "beschrijving": "De Houtbeekweg door het Kootwijksche Veld bij Stroe",
+  "titel": "Houtbeekweg Kootwijksche Veld.jpg",
+  "maker": "Apdency",
+  "licentie": "Public domain",
+  "licentieUrl": "",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AHoutbeekweg_Kootwijksche_Veld.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0192",
+  "soort": "gebied",
+  "onderwerp": "GB-0192",
+  "bestand": "img/gb-0192-800.webp",
+  "varianten": {
+   "400": "img/gb-0192-400.webp",
+   "800": "img/gb-0192-800.webp",
+   "1600": "img/gb-0192-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 493,
+  "beschrijving": "Open stuifzand met grove dennen in de Lange Duinen bij Soest",
+  "titel": "2014LangeDuinen07.jpg",
+  "maker": "Dick Bos",
+  "licentie": "CC BY-SA 3.0 nl",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "bron": "https://commons.wikimedia.org/wiki/File%3A2014LangeDuinen07.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0206",
+  "soort": "gebied",
+  "onderwerp": "GB-0206",
+  "bestand": "img/gb-0206-800.webp",
+  "varianten": {
+   "400": "img/gb-0206-400.webp",
+   "800": "img/gb-0206-800.webp",
+   "1600": "img/gb-0206-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 532,
+  "beschrijving": "Heide met grafheuvels op de Boshoverheide bij Weert",
+  "titel": "Boshoverheide - Weert - 20536819 - RCE.jpg",
+  "maker": "Sergé Technau",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3ABoshoverheide_-_Weert_-_20536819_-_RCE.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0210",
+  "soort": "gebied",
+  "onderwerp": "GB-0210",
+  "bestand": "img/gb-0210-800.webp",
+  "varianten": {
+   "400": "img/gb-0210-400.webp",
+   "800": "img/gb-0210-800.webp",
+   "1600": "img/gb-0210-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 312,
+  "beschrijving": "Heide en eiken op de Zuiderheide",
+  "titel": "Zuiderheide-8.jpg",
+  "maker": "Rienbouw",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AZuiderheide-8.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0213",
+  "soort": "gebied",
+  "onderwerp": "GB-0213",
+  "bestand": "img/gb-0213-800.webp",
+  "varianten": {
+   "400": "img/gb-0213-400.webp",
+   "800": "img/gb-0213-800.webp",
+   "1600": "img/gb-0213-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 600,
+  "beschrijving": "Zandpad op het oefenterrein van de Oirschotse Heide op een mistige ochtend",
+  "titel": "Een mistige ochtend op de Oirschotse Heide (2021).jpg",
+  "maker": "OnwardToThePast",
+  "licentie": "CC BY 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AEen_mistige_ochtend_op_de_Oirschotse_Heide_%282021%29.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0423",
+  "soort": "gebied",
+  "onderwerp": "GB-0423",
+  "bestand": "img/gb-0423-800.webp",
+  "varianten": {
+   "400": "img/gb-0423-400.webp",
+   "800": "img/gb-0423-800.webp",
+   "1600": "img/gb-0423-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 430,
+  "beschrijving": "Bloeiende heide op een stuifduin in de Schaopedobbe",
+  "titel": "Wandeltocht door bloeiende heidevelden en zandverstuivingen van de Schaopedobbe (Schapenpoel) 29.jpg",
+  "maker": "Agnes Monkelbaan",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AWandeltocht_door_bloeiende_heidevelden_en_zandverstuivingen_van_de_Schaopedobbe_%28Schapenpoel%29_29.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
   "id": "IMG-vuistbijl",
   "soort": "vondsttype",
   "onderwerp": "vuistbijl",
