@@ -1,5 +1,24 @@
 # Changelog Steentijdatlas
 
+## 1.5.0 — 12 december 2026: fase 3, tweede zes stuifzanden (akkoord Bob: "Foto's en meer gebieden uitwerken")
+
+**Gebieden** (bestaande fase 2-vlakken, nu `registratie: voorbeeld`):
+- Beekhuizerzand (GB-0120): TRB-nederzetting Vroeg-Havelte, opgraving Leiden 1964 (Modderman, Bakker & Heidinga 1976, APL IX). 9 beweringen, 1 vindplaats, 7 vondsten.
+- Harskampsche Zand (GB-0100): mesolithisch vuursteenafval en microlieten, vuurstenen mes (ARCHIS via RAAP-notitie 6306, 2018); militaire functie (ADC 2021). 7 beweringen, 3 vindplaatsen, 3 vondsten.
+- Wapserzand (GB-0102): hunebed D52a met ca. 15.800 TRB-scherven, transversale spitsen, bijl (De Steekproef 2019); ligging uit Wikipedia. 5 beweringen, 1 vindplaats, 3 vondsten.
+- Lutterzand (GB-0164): vuursteenvindplaats Lutterzand, ARCHIS 2701190100 (Sweco SWAR 2072, 2018). 4 beweringen, 1 vindplaats, 1 vondst.
+- Mantingerzand (GB-0443): landschap, Franse kaart 1811–1813, heidereservaat 1921 (RAAP-rapport 4966). Geen steentijdvondsten in het zand zelf gevonden. 4 beweringen.
+- Buurserzand (GB-0295): landschap en geschiedenis (Pratensis 2015; RAAP-rapport 1954). Geen steentijdvondsten gevonden. 3 beweringen.
+- 9 nieuwe bronnen: B-099 t/m B-107.
+
+**Werkwijze**: elk citaat met `scripts/fase3/citaatcheck.py` teruggevonden in de bron (51/51 ok), ook de citaten voor de ligging. Paginanummers zijn gecontroleerd tegen de pdf (bij APL IX de gedrukte pagina's, bij de rapporten pdf-pagina's).
+
+**Ligging van vindplaatsen** (nieuwe regel Bob 12-12): elke nieuwe vindplaats heeft een veld `ligging` met de plek zoals de bron die geeft, de nauwkeurigheid (exact / ca. 100 m / ca. 500 m / alleen gebied) en de bron-ID's. Alleen een coördinaat als een openbare bron die noemt (D52a). Geen ligging geraden of afgeleid. `gevoelig` niet gezet: geen van de bronnen schermt de ligging af.
+
+**Importscript**: `importeer.py` verwerkt nu ook bestaande fase 2-gebieden met eigen gegevens (`nieuw_gebied`) en schrijft `ligging`.
+
+**Tests**: twee e2e-tests aangepast: klik op de eerste speld via het markericoon (spelden kunnen elkaar raken; Beekhuizerzand ligt dicht bij Hulshorsterzand) en de "afgeleid gebied"-test gebruikt nu GB-0104 (GB-0100 is uitgewerkt).
+
 ## 1.4.2 — 12 december 2026: reparatie beheer-CSV
 
 - Beheer: `linkStatus` van bronnen ging verloren bij CSV-export → -import. Gaat nu mee als kolommen `link_werkt` (ja/nee) en `link_gecontroleerd`; een ongeldige waarde valt op in de voorcontrole. JSON-export had het al.

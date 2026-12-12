@@ -1054,5 +1054,111 @@
   "jaar": 2013,
   "uitgave": "Wageningen University",
   "opmerking": "Niet zelf ingezien; Alleen als literatuur in RAAP 2734 gezien (bron van de OSL-dateringen en de oppervlakten actief stuifzand). Waarschijnlijk een masterscriptie; niet online gevonden."
+ },
+ {
+  "id": "B-099",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Flokstra, L.M.",
+  "titel": "Plangebied Infanterieschietkamp Harskamp, gemeenten Apeldoorn en Ede. Archeologisch vooronderzoek: een bureauonderzoek",
+  "jaar": 2018,
+  "uitgave": "RAAP-notitie 6306, RAAP Archeologisch Adviesbureau, Weesp",
+  "doi": "10.17026/DANS-XZH-ZNFX",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/738153",
+  "opmerking": "Eindversie 15 juni 2018. ARCHIS3-zaak 4591415100. De waarnemingen zijn ontleend aan ARCHIS. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-100",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "ADC ArcheoProjecten",
+  "titel": "33C03 Legerplaats Harskamp, Harskamp (gemeente Ede), Radio Kootwijk (gemeente Apeldoorn) en Kootwijk (gemeente Barneveld); bureauonderzoek",
+  "jaar": 2021,
+  "uitgave": "ADC-rapport 5234, Amersfoort",
+  "doi": "10.17026/DANS-ZK5-W478",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1097461",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-101",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Schamp, C.R.C.",
+  "titel": "Wapse, Wapserveld, Gemeente Westerveld (Dr.). Archeologische Begeleiding",
+  "jaar": 2019,
+  "uitgave": "De Steekproef bv",
+  "doi": "10.17026/DANS-XA3-2XSY",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/833838",
+  "opmerking": "Neemt het bureauonderzoek van Baak & Schamp 2019 letterlijk over; vondsten ontleend aan ARCHIS. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-102",
+  "type": "website",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Wikipedia-bijdragers",
+  "titel": "D52a (hunebed)",
+  "jaar": 2026,
+  "uitgave": "Wikipedia (nl)",
+  "url": "https://nl.wikipedia.org/wiki/D52a_(hunebed)",
+  "opmerking": "Gebruikt voor de ligging (coördinaat 52,8723 N, 6,29141 O op de pagina)."
+ },
+ {
+  "id": "B-103",
+  "type": "wetenschappelijk-artikel",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Modderman, P.J.R., Bakker, J.A. & Heidinga, H.A.",
+  "titel": "Nederzettingssporen uit Midden-Neolithicum (TRB), Late Bronstijd en Middeleeuwen in het Beekhuizer Zand onder Harderwijk, prov. Gelderland",
+  "jaar": 1976,
+  "uitgave": "Analecta Praehistorica Leidensia IX, Leiden",
+  "pagina": "39-73",
+  "doi": "10.17026/DANS-ZFN-H4T3",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1398191",
+  "opmerking": "Opgraving Instituut voor Prehistorie Leiden, 27 april tot 12 juni 1964. Pdf-tekst via OCR; paginanummers bij benadering."
+ },
+ {
+  "id": "B-104",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Hekman, J.J. & Bakker, C.H.H.",
+  "titel": "Archeologisch onderzoek plangebied Herinrichting Dinkeldal, gemeente Losser; bureauonderzoek",
+  "jaar": 2018,
+  "uitgave": "Sweco-rapport SWAR 2072, Sweco Nederland",
+  "doi": "10.17026/DANS-2ZU-JTSH",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/701529",
+  "opmerking": "Vondstmeldingen ontleend aan ARCHIS; verwijst voor het Lutterzand naar Scholte Lubberink 1979 (niet zelf ingezien). Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-105",
+  "type": "beleidsrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Hopster, G. & Rotman, E. (Pratensis)",
+  "titel": "Verkenning Gebiedsontwikkeling Buurserzand & Haaksbergerveen",
+  "jaar": 2015,
+  "uitgave": "In opdracht van gemeente Haaksbergen, versie 1.3",
+  "url": "https://www.haaksbergen.nl/Docs/Inwoners/Vergunningen/Projecten/Natura2000/Verkenning_BZ_HV_2015.pdf",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-106",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Goossens, E.",
+  "titel": "Gemeente Haaksbergen: archeologische beleidsadvieskaart met AMZ-adviezen",
+  "jaar": 2009,
+  "uitgave": "RAAP-rapport 1954, RAAP Archeologisch Adviesbureau, Weesp",
+  "url": "https://www.haaksbergen.nl/Docs/Inwoners/Vergunningen/Projecten/Archeologie/2011_08_RA1954_HAVK.pdf",
+  "opmerking": "Eindversie 30 juli 2009. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-107",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Van der Veen, S. & Van Popta, Y.T.",
+  "titel": "Onderzoeksgebieden Beekdal Oude Diep, Mantingerzand en Mantingerbos, gemeenten Coevorden, De Wolden, Hoogeveen en Midden-Drenthe; bureauonderzoek naar aardkundige, cultuurhistorische en archeologische waarden",
+  "jaar": 2021,
+  "uitgave": "RAAP-rapport 4966, RAAP Archeologisch Adviesbureau",
+  "doi": "10.17026/DANS-XZY-HA59",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/998901",
+  "opmerking": "Versie 12-03-2021. Paginanummers zijn pdf-pagina's."
  }
 ]

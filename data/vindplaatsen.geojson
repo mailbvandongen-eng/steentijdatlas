@@ -538,6 +538,158 @@
     "registratie": "voorbeeld",
     "opmerking": "Ten westen van het stuifzand, bij de Vijfsprong.; Scherven zaten als 'opspit' in een akkerwal: door mensen verplaatst."
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0036",
+    "gebied_id": "GB-0100",
+    "naam": "Harskampsche Zand, mesolithisch vuursteenafval bij schietbaan Golf (ARCHIS-waarneming 164434)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "beschreven plek, ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Ongeveer 185 m ten zuiden van schietbaan Golf; ligging alleen beschreven ten opzichte van schietbaan Golf (centrum RD 185.639/463.192).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-099"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0037",
+    "gebied_id": "GB-0100",
+    "naam": "Harskamp, microlieten ten westen van schietbaan Golf (ARCHIS-waarneming 164431)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "beschreven plek, ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Ligging ten opzichte van de stuifzandbegrenzing niet vastgesteld.",
+    "ligging": {
+     "tekst": "Ongeveer 1200 m ten westen van de kogelvanger van schietbaan Golf.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-099"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0038",
+    "gebied_id": "GB-0100",
+    "naam": "Harskamp, AMK-terrein 3080 (vuurstenen mes)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "beschreven plek, ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Op hetzelfde terrein ook resten van middeleeuwse ijzerproductie.",
+    "ligging": {
+     "tekst": "Vanaf ongeveer 750 m ten oosten van schietbaan Golf.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-099"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.29141,
+     52.8723
+    ]
+   },
+   "properties": {
+    "id": "VP-0039",
+    "gebied_id": "GB-0102",
+    "naam": "Hunebed D52a (Pottiesbarchien), Wapserveld",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "punt uit openbare bron, ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Rijksmonument (AMK-terrein 9064); de vondsten komen grotendeels uit de storthopen van de opgraving van 1929.",
+    "ligging": {
+     "tekst": "Dekheuvel van het verdwenen hunebed in het Wapserveld bij Diever; coördinaat volgens Wikipedia.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-102"
+      },
+      {
+       "id": "B-101"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0040",
+    "gebied_id": "GB-0120",
+    "naam": "Beekhuizer Zand, TRB-nederzetting (opgraving 1964)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "beschreven plek, ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Het TRB-materiaal lag vooral in de opvulling van een dichtgespoeld beekje; ook resten uit de Late Bronstijd, Romeinse tijd en Middeleeuwen.",
+    "ligging": {
+     "tekst": "Op en bij het kruispunt van de A28 (in 1960 in aanleg) en een oud zandweggetje, op militair oefenterrein. Twee middeleeuwse vindplaatsen op RD 175,20–483,78 en 175,30–483,20 liggen volgens de bron \"even ten Z en ten ZO\" ervan.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-103",
+       "pagina": "39"
+      },
+      {
+       "id": "B-103",
+       "pagina": "69"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0041",
+    "gebied_id": "GB-0164",
+    "naam": "Vuursteenvindplaats Lutterzand (ARCHIS-waarneming 2701190100)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen \"Lutterzand\" genoemd, binnen het plangebied Herinrichting Dinkeldal; geen coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-104"
+      }
+     ]
+    }
+   }
   }
  ]
 }

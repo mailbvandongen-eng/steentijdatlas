@@ -84,7 +84,7 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await pg.locator('#zoekbalk').isVisible() && await pg.locator('#kaartfilter').isVisible(), 'zoekbalk en filterknop op de kaart');
 
     // tik op speld -> vast kaartje -> gebiedspagina -> terug -> kaartje weer
-    await pg.locator('#kaartvlak .speld').first().click();
+    await pg.locator('#kaartvlak .speld').first().evaluate(e => e.closest('.leaflet-marker-icon').click()); // spelden kunnen elkaar raken
     await pg.waitForSelector('#kaartje:not([hidden])');
     ok(true, 'tik op speld toont het kaartje');
     ok(/^#kaart-GB-/.test(await pg.evaluate(() => location.hash)), 'kaartje heeft een eigen adres');
@@ -174,7 +174,7 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.click('.paginakop .terugknop');
     await pg.waitForSelector('#lijstpagina');
     ok(true, 'terugknop gaat naar het startpaneel');
-    await pg.locator('#kaartvlak .speld').first().click();
+    await pg.locator('#kaartvlak .speld').first().evaluate(e => e.closest('.leaflet-marker-icon').click()); // spelden kunnen elkaar raken
     await pg.waitForSelector('#paneel-inhoud .paginakop');
     ok(/^#gebied-/.test(await pg.evaluate(() => location.hash)), 'desktop: speld opent de gebiedspagina in het paneel');
     await naarHash('kaart');
@@ -209,7 +209,7 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(await getekend() === metLocatie, '"Filters wissen" werkt');
 
   // fase 2: afgeleid stuifzandgebied met echte begrenzing (deeplink)
-  await pg.goto(BASIS + 'index.html#gebied-GB-0100');
+  await pg.goto(BASIS + 'index.html#gebied-GB-0104');
   await pg.waitForSelector('#paneel-inhoud h1');
   ok(await pg.locator('.badge:has-text("Afgeleid uit landelijke kaarten")').count() === 1, 'afgeleid gebied gemarkeerd');
   ok(/ha stuifzand/.test(await pg.locator('.feiten').textContent()), 'oppervlakte getoond');

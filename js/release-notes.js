@@ -2,6 +2,17 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.5.0',
+    date: '2026-12-12',
+    title: 'Zes stuifzanden erbij uitgewerkt',
+    notes: [
+      'Uitgewerkt met bronnen: Beekhuizerzand, Harskampsche Zand, Wapserzand, Lutterzand, Mantingerzand en Buurserzand.',
+      'Beekhuizerzand: een nederzetting van de Trechterbekercultuur, in 1964 opgegraven, met veel aardewerk en vuursteen.',
+      'Wapserzand: het verdwenen hunebed D52a met duizenden scherven. Harskampsche Zand en Lutterzand: vuursteen uit het Mesolithicum.',
+      'Mantingerzand en Buurserzand: wel landschap en geschiedenis, maar in de bronnen geen steentijdvondsten. Dat staat er eerlijk bij.',
+    ],
+  },
+  {
     version: '1.4.2',
     date: '2026-12-12',
     title: 'Kleine reparatie in het beheer',

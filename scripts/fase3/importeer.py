@@ -9,7 +9,7 @@ import json, os, re, sys
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(REPO, 'data')
 WERK = os.path.join(REPO, 'werk', 'fase3')
-VANDAAG = '2026-12-11'
+VANDAAG = '2026-12-12'  # datum van de laatste ronde (alleen voor nieuwe logregels)
 MARKER = 'fase3'
 
 # Nieuwe gebieden uit het onderzoek -> naam van het automatisch afgeleide stuifzandgebied (TOP10NL)
@@ -131,6 +131,8 @@ def main():
         else:
             f = opid[gid]
         p = f['properties']
+        # bestaand fase 2-gebied met eigen gegevens uit het onderzoek (ronde 12-12-2026)
+        uit_onderzoek = gid in NIEUW_NAAR_TOP10 or ('nieuw_gebied' in d and p.get('registratie') == 'afgeleid')
         if MARKER in p.get('verdieping', []):
             print('al verwerkt:', p['id'], p['naam']); continue
         handmatige_correcties(gid, d)
@@ -166,9 +168,9 @@ def main():
             return uit
 
         # nieuw gebied: gegevens uit het onderzoek, begrenzing uit fase 2
-        if gid in NIEUW_NAAR_TOP10:
+        if uit_onderzoek:
             n = d['nieuw_gebied']
-            p['top10_naam'] = p['naam']
+            p.setdefault('top10_naam', p['naam'])
             for k in ('naam', 'provincie', 'gemeente', 'regio', 'toestand', 'toegankelijkheid', 'samenvatting'):
                 if n.get(k): p[k] = n[k]
             p['registratie'] = 'voorbeeld'
@@ -224,10 +226,14 @@ def main():
             if v.get('coordinaat') and not v.get('gevoelig'):
                 geom = {'type': 'Point', 'coordinates': [round(v['coordinaat'][0], 5), round(v['coordinaat'][1], 5)]}
             opm = '; '.join(x for x in [v.get('ligging_tekst'), v.get('opmerking')] if x) or None
-            vps['features'].append({'type': 'Feature', 'geometry': geom, 'properties': {
-                'id': vid, 'gebied_id': p['id'], 'naam': v['naam'], 'context': v['context'],
-                'locatie_nauwkeurigheid': v['locatie_nauwkeurigheid'], 'gevoelig': bool(v.get('gevoelig')),
-                'registratie': 'voorbeeld', 'opmerking': opm}})
+            props = {'id': vid, 'gebied_id': p['id'], 'naam': v['naam'], 'context': v['context'],
+                     'locatie_nauwkeurigheid': v['locatie_nauwkeurigheid'], 'gevoelig': bool(v.get('gevoelig')),
+                     'registratie': 'voorbeeld', 'opmerking': opm}
+            # ligging zoals de bron die geeft (regel Bob 12-12-2026): tekst, nauwkeurigheid en bron; citaat blijft in werk/
+            if v.get('ligging'):
+                L = v['ligging']
+                props['ligging'] = {'tekst': L['tekst'], 'nauwkeurigheid': L['nauwkeurigheid'], 'bronnen': uniek(ref(L['bronnen']))}
+            vps['features'].append({'type': 'Feature', 'geometry': geom, 'properties': props})
         for x in d['vondsten']:
             if x['vindplaats_tmp_id'] not in vp_map: continue
             v_nr += 1

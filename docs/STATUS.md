@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.4.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.5.0)
+
+**Nieuw in 1.5.0:** zes stuifzanden extra uitgewerkt (Beekhuizerzand, Harskampsche Zand, Wapserzand, Lutterzand, Mantingerzand, Buurserzand). Nu 41 vindplaatsen, 93 vondsten, 105 bronnen. Nieuwe vindplaatsen hebben een veld `ligging` (plek volgens de bron, nauwkeurigheid, bron-ID's); alleen D52a heeft een coördinaat. De kaart toont vindplaatsen nog niet als punten (volgende ronde).
 
 **Nieuw in 1.4.0:** op het beginscherm te zetten (manifest, iconen), opent offline (service worker), laadt sneller (kernbestand eerst, vlakken later), namen binnen beeld, rustiger gebiedspagina met bronknopjes en snel-naar-knopjes, bronnen als lijst met eigen bronpagina's, teller op Kaartlagen. Zie CHANGELOG.md.
 

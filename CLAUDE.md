@@ -43,7 +43,8 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 ## Versie en publicatie
 - Versienummer staat alleen in `js/release-notes.js` (bovenste item). Bij een nieuwe versie ook `?v=` in index.html, beheer.html, js/app.js, js/beheer.js en package.json gelijk zetten (de test controleert dat).
 - Tests lokaal zonder eigen Playwright-browser: `CHROMIUM_PAD=/usr/bin/chromium npm test`.
-- Fase 2/3-scripts: zie docs/FASE2.md.
+- Fase 2/3-scripts: zie docs/FASE2.md. Fase 3 per gebied: onderzoek in `werk/fase3/<GB-id>.json` (niet in git; kopie in /root/gisdata/steentijd/werk-fase3), `python3 scripts/fase3/citaatcheck.py werk/fase3`, dan `python3 scripts/fase3/importeer.py`, `npm run kaartbestanden`, `npm run validate`.
+- Ligging van vindplaatsen (regel Bob 12-12-2026): leg de plek vast zoals de openbare bron die geeft, in `ligging` (`tekst`, `nauwkeurigheid`: exact / ca. 100 m / ca. 500 m / alleen gebied, `bronnen`). Coördinaat alleen als de bron die noemt; nooit raden of afleiden. ARCHIS achter inlog telt niet als openbaar. `gevoelig` alleen als de bron de ligging zelf weglaat of afschermt.
 
 ## Openstaande eerste taken (oud, fase 1)
 1. ~~Live site controleren en `lagen.json` bijwerken~~ (gedaan 1.1.0).

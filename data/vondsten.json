@@ -1686,5 +1686,299 @@
   "omschrijving": "Drie scherfjes klokbekeraardewerk in twee akkerwallen, op 45–50 cm diepte.",
   "onzekerheid": "Verplaatst materiaal (opspit) in een jongere wal.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0080",
+  "vindplaats_id": "VP-0036",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-099",
+    "pagina": "12"
+   }
+  ],
+  "omschrijving": "Grote hoeveelheid vuursteenafval uit het Mesolithicum.",
+  "onzekerheid": "Aard en aantal niet beschreven; via ARCHIS.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0081",
+  "vindplaats_id": "VP-0037",
+  "domein": "archeologie",
+  "vondsttype": "microliet",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-099",
+    "pagina": "12"
+   }
+  ],
+  "omschrijving": "Diverse vuurstenen werktuigen, microlieten uit het Mesolithicum.",
+  "onzekerheid": "Aantal en typen niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0082",
+  "vindplaats_id": "VP-0038",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-099",
+    "pagina": "12"
+   }
+  ],
+  "omschrijving": "Vuurstenen mes uit het Neolithicum of de Bronstijd.",
+  "onzekerheid": "Datering: Neolithicum t/m Bronstijd; daarom hier als niet nader gedateerd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0083",
+  "vindplaats_id": "VP-0039",
+  "domein": "archeologie",
+  "vondsttype": "aardewerk",
+  "aantal": 15800,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-101",
+    "pagina": "16"
+   }
+  ],
+  "omschrijving": "Ongeveer 15.800 scherven Trechterbekeraardewerk uit de gezeefde storthopen (1988).",
+  "onzekerheid": "Verplaatst: uit storthopen van de opgraving van 1929.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0084",
+  "vindplaats_id": "VP-0039",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-101",
+    "pagina": "16"
+   }
+  ],
+  "omschrijving": "Tientallen vuurstenen transversale spitsen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0085",
+  "vindplaats_id": "VP-0039",
+  "domein": "archeologie",
+  "vondsttype": "bijl",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-101",
+    "pagina": "16"
+   }
+  ],
+  "omschrijving": "Een vuurstenen bijl.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0086",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "aardewerk",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "71"
+   }
+  ],
+  "omschrijving": "Bijna 27 kilo aardewerk van de Vroeg-Havelte fase van de Trechterbekercultuur, waaronder een kraagflesje en kleischijven.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0087",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 75,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "57"
+   }
+  ],
+  "omschrijving": "75 kleine krabbers van plaatselijk vuursteen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0088",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 119,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "57"
+   }
+  ],
+  "omschrijving": "119 afslagen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0089",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 18,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "57"
+   }
+  ],
+  "omschrijving": "18 kernstenen.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0090",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 9,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "57"
+   }
+  ],
+  "omschrijving": "9 klingen van 15 tot 44 mm lang.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0091",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "59"
+   }
+  ],
+  "omschrijving": "Twee gebroken pijlspitsen: een driehoekige met rechte basis en een met holle basis.",
+  "onzekerheid": "Datering onzeker: de eerste mogelijk TRB, de tweede eerder Vroege Bronstijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0092",
+  "vindplaats_id": "VP-0040",
+  "domein": "archeologie",
+  "vondsttype": "bijl",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-103",
+    "pagina": "59"
+   }
+  ],
+  "omschrijving": "Fragment van een bijl van diabaas.",
+  "onzekerheid": null,
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0093",
+  "vindplaats_id": "VP-0041",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-104",
+    "pagina": "19"
+   }
+  ],
+  "omschrijving": "Vuurstenen werktuigen, gedateerd Mesolithicum en Vroeg-Neolithicum tot Midden-Bronstijd.",
+  "onzekerheid": "Typen en aantal niet beschreven.",
+  "registratie": "voorbeeld"
  }
 ]
