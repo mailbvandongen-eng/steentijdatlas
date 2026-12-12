@@ -17,8 +17,12 @@ export const BESTANDEN = {
 // stuifzandvlakken komen daarna met laadVlakken(). Zie scripts/kaartbestanden.mjs.
 export const KERN = 'data/gebieden-kern.geojson', VLAKKEN = 'data/gebieden-vlakken.json', DETAILS = 'data/gebieden-details.json';
 
+// Wat de eerste kaart nodig heeft; de rest (vindplaatsen, vondsten, bronnen, wijzigingen, foto's) komt daarna met laadBijlagen() (1.19.1).
+export const BIJLAGEN = ['vindplaatsen', 'vondsten', 'bronnen', 'wijzigingen', 'afbeeldingen'];
+const LEEG = { vindplaatsen: () => ({ type: 'FeatureCollection', features: [] }), vondsten: () => [], bronnen: () => [], wijzigingen: () => [], afbeeldingen: () => [] };
+
 export async function laadRuweData(basis = '', voortgang = () => {}, { snel = false } = {}) {
-  const sleutels = Object.keys(BESTANDEN);
+  const sleutels = Object.keys(BESTANDEN).filter(k => !(snel && BIJLAGEN.includes(k)));
   let klaar = 0;
   const uit = {};
   const haal = async pad => {
@@ -34,7 +38,21 @@ export async function laadRuweData(basis = '', voortgang = () => {}, { snel = fa
     } else uit[k] = await haal(BESTANDEN[k]);
     voortgang(++klaar, sleutels.length);
   }));
+  if (snel) for (const k of BIJLAGEN) uit[k] = LEEG[k]();
   return uit;
+}
+
+// Laadt de bijlagen van een snel gestarte atlas en legt de koppelingen (vindplaatsen, vondsten, bronnen, foto's). Idempotent.
+export async function laadBijlagen(idx, basis = '') {
+  const haal = async (pad, vangnet) => {
+    const r = await fetch(basis + pad, { cache: 'no-cache' });
+    if (!r.ok) { if (vangnet) return vangnet(); throw new Error(`Kon ${pad} niet laden (${r.status})`); }
+    return r.json();
+  };
+  const [vp, vo, br, wi, af] = await Promise.all([haal(BESTANDEN.vindplaatsen), haal(BESTANDEN.vondsten), haal(BESTANDEN.bronnen), haal(BESTANDEN.wijzigingen),
+    haal(BESTANDEN.afbeeldingen, () => []).catch(() => [])]);
+  Object.assign(idx.ruw, { vindplaatsen: vp, vondsten: vo, bronnen: br, wijzigingen: wi, afbeeldingen: af });
+  vulBijlagen(idx);
 }
 
 // Zet de begrenzingen terug in de gebieden uit het kernbestand. Geeft het aantal aangevulde gebieden.
@@ -88,7 +106,7 @@ export function indexeer(ruw) {
     determinatie: new Map(c.determinatieniveaus.map(x => [x.id, x])),
     context: new Map(c.contexten.map(x => [x.id, x])),
     vondsttype: new Map(),
-    bron: new Map(ruw.bronnen.map(b => [b.id, b])),
+    bron: new Map(),
     gebieden: ruw.gebieden.features,
     gebied: new Map(),
     vindplaats: new Map(),
@@ -98,21 +116,31 @@ export function indexeer(ruw) {
     foto: new Map(),        // gebied-id -> foto (data/afbeeldingen.json)
     typeFoto: new Map()     // vondsttype-id -> voorbeeldfoto van dat type
   };
-  for (const a of ruw.afbeeldingen || []) {
-    if (a.soort === 'gebied') { if (!idx.foto.has(a.onderwerp)) idx.foto.set(a.onderwerp, a); }
-    else if (a.soort === 'vondsttype') for (const t of [a.onderwerp, ...(a.ookVoor || [])]) if (!idx.typeFoto.has(t)) idx.typeFoto.set(t, a);
-  }
   for (const dom of ['archeologie', 'paleontologie'])
     for (const t of c.vondsttypen[dom]) idx.vondsttype.set(t.id, { ...t, domein: dom });
-
-  const gebruik = (bronnen, objId) => (bronnen || []).forEach(b => {
-    if (!idx.bronGebruik.has(b.id)) idx.bronGebruik.set(b.id, new Set());
-    idx.bronGebruik.get(b.id).add(objId);
-  });
 
   for (const f of ruw.gebieden.features) {
     idx.gebied.set(f.properties.id, f);
     gebruikBronnen(idx, f.properties);
+  }
+  vulBijlagen(idx);
+  return idx;
+}
+
+// Bouwt de koppelingen die van de bijlagen komen (vindplaatsen, vondsten, bronnen, foto's). Mag opnieuw: begint steeds leeg.
+function vulBijlagen(idx) {
+  const ruw = idx.ruw;
+  idx.bron = new Map(ruw.bronnen.map(b => [b.id, b]));
+  idx.vindplaats = new Map(); idx.vindplaatsenPerGebied = new Map(); idx.vondstenPerVindplaats = new Map();
+  idx.foto = new Map(); idx.typeFoto = new Map();
+  idx.vp = idx.vindplaats;
+  const gebruik = (bronnen, objId) => (bronnen || []).forEach(b => {
+    if (!idx.bronGebruik.has(b.id)) idx.bronGebruik.set(b.id, new Set());
+    idx.bronGebruik.get(b.id).add(objId);
+  });
+  for (const a of ruw.afbeeldingen || []) {
+    if (a.soort === 'gebied') { if (!idx.foto.has(a.onderwerp)) idx.foto.set(a.onderwerp, a); }
+    else if (a.soort === 'vondsttype') for (const t of [a.onderwerp, ...(a.ookVoor || [])]) if (!idx.typeFoto.has(t)) idx.typeFoto.set(t, a);
   }
   for (const f of ruw.vindplaatsen.features) {
     idx.vindplaats.set(f.properties.id, f);
@@ -125,7 +153,6 @@ export function indexeer(ruw) {
     idx.vondstenPerVindplaats.get(v.vindplaats_id).push(v);
     gebruik(v.bronnen, v.id);
   }
-  return idx;
 }
 
 export function vondstenVanGebied(idx, gebiedId) {

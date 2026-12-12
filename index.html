@@ -6,8 +6,9 @@
 <title>Nederlandse Steentijdatlas</title>
 <meta name="claude:search" content="Interactieve atlas van het Nederlandse steentijdlandschap: een kaart met stuifzanden, vondstrijke zandgebieden, zand- en grindwinningen en Doggerland-vondsten. Per gebied staan landschap, perioden, vondsten, tijdlijn en bronnen, elk met bewijsstatus. Kaart over het hele scherm met zoekbalk en filterknop, tabbalk onderin en volledige pagina's voor gebieden, filters en bronnen.">
 <meta name="description" content="Kaart en kennisbank van stuifzanden, vindplaatsen en vondsten uit het Paleolithicum tot en met het Neolithicum in Nederland, met bronvermelding per bewering.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151917" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<!-- 1.19.1: standaard licht; donker alleen als de gebruiker het zelf koos (knop bij de kaartknoppen). Vóór de eerste weergave, dus geen flits. -->
+<script>(function(){var d=false;try{d=localStorage.getItem('steentijdatlas.thema')==='dark'}catch(e){}document.documentElement.dataset.theme=d?'dark':'light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#151917':'#ffffff'})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,19 +16,14 @@
 <meta name="apple-mobile-web-app-title" content="Steentijd">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4">
-<link rel="stylesheet" href="css/atlas.css?v=1.19.0">
+<link rel="stylesheet" href="css/atlas.css?v=1.19.1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<!-- 1.17.0: begin het laden van de gegevens meteen, niet pas als app.js en data.js binnen zijn -->
-<link rel="modulepreload" href="js/data.js?v=1.19.0">
+<!-- 1.17.0: begin het laden van de gegevens meteen, niet pas als app.js en data.js binnen zijn. 1.19.1: alleen wat de eerste kaart nodig heeft; vindplaatsen, vondsten, bronnen en foto's komen daarna -->
+<link rel="modulepreload" href="js/data.js?v=1.19.1">
 <link rel="preload" as="fetch" href="data/gebieden-kern.geojson" crossorigin>
-<link rel="preload" as="fetch" href="data/vindplaatsen.geojson" crossorigin>
-<link rel="preload" as="fetch" href="data/vondsten.json" crossorigin>
-<link rel="preload" as="fetch" href="data/bronnen.json" crossorigin>
 <link rel="preload" as="fetch" href="data/classificatie.json" crossorigin>
 <link rel="preload" as="fetch" href="data/provincies.geojson" crossorigin>
 <link rel="preload" as="fetch" href="data/lagen.json" crossorigin>
-<link rel="preload" as="fetch" href="data/wijzigingen.json" crossorigin>
-<link rel="preload" as="fetch" href="data/afbeeldingen.json" crossorigin>
 </head>
 <body>
 <a class="skip" href="#paneel">Naar de inhoud</a>
@@ -77,8 +73,8 @@
 </nav>
 
 <script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
-<script src="js/release-notes.js?v=1.19.0"></script>
-<script src="js/app-update.js?v=1.19.0"></script>
-<script type="module" src="js/app.js?v=1.19.0"></script>
+<script src="js/release-notes.js?v=1.19.1"></script>
+<script src="js/app-update.js?v=1.19.1"></script>
+<script type="module" src="js/app.js?v=1.19.1"></script>
 </body>
 </html>

@@ -457,6 +457,51 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg2.close();
   }
 
+  // 1.19.1: de spelden staan er vóór de vindplaatsen en vondsten binnen zijn; daarna komen de punten, filters en deeplinks kloppen
+  {
+    const vertraag = async p => { for (const f of ['vindplaatsen.geojson', 'vondsten.json']) await p.route('**/data/' + f, async r => { await new Promise(x => setTimeout(x, 2500)); r.continue(); }); };
+    const pg3 = await ctx.newPage();
+    await vertraag(pg3);
+    await pg3.goto(BASIS + 'index.html');
+    await pg3.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+    ok(await pg3.getAttribute('#kaartvlak', 'data-bijlagen') === null, '1.19.1: spelden zichtbaar vóórdat vindplaatsen en vondsten geladen zijn');
+    ok(await pg3.locator('#kaartvlak .speld').count() > 0, '1.19.1: uitgewerkte gebieden staan als speld op de kaart zonder de vindplaatsen');
+    await pg3.waitForFunction(() => document.querySelector('#kaartvlak').dataset.bijlagen === 'geladen', null, { timeout: 15000 });
+    ok(await pg3.evaluate(() => document.querySelector('#kaartvlak').dataset.getekend) == metLocatie, '1.19.1: na het laden van de bijlagen staan nog alle gebieden op de kaart');
+    await pg3.close();
+
+    // filter op periode (bewaard in de opslag) werkt na laden en flikkert niet: eerst niets, dan precies de juiste gebieden
+    const vondstenAlle = JSON.parse(await readFile(join(ROOT, 'data/vondsten.json')));
+    const vpAlle = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+    const gebiedVanVp = new Map(vpAlle.map(f => [f.properties.id, f.properties.gebied_id]));
+    const mesoGebieden = new Set(vondstenAlle.filter(v => v.periode === 'meso').map(v => gebiedVanVp.get(v.vindplaats_id)));
+    const verwacht = gebieden.filter(f => f.geometry && ((f.properties.perioden || []).some(x => x.periode === 'meso') || mesoGebieden.has(f.properties.id))).length;
+    const pg4 = await ctx.newPage();
+    await pg4.addInitScript(() => localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify({ perioden: ['meso'] })));
+    await pg4.addInitScript(() => { window.__getekend = []; new MutationObserver(() => { const k = document.querySelector('#kaartvlak'); if (k) window.__getekend.push(k.dataset.getekend); }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-getekend'] }); });
+    await vertraag(pg4);
+    await pg4.goto(BASIS + 'index.html');
+    await pg4.waitForSelector('#kaartvlak');
+    await pg4.waitForTimeout(800);
+    ok(await pg4.evaluate(() => Number(document.querySelector('#kaartvlak').dataset.getekend || 0)) === 0, '1.19.1: periodefilter wacht op de vondsten: eerst geen te veel of te weinig gebieden');
+    await pg4.waitForFunction(() => document.querySelector('#kaartvlak').dataset.bijlagen === 'geladen', null, { timeout: 15000 });
+    await pg4.waitForFunction(v => Number(document.querySelector('#kaartvlak').dataset.getekend) === v, verwacht, { timeout: 5000 });
+    ok(verwacht > 20, `1.19.1: filter op Mesolithicum na het laden: ${verwacht} gebieden op de kaart`);
+    ok(!(await pg4.evaluate(() => window.__getekend)).some(x => Number(x) > 0 && Number(x) !== verwacht), '1.19.1: periodefilter flikkert niet (nooit een tussenstand)');
+    await pg4.close();
+
+    // deeplink naar een vindplaats bij koude start (vóór de bijlagen er zijn): opent alsnog
+    const pg5 = await ctx.newPage();
+    const fouten5 = []; pg5.on('pageerror', e => fouten5.push(e.message));
+    await vertraag(pg5);
+    await pg5.goto(BASIS + 'index.html#kaart-VP-0012');
+    await pg5.waitForFunction(() => document.querySelector('#kaartvlak').dataset.bijlagen === 'geladen', null, { timeout: 15000 });
+    await pg5.waitForSelector('.vp-kaartje, .vindplaats', { timeout: 8000 });
+    ok(/^#kaart-VP-0012$/.test(await pg5.evaluate(() => location.hash)) && Number(await pg5.getAttribute('#kaartvlak', 'data-vindplaatsen')) > 0, '1.19.1: deeplink naar een vindplaats werkt bij koude start');
+    ok(fouten5.length === 0, `1.19.1: geen scriptfouten bij de deeplink${fouten5.length ? ': ' + fouten5.join(' | ') : ''}`);
+    await pg5.close();
+  }
+
   // kaartje open: schaalbalk weg, geen overlap
   await pg.evaluate(() => { location.hash = 'kaart-GB-0002'; });
   await pg.waitForSelector('#kaartje:not([hidden])'); await pg.waitForTimeout(900);
@@ -701,6 +746,7 @@ for (const [naam, profiel] of PROFIELEN) {
   }));
   for (const schema of ['light', 'dark']) {
     const ctx = await browser.newContext({ ...devices['iPhone 13'], colorScheme: schema, serviceWorkers: 'block' });
+    if (schema === 'dark') await ctx.addInitScript(() => localStorage.setItem('steentijdatlas.thema', 'dark')); // sinds 1.19.1 alleen donker na een eigen keuze
     await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
     const pg = await ctx.newPage();
     const fout = []; pg.on('pageerror', e => fout.push(e.message));
@@ -735,10 +781,49 @@ for (const [naam, profiel] of PROFIELEN) {
   }
 }
 
+// 1.19.1: standaard licht (ook als de telefoon donker is); knop licht/donker onthoudt de keuze; geen flits
+{
+  console.log('\n— 1.19.1 licht/donker (iPhone 13, telefoon op donker)');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], colorScheme: 'dark', serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const fout = []; pg.on('pageerror', e => fout.push(e.message));
+  await pg.addInitScript(() => { window.__thema = []; new MutationObserver(() => window.__thema.push(document.documentElement.dataset.theme)).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-theme'] }); });
+  await pg.goto(BASIS + 'index.html');
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+  const kleur = () => pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  ok(await pg.evaluate(() => document.documentElement.dataset.theme) === 'light', 'standaard licht, ook als het systeem donker is');
+  ok(await pg.evaluate(() => document.querySelector('meta[name=theme-color]').content) === '#ffffff', 'theme-color standaard licht');
+  ok(await pg.evaluate(() => !localStorage.getItem('steentijdatlas.thema')), 'standaard licht wordt niet als keuze bewaard');
+  await pg.waitForTimeout(400);
+  ok(await pg.evaluate(() => [...document.querySelectorAll('.leaflet-tile-pane img.leaflet-tile')].every(i => i.src.includes('World_Light_Gray_Base'))), 'standaard Esri lichtgrijs');
+  const licht = await kleur();
+  const knop = pg.locator('#themaknop');
+  const doos = await knop.boundingBox();
+  ok(doos && doos.width >= 44 && doos.height >= 44, `lichtdonkerknop is minstens 44 px (${doos && Math.round(doos.width)}x${doos && Math.round(doos.height)})`);
+  await pg.screenshot({ path: '/tmp/sta/v1191-licht.png' });
+  await knop.click(); await pg.waitForTimeout(500);
+  ok(await pg.evaluate(() => document.documentElement.dataset.theme) === 'dark' && await kleur() !== licht, 'knop: donker');
+  ok(await pg.evaluate(() => localStorage.getItem('steentijdatlas.thema')) === 'dark' && await pg.evaluate(() => document.querySelector('meta[name=theme-color]').content) === '#151917', 'keuze bewaard en theme-color donker');
+  ok(await pg.evaluate(() => [...document.querySelectorAll('.leaflet-tile-pane img.leaflet-tile')].every(i => i.src.includes('World_Dark_Gray_Base'))), 'donker: Esri donkergrijs');
+  ok(await knop.getAttribute('aria-pressed') === 'true', 'knop meldt dat donker aan staat');
+  await pg.screenshot({ path: '/tmp/sta/v1191-donker.png' });
+  await pg.reload();
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+  ok(await pg.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'na herladen blijft donker');
+  ok(!(await pg.evaluate(() => window.__thema)).includes('light'), 'geen flits: het thema staat vóór de eerste weergave goed');
+  await pg.locator('#themaknop').click(); await pg.waitForTimeout(300);
+  ok(await pg.evaluate(() => document.documentElement.dataset.theme) === 'light' && await pg.evaluate(() => localStorage.getItem('steentijdatlas.thema')) === 'light', 'knop: weer licht, bewaard');
+  // oude opslag van voor 1.19.1 (alleen filters, nooit een themakeuze) = licht
+  ok(fout.length === 0, `geen scriptfouten${fout.length ? ': ' + fout.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // 1.8.1: alle perioden aan = geen periodefilter; gekozen chips duidelijk zichtbaar (ook donker); oude opslag genormaliseerd
 {
   console.log('\n— 1.8.1 filters (iPhone 13, donker)');
   const ctx = await browser.newContext({ ...devices['iPhone 13'], colorScheme: 'dark', serviceWorkers: 'block' });
+  await ctx.addInitScript(() => localStorage.setItem('steentijdatlas.thema', 'dark'));
   await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   const pg = await ctx.newPage();
   const fout = []; pg.on('pageerror', e => fout.push(e.message));

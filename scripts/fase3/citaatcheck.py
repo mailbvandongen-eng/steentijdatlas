@@ -51,13 +51,25 @@ def woorden(s):
 
 
 def cellen_in_tekst(c, t):
-    """Tabelcellen die in de brontekst door regelafbreking niet naast elkaar staan: alle woorden van het citaat in volgorde binnen een venster van 4 x de lengte + 12 woorden, of in willekeurige volgorde binnen 2 x de lengte + 8 woorden."""
-    w = woorden(c); tw = woorden(t)
-    if len(w) < 4: return False
-    venster = 4 * len(w) + 12
+    """Tabelcellen die in de brontekst door regelafbreking niet naast elkaar staan: alle woorden van het citaat in volgorde binnen een venster van 4 x de lengte + 12 woorden, of in willekeurige volgorde binnen 2 x de lengte + 8 woorden.
+    Tweede poging: woorden die in een tabelcel over twee regels zijn afgebroken ('vuursteenfr' + 'agmenten') worden in de twee stukken gezet die echt in de tekst staan."""
+    w0 = woorden(c); tw = woorden(t)
+    if len(w0) < 4: return False
+    from collections import Counter
+    tel = Counter(tw)
+    w1 = []
+    for x in w0:
+        k = min((k for k in range(4, len(x) - 3) if x[:k] in tel and x[k:] in tel), key=lambda k: max(tel[x[:k]], tel[x[k:]]), default=None) if len(x) >= 9 else None
+        if k: w1.extend([x[:k], x[k:]])   # de zeldzaamste splitsing: de twee losse brokken van een afgebroken woord
+        else: w1.append(x)
+    return any(_cellen_woorden(w, tw) for w in ([w0, w1] if w1 != w0 else [w0]))
+
+
+def _cellen_woorden(w, tw):
+    import bisect
     pos = {}
     for i, x in enumerate(tw): pos.setdefault(x, []).append(i)
-    import bisect
+    venster = 4 * len(w) + 12
     for start in pos.get(w[0], []):
         huidig, ok = start, True
         for x in w[1:]:

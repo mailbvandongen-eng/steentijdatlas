@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.19.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.19.1';
 
 {
 const $ = s => document.querySelector(s);
@@ -49,7 +49,6 @@ async function start() {
   try {
     const ruw = await laadRuweData('', (n, t) => { $('#laden').textContent = `Atlas laden… ${n} van ${t} bestanden`; }, { snel: true });
     D = indexeer(ruw);
-    D.vp = new Map(D.ruw.vindplaatsen.features.map(f => [f.properties.id, f]));
     if (!F.cats) F.cats = D.ruw.classificatie.categorieen.map(c => c.id);
     normaliseerPerioden(); bewaar(); // 1.8.1: oude opslag met alle perioden aan = geen periodefilter
     maakKaart();
@@ -57,11 +56,35 @@ async function start() {
     window.addEventListener('hashchange', route);
     matchMedia('(max-width:800px)').addEventListener('change', () => { route(true); setTimeout(() => kaart.invalidateSize(), 50); });
     route();
-    vlakkenLaden();
-    detailsLaden();
+    // 1.19.1: de spelden staan er nu al; vindplaatsen, vondsten, bronnen en foto's komen daarna, en dan de begrenzingen en details
+    bijlagenLaden().finally(() => { vlakkenLaden(); detailsLaden(); });
   } catch (e) {
     werk.dataset.scherm = 'pagina';
     inhoud.innerHTML = `<div class="kader waarsch"><b>De atlas kon niet laden.</b><br>${esc(e.message)}<br><small>Open de site via een webserver (zie README), niet als los bestand.</small></div>`;
+  }
+}
+
+// Vindplaatsen, vondsten, bronnen, wijzigingen en foto's (data/vindplaatsen.geojson e.a.) komen na het eerste scherm binnen (1.19.1).
+// Tot dan zijn ze leeg: de kaart toont de gebieden, pagina's die ze nodig hebben wachten kort (metDetails), en een filter op periode
+// of vondsttype (dat de vondsten nodig heeft) houdt het tekenen van de gebieden even vast, zodat er niets flikkert.
+let bijlagenKlaar = false, bijlagenKlaar_, vpWacht = null;
+const bijlagenBelofte = new Promise(klaar => { bijlagenKlaar_ = klaar; });
+const filterVraagtVondsten = () => !!(F.perioden.length || F.vondsttype);
+async function bijlagenLaden(poging = 1) {
+  try {
+    await laadBijlagen(D);
+    bijlagenKlaar = true; bijlagenKlaar_();
+    const kv = document.getElementById('kaartvlak');
+    if (filterVraagtVondsten()) tekenGebieden(); else tekenVindplaatsen();
+    zetFilterTellers();
+    // deeplink naar een vindplaats die er nog niet was: nu alsnog openen (met vlucht); een gebiedskaartje krijgt zijn aantallen en foto
+    const h = huidig();
+    if (vpWacht && h === 'kaart-' + vpWacht) route(true);
+    else if (h.startsWith('kaart-') && mobiel() && !h.startsWith('kaart-VP-')) toonKaartje(h.slice(6));
+    vpWacht = null;
+    kv.dataset.bijlagen = 'geladen';
+  } catch {
+    if (poging < 4) { await new Promise(r => setTimeout(r, 3000 * poging)); return bijlagenLaden(poging + 1); }
   }
 }
 
@@ -89,11 +112,12 @@ function detailsLaden(poging = 1) {
     () => { if (poging < 3) setTimeout(() => detailsLaden(poging + 1), 3000 * poging); });
 }
 // geeft true als de pagina moet wachten; `opnieuw` tekent haar daarna opnieuw (alleen als je nog op dezelfde pagina bent)
-function metDetails(opnieuw, pagina) {
-  if (detailsKlaar) return false;
+// `alleenBijlagen`: pagina's die geen details nodig hebben maar wel vondsten, bronnen en foto's (lijst, filters, over).
+function metDetails(opnieuw, pagina, alleenBijlagen = false) {
+  if (alleenBijlagen ? bijlagenKlaar : (detailsKlaar && bijlagenKlaar)) return false;
   const hash = location.hash;
-  zetInhoud(`${paginakop()}<p class="leeg">Laden…</p>`, pagina);
-  detailsBelofte.then(() => { if (location.hash === hash) opnieuw(); });
+  zetInhoud(`${pagina === 'start' ? '' : paginakop()}<p class="leeg">Laden…</p>`, pagina);
+  (alleenBijlagen ? bijlagenBelofte : Promise.all([bijlagenBelofte, detailsBelofte])).then(() => { if (location.hash === hash) opnieuw(); });
   return true;
 }
 const heeftLocatie = f => !!(f.geometry || f.bbox);
@@ -121,17 +145,19 @@ function maakKaart() {
   const Extra = L.Control.extend({ onAdd() {
     const d = L.DomUtil.create('div', 'leaflet-bar');
     d.innerHTML = `<a href="#lagen" role="button" id="lagenknop" title="Kaartlagen" aria-label="Kaartlagen kiezen">${ICO.lagen}<b class="tel" hidden></b></a>
-      <a href="#" role="button" id="legendaknop" title="Legenda" aria-label="Legenda tonen" aria-expanded="false">${ICO.legenda}</a>`;
+      <a href="#" role="button" id="legendaknop" title="Legenda" aria-label="Legenda tonen" aria-expanded="false">${ICO.legenda}</a>
+      <a href="#" role="button" id="themaknop"></a>`;
     L.DomEvent.disableClickPropagation(d);
     d.querySelector('#legendaknop').onclick = e => { e.preventDefault(); zetLegenda(!legendaOpen); };
+    d.querySelector('#themaknop').onclick = e => { e.preventDefault(); wisselThema(); };
     return d;
   } });
   new Extra({ position: 'topright' }).addTo(kaart);
+  toonThemaKnop();
   setTimeout(zetLagenTeller);
   kaart.on('click', () => { if (legendaOpen && mobiel()) zetLegenda(false); if (huidig().startsWith('kaart-')) vervang('kaart'); });
   kaart.createPane('thema').style.zIndex = 250; // WMS-lagen apart, zodat het donkerfilter alleen de achtergrond raakt
   const lp = kaart.createPane('basislabels'); lp.style.zIndex = 450; lp.style.pointerEvents = 'none'; // plaatsnamen boven de vlakken, onder spelden en punten
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => zetBasislaag(F.basis));
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(kaart);
   kaart.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   // 1.9.1: op de telefoon is de bronvermelding een klein ©-knopje; tik toont de volledige vermelding
@@ -188,8 +214,27 @@ function zoomNaarNederland(anim = true) {
   kaart.fitBounds([[50.75, 3.36], [53.55, 7.23]], m ? { paddingTopLeft: [10, 70], paddingBottomRight: [56, 10], animate: anim } : { padding: [20, 20], animate: anim });
 }
 
-// donker volgt het systeem, tenzij de pagina zelf een thema vastzet
-const donker = () => { const th = document.documentElement.dataset.theme; return th ? th === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+// 1.19.1: standaard licht; donker alleen als de gebruiker het kiest (knop bij de kaartknoppen). Het thema wordt vóór de eerste weergave
+// in index.html gezet; de keuze staat in localStorage ('steentijdatlas.thema') en blijft bij een update bestaan.
+const THEMA = 'steentijdatlas.thema';
+const donker = () => document.documentElement.dataset.theme === 'dark';
+const ICO_ZON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const ICO_MAAN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
+function toonThemaKnop() {
+  const k = document.getElementById('themaknop'); if (!k) return;
+  const d = donker();
+  k.innerHTML = d ? ICO_ZON : ICO_MAAN;
+  k.title = k.ariaLabel = d ? 'Lichte weergave' : 'Donkere weergave';
+  k.setAttribute('aria-pressed', String(d));
+}
+function wisselThema() {
+  const d = !donker();
+  document.documentElement.dataset.theme = d ? 'dark' : 'light';
+  try { localStorage.setItem(THEMA, d ? 'dark' : 'light'); } catch { /* geen opslag */ }
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', d ? '#151917' : '#ffffff');
+  toonThemaKnop();
+  zetBasislaag(F.basis); // Esri heeft een eigen donkere kaart
+}
 
 let labellaag;
 function zetBasislaag(id, bewust = false) {
@@ -305,6 +350,9 @@ function speld(f, latlng) {
 
 function tekenGebieden() {
   gebiedLaag.clearLayers(); vlakLaag.clearLayers(); ankerLaag.clearLayers(); markers.clear(); vpLaag.clearLayers();
+  if (!bijlagenKlaar && filterVraagtVondsten()) { // periode- en vondsttypefilter hebben de vondsten nodig: even wachten in plaats van eerst te veel of te weinig te tonen
+    document.getElementById('kaartvlak').dataset.getekend = 0; zetFilterTellers(); return;
+  }
   for (const f of D.gebieden) {
     if (!heeftLocatie(f) || !zichtbaar(f)) continue;
     const p = f.properties;
@@ -519,6 +567,7 @@ function route(alleenOpnieuw = false) {
   if (soort === 'kaart') {
     const id = h.startsWith('kaart-') ? h.slice(6) : null;
     const vp = id && id.startsWith('VP-') ? D.vp.get(id) : null;
+    if (id && id.startsWith('VP-') && !bijlagenKlaar) vpWacht = id;
     if (vp && opKaart(vp)) { // vindplaats: punt oplichten, kaartje (telefoon) of gebiedspagina met de vindplaats (desktop)
       vpGeselecteerd = id;
       selecteer(vp.properties.gebied_id);
@@ -634,6 +683,7 @@ function toonKaartje(id) {
 const kortPeriode = naam => naam === 'Steentijd, niet nader gedateerd' ? 'Steentijd (ongedateerd)' : naam;
 
 function toonLijst(modus) {
+  if (metDetails(() => toonLijst(modus), modus === 'start' ? 'start' : modus, true)) return;
   const kop = modus === 'zoek' ? paginakop('', 'Zoeken')
     : modus === 'start' ? '<h1 class="paginatitel start-kop">Steentijd in het Nederlandse landschap</h1>'
     : '<h1 class="paginatitel">Gebieden</h1>';
@@ -706,6 +756,7 @@ function itemHtml(f) {
 
 // ---------- filterpagina ----------
 function toonFilters(alleenTellers = false) {
+  if (!alleenTellers && metDetails(() => toonFilters(), 'filters', true)) return;
   const c = D.ruw.classificatie;
   const n = D.gebieden.filter(f => zichtbaar(f)).length;
   const zonderLocatie = D.gebieden.filter(f => !heeftLocatie(f) && zichtbaar(f)).length;
@@ -981,6 +1032,7 @@ function toonBron(id) {
 
 // ---------- over ----------
 function toonOver() {
+  if (metDetails(() => toonOver(), 'over', true)) return;
   const c = D.ruw.classificatie;
   zetInhoud(`
     <h1 class="paginatitel">Over deze atlas</h1>

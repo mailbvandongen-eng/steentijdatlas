@@ -7,7 +7,7 @@ TYPE    systeemschreefloos voor leesbaarheid op telefoons; tabulaire cijfers voo
 LAYOUT  telefoon: kaart over het hele scherm óf een volledige pagina, tabbalk onderin, geen schuivende vensters.
         desktop/iPad: bovenbalk met tabs, pagina als vast zijpaneel links (420–560px), kaart rechts
 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --bg:var(--ld0);--ink:var(--ld1);--muted:var(--ld2);
   --line:var(--ld3);--soft:var(--ld4);--accent:var(--ld5);
   --accent-ink:var(--ld6);--warn:var(--ld7);--warnbg:var(--ld8);
@@ -15,7 +15,6 @@ LAYOUT  telefoon: kaart over het hele scherm óf een volledige pagina, tabbalk o
   --balk:56px;--r:10px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{--ld0:#ffffff;--ld1:#1f2422;--ld2:#5b625e;--ld3:#e4e1da;--ld4:#f5f3ee;--ld5:#2f5d50;--ld6:#ffffff;--ld7:#8a5a00;--ld8:#fbf3e2;--ld9:#eef0ec;--ld10:#e3efe8;--ld11:#1d5236;--ld12:#eef0f7;--ld13:#334a87;--ld14:#f2efe7;--ld15:#5d5132;--ld16:#f1f1f1;--ld17:#555;--ld18:#f7e9e6;--ld19:#8a3324}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ld0:#151917;--ld1:#e7ebe8;--ld2:#a3aba6;--ld3:#2c332f;--ld4:#1d2220;--ld5:#8cc2ae;--ld6:#0f1412;--ld7:#e6b45c;--ld8:#2b2416;--ld9:#1b201e;--ld10:#20352b;--ld11:#9fd8b7;--ld12:#232838;--ld13:#aebcf0;--ld14:#2c2a22;--ld15:#d7c896;--ld16:#2a2a2a;--ld17:#bbb;--ld18:#35211d;--ld19:#f0a897}}
 :root[data-theme=dark]{--ld0:#151917;--ld1:#e7ebe8;--ld2:#a3aba6;--ld3:#2c332f;--ld4:#1d2220;--ld5:#8cc2ae;--ld6:#0f1412;--ld7:#e6b45c;--ld8:#2b2416;--ld9:#1b201e;--ld10:#20352b;--ld11:#9fd8b7;--ld12:#232838;--ld13:#aebcf0;--ld14:#2c2a22;--ld15:#d7c896;--ld16:#2a2a2a;--ld17:#bbb;--ld18:#35211d;--ld19:#f0a897}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -253,17 +252,15 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .versieknoppen{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 
 /* kaartknoppen ook in donker */
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leaflet-bar a,:root:not([data-theme=light]) .leaflet-control-attribution,:root:not([data-theme=light]) .leaflet-control-scale-line{background:var(--bg);color:var(--ink);border-color:var(--line)}
-:root:not([data-theme=light]) .leaflet-control-attribution a{color:var(--accent)}}
+:root[data-theme=dark] .leaflet-bar a,:root[data-theme=dark] .leaflet-control-attribution,:root[data-theme=dark] .leaflet-control-scale-line{background:var(--bg);color:var(--ink);border-color:var(--line)}
+:root[data-theme=dark] .leaflet-control-attribution a{color:var(--accent)}
 
 /* ---------- 1.2.0: kaart en startscherm ---------- */
 :root{--landvlak:#dfe3dc}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--landvlak:#2a322e}}
 :root[data-theme=dark]{--landvlak:#2a322e}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* donker: topografische achtergrond dimmen en omkeren (luchtfoto blijft zoals hij is) */
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kaartvlak[data-basis=kaart] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.98) contrast(.82) saturate(.5)}}
 :root[data-theme=dark] .kaartvlak[data-basis=kaart] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.98) contrast(.82) saturate(.5)}
 
 /* kaartknoppen: 44 px tikdoel */

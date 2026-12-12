@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.19.1',
+    date: '2026-12-13',
+    title: 'Sneller starten en standaard licht',
+    notes: [
+      'De kaart staat weer sneller klaar. De gebieden komen eerst; vindplaatsen, vondsten en foto\'s laden daarna op de achtergrond.',
+      'De atlas is nu altijd licht, met de lichtgrijze Esri-kaart, ook als je telefoon donker is. Met de knop met zon of maan bij de kaartknoppen zet je donker aan. Je keuze blijft bewaard.',
+    ],
+  },
+  {
     version: '1.19.0',
     date: '2026-12-12',
     title: 'ARCHIS 2 en zichtbaar zand',
