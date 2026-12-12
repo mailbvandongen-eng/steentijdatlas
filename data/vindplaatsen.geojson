@@ -3530,6 +3530,284 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65174,
+     53.05681
+    ]
+   },
+   "properties": {
+    "id": "VP-0106",
+    "gebied_id": "GB-0245",
+    "naam": "Zeegse, vuursteenvondsten (ARCHIS-vondstmelding 1080087)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: niet te bepalen.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; ca. 57 m buiten het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-154",
+       "pagina": "143",
+       "citaat": "1080087 239780 564070 Tynaarlo Zeegse"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65597,
+     53.05884
+    ]
+   },
+   "properties": {
+    "id": "VP-0107",
+    "gebied_id": "GB-0245",
+    "naam": "Oudemolen, vuursteenvondsten (ARCHIS-vondstmelding 1080191)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: niet te bepalen.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; ca. 79 m buiten het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-154",
+       "pagina": "143",
+       "citaat": "1080191 240060 564300 Tynaarlo Oudemolen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65162,
+     53.05789
+    ]
+   },
+   "properties": {
+    "id": "VP-0108",
+    "gebied_id": "GB-0245",
+    "naam": "Oudemolen, grafheuvel (ARCHIS-melding 1111488)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Datering Neolithicum tot IJzertijd; geen vondsten genoemd.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de melding in Bijlage 3 van het RAAP-rapport; in het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-154",
+       "pagina": "141",
+       "citaat": "1111488 239770 564190 Tynaarlo Oudemolen grafheuvel (NEO-IJZ)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6364,
+     52.79796
+    ]
+   },
+   "properties": {
+    "id": "VP-0109",
+    "gebied_id": "GB-0374",
+    "naam": "Mantinge, stenen bijl (ARCHIS-vondstmelding 3001895100)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: niet te bepalen.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; ca. 88 m buiten het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-107",
+       "pagina": "141",
+       "citaat": "3001895100 239250 535250 MiddenDrenthe Mantinge"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.66706,
+     53.06555
+    ]
+   },
+   "properties": {
+    "id": "VP-0110",
+    "gebied_id": "GB-0606",
+    "naam": "Zeegse, vuursteenvondsten (ARCHIS-vondstmelding 1080066)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: niet te bepalen.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; ca. 26 m buiten het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-154",
+       "pagina": "143",
+       "citaat": "1080066 240790 565060 Tynaarlo Zeegse"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.66313,
+     53.07916
+    ]
+   },
+   "properties": {
+    "id": "VP-0111",
+    "gebied_id": "GB-0646",
+    "naam": "Zeegse, diabaas (ARCHIS-vondstmelding 1029180)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: niet te bepalen.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; ca. 28 m buiten het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-154",
+       "pagina": "142",
+       "citaat": "1029180 240500 566570 Aa en Hunze Zeegse"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.61638,
+     53.0251
+    ]
+   },
+   "properties": {
+    "id": "VP-0112",
+    "gebied_id": "GB-1237",
+    "naam": "Taarlo, houtskool en vuursteen (ARCHIS-vondstmelding 1068716)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: bewoning, niet nader bepaald (volgens de tabel).",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; in het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-154",
+       "pagina": "141",
+       "citaat": "1068716 237470 560500 Assen Onbekend"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.61316,
+     53.02302
+    ]
+   },
+   "properties": {
+    "id": "VP-0113",
+    "gebied_id": "GB-1237",
+    "naam": "Hunebed D15 (rijksmonument 421080)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Ligt ca. 200 m buiten het stuifzandvlak.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-155",
+       "citaat": "POINT(6.613159 53.023023)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.60792,
+     52.77376
+    ]
+   },
+   "properties": {
+    "id": "VP-0114",
+    "gebied_id": "GB-0443",
+    "naam": "Nieuw-Balinge, vuursteenvondsten (ARCHIS-vondstmelding 3173875100)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: bewoning, niet nader bepaald.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport; in het stuifzandvlak.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-107",
+       "pagina": "140",
+       "citaat": "3173875100 237375 532525 MiddenDrenthe NieuwBalinge"
+      }
+     ]
+    }
+   }
   }
  ]
 }

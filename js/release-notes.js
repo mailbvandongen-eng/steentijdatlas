@@ -2,6 +2,17 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.16.0',
+    date: '2026-12-12',
+    title: 'Zeegse, Taarlo en Mantingerveld erbij',
+    notes: [
+      'Vijf actieve stuifzanden zijn uitgewerkt met meldingen uit het landelijke register ARCHIS, overgenomen uit twee rapporten van RAAP uit 2021: Mooi Zeegse en Zeegserduinen bij Zeegse (vuursteen op 26 tot 79 m van het zand, in de Zeegserduinen ook een grafheuvel), Stuifzand bij Taarlo (houtskool en vuursteen in het gebied), Stuifzand ten zuidwesten van Zuidlaren (een stuk steen uit het Neolithicum) en Mantingerveld (een stenen bijl).',
+      'Het Mantingerzand heeft nu ook een vondstmelding: vuursteen uit het Laat-Paleolithicum tot het Mesolithicum.',
+      'Tien andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+      'Voor de Benderse Heide is niet vast te stellen welk stuifzand een rapport bedoelt; daarom staat daar nog niets.',
+    ],
+  },
+  {
     version: '1.15.0',
     date: '2026-12-12',
     title: 'Hooge Stoep en Hullenzand erbij',

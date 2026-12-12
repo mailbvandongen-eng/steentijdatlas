@@ -1,5 +1,22 @@
 # Changelog Steentijdatlas
 
+## 1.16.0 — 12 december 2026: actieve stuifzanden, ronde 6
+- Correcties uit ronde 5:
+  - **Benderse Heide**: RAAP-notitie 1297 noemt ARCHIS-waarnemingen 300055 en 300065 (vuursteen Paleolithicum-Mesolithicum) "ten oosten van de plangebieden 1 t/m 4 in een stuifzandvlakte", zonder coördinaten of kaart. Het vlak ligt ca. 250 m ten oosten van de plangebieden (RD 222.050-222.375 / 532.725-533.050), maar ook Dwingelderveld (ca. 500 m) en Stuifzand bij Ruinen (ca. 700 m) liggen in de buurt; de waarnemingen staan niet in open bronnen. Niet vast te stellen, dus niet uitgewerkt; notitie in de wachtrij bijgewerkt.
+  - **Mantingerzand** (GB-0443): ARCHIS-vondstmelding 3173875100 uit bijlage 3 van RAAP 4966 ligt in het vlak (vuursteen: afslagen, kernen, klingen; Laat-Paleolithicum tot Mesolithicum, status O). Nieuw script `scripts/fase3/aanvullen.py` (werkbestand in `werk/fase3/aanvullen/`) voegt dit toe aan een al uitgewerkt gebied. De andere meldingen uit die bijlage liggen op 128 m of meer van het vlak.
+- Nieuwe vindroute: de vondstmeldingen in bijlage 3 van twee RAAP-bureauonderzoeken (4966 en 5083, Beekdalen Zeegser Loopje, Taarlosche Diep, Anlooërdiepje en Amerdiep) met RD-coördinaten, gesneden met alle actieve stuifzanden (binnen 100 m). Het rapport Tusschenwater (RAAP 5284, 379 meldingen) gaf geen treffer.
+- Vijf uitgewerkt, met letterlijke citaten (citaatcheck: 25/25 teruggevonden, plus 4/4 voor Mantingerzand; liggingscitaten 8/8 nagelopen, plus 1/1 voor Mantingerzand):
+  - **Mooi Zeegse**: melding 1080066 (RAAP 5083), 16 afslagen, schrabber, 2 kernen, 4 brokken vuursteen, Paleolithicum-Neolithicum (status O), ca. 26 m buiten het vlak.
+  - **Zeegserduinen** (eerder ten onrechte doorzocht-niets): melding 1080087 (57 m; 137 afslagen, 156 afval, 16 klingen, 8 kernen, 5 schrabbers, schaaf, B-spits Mesolithicum, periode MESO-IJZ), melding 1080191 (79 m; PALEO-NEO) en grafheuvel 1111488 in het vlak (Neolithicum-IJzertijd).
+  - **Stuifzand bij Taarlo** (was "later"): melding 1068716 in het vlak (houtskool en vuursteen, PALEOL-NEO, status O) plus hunebed D15 op ca. 200 m.
+  - **Stuifzand ten zuidwesten van Zuidlaren**: melding 1029180 (diabaas, Neolithicum, type onbekend, status O) op ca. 28 m. Zwakke uitwerking.
+  - **Mantingerveld** (eerder doorzocht-niets): melding 3001895100 (RAAP 4966), stenen bijl (Fels-Rechteckbeil, Midden-Neolithicum tot Bronstijd, status O) op ca. 88 m. De vuursteenmelding op 70 m staat bij het Hullenzand en is hier niet gerekend. Zwakke uitwerking.
+  - Een zesde gebied is niet gehaald: de rest van de wachtrij gaf geen vondst binnen of op ca. 100 m van een vlak (ook Uffelterveen, Hijkerveld en Stuifzand bij Stuifzand blijven op "later").
+- Tien actieve stuifzanden doorzocht zonder resultaat (DANS-naam, geen rapport; webzoekopdracht): Leuvenhorst, Vierhoutensche Heide, Willemsbosch, De Heetdelle, Lheebroekerzand, Zwiggelterveld, Hoog Buurlosche Heide, Waterse Veld, Echtenerveld, Zilvense Heide.
+- Geen nieuwe foto's (geen foto gevonden die de plek zelf toont; twijfel = geen foto).
+- Les: ARCHIS-vondstmeldingen met RD-coördinaten in bijlagen van RAAP-bureauonderzoeken (wAARDEvol Drenthe-reeks) zijn de beste route; per rapport het hele bijlage-3-overzicht met de vlakken snijden in plaats van op naam zoeken.
+- Wachtrij: 96 actieve stuifzanden nog open. Nu 114 vindplaatsen, 196 vondsten, 153 bronnen.
+
 ## 1.15.0 — 12 december 2026: actieve stuifzanden, ronde 5
 - Zes uitgewerkt, met letterlijke citaten (citaatcheck: 24/24 teruggevonden; liggingscitaten: 3 RD-punten uit bijlage 3 en 1 locatiezin in de tekst nagelopen, 3 punten uit de RCE-open data):
   - **Hooge Stoep** (Gees): K. van der Kley, De Levende Natuur 43 (1939): amateurs vonden op de Hooge Stoep vuursteen en groeven op een plekje van enkele m2 veel werktuigen van rode vuursteen op (steelschrabbers, pijlspitsen, mesjes, stekers), toegeschreven aan het Laat-Paleolithicum ('type Zonhoven', verouderde naam); ook vermoedelijk neolithische messen en kernen (status O). Ligging alleen gebied (kaartje zonder coördinaten). Betrouwbaarheid laag.

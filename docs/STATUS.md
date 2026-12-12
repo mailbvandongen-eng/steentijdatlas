@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.15.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.16.0)
+
+**Nieuw in 1.16.0:** ronde 6 van de actieve stuifzanden. Uitgewerkt: Mooi Zeegse, Zeegserduinen, Stuifzand bij Taarlo, Stuifzand ten zuidwesten van Zuidlaren en Mantingerveld (ARCHIS-vondstmeldingen uit bijlage 3 van RAAP 5083 en 4966, status O waar de periode een bereik is); Mantingerzand aangevuld met een vondstmelding; Benderse Heide niet vast te stellen (notitie). Tien doorzocht zonder resultaat. Nu 114 vindplaatsen, 196 vondsten, 153 bronnen, 45 foto's. Van de actieve stuifzanden staan er 96 nog open in de wachtrij.
 
 **Nieuw in 1.15.0:** ronde 5 van de actieve stuifzanden. Uitgewerkt: Hooge Stoep (Van der Kley 1939, Laat-Paleolithicum, laag betrouwbaar), Hullenzand, Balingerzand en Spaarbankbosch (Hoogeveen) (ARCHIS-vondstmeldingen met RD-coördinaten uit RAAP 4966, Mesolithicum), Uilenbergjes (rijksmonument, grafheuvels Neolithicum en/of Bronstijd, status O) en Voorste Veen (hunebed D10, 20 m buiten het vlak). Veertien doorzocht zonder resultaat, vijf op "later" met werkbestand. Aanwijzing: Benderse Heide (RAAP-notitie 1297). Nu 105 vindplaatsen, 176 vondsten, 151 bronnen, 45 foto's. Van de actieve stuifzanden staan er 108 nog open in de wachtrij.
 

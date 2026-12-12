@@ -288,7 +288,7 @@
    "gemeente": "Westerveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-13",
-   "notitie": "DANS (booronderzoek Dwingelerveld nabij Benderse Heide: geen indicatoren) en web: niets. Let op (ronde 5): RAAP-notitie 1297 noemt ARCHIS-waarnemingen 300055 en 300065 (vuursteen Paleolithicum-Mesolithicum) in een stuifzandvlakte ten oosten van de plangebieden; waarschijnlijk dit stuifzand, nog uitzoeken."
+   "notitie": "Benderse Heide: DANS (booronderzoek Dwingelerveld nabij Benderse Heide, RAAP-notitie 1297: geen indicatoren) en web: niets. Notitie 1297 noemt ARCHIS-waarnemingen 300055 en 300065 (vuursteen Paleolithicum-Mesolithicum) \"ten oosten van de plangebieden 1 t/m 4 in een stuifzandvlakte\"; zonder coördinaten of kaart (waarnemingen staan niet in open bronnen). Het vlak ligt ca. 250 m ten oosten van plangebieden 2-4, maar ook andere stuifzandvlakten liggen in de buurt (Dwingelderveld, Stuifzand bij Ruinen): niet vast te stellen. Daarom niet uitgewerkt (12-12-2026, ronde 6)."
   },
   {
    "id": "GB-1162",
@@ -331,9 +331,9 @@
    "naam": "Zeegserduinen",
    "oppervlakte_ha": 132.9,
    "gemeente": "Tynaarlo",
-   "status": "doorzocht-niets",
-   "datum": "2026-12-13",
-   "notitie": "DANS en web: niets."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Zeegserduinen: RAAP 5083, bijlage 3: vondstmeldingen 1080087 (57 m) en 1080191 (79 m) met vuursteen, grafheuvel 1111488 in het vlak. Eerder (ronde 2) ten onrechte doorzocht-niets."
   },
   {
    "id": "GB-0247",
@@ -367,9 +367,9 @@
    "naam": "Mantingerveld",
    "oppervlakte_ha": 80.0,
    "gemeente": "Midden-Drenthe",
-   "status": "doorzocht-niets",
+   "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Mantingerveld: RAAP-notitie 5119 noemt alleen vondsten in de wijdere omgeving."
+   "notitie": "Mantingerveld: ARCHIS-vondstmelding 3001895100 (RAAP 4966, bijlage 3), stenen bijl Midden-Neolithicum-Bronstijd, ca. 88 m buiten het vlak (zwak, status O). Eerder doorzocht-niets."
   },
   {
    "id": "GB-1412",
@@ -601,9 +601,9 @@
    "naam": "Leuvenhorst (Nunspeet)",
    "oppervlakte_ha": 218.4,
    "gemeente": "Nunspeet",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Leuvenhorst (Nunspeet): DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0190",
@@ -619,9 +619,9 @@
    "naam": "Willemsbosch",
    "oppervlakte_ha": 198.7,
    "gemeente": "Nunspeet",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Willemsbosch: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0193",
@@ -655,18 +655,18 @@
    "naam": "Vierhoutensche Heide",
    "oppervlakte_ha": 167.2,
    "gemeente": "Nunspeet",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Vierhoutensche Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0219",
    "naam": "De Heetdelle",
    "oppervlakte_ha": 159.3,
    "gemeente": "Ommen",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "De Heetdelle: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0220",
@@ -763,9 +763,9 @@
    "naam": "Hoog Buurlosche Heide",
    "oppervlakte_ha": 111.2,
    "gemeente": "Apeldoorn",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Hoog Buurlosche Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0291",
@@ -817,9 +817,9 @@
    "naam": "Waterse Veld",
    "oppervlakte_ha": 97.9,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Waterse Veld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0328",
@@ -844,9 +844,9 @@
    "naam": "Lheebroekerzand",
    "oppervlakte_ha": 95.9,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Lheebroekerzand: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0334",
@@ -862,9 +862,9 @@
    "naam": "Echtenerveld",
    "oppervlakte_ha": 89.3,
    "gemeente": "De Wolden",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Echtenerveld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0360",
@@ -970,9 +970,9 @@
    "naam": "Zwiggelterveld",
    "oppervlakte_ha": 58.9,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Zwiggelterveld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0465",
@@ -1024,9 +1024,9 @@
    "naam": "Zilvense Heide",
    "oppervlakte_ha": 56.6,
    "gemeente": "Apeldoorn",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Zilvense Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0502",
@@ -1168,9 +1168,9 @@
    "naam": "Mooi Zeegse",
    "oppervlakte_ha": 38.4,
    "gemeente": "Tynaarlo",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Mooi Zeegse: ARCHIS-vondstmelding 1080066 (RAAP 5083, bijlage 3), vuursteen Paleolithicum-Neolithicum, ca. 26 m buiten het vlak."
   },
   {
    "id": "GB-0635",
@@ -1726,9 +1726,9 @@
    "naam": "Stuifzand ten zuidwesten van Zuidlaren",
    "oppervlakte_ha": 34.9,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Stuifzand ten zuidwesten van Zuidlaren: ARCHIS-vondstmelding 1029180 (RAAP 5083, bijlage 3), diabaas Neolithicum, ca. 28 m buiten het vlak (zwak, status O)."
   },
   {
    "id": "GB-0693",
@@ -1861,9 +1861,9 @@
    "naam": "Stuifzand bij Taarlo",
    "oppervlakte_ha": 7.0,
    "gemeente": "Assen",
-   "status": "later",
+   "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Stuifzand bij Taarlo: hunebed D15 (rijksmonument 421080) ca. 200 m buiten het gebied. Werkbestand in /root/gisdata/steentijd/werk-fase3/_later."
+   "notitie": "Stuifzand bij Taarlo: ARCHIS-vondstmelding 1068716 (RAAP 5083, bijlage 3) in het vlak, houtskool en vuursteen Paleolithicum-Neolithicum; hunebed D15 (rijksmonument 421080) op ca. 200 m."
   },
   {
    "id": "GB-1239",

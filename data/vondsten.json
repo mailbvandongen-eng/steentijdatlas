@@ -3727,5 +3727,425 @@
   "omschrijving": "Een vuursteenkern met de periode Laat-Paleolithicum tot Mesolithicum.",
   "onzekerheid": "Periode van de melding is een bereik (Laat-Paleolithicum tot Mesolithicum); niet nader bepaald. Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0177",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 137,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "137 vuursteenafslagen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0178",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 16,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "16 vuursteenklingen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0179",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 8,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Acht vuursteenkernen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0180",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 5,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Vijf vuursteenschrabbers.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0181",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "schaaf",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Eén vuursteenschaaf.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0182",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Een B-spits van vuursteen uit het Mesolithicum.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0183",
+  "vindplaats_id": "VP-0106",
+  "domein": "archeologie",
+  "vondsttype": "steen-alg",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Een klopsteen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Mesolithicum tot IJzertijd); de melding bevat ook IJzertijd-aardewerk. De RD-coördinaat ligt ca. 57 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0184",
+  "vindplaats_id": "VP-0107",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 32,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "32 vuursteenafslagen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Paleolithicum tot Neolithicum). De RD-coördinaat ligt ca. 79 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0185",
+  "vindplaats_id": "VP-0107",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 2,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Twee vuursteenschrabbers.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Paleolithicum tot Neolithicum). De RD-coördinaat ligt ca. 79 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0186",
+  "vindplaats_id": "VP-0107",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 4,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Vier vuursteenkernen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een breed bereik (Paleolithicum tot Neolithicum). De RD-coördinaat ligt ca. 79 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0187",
+  "vindplaats_id": "VP-0109",
+  "domein": "archeologie",
+  "vondsttype": "bijl",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Een stenen bijl (Fels-Rechteckbeil).",
+  "onzekerheid": "Melding uit ARCHIS, overgenomen in een bureauonderzoek (2021); type en datering zijn die van de melding (Midden-Neolithicum tot Bronstijd, niet nader bepaald) en het stuk zelf is niet opnieuw bekeken. De RD-coördinaat ligt ca. 88 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0188",
+  "vindplaats_id": "VP-0110",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 16,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "16 vuursteenafslagen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een bereik (Paleolithicum tot Neolithicum): niet nader bepaald. De RD-coördinaat ligt ca. 26 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0189",
+  "vindplaats_id": "VP-0110",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Een schrabber van vuursteen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een bereik (Paleolithicum tot Neolithicum): niet nader bepaald. De RD-coördinaat ligt ca. 26 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0190",
+  "vindplaats_id": "VP-0110",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 2,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Twee vuursteenkernen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een bereik (Paleolithicum tot Neolithicum): niet nader bepaald. De RD-coördinaat ligt ca. 26 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0191",
+  "vindplaats_id": "VP-0110",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 4,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "143"
+   }
+  ],
+  "omschrijving": "Vier brokken vuursteen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode van de melding is een bereik (Paleolithicum tot Neolithicum): niet nader bepaald. De RD-coördinaat ligt ca. 26 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0192",
+  "vindplaats_id": "VP-0111",
+  "domein": "archeologie",
+  "vondsttype": "steen-alg",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "142"
+   }
+  ],
+  "omschrijving": "Een stuk diabaas, type onbekend.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. Het type voorwerp is in de melding 'onbekend'. De RD-coördinaat ligt ca. 28 m buiten het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0193",
+  "vindplaats_id": "VP-0112",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-154",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Vuursteen, type niet vermeld.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode is een bereik (Paleolithicum tot Neolithicum), type vuursteen niet vermeld, plaats in ARCHIS 'onbekend'. De RD-coördinaat ligt in het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0194",
+  "vindplaats_id": "VP-0114",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "140"
+   }
+  ],
+  "omschrijving": "Vuursteenafslagen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode is een bereik (Laat-Paleolithicum tot Mesolithicum): niet nader bepaald. Geen aantallen in het rapport. De RD-coördinaat ligt in het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0195",
+  "vindplaats_id": "VP-0114",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "140"
+   }
+  ],
+  "omschrijving": "Vuursteenkernen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode is een bereik (Laat-Paleolithicum tot Mesolithicum): niet nader bepaald. Geen aantallen in het rapport. De RD-coördinaat ligt in het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0196",
+  "vindplaats_id": "VP-0114",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "140"
+   }
+  ],
+  "omschrijving": "Vuursteenklingen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken. De periode is een bereik (Laat-Paleolithicum tot Mesolithicum): niet nader bepaald. Geen aantallen in het rapport. De RD-coördinaat ligt in het stuifzandvlak (begrenzing uit landelijke kaarten).",
+  "registratie": "voorbeeld"
  }
 ]

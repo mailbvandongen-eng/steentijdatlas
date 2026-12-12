@@ -1671,5 +1671,27 @@
   "uitgave": "Geraadpleegd 2026-12-12",
   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45546",
   "opmerking": "Ligging (middelpunt van het beschermde terrein) uit de open data van de RCE (PDOK, beschermde gebieden)."
+ },
+ {
+  "id": "B-154",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Van Popta, Y.T. & Van der Veen, S.",
+  "titel": "Onderzoeksgebieden Beekdalen Zeegser Loopje, Taarlosche Diep, Anlooërdiepje en Amerdiep, gemeenten Tynaarlo, Aa en Hunze en Assen; bureauonderzoek naar aardkundige, cultuurhistorische en archeologische waarden",
+  "jaar": 2021,
+  "uitgave": "RAAP-rapport 5083, RAAP Archeologisch Adviesbureau",
+  "doi": "10.17026/DANS-ZRD-NRFE",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/996921",
+  "opmerking": "Versie 29-04-2021. Paginanummers zijn pdf-pagina's. Bijlage 3 geeft de ARCHIS-vondstmeldingen met RD-coördinaten."
+ },
+ {
+  "id": "B-155",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 421080 (Loon, Heirweg)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/421080",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) uit de open data van de RCE (PDOK, beschermde gebieden)."
  }
 ]
