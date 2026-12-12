@@ -1,13 +1,15 @@
 """Fase 3: werkbestanden maken uit werk/meldingen/treffers.csv (versie 1.17.0).
 
 Per gebied met treffers een JSON voor importeer.py (werk/fase3/<GB>.json; gebied nog niet uitgewerkt) of voor aanvullen.py
-(werk/fase3/aanvullen/<GB>.json; gebied al uitgewerkt). Alleen wat in de bron staat; niets afgeleid. Twee soorten treffers:
-  - 'A1-<nr>': waarneming uit de open ARCHIS-1-database (DANS 'Archis - versie 1', stand 1-6-2002), via `meldingen.py archis1`
+(werk/fase3/aanvullen/<GB>.json; gebied al uitgewerkt). Alleen wat in de bron staat; niets afgeleid. Drie soorten treffers:
+  - 'A2-<nr>': waarneming uit de open ARCHIS-2-database (DANS 'Archis - versie 2', RCE, 2002-2015, CC0), via `meldingen.py archis2`
+  - 'A1-<nr>': waarneming uit de open ARCHIS-1-database (DANS 'Archis - versie 1', stand 1-6-2002), via `meldingen.py archis1` (alleen waar ARCHIS 2 het nummer niet heeft)
   - overige: tabelregel uit een rapportbijlage (RAAP-stijl, `meldingen.py haal`)
 De citaten zijn letterlijke stukken van de bronregel; controleer daarna met `python3 scripts/fase3/citaatcheck.py werk/fase3`.
 
   python3 scripts/fase3/werkbestand.py --statussen open doorzocht-niets later --max 8     (nieuwe gebieden)
   python3 scripts/fase3/werkbestand.py --uitgewerkt --max 5                                (aanvullen)
+  python3 scripts/fase3/werkbestand.py --zand --max 8                                      (gebieden met zichtbaar zand, docs/wachtrij-zandzichtbaar.json)
   python3 scripts/fase3/werkbestand.py --gebieden GB-0158 GB-0200
 Al verwerkte meldingen (nummer staat al in data/vindplaatsen.geojson) worden overgeslagen. Per gebied de --max meldingen die het
 dichtst bij of in het vlak liggen (daarna de meeste vondsten).
@@ -19,6 +21,8 @@ MAP = os.path.join(REPO, 'werk', 'meldingen')
 WERK = os.path.join(REPO, 'werk', 'fase3')
 API = 'https://archaeology.datastations.nl/api'
 A1_DOI = '10.17026/DANS-ZAT-AZ7M'
+A2_DOI = '10.17026/DANS-Z59-VTS9'
+TOP10_STAND = '4 november 2026'   # PDOK OGC API TOP10NL, collectie terrein_vlak: 'updated' 2026-11-04, opgehaald 12-12-2026 (licentie CC BY 4.0 volgens de PDOK-landingspagina)
 
 NAMEN = {'PALEO': 'Paleolithicum', 'PALEOV': 'Vroeg-Paleolithicum', 'PALEOM': 'Midden-Paleolithicum', 'PALEOL': 'Laat-Paleolithicum', 'PALEOLA': 'Laat-Paleolithicum A',
          'PALEOLB': 'Laat-Paleolithicum B', 'MESO': 'Mesolithicum', 'MESOV': 'Vroeg-Mesolithicum', 'MESOM': 'Midden-Mesolithicum', 'MESOL': 'Laat-Mesolithicum',
@@ -104,35 +108,46 @@ def hoofd():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--gebieden', nargs='*'); ap.add_argument('--statussen', nargs='*', help='wachtrijstatussen (nieuwe gebieden)')
     ap.add_argument('--uitgewerkt', action='store_true', help='ook al uitgewerkte gebieden (aanvullen)'); ap.add_argument('--max', type=int, default=8)
+    ap.add_argument('--alleen-a2', action='store_true', help='alleen ARCHIS-2-treffers (A2-nummers), bijvoorbeeld bij aanvullen')
+    ap.add_argument('--zand', action='store_true', help='gebieden met zichtbaar zand (docs/wachtrij-zandzichtbaar.json, status open) nieuw uitwerken')
     a = ap.parse_args()
     geb = {f['properties']['id']: f['properties'] for f in json.load(open(os.path.join(REPO, 'data', 'gebieden.geojson'), encoding='utf-8'))['features']}
     vps_tekst = open(os.path.join(REPO, 'data', 'vindplaatsen.geojson'), encoding='utf-8').read()
     ruw = {}
-    for fn in ('ruw.jsonl', 'ruw-archis1.jsonl'):
+    for fn in ('ruw.jsonl', 'ruw-archis1.jsonl', 'ruw-archis2.jsonl'):
         for l in open(os.path.join(MAP, fn), encoding='utf-8'):
             r = json.loads(l)
-            k = 'A1-' + r['id'] if r.get('bron') == 'archis1' else r['id']
+            k = {'archis1': 'A1-', 'archis2': 'A2-'}.get(r.get('bron'), '') + r['id']
             ruw.setdefault((k, r['datafile'], str(r['pagina'])), r)
+    zand = {}
+    wz = os.path.join(REPO, 'docs', 'wachtrij-zandzichtbaar.json')
+    if os.path.exists(wz): zand = {g['id']: g for g in json.load(open(wz, encoding='utf-8'))['gebieden']}
     per = {}
     for t in csv.DictReader(open(os.path.join(MAP, 'treffers.csv'), encoding='utf-8')):
         g = geb[t['gebied_id']]; uitgew = 'fase3' in (g.get('verdieping') or [])
+        zandgeb = t['gebied_id'] in zand and zand[t['gebied_id']]['status'] == 'open' and g.get('categorie') != 'cat1'
         if a.gebieden: ok = t['gebied_id'] in a.gebieden
+        elif zandgeb and not uitgew: ok = a.zand
         else: ok = (uitgew and a.uitgewerkt) or (not uitgew and a.statussen and (t['wachtrijstatus'] or 'open') in a.statussen)
+        if ok and a.alleen_a2 and not t['meldingnummer'].startswith('A2-'): ok = False
         if ok: per.setdefault(t['gebied_id'], {}).setdefault(t['meldingnummer'], t)
     os.makedirs(os.path.join(WERK, 'aanvullen'), exist_ok=True)
     totaal = 0
+    zand_ha = {}
+    zp = os.path.join(REPO, 'werk', 'zandzichtbaar', 'resultaat.csv')
+    if os.path.exists(zp): zand_ha = {r['gebied_id']: float(r['ha_zichtbaar_zand']) for r in csv.DictReader(open(zp, encoding='utf-8'))}
     for gid, melds in sorted(per.items()):
         p = geb[gid]; bestaand = 'fase3' in (p.get('verdieping') or [])
-        kand = []
+        kand = []; al_in_atlas = 0
         for n, t in melds.items():
             r = ruw[(n, t['datafile'], t['pagina'])]
-            art = r['art'] if r.get('bron') == 'archis1' else raap_art(r['rest'])
+            art = r['art'] if r.get('bron') in ('archis1', 'archis2') else raap_art(r['rest'])
             for x in art:
                 if x['n'] == 9999: x['n'] = None     # ARCHIS 1: 9999 = aantal niet bekend, geen telling
-            nr = n[3:] if n.startswith('A1-') else n
+            nr = n[3:] if n[:3] in ('A1-', 'A2-') else n
             hooi = vps_tekst + json.dumps(p, ensure_ascii=False)     # staat dit nummer al in de atlas (ook als 15.769)?
             punt = f'{int(nr):,}'.replace(',', '.') if nr.isdigit() else nr
-            if re.search(r'(?<![\d.])(' + re.escape(nr) + '|' + re.escape(punt) + r')(?!\d)', hooi): continue
+            if re.search(r'(?<![\d.])(' + re.escape(nr) + '|' + re.escape(punt) + r')(?!\d)', hooi): al_in_atlas += 1; continue
             kand.append((int(t['afstand_m']), -sum(x['n'] or 0 for x in art if x['matcode'] == 'SVU'), n, t, r, art, nr))
         kand.sort(key=lambda k: k[:3])
         kand = kand[:a.max]
@@ -140,6 +155,17 @@ def hoofd():
         bronnen, bw, perioden, vp, vd = {}, [], {}, [], []
 
         def bron(r, soort):
+            if r.get('bron') == 'archis2':
+                df = r['datafile'] if soort == 'ligging' else r['datafile_art']
+                sl = (df, 'a2')
+                if sl not in bronnen:
+                    bronnen[sl] = {'tmp_id': f'R{len(bronnen) + 1}', 'type': 'archis-melding', 'betrouwbaarheid': 'middel', 'auteurs': 'Rijksdienst voor het Cultureel Erfgoed',
+                                   'titel': 'Archis - versie 2 (RCE, periode 2002-2015): ' + ('tabel waarnemingen' if soort == 'ligging' else 'tabel vondsten'),
+                                   'jaar': 2015, 'uitgave': 'DANS Data Station Archeologie (open dataset)', 'doi': A2_DOI, 'url': f'{API}/access/datafile/{df}', 'ingezien': True,
+                                   'licentie': 'CC0 1.0', 'licentieUrl': 'https://creativecommons.org/publicdomain/zero/1.0/',
+                                   'bronvermelding': 'Rijksdienst voor het Cultureel Erfgoed, Archis versie 2 (2002–2015), DANS, CC0 1.0',
+                                   'opmerking': 'Open export van ARCHIS 2 (csv). Coördinaten in RD-meters; de bron heeft geen kolom voor de nauwkeurigheid. Alleen waarnemingsnummer, objectcode, kaartblad, coördinaten, toponiem, plaats en vondstregels zijn gebruikt; kolommen met personen en de vrije beschrijving niet. De dataset is van 2015: latere meldingen ontbreken.'}
+                return bronnen[sl]['tmp_id']
             if r.get('bron') == 'archis1':
                 df = r['datafile'] if soort == 'ligging' else r['datafile_art']
                 sl = (df, 'a1')
@@ -159,11 +185,12 @@ def hoofd():
 
         for d, _, n, t, r, art, nr in kand:
             a1 = r.get('bron') == 'archis1'
-            plaats = (r['cellen'][4] or r['cellen'][3]) if a1 else (r['cellen'][4] if len(r['cellen']) > 4 else '')
+            a2 = r.get('bron') == 'archis2'
+            plaats = (r['cellen'][4] or r['cellen'][3]) if (a1 or a2) else (r['cellen'][4] if len(r['cellen']) > 4 else '')
             rid_l, rid_a = bron(r, 'ligging'), bron(r, 'art')
             pg = {'pagina': str(r['pagina'])} if r.get('pagina') else {}
             wie = 'In' if d == 0 else f'Op ongeveer {d} m van'
-            label = f'ARCHIS-1-waarneming {nr}' if a1 else f'ARCHIS-vondstmelding {nr}'
+            label = f'ARCHIS-1-waarneming {nr}' if a1 else f'ARCHIS-2-waarneming {nr}' if a2 else f'ARCHIS-vondstmelding {nr}'
             vuur = [x for x in art if x['matcode'] == 'SVU']
             # groeperen per type en periode
             gr = {}
@@ -183,7 +210,13 @@ def hoofd():
             opsomming = lijst_tekst(sorted(soorten.values(), key=lambda s: -s[2]))
             pers = list(dict.fromkeys(periodetekst(g['x']['begin'], g['x']['eind']) for g in groepen))
             ptxt = '; '.join(pers[:4]) + (' en andere' if len(pers) > 4 else '')
-            if a1:
+            if a2:
+                lig_n = 'ca. 100 m'
+                onz = (f"Gegevens uit de ARCHIS-2-database (Rijksdienst voor het Cultureel Erfgoed, 2002–2015); de vondsten zelf zijn niet opnieuw bekeken en de datering is die van de melding. Periode volgens de melding: {ptxt}. "
+                       f"De bron geeft geen nauwkeurigheid van het punt; hier is ca. 100 m aangehouden. Het punt ligt {'in het vlak' if d == 0 else f'ca. {d} m buiten het vlak'} (begrenzing uit landelijke kaarten).")
+                cit_art = ' ... '.join(dict.fromkeys(g['x']['lijn'] for g in groepen[:3]))
+                if r.get('culturen'): onz += f" Cultuur volgens de melding: {', '.join(r['culturen'])}."
+            elif a1:
                 prec = {'0': 'alleen het kilometerhok', '1': 'ca. 100 m', '2': 'ca. 10 m', '3': 'exact'}.get(r['precisie'], 'onbekend')
                 lig_n = 'exact' if r['precisie'] == '3' else 'ca. 100 m'
                 onz = (f"Gegevens uit de ARCHIS-1-database (stand 1 juni 2002); de vondsten zelf zijn niet opnieuw bekeken en de datering is die van de melding. Periode volgens de melding: {ptxt}. "
@@ -198,7 +231,7 @@ def hoofd():
             if not groepen: continue
             if any(g['onbekend'] for g in groepen): onz += ' Waar het aantal ontbreekt, geeft de bron geen telling (code 9999).'
             bw.append({'onderwerp': 'archeologie', 'status': 'O', 'betrouwbaarheid': 'middel', 'bronnen': [{'id': rid_a, **pg}], 'onzekerheid': onz,
-                       'tekst': f"{wie} {p['naam']} ligt volgens ARCHIS ({'stand 2002' if a1 else 'melding ' + nr}) een {'waarneming' if a1 else 'vondstmelding'} ({nr}{', ' + plaats if plaats else ''}) met {opsomming}. Periode: {ptxt}.",
+                       'tekst': f"{wie} {p['naam']} ligt volgens ARCHIS ({'versie 2, 2002–2015' if a2 else 'stand 2002' if a1 else 'melding ' + nr}) een {'waarneming' if (a1 or a2) else 'vondstmelding'} ({nr}{', ' + plaats if plaats else ''}) met {opsomming}. Periode: {ptxt}.",
                        'citaat': cit_art})
             for g in groepen:
                 pr, st = periode_van(g['x']['begin'], g['x']['eind'])
@@ -209,9 +242,9 @@ def hoofd():
             soort = 'vuursteenvondsten' if any(g['x']['matcode'] == 'SVU' for g in groepen) else ('aardewerkvondsten' if any(g['x']['matcode'] == 'KER' for g in groepen) else 'steenvondsten')
             vp.append({'tmp_id': tmp, 'naam': f"{plaats or p['naam']}, {soort} ({label})", 'context': 'onbekend', 'locatie_nauwkeurigheid': lig_n, 'gevoelig': False,
                        'coordinaat_rd': [int(r['x']), int(r['y'])],
-                       'ligging': {'tekst': (f"RD-coördinaat van de waarneming in de ARCHIS-1-database (nauwkeurigheid volgens de bron: {prec}); " if a1 else "RD-coördinaat van de vondstmelding in een bijlage van het rapport; ")
+                       'ligging': {'tekst': (f"RD-coördinaat van de waarneming in de ARCHIS-2-database (de bron geeft geen nauwkeurigheid; ca. 100 m aangehouden); " if a2 else f"RD-coördinaat van de waarneming in de ARCHIS-1-database (nauwkeurigheid volgens de bron: {prec}); " if a1 else "RD-coördinaat van de vondstmelding in een bijlage van het rapport; ")
                                    + ('in het stuifzandvlak.' if d == 0 else f'ca. {d} m buiten het stuifzandvlak.'),
-                                   'nauwkeurigheid': lig_n, 'bronnen': [{'id': rid_l, **pg}], 'citaat': r['citaat'] if a1 else ' '.join(r['cellen'][:5])},
+                                   'nauwkeurigheid': lig_n, 'bronnen': [{'id': rid_l, **pg}], 'citaat': r['citaat'] if (a1 or a2) else ' '.join(r['cellen'][:5])},
                        'opmerking': 'Complextype en context niet overgenomen.'})
             for g in groepen[:6]:
                 x = g['x']
@@ -225,9 +258,27 @@ def hoofd():
                            'omschrijving': (f"{g['n']} {enk if g['n'] == 1 else meer}" if g['n'] else f"{meer.capitalize()} (aantal onbekend)") + f" van {x['materiaal'].lower()}, {periodetekst(x['begin'], x['eind'])}.",
                            'onzekerheid': onz, 'citaat': x['lijn']})
         if not vp: continue
+        T, U = len(melds), al_in_atlas + len(vp)
+        zin = (f"In de open ARCHIS-databases (versie 1 uit 2002 en versie 2, 2002–2015) staan {T} waarneming{'en' if T > 1 else ''} met steentijdvondsten in of vlak bij het gebied"
+               + (f"; {U} {'staat' if U == 1 else 'staan'} hier uitgewerkt" if T > U or bestaand else '') + '. De vondsten zelf zijn niet opnieuw bekeken; meldingen na 2015 staan niet in deze bronnen.')
+        zandzin = None
+        if gid in zand and p.get('categorie') != 'cat1' and gid in zand_ha:
+            ha = f"{zand_ha[gid]:.1f}".replace('.', ',')
+            zandzin = f"Op de topografische kaart (TOP10NL, stand {TOP10_STAND}) ligt hier ca. {ha} ha open, onbegroeid zand."
+            tb = f"T{len(bronnen) + 1}"
+            bronnen[('top10', 't')] = {'tmp_id': tb, 'type': 'overheid', 'betrouwbaarheid': 'hoog', 'auteurs': 'Kadaster',
+                'titel': f'Basisregistratie Topografie: TOP10NL (terreinvlakken, terreintype zand), stand {TOP10_STAND}', 'jaar': 2026, 'uitgave': 'PDOK OGC API Features, collectie terrein_vlak',
+                'url': 'https://api.pdok.nl/brt/top10nl/ogc/v1/collections/terrein_vlak', 'ingezien': True, 'licentie': 'CC BY 4.0', 'licentieUrl': 'https://creativecommons.org/licenses/by/4.0/deed.nl',
+                'bronvermelding': 'Kadaster, BRT TOP10NL (PDOK), CC BY 4.0',
+                'opmerking': f'Licentie volgens de PDOK-landingspagina van de API. Collectie bijgewerkt {TOP10_STAND}, opgehaald 12-12-2026. Per object loopt de bronactualiteit uiteen (2002–2025).'}
+            bw.append({'onderwerp': 'landschap', 'status': 'C', 'betrouwbaarheid': 'middel', 'bronnen': [{'id': tb}], 'berekend': True,
+                       'tekst': f"De topografische kaart (TOP10NL) toont binnen dit gebied ca. {ha} ha open, onbegroeid zand (terreintype zand).",
+                       'onzekerheid': 'Berekend door de kaartvlakken van TOP10NL (schaal 1:10.000) met het gebiedsvlak te snijden; afgravingen en kustduinen volgens de geomorfologische kaart zijn weggelaten. '
+                                      'De objecten hebben een bronactualiteit tussen 2002 en 2025; stuifzand onder lichte begroeiing of dichtgegroeide plekken kunnen afwijken.'})
         doc = {'gebied_id': gid, 'bronnen': list(bronnen.values()), 'beweringen': bw, 'perioden': list(perioden.values()), 'vindplaatsen': vp, 'vondsten': vd}
         nrs = ', '.join(k[6] for k in kand)
         if bestaand:
+            doc['samenvatting_toevoegen'] = ' '.join(x for x in (zandzin, zin) if x)
             doc['verwijder_open_vragen_met'] = 'Geen steentijdvondsten gevonden in openbare bronnen'
             fn = os.path.join(WERK, 'aanvullen', gid + '.json')
         else:
@@ -235,10 +286,13 @@ def hoofd():
             doc['tijdlijn'] = []
             totaal_g = len(melds)
             gem = f" in {p['gemeente']}" if p.get('gemeente') and p['gemeente'] != 'None' else ''
-            doc['nieuw_gebied'] = {'naam': p['naam'], 'samenvatting': (f"Stuifzandgebied{gem}. In de open ARCHIS-1-database (stand 2002) staan {totaal_g} waarneming{'en' if totaal_g > 1 else ''} met steentijdvondsten in of vlak bij het gebied"
-                f"{', met vuursteen uit onder meer het ' + (', '.join(fam[:-1]) + ' en ' + fam[-1] if len(fam) > 1 else fam[0]) if fam else ''}"
-                f"{'; de ' + str(len(vp)) + ' dichtstbijzijnde staan hier uitgewerkt' if totaal_g > len(vp) else ''}. De vondsten zelf zijn niet opnieuw bekeken; latere meldingen staan niet in deze bron.")}
-            doc['open_vragen'] = ['Zijn er nieuwere meldingen (na 2002) of rapporten over dit gebied, en welke plekken liggen in het stuifzand zelf?']
+            if zandzin:
+                basis = (p.get('samenvatting') or '').replace('Archeologie is hier nog niet onderzocht voor de atlas.', '').strip()
+                sam = ' '.join(x for x in (basis, zandzin, zin) if x)
+            else:
+                sam = (f"Stuifzandgebied{gem}. " + zin[0].upper() + zin[1:]) if not fam else (f"Stuifzandgebied{gem}. " + zin + f" Het gaat onder meer om vuursteen uit het {', '.join(fam[:-1]) + ' en ' + fam[-1] if len(fam) > 1 else fam[0]}.")
+            doc['nieuw_gebied'] = {'naam': p['naam'], 'samenvatting': sam}
+            doc['open_vragen'] = ['Zijn er nieuwere meldingen (na 2015) of rapporten over dit gebied, en welke plekken liggen in het stuifzand zelf?']
             fn = os.path.join(WERK, gid + '.json')
         json.dump(doc, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         totaal += len(vp)
@@ -247,24 +301,28 @@ def hoofd():
 
 
 def wachtrij_bijwerken(datum):
-    """Zet de gebieden met een werkbestand (nieuw) op 'uitgewerkt' in docs/wachtrij-actief-stuifzand.json, met notitie 'meldingenbestand <datum>'."""
-    fn = os.path.join(REPO, 'docs', 'wachtrij-actief-stuifzand.json')
-    w = json.load(open(fn, encoding='utf-8')); n = 0
-    for g in w['gebieden']:
-        wf = os.path.join(WERK, g['id'] + '.json')
-        if g['status'] in ('open', 'doorzocht-niets', 'later') and os.path.exists(wf):
-            d = json.load(open(wf, encoding='utf-8'))
-            if 'nieuw_gebied' not in d: continue
-            oud = g['status']
-            g.update(status='uitgewerkt', datum=datum, notitie=f"meldingenbestand {datum}: {len(d['vindplaatsen'])} meldingen ({'was ' + oud}); " + (g.get('notitie') or ''))
-            n += 1
-    m = 0
-    for g in w['gebieden']:
-        if g['status'] in ('open', 'doorzocht-niets', 'later') and 'meldingenbestand' not in (g.get('notitie') or ''):
-            g['notitie'] = f"meldingenbestand {datum}: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); " + (g.get('notitie') or ''); m += 1
-    w['bijgewerkt'] = datum
-    json.dump(w, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(n, 'gebieden in de wachtrij op uitgewerkt gezet;', m, 'zonder treffer van een notitie voorzien')
+    """Zet de gebieden met een werkbestand (nieuw) op 'uitgewerkt' in docs/wachtrij-actief-stuifzand.json en docs/wachtrij-zandzichtbaar.json,
+    met notitie 'meldingenbestand <datum>'. De andere open gebieden krijgen de notitie dat er geen steentijdmelding binnen 100 m ligt."""
+    treff = {}
+    for t in csv.DictReader(open(os.path.join(MAP, 'treffers.csv'), encoding='utf-8')): treff[t['gebied_id']] = treff.get(t['gebied_id'], 0) + 1
+    for fnaam in ('wachtrij-actief-stuifzand.json', 'wachtrij-zandzichtbaar.json'):
+        fn = os.path.join(REPO, 'docs', fnaam)
+        w = json.load(open(fn, encoding='utf-8')); n = m = 0
+        for g in w['gebieden']:
+            if g['status'] not in ('open', 'doorzocht-niets', 'later'): continue
+            wf = os.path.join(WERK, g['id'] + '.json')
+            oude = re.sub(r'^meldingenbestand [\d-]+: (geen steentijdmelding binnen 100 m van het vlak \([^)]*\)|\d+ melding\w* binnen 100 m[^;]*); ', '', g.get('notitie') or '')
+            if os.path.exists(wf) and 'nieuw_gebied' in json.load(open(wf, encoding='utf-8')):
+                d = json.load(open(wf, encoding='utf-8'))
+                g.update(status='uitgewerkt', datum=datum, notitie=f"meldingenbestand {datum}: {len(d['vindplaatsen'])} meldingen ({'was ' + g['status']}); " + oude)
+                n += 1
+            elif g['id'] in treff:
+                g['notitie'] = (f"meldingenbestand {datum}: {treff[g['id']]} melding{'en' if treff[g['id']] > 1 else ''} binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; ") + oude; m += 1
+            else:
+                g['notitie'] = f"meldingenbestand {datum}: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); " + oude; m += 1
+        w['bijgewerkt'] = datum
+        json.dump(w, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(fnaam, ':', n, 'gebieden op uitgewerkt gezet;', m, 'zonder treffer van een notitie voorzien')
 
 
 if __name__ == '__main__':

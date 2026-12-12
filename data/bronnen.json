@@ -1734,5 +1734,49 @@
   "uitgave": "Kaartportaal Provincie Drenthe (open kaartdienst)",
   "url": "https://kaartportaal.drenthe.nl/server/rest/services/GDB_actueel/GBI_WELZ_CULTHIS_AMK_2014_V/MapServer/0/query?where=monumentnr%3D2051&outFields=monumentnr,waarde,f_plaats,f_toponiem,f_toelichting&returnGeometry=false&f=json",
   "opmerking": "Open kaartdienst van de provincie (ArcGIS-dienst); de link geeft de tekst van monument 2051 als JSON. Licentie niet op de dienst zelf vermeld. Korte beschrijving van het terrein; de onderliggende vondstmeldingen en rapporten staan hier niet bij. De begrenzing van het terrein komt uit dezelfde kaartlaag."
+ },
+ {
+  "id": "B-159",
+  "type": "archis-melding",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Archis - versie 2 (RCE, periode 2002-2015): tabel waarnemingen",
+  "jaar": 2015,
+  "uitgave": "DANS Data Station Archeologie (open dataset)",
+  "doi": "10.17026/DANS-Z59-VTS9",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1668440",
+  "licentie": "CC0 1.0",
+  "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bronvermelding": "Rijksdienst voor het Cultureel Erfgoed, Archis versie 2 (2002–2015), DANS, CC0 1.0",
+  "opmerking": "Open export van ARCHIS 2 (csv). Coördinaten in RD-meters; de bron heeft geen kolom voor de nauwkeurigheid. Alleen waarnemingsnummer, objectcode, kaartblad, coördinaten, toponiem, plaats en vondstregels zijn gebruikt; kolommen met personen en de vrije beschrijving niet. De dataset is van 2015: latere meldingen ontbreken."
+ },
+ {
+  "id": "B-160",
+  "type": "archis-melding",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Archis - versie 2 (RCE, periode 2002-2015): tabel vondsten",
+  "jaar": 2015,
+  "uitgave": "DANS Data Station Archeologie (open dataset)",
+  "doi": "10.17026/DANS-Z59-VTS9",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1668428",
+  "licentie": "CC0 1.0",
+  "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bronvermelding": "Rijksdienst voor het Cultureel Erfgoed, Archis versie 2 (2002–2015), DANS, CC0 1.0",
+  "opmerking": "Open export van ARCHIS 2 (csv). Coördinaten in RD-meters; de bron heeft geen kolom voor de nauwkeurigheid. Alleen waarnemingsnummer, objectcode, kaartblad, coördinaten, toponiem, plaats en vondstregels zijn gebruikt; kolommen met personen en de vrije beschrijving niet. De dataset is van 2015: latere meldingen ontbreken."
+ },
+ {
+  "id": "B-161",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Kadaster",
+  "titel": "Basisregistratie Topografie: TOP10NL (terreinvlakken, terreintype zand), stand 4 november 2026",
+  "jaar": 2026,
+  "uitgave": "PDOK OGC API Features, collectie terrein_vlak",
+  "url": "https://api.pdok.nl/brt/top10nl/ogc/v1/collections/terrein_vlak",
+  "licentie": "CC BY 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by/4.0/deed.nl",
+  "bronvermelding": "Kadaster, BRT TOP10NL (PDOK), CC BY 4.0",
+  "opmerking": "Licentie volgens de PDOK-landingspagina van de API. Collectie bijgewerkt 4 november 2026, opgehaald 12-12-2026. Per object loopt de bronactualiteit uiteen (2002–2025)."
  }
 ]

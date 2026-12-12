@@ -4,19 +4,21 @@
 //   data/gebieden-vlakken.json   de begrenzingen van die afgeleide vlakken, per gebied-id, ongewijzigd (geen scherpte ingeleverd).
 //   data/gebieden-details.json   per gebied-id de zware teksten (beweringen, tijdlijn, open vragen, toestand, volledige ligging met bronnen, ...).
 //                                Pas nodig bij het openen van een gebied of een bron; de site laadt ze na het eerste scherm op de achtergrond (1.17.0).
-//                                De kern houdt `status_hoofd` (hoogste bewijsniveau) en de nauwkeurigheid van de ligging.
+//                                De kern houdt `status_hoofd` (hoogste bewijsniveau), de nauwkeurigheid van de ligging en per periode alleen periode, cultuur en status
+//                                (volledige perioden met opmerking en bronnen in de details). Sinds 1.19.0 staat ook de samenvatting in de details (ca. 20 KB gzip minder in de kern).
 // De site laadt eerst de kern en daarna op de achtergrond de vlakken en de details. De beheeromgeving werkt met gebieden.geojson.
 // Gebruik na elke wijziging van gebieden.geojson:  npm run kaartbestanden   (npm run validate controleert dat ze kloppen)
 import { readFile, writeFile } from 'node:fs/promises';
 import { hoofdstatus } from '../js/data.js';
 
-export const DETAIL_SLEUTELS = ['beweringen', 'tijdlijn', 'open_vragen', 'toestand', 'toegankelijkheid', 'import', 'naam_bron', 'verdieping', 'top10_naam'];
+export const DETAIL_SLEUTELS = ['beweringen', 'tijdlijn', 'open_vragen', 'toestand', 'toegankelijkheid', 'import', 'naam_bron', 'verdieping', 'top10_naam', 'samenvatting'];
 const LOCATIE_KERN = ['nauwkeurigheid', 'gevoelig'];
 
 function metDetails(f, details) {
   const p = {}, d = {};
   for (const [k, v] of Object.entries(f.properties)) {
     if (DETAIL_SLEUTELS.includes(k)) d[k] = v;
+    else if (k === 'perioden' && v) { d[k] = v; p[k] = v.map(x => ({ periode: x.periode, cultuur: x.cultuur, status: x.status })); } // kern: alleen wat het periodefilter nodig heeft
     else if (k === 'locatie' && v) { d[k] = v; p[k] = Object.fromEntries(LOCATIE_KERN.filter(x => x in v).map(x => [x, v[x]])); }
     else p[k] = v;
   }

@@ -164,7 +164,8 @@ def main():
             auteurs = b.get('auteurs') or ('Wikipedia-bijdragers' if 'wikipedia' in (b.get('uitgave') or '').lower()
                                             else 'Ministerie van LNV' if 'natura2000' in (b.get('uitgave') or '').lower() else None)
             nieuw = {'id': nid, 'type': b['type'], 'betrouwbaarheid': b['betrouwbaarheid'], 'auteurs': auteurs, 'titel': b['titel'],
-                     'jaar': b.get('jaar'), 'uitgave': b.get('uitgave'), 'pagina': b.get('pagina'), 'doi': b.get('doi'), 'url': b.get('url')}
+                     'jaar': b.get('jaar'), 'uitgave': b.get('uitgave'), 'pagina': b.get('pagina'), 'doi': b.get('doi'), 'url': b.get('url'),
+                     'licentie': b.get('licentie'), 'licentieUrl': b.get('licentieUrl'), 'bronvermelding': b.get('bronvermelding')}
             if opm: nieuw['opmerking'] = opm
             nieuw = {k: v for k, v in nieuw.items() if v not in (None, '')}
             bronnen.append(nieuw); tmp[b['tmp_id']] = nid

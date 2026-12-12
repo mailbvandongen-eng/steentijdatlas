@@ -3,11 +3,11 @@
 Zelfde formaat als importeer.py (bronnen, beweringen, perioden, vindplaatsen, vondsten). Herhaalbaar: een gebied met
 de markering 'aanvulling-<datum>' wordt overgeslagen. Optioneel 'verwijder_open_vragen_met': open vragen die met die tekst beginnen vervallen.
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importeer as I
 
-MARKER = 'aanvulling-1.17.0'   # per ronde; GB-0443 (ronde 6) kreeg 'aanvulling-2026-12-12'
+MARKER = 'aanvulling-1.19.0'   # per ronde; 1.17.0: 'aanvulling-1.17.0'; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
 
 
 def main():
@@ -31,7 +31,8 @@ def main():
             if bestaand: tmp[b['tmp_id']] = bestaand; continue
             b_nr += 1; nid = f'B-{b_nr:03d}'
             nieuw = {'id': nid, 'type': b['type'], 'betrouwbaarheid': b['betrouwbaarheid'], 'auteurs': b.get('auteurs'), 'titel': b['titel'],
-                     'jaar': b.get('jaar'), 'uitgave': b.get('uitgave'), 'doi': b.get('doi'), 'url': b.get('url'), 'opmerking': b.get('opmerking')}
+                     'jaar': b.get('jaar'), 'uitgave': b.get('uitgave'), 'doi': b.get('doi'), 'url': b.get('url'), 'licentie': b.get('licentie'), 'licentieUrl': b.get('licentieUrl'),
+                     'bronvermelding': b.get('bronvermelding'), 'opmerking': b.get('opmerking')}
             bronnen.append({k: v for k, v in nieuw.items() if v not in (None, '')}); tmp[b['tmp_id']] = nid
         ref = lambda lijst: [{'id': tmp[r['id']], **({'pagina': str(r['pagina'])} if r.get('pagina') else {})} for r in (lijst or []) if r['id'] in tmp]
         for b in d.get('beweringen', []):
@@ -44,6 +45,10 @@ def main():
             if not any((q['periode'], q['cultuur']) == (np_['periode'], np_['cultuur']) for q in p.get('perioden', [])): p.setdefault('perioden', []).append(np_)
         if d.get('verwijder_open_vragen_met'):
             p['open_vragen'] = [v for v in p.get('open_vragen', []) if not v.startswith(d['verwijder_open_vragen_met'])]
+        if d.get('samenvatting_toevoegen'):   # eerdere zin over het aantal ARCHIS-1-waarnemingen (1.17.0) vervangen door de nieuwe, met totaal
+            sam = re.sub(r'\s*In de open ARCHIS-1-database \(stand 2002\) staan .*?latere meldingen staan niet in deze bron\.', '', p.get('samenvatting') or '')
+            sam = re.sub(r'\s*In de open ARCHIS-databases \(versie 1 uit 2002 en versie 2, 2002–2015\) staan .*?staan niet in deze bronnen\.', '', sam).strip()
+            p['samenvatting'] = (sam + ' ' + d['samenvatting_toevoegen']).strip()
         vp_map = {}
         for v in d.get('vindplaatsen', []):
             vp_nr += 1; vid = f'VP-{vp_nr:04d}'; vp_map[v['tmp_id']] = vid

@@ -43,3 +43,7 @@ Let op: de kaartbladen achter HGN 1900 zijn verkend tussen ongeveer 1880 en 1925
 Meldingen ruimtelijk snijden (ARCHIS-1 en rapportbijlagen): zie docs/MELDINGEN.md.
 
 Fase 3 (`scripts/fase3/importeer.py`) leest `werk/fase3/*.json` (bronnenonderzoek met citaten; niet in git omdat de citaten coördinaten uit rapporten kunnen bevatten; kopie in `/root/gisdata/steentijd/werk-fase3`).
+
+## Gebieden met zichtbaar zand (1.19.0)
+
+Bob (12-12-2026): na de actieve stuifzanden alleen die plekken uitwerken waar je echt zand op de kaart ziet. `python3 -I scripts/fase2/zandzichtbaar.py haal` haalt per niet-categorie-1-gebied het TOP10NL-zand (PDOK OGC API, collectie `terrein_vlak`, `typelandgebruik = zand`) en cachet het in `werk/zandzichtbaar/cache/`; `reken` snijdt met het gebiedsvlak, laat afgravingen en kustduinen volgens de geomorfologische kaart weg (zoals `bouw_hgn1900.py`) en schrijft `werk/zandzichtbaar/resultaat.csv` (drempel 0,5 ha: 87 gebieden, 176 ha); `wachtrij` maakt `docs/wachtrij-zandzichtbaar.json` (status blijft behouden). Licentie TOP10NL volgens de PDOK-landingspagina: CC BY 4.0. Uitwerken: `docs/MELDINGEN.md` (`werkbestand.py --zand`). Gebieden zonder zichtbaar zand worden niet uitgewerkt.

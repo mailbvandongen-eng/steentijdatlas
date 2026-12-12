@@ -9,12 +9,15 @@ Stappen (elk herhaalbaar; alles staat in werk/meldingen/, niet in git):
   haal    pdf ophalen (tijdelijk in werk/meldingen/pdf/), tabelregels eruit halen (pdftotext -layout),
           pdf daarna weggooien (--bewaar houdt hem), manifest.json onthoudt wat al gedaan is
   archis1 de open ARCHIS-1-database (DANS Archis - versie 1, 2002) inlezen: steentijdwaarnemingen met RD-coordinaten
+  archis2 de open ARCHIS-2-database (DANS Archis - versie 2, RCE, 2002-2015, CC0) inlezen: tabellen waarnemingen, vondsten en plaatsen
   snijd   meldingen.csv ontdubbelen op meldingnummer en snijden -> treffers.csv
   alles   zoek + haal + snijd
 
 Gebruik:
   python3 scripts/fase3/meldingen.py zoek
   python3 scripts/fase3/meldingen.py haal --max 200 --tijd 1800
+  python3 scripts/fase3/meldingen.py archis1
+  python3 scripts/fase3/meldingen.py archis2
   python3 scripts/fase3/meldingen.py snijd
   python3 scripts/fase3/meldingen.py haal --bestand 996921 --max 1   (een bepaald datafile)
   python3 scripts/fase3/meldingen.py haal --doi 10.17026/DANS-ZRD-NRFE   (alle pdf's van een dataset)
@@ -319,6 +322,91 @@ def archis1(args):
     print(f'{n} ARCHIS-1-waarnemingen met steentijdartefacten (ruw-archis1.jsonl)')
 
 
+# ---------------------------------------------------------------- archis2
+# De open DANS-dataset "Archis - versie 2" (RCE, periode 2002-2015, doi 10.17026/DANS-Z59-VTS9, CC0 1.0) bevat de ARCHIS-2-database als csv:
+# waarnemingen (RD-coordinaten), vondsten (per waarneming: aantal, materiaal, ABR-code, begin- en eindperiode) en verwijzingstabellen.
+# Wij lezen alleen waarnemingsnummer, objectcode, kaartblad, coordinaten, toponiem, plaats-id, en de vondstregels. De tabel waarnemingen
+# heeft verwijzingen (id's) naar vinders, melders en beschrijvers en een vrije beschrijving: die kolommen worden niet gebruikt en nergens bewaard.
+# De tabellen meldingen (ongecontroleerde vondstmeldingen, met namen en adressen) en voorwerpen worden bewust niet gebruikt.
+# De dataset heeft geen precisiekolom: de nauwkeurigheid van het punt is dus onbekend (zie docs/MELDINGEN.md).
+A2_DOI = '10.17026/DANS-Z59-VTS9'
+A2_BESTANDEN = {'waarnemingen': 1668440, 'vondsten': 1668428, 'cg_ref_codes': 1668429, 'plaatsen': 1668459}
+
+
+def a2_open(naam):
+    """Open een ARCHIS-2-bestand (csv of csv.gz) in werk/meldingen/archis2/; ontbreekt het, dan eerst downloaden."""
+    import gzip
+    d = os.path.join(MAP, 'archis2'); os.makedirs(d, exist_ok=True)
+    fn = os.path.join(d, naam + '.csv')
+    if os.path.exists(fn + '.gz'): return gzip.open(fn + '.gz', 'rt', encoding='latin-1', newline='')
+    if not os.path.exists(fn) or os.path.getsize(fn) == 0:
+        r = subprocess.run(['curl', '-sfL', '--max-time', '600', '-o', fn, f'{API}/access/datafile/{A2_BESTANDEN[naam]}'], timeout=660)
+        if r.returncode != 0: raise RuntimeError('download ' + naam)
+    return open(fn, encoding='latin-1', newline='')
+
+
+def a2_inpakken():
+    """Grote csv's na gebruik gecomprimeerd bewaren (alleen gzip, geen andere bewerking)."""
+    import gzip, shutil
+    d = os.path.join(MAP, 'archis2')
+    for n in ('waarnemingen', 'vondsten'):
+        fn = os.path.join(d, n + '.csv')
+        if os.path.exists(fn):
+            with open(fn, 'rb') as a, gzip.open(fn + '.gz', 'wb', compresslevel=6) as b: shutil.copyfileobj(a, b)
+            os.remove(fn)
+
+
+def a2_q(v):
+    """Veld zoals in het csv-bestand: cijfers zonder, tekst met aanhalingstekens."""
+    return v if re.fullmatch(r'-?\d+(\.\d+)?', v) else '"' + v + '"'
+
+
+def archis2(args):
+    """ARCHIS-2-waarnemingen met steentijdvondsten -> werk/meldingen/ruw-archis2.jsonl (zelfde regelvorm als ruw-archis1.jsonl)."""
+    csv.field_size_limit(10 ** 9)
+    ref = {}
+    for r in csv.DictReader(a2_open('cg_ref_codes')): ref.setdefault(r['rv_domain'], {})[r['rv_low_value']] = r['rv_meaning']
+    plaats = {r['id']: r['naam'] for r in csv.DictReader(a2_open('plaatsen'))}
+    vond = {}
+    for r in csv.DictReader(a2_open('vondsten')):
+        b = r['pre_code_begin_algemeen']
+        if STEEN.match(b) or (r['materiaal'] == 'SVU' and b in ('XXX', '---', '')): vond.setdefault(r['wng_nr'], []).append(r)
+    n = n_geen = 0
+    out = open(os.path.join(MAP, 'ruw-archis2.jsonl'), 'w', encoding='utf-8')
+    for w in csv.DictReader(a2_open('waarnemingen')):
+        nr = w['nr']
+        if nr not in vond: continue
+        try: x, y = float(w['x']), float(w['y'])
+        except ValueError: n_geen += 1; continue
+        if not (RD_X[0] <= x <= RD_X[1] and RD_Y[0] <= y <= RD_Y[1]): n_geen += 1; continue
+        its, cit_items, struct, steen = [], {}, [], False
+        for a in sorted(vond[nr], key=lambda a: int(a['id'])):
+            mat = ref['MATERIAAL'].get(a['materiaal'], a['materiaal']).lower().split('/')[0].split(',')[0]
+            typ = ref['CODERING ALGEMEEN'].get(a['algemene_codering'], a['algemene_codering'])
+            begin, eind = a['pre_code_begin_algemeen'], a['pre_code_eind_algemeen'] or a['pre_code_begin_algemeen']
+            lijn = ','.join(a2_q(a[k]) for k in ('id', 'wng_nr', 'cpx_id', 'pre_code_eind_algemeen', 'pre_code_begin_algemeen', 'voorlopig_cpx_type', 'cultuur', 'aantal_vondsten',
+                                                 'materiaal', 'algemene_codering', 'specifieke_codering', 'toestand'))
+            tekst = f"{a['aantal_vondsten']}x {mat} ({typ.lower()}; {begin}-{eind})"
+            its.append(tekst); cit_items[tekst] = lijn
+            struct.append({'n': int(a['aantal_vondsten'] or 0), 'matcode': a['materiaal'], 'materiaal': ref['MATERIAAL'].get(a['materiaal'], a['materiaal']), 'algcode': a['algemene_codering'],
+                           'type': typ, 'begin': begin, 'eind': eind, 'lijn': lijn, 'cultuur': a['cultuur']})
+            if STEEN.match(begin): steen = True
+        cul = sorted({ref['CULTUUR'].get(a['cultuur'], '') for a in vond[nr] if a['cultuur'] not in ('---', 'XXX', '')} - {''})
+        klasse = 'steentijd' if steen else 'vuursteen-ongedateerd'
+        top = w['toponiem']
+        pl = plaats.get(w['pls_id'], '')
+        # citaat: delen van de tabelrij; kolommen met id's van personen en de vrije tekst zijn weggelaten
+        cit = f"{nr},{w['pls_id']},{a2_q(w['objectcode'])},{a2_q(w['kaartblad'])} ... {w['x']},{w['y']}" + (f",{a2_q(top)}" if top else '')
+        out.write(json.dumps({'id': nr, 'x': x, 'y': y, 'precisie': None, 'cellen': [nr, w['x'], w['y'], '', pl, ', '.join(its)], 'rest': f"{nr} {w['x']} {w['y']} {pl} " + ', '.join(its),
+                              'citaat': cit, 'cit_items': cit_items, 'art': struct, 'culturen': cul, 'klasse': klasse, 'pagina': '', 'datafile': str(A2_BESTANDEN['waarnemingen']), 'doi': A2_DOI,
+                              'rapport': 'Archis - versie 2', 'bestand': 'waarnemingen.csv', 'jaar': '2015', 'bron': 'archis2',
+                              'datafile_art': str(A2_BESTANDEN['vondsten'])}, ensure_ascii=False) + '\n')
+        n += 1
+    out.close()
+    if not args.bewaar: a2_inpakken()
+    print(f'{n} ARCHIS-2-waarnemingen met steentijdvondsten (ruw-archis2.jsonl); {n_geen} zonder bruikbare RD-coordinaat overgeslagen')
+
+
 # ---------------------------------------------------------------- snijd
 def snijd(args):
     from pyproj import Transformer
@@ -329,18 +417,43 @@ def snijd(args):
     per = {}
     n_ruw = 0
     regels = list(open(os.path.join(MAP, 'ruw.jsonl'), encoding='utf-8'))
-    if os.path.exists(os.path.join(MAP, 'ruw-archis1.jsonl')): regels += list(open(os.path.join(MAP, 'ruw-archis1.jsonl'), encoding='utf-8'))
+    for fn in ('ruw-archis1.jsonl', 'ruw-archis2.jsonl'):
+        if os.path.exists(os.path.join(MAP, fn)): regels += list(open(os.path.join(MAP, fn), encoding='utf-8'))
+    recs = []
     for l in regels:
         r = json.loads(l); n_ruw += 1
-        k = r['id'] if r.get('bron') != 'archis1' else 'A1-' + r['id']   # ARCHIS-1-nummers zijn een eigen nummerreeks
-        r['sleutel'] = k
+        r['sleutel'] = {'archis1': 'A1-', 'archis2': 'A2-'}.get(r.get('bron'), '') + r['id']   # ARCHIS 1 en 2 hebben een eigen voorvoegsel; rapportregels het gewone nummer
         r['bronnen'] = [f"{r['doi']}|{r['datafile']}|{r['pagina']}"]
+        recs.append(r)
+    # ARCHIS 2 gaat voor: dezelfde waarneming in ARCHIS 1 (zelfde nummer) of in een rapportbijlage (zelfde nummer, binnen 150 m) valt weg; de bron blijft genoteerd
+    a1 = {r['id']: r for r in recs if r.get('bron') == 'archis1'}
+    a2 = {r['id']: r for r in recs if r.get('bron') == 'archis2'}
+    uit_a2 = set()
+    for nr, r in a2.items():
+        o = a1.get(nr)
+        if o:
+            r['bronnen'] += o['bronnen']
+            if o.get('precisie') == '0' and (o['x'], o['y']) == (r['x'], r['y']): uit_a2.add(nr)   # ARCHIS 1: alleen het kilometerhok bekend: telt niet
+        if nr not in a1 and r['x'] % 500 == 0 and r['y'] % 500 == 0: uit_a2.add(nr)                  # geen precisie bekend en een rond hokpunt: telt niet
+    n_samen = 0
+    for r in recs:
+        if r.get('bron') in ('archis1', 'archis2'): continue
+        o = a2.get(r['id'])
+        if o and abs(o['x'] - r['x']) < 150 and abs(o['y'] - r['y']) < 150: r['weg'] = True; o['bronnen'] += r['bronnen']; n_samen += 1
+    for r in recs:
+        if r.get('bron') == 'archis1' and r['id'] in a2: r['weg'] = True; n_samen += 1
+    per = {}
+    for r in recs:
+        if r.get('weg'): continue
+        k = r['sleutel']
+        if r.get('bron') == 'archis2' and r['id'] in uit_a2: r['klasse'] = None; r['uitgesloten'] = 'kilometerhok of rond hokpunt'
         if k in per:
             o = per[k]
             if r['bronnen'][0] not in o['bronnen']: o['bronnen'].append(r['bronnen'][0])
             if len(r['rest']) > len(o['rest']) and abs(r['x'] - o['x']) < 50 and abs(r['y'] - o['y']) < 50: r['bronnen'] = o['bronnen']; per[k] = r
             continue
         per[k] = r
+    print(f"ARCHIS 2: {len(a2)} steentijd-/vuursteenwaarnemingen, {len(uit_a2)} zonder bruikbare precisie weggelaten, {n_samen} dubbele regels (ARCHIS 1 of rapport) samengevoegd")
     kolommen = ['meldingnummer', 'rd_x', 'rd_y', 'klasse', 'periode', 'vondstsoort', 'doi', 'datafile', 'rapport', 'rapportbestand', 'pagina', 'overige_bronnen', 'citaat']
     with open(os.path.join(MAP, 'meldingen.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f); w.writerow(kolommen)
@@ -351,14 +464,19 @@ def snijd(args):
                         ';'.join(r['bronnen'][1:]), r['citaat']])
     print(f'{n_ruw} regels -> {len(per)} unieke meldingen (meldingen.csv)')
     geb = json.load(open(os.path.join(REPO, 'data', 'gebieden.geojson'), encoding='utf-8'))
+    # vlakken: alle categorie-1-gebieden, de al uitgewerkte gebieden en (sinds 1.19.0) de gebieden met zichtbaar zand uit docs/wachtrij-zandzichtbaar.json
+    wq = {}
+    for fn in ('wachtrij-actief-stuifzand.json', 'wachtrij-zandzichtbaar.json'):
+        wp = os.path.join(REPO, 'docs', fn)
+        if os.path.exists(wp): wq.update({g['id']: g['status'] for g in json.load(open(wp, encoding='utf-8'))['gebieden']})
+    zand = set()
+    wz = os.path.join(REPO, 'docs', 'wachtrij-zandzichtbaar.json')
+    if os.path.exists(wz): zand = {g['id'] for g in json.load(open(wz, encoding='utf-8'))['gebieden']}
     vl = []
     for f in geb['features']:
         p = f['properties']
-        if p.get('categorie') == 'cat1' or 'fase3' in (p.get('verdieping') or []):
+        if p.get('categorie') == 'cat1' or 'fase3' in (p.get('verdieping') or []) or p['id'] in zand:
             vl.append((p['id'], p['naam'], p.get('categorie'), shapely_transform(tr, shape(f['geometry']))))
-    wq = {}
-    wp = os.path.join(REPO, 'docs', 'wachtrij-actief-stuifzand.json')
-    if os.path.exists(wp): wq = {g['id']: g['status'] for g in json.load(open(wp, encoding='utf-8'))['gebieden']}
     treffers = []
     for k, r in per.items():
         if not r.get('klasse'): continue
@@ -379,7 +497,7 @@ def snijd(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('stap', choices=['zoek', 'haal', 'archis1', 'snijd', 'alles'])
+    ap.add_argument('stap', choices=['zoek', 'haal', 'archis1', 'archis2', 'snijd', 'alles'])
     ap.add_argument('--max', type=int, default=100000)
     ap.add_argument('--tijd', type=int, default=1500, help='seconden voor de stap haal')
     ap.add_argument('--threads', type=int, default=4)
@@ -393,6 +511,7 @@ def main():
     if a.stap in ('zoek', 'alles'): zoek(a)
     if a.stap in ('haal', 'alles'): haal(a)
     if a.stap in ('archis1', 'alles'): archis1(a)
+    if a.stap in ('archis2', 'alles'): archis2(a)
     if a.stap in ('snijd', 'alles'): snijd(a)
 
 

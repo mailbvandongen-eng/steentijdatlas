@@ -637,7 +637,8 @@ for (const [naam, profiel] of PROFIELEN) {
   const hgn = gebieden.filter(f => f.properties.import === 'hgn1900');
   ok(!!hgnBron && hgnBron.url.startsWith('https://'), `HGN 1900 staat als bron in het register (${hgnBron?.id})`);
   ok(hgn.length >= 50 && hgn.every(f => f.properties.categorie === 'cat3' && f.properties.locatie.bronnen.some(r => r.id === hgnBron.id)), `${hgn.length} verdwenen stuifzanden in categorie 3, elk met HGN 1900 als bron`);
-  ok(gebieden.filter(f => f.properties.categorie === 'cat3').length === hgn.length + 5, 'de vijf cat3-gebieden uit fase 2 blijven bestaan');
+  // sinds 1.19.0: een uitgewerkt gebied verliest zijn importmarkering (hgn1900); het aantal cat3-gebieden (84 verdwenen stuifzanden + 5 uit fase 2) blijft 89
+  ok(gebieden.filter(f => f.properties.categorie === 'cat3').length === 89 && hgn.length + gebieden.filter(f => f.properties.categorie === 'cat3' && f.properties.import !== 'hgn1900').length === 89, 'de 89 cat3-gebieden (84 verdwenen stuifzanden en de vijf uit fase 2) blijven bestaan');
   const laag = JSON.parse(await readFile(join(ROOT, 'data/stuifzand1900.geojson')));
   const kust = laag.features.filter(f => { const c = JSON.stringify(f.geometry.coordinates).match(/-?\d+\.\d+/g).map(Number); return c[0] < 4.75 && c[1] > 51.8; });
   ok(laag.features.length > 300 && kust.length === 0, `laag stuifzand rond 1900: ${laag.features.length} vlakken, geen kustduinen in Holland`);

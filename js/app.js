@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.18.0';
+import { laadRuweData, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.19.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -1008,7 +1008,8 @@ function toonOver() {
     <ul class="lijst fotolijst">${D.ruw.afbeeldingen.map(a => `<li><button type="button" class="foto-type" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '112px' })}</button><span>${esc(a.beschrijving)}<br><small>${fotoVermelding(a)}${a.licentieUrl ? ` · <a href="${esc(a.licentieUrl)}" rel="noopener" target="_blank">licentie</a>` : ''}</small></span></li>`).join('')}</ul>` : ''}
     <h2>Kaartgegevens</h2>
     <p class="ontbreekt">Achtergrond: Esri lichtgrijs (© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community), BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Stuifzand rond 1900 en de verdwenen stuifzanden: HGN 1900, CC BY 4.0 Wageningen Environmental Research (bewerkt). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>
-    <p class="ontbreekt">Gegevens uit ARCHIS versie 1 (Brandt &amp; Wiemer 2002, DANS, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) vallen, zoals ze hier staan, ook onder CC BY-SA 4.0.</p>`, 'over');
+    <p class="ontbreekt">Gegevens uit ARCHIS versie 1 (Brandt &amp; Wiemer 2002, DANS, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) vallen, zoals ze hier staan, ook onder CC BY-SA 4.0.</p>
+    <p class="ontbreekt">Gegevens uit ARCHIS versie 2 (Rijksdienst voor het Cultureel Erfgoed, 2002–2015, DANS) vallen onder <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>.</p>`, 'over');
 }
 // ---------- legenda: compact vast blok, open en dicht met de knop op de kaart ----------
 function zetLegenda(open) {

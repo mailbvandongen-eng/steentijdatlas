@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.19.0',
+    date: '2026-12-12',
+    title: 'ARCHIS 2 en zichtbaar zand',
+    notes: [
+      'Een tweede open ARCHIS-bron erbij: ARCHIS versie 2 (Rijksdienst voor het Cultureel Erfgoed, 2002–2015). Daarin staan ruim 14.000 steentijdwaarnemingen die niet in versie 1 stonden.',
+      '45 gebieden met echt zichtbaar zand op de topografische kaart (TOP10NL) zijn nu uitgewerkt, waar een melding bij ligt. De samenvatting noemt hoeveel hectare zand de kaart toont.',
+      'Vijf actieve stuifzanden zijn uitgewerkt en 57 gebieden hebben er nieuwe vindplaatsen bij.',
+    ],
+  },
+  {
     version: '1.18.0',
     date: '2026-12-12',
     title: 'Boswachterij Schoonloo erbij',
