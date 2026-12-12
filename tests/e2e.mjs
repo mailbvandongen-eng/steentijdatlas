@@ -29,6 +29,14 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   ok(namen.length > 0 && !namen.some(n => / \d+$/.test(n)), '1.9.1: geen verdwenen stuifzand met een volgnummer in de naam');
   ok(new Set(namen).size === namen.length, '1.9.1: namen van verdwenen stuifzanden zijn uniek');
 }
+{
+  const f2 = gebieden.filter(f => f.properties.import === 'fase2-stuifzand').map(f => f.properties.naam);
+  const dubbelOp = f2.filter(n => { const m = n.match(/bij (.+?) \((.+)\)$/); return m && m[1] === m[2]; });
+  ok(f2.length > 1000 && dubbelOp.length === 0, '1.9.2: geen naam als "Stuifzand bij Vught (Vught)"');
+  ok(!f2.some(n => / \d+$/.test(n)), '1.9.2: geen stuifzand met een volgnummer in de naam');
+  const alle = gebieden.map(f => f.properties.naam);
+  ok(new Set(alle).size === alle.length, '1.9.2: alle gebiedsnamen zijn uniek');
+}
 
 const PROFIELEN = [
   ['iPhone 13', devices['iPhone 13']],

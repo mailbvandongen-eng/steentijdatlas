@@ -2,6 +2,14 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.9.2',
+    date: '2026-12-12',
+    title: 'Betere namen',
+    notes: [
+      'Stuifzanden met dezelfde naam heten nu naar hun ligging, zoals "Stuifzand ten noorden van Bennekom". Namen als "Stuifzand bij Vught (Vught)" zijn weg.',
+    ],
+  },
+  {
     version: '1.9.1',
     date: '2026-12-12',
     title: 'Rustiger kaart',

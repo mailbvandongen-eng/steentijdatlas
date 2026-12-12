@@ -16,6 +16,8 @@ Werking:
 2. Opdelen langs benoemde TOP10NL-gebieden (namen met zand/duin eerst; namen > 5.000 ha zoals "Veluwe" tellen niet).
 3. Restjes binnen 100 m bij het dichtstbijzijnde gebied; de rest groeperen en "Stuifzand bij <plaats>" noemen. Kleiner dan 3 ha valt weg.
 4. Bestaande ID's blijven: koppeling op naam (`top10_naam`) en anders op overlap. Handwerk (beweringen zonder `auto`) blijft staan.
+5. Namen (sinds 1.9.2, functie `unieke_namen`): zelfde regel als bij HGN 1900. "Stuifzand bij <plaats>" dat vaker voorkomt krijgt zijn ligging ten opzichte van die plaats, berekend uit de kaart ("Stuifzand ten noorden van Wezep", "Stuifzand in Ommen", zo nodig "ca. 2 km ten zuidwesten van Wezep"), daarna "tussen <plaats> en <dichtstbijzijnde andere woonplaats>" en ten slotte "noordelijk/zuidelijk deel" (bij meer stukken de windrichting t.o.v. het midden). Een echte TOP10NL-naam die in meer gemeenten voorkomt, krijgt de gemeente erachter ("Molenheide (Laarbeek)"); in dezelfde gemeente het deel ("Lommerheide, noordelijk deel"). Nooit "Stuifzand bij Vught (Vught)" en nooit een volgnummer.
+   Alleen de namen opnieuw afleiden, zonder de brondata opnieuw te verwerken: `python3 scripts/fase2/bouw_stuifzand.py --alleen-namen` (nodig: `plaatsen.json` in de bronmap), daarna `npm run kaartbestanden`.
 
 ## Stuifzand rond 1900 en verdwenen stuifzanden (HGN 1900, versie 1.9.0)
 

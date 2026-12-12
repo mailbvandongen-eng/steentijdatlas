@@ -1,4 +1,4 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.9.1)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.9.2)
 
 **Nieuw in 1.9.0:** kaartlaag "Stuifzand rond 1900" en 84 verdwenen stuifzanden (categorie 3) uit HGN 1900; bij elk stuifzandgebied de oppervlakte kaal zand rond 1900. Zie docs/FASE2.md.
 
@@ -24,6 +24,8 @@
 
 **Nieuw in 1.1.0:** 1.342 stuifzandgebieden uit landelijke kaarten (fase 2) en zes uitgewerkte stuifzanden (fase 3). Alle kaartlagen getest. Zie CHANGELOG.md.
 
+
+**1.9.2:** 169 stuifzandnamen uit fase 2 leesbaar en uniek (geen "bij Vught (Vught)" meer).
 
 **1.9.1:** bronvermelding op de telefoon achter een ©-knopje; verdwenen stuifzanden zonder volgnummers in de naam.
 

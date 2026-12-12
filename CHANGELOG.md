@@ -1,5 +1,10 @@
 # Changelog Steentijdatlas
 
+## 1.9.2 — 12 december 2026: betere namen (reparatie)
+- 169 namen van stuifzanden uit fase 2 aangepast. Weg: "Stuifzand bij Vught (Vught)" en andere herhalingen. Dubbele "Stuifzand bij <plaats>" heten nu naar hun ligging t.o.v. de woonplaats, berekend uit de kaart ("Stuifzand ten noorden van Bennekom", "Stuifzand ca. 2 km ten zuidwesten van Wezep", "Stuifzand tussen Bakel en Milheeze"); een echte TOP10NL-naam in meer gemeenten houdt de gemeente ("Molenheide (Laarbeek)"), in dezelfde gemeente het deel ("Lommerheide, noordelijk deel"). ID's, vlakken en gegevens ongewijzigd; uitgewerkte gebieden niet aangeraakt.
+- Regel in `scripts/fase2/bouw_stuifzand.py` (`unieke_namen`, zelfde als HGN 1900), herhaalbaar; alleen namen opnieuw: `--alleen-namen`.
+- Getest: validatie 0 fouten; `npm test` groen met regressietests (geen "bij X (X)", geen volgnummers, alle namen uniek).
+
 ## 1.9.1 — 12 december 2026: rustiger kaart
 - Bronvermelding van de kaart op de telefoon compact achter een ©-knopje linksonder (44 px). Tik toont de volledige vermelding in een vast blok boven de tabbalk; tik op de kaart, schuiven of het kaartje sluit hem. Met het kaartje open staat er niets meer achter het kaartje. Desktop ongewijzigd.
 - Dubbele namen bij verdwenen stuifzanden: geen volgnummers meer ("bij Deelen (Ede) 2"), maar de echte ligging t.o.v. de woonplaats, berekend uit de kaart: "ten noorden van Deelen", zo nodig met afstand ("ca. 3 km ten westen van Deelen"), "tussen Beekbergen en Ugchelen" of "noordelijk/zuidelijk deel" voor twee stukken vlak naast elkaar. ID's en verder alle gegevens ongewijzigd. In `scripts/fase2/bouw_hgn1900.py`, dus herhaalbaar.

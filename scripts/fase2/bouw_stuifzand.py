@@ -23,7 +23,8 @@ from shapely.ops import unary_union, transform
 from shapely.strtree import STRtree
 from pyproj import Transformer
 
-BRON = sys.argv[1] if len(sys.argv) > 1 else '/root/gisdata/steentijd'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+BRON = ARGS[0] if ARGS else '/root/gisdata/steentijd'
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(REPO, 'data')
 IMPORT = 'fase2-stuifzand'
@@ -257,7 +258,124 @@ def main():
         gebieden_auto.append({'geom': heel, 'cat': cat, 'a': a, 'n2000': n2000, 'gem': gem,
                               'naam': naam or plaatsnaam(heel, plaatsen_idx, plaatsen), 'naambron': 'top10'})
     print(f'{len(gebieden_auto)} gebieden', file=sys.stderr)
-    schrijf(gebieden_auto)
+    schrijf(gebieden_auto, plaatsen)
+
+
+
+RICHTING = ['ten oosten', 'ten noordoosten', 'ten noorden', 'ten noordwesten',
+            'ten westen', 'ten zuidwesten', 'ten zuiden', 'ten zuidoosten']
+WINDDEEL = ['oostelijk', 'noordoostelijk', 'noordelijk', 'noordwestelijk',
+            'westelijk', 'zuidwestelijk', 'zuidelijk', 'zuidoostelijk']
+
+
+def _hoek(van, naar):
+    import math
+    return int(((math.degrees(math.atan2(naar.y - van.y, naar.x - van.x)) % 360 + 22.5) % 360) // 45)
+
+
+def unieke_namen(feats, plaatsen, p_idx):
+    """Namen leesbaar en uniek maken, zonder volgnummers en zonder "Stuifzand bij Vught (Vught)".
+    Dezelfde regel als bouw_hgn1900.py:
+    - "Stuifzand bij X" dat vaker voorkomt: de ligging ten opzichte van X, berekend uit de kaart
+      ("Stuifzand ten noorden van X", "Stuifzand in X", zo nodig "ca. 3 km ten noorden van X"),
+      daarna "tussen X en Y" en ten slotte "noordelijk/zuidelijk deel".
+    - Een echte TOP10NL-naam die in meer gemeenten voorkomt, krijgt de gemeente erachter ("Molenheide (Laarbeek)");
+      in dezelfde gemeente krijgt hij het deel ("Lommerheide, noordelijk deel")."""
+    def pt(f):
+        return transform(NAAR_RD, shape(f['geometry'])).representative_point()
+    def plaats_van(naam, punt):
+        k = [plaatsen[i] for i in p_idx.query(punt.buffer(15000)) if plaatsen[i][0] == naam]
+        return min(k, key=lambda x: x[1].distance(punt), default=None)
+    def tel():
+        t = defaultdict(int)
+        for f in feats: t[norm(f['properties']['naam'])] += 1
+        return t
+    def met_deel(fs, basis):
+        # onderlinge ligging binnen een groep: windrichting t.o.v. het midden van de groep
+        pts = {id(f): pt(f) for f in fs}
+        mx = sum(q.x for q in pts.values()) / len(pts); my = sum(q.y for q in pts.values()) / len(pts)
+        if len(fs) == 2:
+            a, b = fs; pa, pb = pts[id(a)], pts[id(b)]
+            if abs(pa.y - pb.y) >= abs(pa.x - pb.x):
+                woorden = ('noordelijk', 'zuidelijk') if pa.y > pb.y else ('zuidelijk', 'noordelijk')
+            else:
+                woorden = ('oostelijk', 'westelijk') if pa.x > pb.x else ('westelijk', 'oostelijk')
+            a['properties']['naam'] = f'{basis}, {woorden[0]} deel'; b['properties']['naam'] = f'{basis}, {woorden[1]} deel'
+            return
+        from shapely.geometry import Point as P
+        m = P(mx, my)
+        for f in fs:
+            f['properties']['naam'] = f'{basis}, {WINDDEEL[_hoek(m, pts[id(f)])]} deel'
+
+    # 1. basisnaam: de oude "(gemeente)"-toevoeging eraf
+    for f in feats:
+        p = f['properties']
+        g = p.get('gemeente')
+        if g and p['naam'].endswith(f' ({g})'):
+            p['naam'] = p['naam'][: -len(f' ({g})')]
+    t = tel()
+    groep = defaultdict(list)
+    for f in feats:
+        if t[norm(f['properties']['naam'])] > 1: groep[f['properties']['naam']].append(f)
+
+    for basis, fs in groep.items():
+        m = re.match(r'Stuifzand bij (.+)$', basis)
+        if not m:
+            # echte naam: verschillende gemeenten -> gemeente erachter, zelfde gemeente -> deel
+            per_gem = defaultdict(list)
+            for f in fs: per_gem[f['properties'].get('gemeente')].append(f)
+            for gem, gfs in per_gem.items():
+                naam = f'{basis} ({gem})' if len(per_gem) > 1 and gem else basis
+                if len(gfs) == 1: gfs[0]['properties']['naam'] = naam
+                else: met_deel(gfs, naam)
+            continue
+        x = m[1]
+        info = {}
+        for f in fs:
+            q = pt(f); pl = plaats_van(x, q)
+            if not pl or pl[1].contains(q): info[id(f)] = (None, 0)
+            else: info[id(f)] = (_hoek(pl[1].centroid, q), pl[1].distance(q))
+        tr = defaultdict(int)
+        for r, a in info.values(): tr[r] += 1
+        for f in fs:
+            r, a = info[id(f)]
+            if r is None: naam = f'Stuifzand in {x}' if tr[None] == 1 else basis
+            elif tr[r] == 1: naam = f'Stuifzand {RICHTING[r]} van {x}'
+            else:
+                km = max(1, round(a / 1000))
+                naam = f'Stuifzand ca. {km} km {RICHTING[r]} van {x}' if a >= 750 else f'Stuifzand direct {RICHTING[r]} van {x}'
+            f['properties']['naam'] = naam
+    # 2. nog dubbel bij "bij/van X": de dichtstbijzijnde andere woonplaats erbij
+    t = tel()
+    for f in feats:
+        p = f['properties']
+        m = re.match(r'Stuifzand (?:bij|in|.*van) (.+)$', p['naam'])
+        if t[norm(p['naam'])] > 1 and m:
+            q = pt(f)
+            k = [plaatsen[i] for i in p_idx.query(q.buffer(15000))]
+            k = [c for c in k if c[2] and c[0] != m[1]]
+            ander = min(k, key=lambda c: c[1].distance(q), default=None)
+            if ander: p['naam'] = f'Stuifzand tussen {m[1]} en {ander[0]}'
+    # 3. wat dan nog dubbel is: deel van de groep
+    t = tel()
+    groep = defaultdict(list)
+    for f in feats:
+        if t[norm(f['properties']['naam'])] > 1: groep[f['properties']['naam']].append(f)
+    for basis, fs in groep.items(): met_deel(fs, basis)
+    rest = [k for k, v in tel().items() if v > 1]
+    if rest: print('LET OP, nog dubbele namen:', rest, file=sys.stderr)
+
+
+def alleen_namen():
+    """Alleen de namen van de bestaande fase 2-gebieden opnieuw afleiden (ID's, vlakken en gegevens blijven)."""
+    _, plaatsen, _ = lees_namen()
+    geb = laad('gebieden.geojson')
+    auto = [f for f in geb['features'] if f['properties'].get('import') == IMPORT and f['geometry']]
+    oud = {f['properties']['id']: f['properties']['naam'] for f in auto}
+    unieke_namen(auto, plaatsen, STRtree([q[1] for q in plaatsen]))
+    gewijzigd = [(i, oud[i], f['properties']['naam']) for f in auto for i in [f['properties']['id']] if oud[i] != f['properties']['naam']]
+    bewaar('gebieden.geojson', geb, compact=True)
+    print(json.dumps({'gewijzigd': len(gewijzigd), 'voorbeelden': gewijzigd[:25]}, ensure_ascii=False, indent=1))
 
 
 def rond(geom):
@@ -317,7 +435,7 @@ def beschrijf(g, b):
     return bew, samenvatting, toestand
 
 
-def schrijf(auto):
+def schrijf(auto, plaatsen):
     geb = laad('gebieden.geojson')
     bronnen = laad('bronnen.json')
     # bronnen toevoegen of terugvinden (op titel)
@@ -392,13 +510,8 @@ def schrijf(auto):
             'toestand': toestand, 'toegankelijkheid': None, 'samenvatting': samenvatting,
             'beweringen': [{**x, 'auto': True} for x in bew], 'perioden': [], 'tijdlijn': [],
             'open_vragen': [], 'afbeeldingen': []}})
-    # dubbele namen onderscheiden met de gemeente
-    tel = defaultdict(int)
-    for f in nieuw_auto: tel[f['properties']['naam']] += 1
-    for f in nieuw_auto:
-        p = f['properties']
-        if tel[p['naam']] > 1 and p['gemeente']:
-            p['naam'] = f"{p['naam']} ({p['gemeente']})"
+    # dubbele namen onderscheiden (zie unieke_namen)
+    unieke_namen(nieuw_auto, plaatsen, STRtree([q[1] for q in plaatsen]))
     geb['features'] = handmatig + sorted(nieuw_auto, key=lambda f: f['properties']['id'])
     bewaar('gebieden.geojson', geb, compact=True)
     log = laad('wijzigingen.json')
@@ -414,4 +527,4 @@ def schrijf(auto):
 
 
 if __name__ == '__main__':
-    main()
+    alleen_namen() if '--alleen-namen' in sys.argv else main()
