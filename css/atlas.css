@@ -384,3 +384,26 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .fotogroot figcaption{padding:12px 8px 0;font-size:14px;line-height:1.4;text-align:center;color:#d6d9d7}
 .fotogroot .foto-bron{color:#aab1ad;font-size:12.5px}
 .fotogroot-sluit{position:absolute;top:calc(6px + env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));color:#fff;background:rgb(255 255 255 / .12);border-radius:999px;z-index:1}
+/* 1.7.0 vindplaatsen: ruit (eigen symbool, los van de gebiedsspelden); onzekere ligging = gestippelde cirkel */
+.vp-ico{display:flex;align-items:center;justify-content:center}
+.vp-sym{display:inline-block;flex:none;width:12px;height:12px;transform:rotate(45deg);border-radius:2px;background:var(--bg);border:2.5px solid var(--ink);box-shadow:0 0 0 1.5px var(--bg)}
+.vp-sym.st-A{background:var(--ink);border-color:var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.vp-sym.actief{width:16px;height:16px;outline:3px solid var(--accent);outline-offset:2px}
+.leaflet-interactive.vp-cirkel,path.vp-cirkel{stroke:var(--ink);fill:var(--ink)}
+.legenda .vp-sym{margin:0 4px 0 1px}
+.legenda .sym.vp-cirkel-sym{background:color-mix(in srgb,var(--ink) 8%,transparent);border:1.5px dashed var(--ink)}
+.vp-kaartje{cursor:default}
+.vp-kaartje .vp-typen{color:var(--muted)}
+.vp-ligging{display:flex;align-items:center;gap:4px}
+.vp-ligging svg{width:14px;height:14px;flex:none}
+.vp-ligging .bref.kort{display:inline-flex;align-items:center;min-height:28px;padding:0 6px;font-weight:650}
+.vp-lijst{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.vindplaats{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:3px}
+.vindplaats.focus{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.vp-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.vp-kop b{font-weight:650;line-height:1.3}
+.vindplaats small{color:var(--muted)}
+.vp-ligging-tekst{margin:2px 0 0;font-size:14px}
+.badge.nauwk{background:var(--soft);font-weight:650}
+.knop.opkaart-vp{flex:none;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));min-height:44px}
+.knop.opkaart-vp svg{width:16px;height:16px}

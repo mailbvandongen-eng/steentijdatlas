@@ -1,5 +1,26 @@
 # Changelog Steentijdatlas
 
+## 1.7.0 — 12 december 2026: vindplaatsen op de kaart (Bob: "als het in openbare bronnen staat, mag het in de kaart, met vermelding")
+
+**Regel** (CLAUDE.md regel 4, README, ARCHITECTUUR, BEHEER, Over-pagina): staat de ligging van een vindplaats in een openbare, vrij toegankelijke bron, dan mag hij op de kaart, met bronvermelding en nauwkeurigheid. Generaliseren alleen als de bron zelf de ligging afschermt. Nooit raden; ARCHIS achter inlog is niet openbaar.
+
+**Data** (alle 41 vindplaatsen nagelopen; veld `ligging` = tekst, nauwkeurigheid, bronnen met citaat of figuur):
+- Coördinaat uit de bron: Kootwijk 2 (centrumcoördinaat 182,70–465,90, Louwe Kooijmans & De Ridder 2010, p. 195); Drouwen AMK 12G-A73, hunebedden D19/D20 en het urnenveldterrein (RD-tabel in B-081); Wekeromse Zand deelgebied A (hoekcoördinaten B-090); Esbeek (hoekcoördinaten onderzoeksgebied RAM 243, p. 12).
+- Afgelezen van figuur 13 van RAAP 7988 (kaart met RD-raster, ca. 2,6 m per pixel): 37 stippen inventarisatie Barneveld (vindplaatsen 37–75; 76–79 met onbekende periode weggelaten) en 8 ARCHIS-vindplaatsen (1, 3, 7, 18, 19, 20, 21, 32). Nauwkeurigheid ca. 100 m.
+- Uit een beschrijving bij een coördinaat in de bron: Harskamp (185 m Z en ca. 1200 m W van schietbaan Golf), Beekhuizerzand (net ten noorden van RD 175,20/483,78).
+- Bekende plek: Zandmotor en groeve Kwintelooijen (coördinaat Wikipedia).
+- Alleen gebied (26): de bron geeft geen plek, alleen een kaartfiguur zonder raster, of een plek die niet op een open kaart staat (Schelmeer: volgens de bron >1 km NO van de administratieve ARCHIS-coördinaat). Assen: bron schermt de ligging af → blijft `gevoelig`.
+- Alle citaten van liggingen teruggevonden in de bron (eigen controle naar het voorbeeld van citaatcheck.py).
+- Esbeek (GB-0005) niet meer gegeneraliseerd.
+
+**App**
+- Vindplaatsen als ruitjes (gevuld = vondst met status A), vanaf zoom 11 en altijd binnen een geopend gebied; cirkel bij onzekere ligging (100 m alleen bij de gekozen vindplaats). Tik → vast kaartje met perioden/culturen, vondsten, nauwkeurigheid en bron (tik → bronpagina) en het gebied. Adres `#kaart-VP-xxxx`; desktop: gebiedspagina met de vindplaats gemarkeerd.
+- Gebiedspagina: lijst "Vindplaatsen" met nauwkeurigheid, ligging en bron; knop "Op de kaart" per vindplaats met punt.
+- Kaartlagen: "Vindplaatsen met ligging uit de bron", standaard aan (ook voor wie de oude, uitgezette instelling bewaarde). Teller op Kaartlagen telt alleen de landschapslagen. Legenda met ruitjes en cirkel. Filters (periode, bewijs, vondsttype) gelden ook voor de punten.
+- Validatie: `ligging` verplicht; geen punt zonder bron of bij 'alleen gebied'; MultiPoint toegestaan; labels per punt. Beheer: nieuwe vindplaats zonder punt, teksten bij 'gevoelig' aangepast.
+
+**Getest:** `npm run validate` 0 fouten (10 bekende waarschuwingen); `npm test` groen (nieuwe tests: geen punten uitgezoomd, punten bij gekozen vindplaats, cirkel, kaartje met bron → bronpagina, tik op punt, knop op gebiedspagina zoomt naar de 8 ARCHIS-punten, filter Neolithicum op punten, laag uit/aan, validatie weigert punt zonder bron; Esbeek/Assen-tests aangepast). Schermafbeeldingen iPhone 13 licht en donker.
+
 ## 1.6.0 — 12 december 2026: echte foto's (akkoord Bob: "Foto's en meer gebieden uitwerken")
 
 **Foto's** (Wikimedia Commons, alleen vrije licenties; maker en licentie uit Commons zelf):

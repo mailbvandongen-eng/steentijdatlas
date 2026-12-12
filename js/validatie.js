@@ -46,7 +46,7 @@ export function valideer(ruw, { provincieVan } = {}) {
     if (g == null) return;
     const pts = [];
     const walk = a => (typeof a[0] === 'number' ? pts.push(a) : a.forEach(walk));
-    if (!['Point', 'Polygon', 'MultiPolygon'].includes(g.type)) { fout(obj, `geometrietype ${g.type} niet ondersteund`); return; }
+    if (!['Point', 'MultiPoint', 'Polygon', 'MultiPolygon'].includes(g.type)) { fout(obj, `geometrietype ${g.type} niet ondersteund`); return; }
     walk(g.coordinates);
     for (const [lon, lat] of pts)
       if (!(lon >= NL_BBOX.minLon && lon <= NL_BBOX.maxLon && lat >= NL_BBOX.minLat && lat <= NL_BBOX.maxLat))
@@ -99,6 +99,7 @@ export function valideer(ruw, { provincieVan } = {}) {
     if (p.registratie === 'gecontroleerd' && !(p.beweringen || []).length) waarsch(o, 'gecontroleerd gebied zonder beweringen');
   }
 
+  const NAUWKEURIGHEDEN = ['exact', 'ca. 100 m', 'ca. 500 m', 'ca. 1 km', 'alleen gebied'];
   const gebiedOpId = new Map(ruw.gebieden.features.map(x => [x.properties.id, x]));
   const vpIds = new Set();
   for (const f of ruw.vindplaatsen.features) {
@@ -112,6 +113,17 @@ export function valideer(ruw, { provincieVan } = {}) {
     const g = gebiedOpId.get(p.gebied_id);
     if (g?.properties.locatie?.gevoelig && !p.gevoelig) fout(p.id, 'vindplaats in gevoelig gebied moet ook gevoelig zijn');
     checkGeom(p.id, f.geometry);
+    // 1.7.0: ligging zoals de bron die geeft. Een punt op de kaart alleen met bron en nauwkeurigheid (staat de ligging in een
+    // openbare bron, dan mag hij op de kaart; generaliseren alleen als de bron zelf de ligging afschermt).
+    const l = p.ligging;
+    if (!l || typeof l !== 'object') { fout(p.id, 'ligging ontbreekt (tekst, nauwkeurigheid, bronnen)'); continue; }
+    if (!NAUWKEURIGHEDEN.includes(l.nauwkeurigheid)) fout(p.id, `ligging.nauwkeurigheid moet een van ${NAUWKEURIGHEDEN.join(' / ')} zijn`);
+    if (!l.tekst) fout(p.id, 'ligging.tekst ontbreekt');
+    checkBronnen(p.id, l.bronnen, 'ligging', l.nauwkeurigheid !== 'alleen gebied');
+    if (f.geometry && !p.gevoelig && l.nauwkeurigheid === 'alleen gebied') fout(p.id, "punt op de kaart terwijl de ligging 'alleen gebied' is");
+    if (f.geometry && !['Point', 'MultiPoint'].includes(f.geometry.type)) fout(p.id, 'vindplaats moet een punt of meerdere punten zijn');
+    if (l.labels && (f.geometry?.type !== 'MultiPoint' || l.labels.length !== f.geometry.coordinates.length)) fout(p.id, 'ligging.labels hoort bij elk punt van een MultiPoint');
+    if (!f.geometry && l.nauwkeurigheid !== 'alleen gebied') waarsch(p.id, 'ligging heeft een nauwkeurigheid maar geen punt');
   }
 
   const vIds = new Set();
@@ -157,7 +169,7 @@ export function valideer(ruw, { provincieVan } = {}) {
   }
 
   // ongebruikte bronnen zijn geen fout, wel een signaal
-  const gebruikt = new Set(JSON.stringify([ruw.gebieden, ruw.vondsten, c]).match(/B-\d{3}/g));
+  const gebruikt = new Set(JSON.stringify([ruw.gebieden, ruw.vondsten, ruw.vindplaatsen, c]).match(/B-\d{3}/g));
   for (const id of bronIds) if (!gebruikt.has(id)) waarsch(id, 'bron wordt nergens gebruikt');
   return uit;
 }

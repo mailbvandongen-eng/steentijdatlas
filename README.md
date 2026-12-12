@@ -42,7 +42,7 @@ Onder een eigen domein (bijvoorbeeld als submap van een bestaande site) werkt he
 1. Niets verzinnen: geen vindplaats, vondst, datering, rapport of coördinaat zonder bron.
 2. Onzekerheid zichtbaar maken: status A/B/C/O, betrouwbaarheid per bron, een veld voor kanttekeningen.
 3. Een oppervlaktevondst is niet automatisch de oorspronkelijke vindplaats; de context wordt geregistreerd.
-4. Kwetsbare vindplaatsen alleen gegeneraliseerd openbaar maken.
+4. Staat de ligging van een vindplaats in een openbare, vrij toegankelijke bron, dan mag hij op de kaart, met bronvermelding en nauwkeurigheid. Generaliseren alleen als de bron zelf de ligging afschermt. Nooit raden of afleiden; ARCHIS achter inlog is niet openbaar.
 5. Archeologie en paleontologie gescheiden houden.
 
 ## Licenties van kaartmateriaal

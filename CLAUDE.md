@@ -15,7 +15,7 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 1. **Niets verzinnen**: geen vindplaats, vondst, datering, rapport of coördinaat zonder bron. Bij twijfel status `O` met toelichting.
 2. Elke bewering: status (A/B/C/O), betrouwbaarheid, bron-ID's, eventueel onzekerheid.
 3. Alle registraties blijven `registratie: "voorbeeld"` tot Bob of een deskundige ze controleert.
-4. Kwetsbare vindplaatsen: `gevoelig: true` en alleen een gegeneraliseerde coördinaat in de openbare data.
+4. Staat de ligging van een vindplaats in een openbare, vrij toegankelijke bron, dan mag hij op de kaart, met bronvermelding en nauwkeurigheid. Generaliseren alleen als de bron zelf de ligging afschermt. Nooit raden of afleiden; ARCHIS achter inlog is niet openbaar. (regel Bob 12-12-2026; `gevoelig: true` alleen dan, met een gegeneraliseerde coördinaat.)
 5. Archeologie en paleontologie gescheiden; Levallois is een techniek, geen cultuur.
 6. Geen backend, geen buildstap. Statische site (Leaflet, vanilla ES-modules).
 
@@ -42,7 +42,7 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 
 ## Foto's (1.6.0)
 - Alleen echte foto's met een vrije licentie (Wikimedia Commons). Keuzes staan in `scripts/afbeeldingen/haal.py` (KEUZES); draai `python3 -I scripts/afbeeldingen/haal.py` om `img/` en `data/afbeeldingen.json` opnieuw te maken. Maker en licentie komen uit Commons zelf.
-- Gebiedsfoto: alleen als titel/beschrijving/categorie echt dat gebied noemen. Liever geen foto dan een verkeerde. Kwetsbare vindplaatsen nooit (validatie weigert het).
+- Gebiedsfoto: alleen als titel/beschrijving/categorie echt dat gebied noemen. Liever geen foto dan een verkeerde. Gebieden met `locatie.gevoelig` (ligging afgeschermd door de bron) nooit (validatie weigert het).
 - Vondsttype-foto: voorbeeld van het type (bij voorkeur Nederlands of Noordwest-Europees museumstuk), in beeld gelabeld "Voorbeeld van dit type".
 - `img/` moet in de publicatiestap (`pages.yml`) staan; de service worker bewaart bekeken foto's (cache-eerst).
 
@@ -50,7 +50,9 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 - Versienummer staat alleen in `js/release-notes.js` (bovenste item). Bij een nieuwe versie ook `?v=` in index.html, beheer.html, js/app.js, js/beheer.js en package.json gelijk zetten (de test controleert dat).
 - Tests lokaal zonder eigen Playwright-browser: `CHROMIUM_PAD=/usr/bin/chromium npm test`.
 - Fase 2/3-scripts: zie docs/FASE2.md. Fase 3 per gebied: onderzoek in `werk/fase3/<GB-id>.json` (niet in git; kopie in /root/gisdata/steentijd/werk-fase3), `python3 scripts/fase3/citaatcheck.py werk/fase3`, dan `python3 scripts/fase3/importeer.py`, `npm run kaartbestanden`, `npm run validate`.
-- Ligging van vindplaatsen (regel Bob 12-12-2026): leg de plek vast zoals de openbare bron die geeft, in `ligging` (`tekst`, `nauwkeurigheid`: exact / ca. 100 m / ca. 500 m / alleen gebied, `bronnen`). Coördinaat alleen als de bron die noemt; nooit raden of afleiden. ARCHIS achter inlog telt niet als openbaar. `gevoelig` alleen als de bron de ligging zelf weglaat of afschermt.
+- Ligging van vindplaatsen (regel Bob 12-12-2026): leg de plek vast zoals de openbare bron die geeft, in `ligging` (`tekst`, `nauwkeurigheid`: exact / ca. 100 m / ca. 500 m / ca. 1 km / alleen gebied, `bronnen` met `citaat` of `figuur` + `pagina`, bij meerdere punten `labels`). Geometrie: Point of MultiPoint, of `null` bij 'alleen gebied'. Coördinaat alleen als de bron die noemt (ook een kaartfiguur met RD-raster mag, afgelezen); nooit raden of afleiden. Citaten controleren tegen de bron (zoals citaatcheck.py). ARCHIS achter inlog telt niet als openbaar. `gevoelig` alleen als de bron de ligging zelf weglaat of afschermt.
+
+- Vindplaatsen op de kaart (1.7.0): ruitjes vanaf zoom 11 (`VP_ZOOM` in js/app.js) en altijd binnen een geopend gebied; cirkel = nauwkeurigheid (100 m alleen bij de gekozen vindplaats). Adres `#kaart-VP-xxxx` (telefoon: kaartje; desktop: gebiedspagina met de vindplaats gemarkeerd). Laag "Vindplaatsen" in Kaartlagen, standaard aan; filters periode/bewijs/vondsttype gelden ook voor de punten.
 
 ## Openstaande eerste taken (oud, fase 1)
 1. ~~Live site controleren en `lagen.json` bijwerken~~ (gedaan 1.1.0).

@@ -23,7 +23,7 @@ Je ziet eerst hoeveel records nieuw en bijgewerkt zijn en of de controle foutloo
 
 - Elke bewering krijgt een bron. Is er geen bron, gebruik dan status **O** en leg in *onzekerheid* uit wat er bekend is.
 - Neem coördinaten alleen over uit een bron en vermeld die bij *Bron(nen) voor de locatie*.
-- Kwetsbare vindplaats? Vink *gevoelig* aan en voer alleen een gegeneraliseerde coördinaat in.
+- Ligging: staat de plek in een openbare bron, dan mag hij op de kaart (met bron en nauwkeurigheid). Alleen als de bron zelf de ligging afschermt: vink *gevoelig* aan en voer een gegeneraliseerde coördinaat in. Een punt voor een vindplaats voeg je toe via GeoJSON-import met het veld `ligging`.
 - Wijs een cultuur alleen toe als de bron dat doet. Levallois is een techniek, geen cultuur.
 - Zet *registratie* pas op **gecontroleerd** als een deskundige het record heeft nagekeken.
 - Paleontologische vondsten krijgen geen archeologische periode.

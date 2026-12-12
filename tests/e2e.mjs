@@ -209,6 +209,59 @@ for (const [naam, profiel] of PROFIELEN) {
   await pg.click('#wis');
   ok(await getekend() === metLocatie, '"Filters wissen" werkt');
 
+  // 1.7.0: vindplaatsen als eigen punten (ligging uit de bron)
+  {
+    const vpAantal = async () => Number(await pg.getAttribute('#kaartvlak', 'data-vindplaatsen'));
+    await pg.goto(BASIS + 'index.html');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+    ok(await vpAantal() === 0, 'uitgezoomd: geen losse vindplaatsen op de kaart');
+    await naarHash('kaart-VP-0012');
+    await pg.waitForTimeout(900);
+    const n = await vpAantal();
+    ok(n > 10, `vindplaats gekozen: punten in beeld (${n})`);
+    ok(await pg.locator('.vp-sym.actief').count() === 1, 'gekozen vindplaats is gemarkeerd');
+    ok(await pg.locator('path.vp-cirkel').count() >= 1, 'onzekere ligging (ca. 100 m) als cirkel bij de gekozen vindplaats');
+    if (isTel) {
+      await pg.waitForSelector('#kaartje:not([hidden]) .vp-kaartje');
+      const kt = await pg.locator('#kaartje').textContent();
+      ok(/Kootwijk 2/.test(kt) && /ca\. 100 m/.test(kt) && /B-056/.test(kt), 'kaartje van een vindplaats: naam, nauwkeurigheid en bron');
+      await pg.click('#kaartje .vp-ligging a.bref');
+      await pg.waitForSelector('#paneel-inhoud .bronpagina');
+      ok(/^#bron-B-056/.test(await pg.evaluate(() => location.hash)), 'bron in het kaartje opent de bronpagina');
+      await pg.goBack(); await pg.waitForTimeout(300);
+    } else {
+      await pg.waitForSelector('#vp-VP-0012.focus');
+      ok(true, 'desktop: vindplaats gemarkeerd op de gebiedspagina');
+    }
+    // tik op een punt op de kaart
+    await pg.locator('.vp-ico').nth(2).evaluate(e => e.click());
+    await pg.waitForTimeout(300);
+    ok(/^#kaart-VP-/.test(await pg.evaluate(() => location.hash)), 'tik op een vindplaats op de kaart kiest die vindplaats');
+    // knop "Op de kaart" bij een vindplaats op de gebiedspagina
+    await pg.goto(BASIS + 'index.html#gebied-GB-0002');
+    await pg.waitForSelector('#vp-VP-0014 .opkaart-vp');
+    ok(await pg.locator('.vindplaats').count() >= 5 && await pg.locator('.vindplaats .badge.nauwk').count() >= 5, 'gebiedspagina: vindplaatsen met nauwkeurigheid');
+    await pg.click('#vp-VP-0014 .opkaart-vp');
+    await pg.waitForFunction(() => location.hash === '#kaart-VP-0014');
+    await pg.waitForTimeout(1200);
+    ok(await vpAantal() > 0 && (await pg.locator('.vp-sym.actief').count()) === 8, 'knop "Op de kaart" zoomt naar de punten van die vindplaats (8 ARCHIS-punten)');
+    // filter werkt op de punten: alleen Neolithicum -> minder punten
+    const voor = await vpAantal();
+    await naarHash('filters'); await pg.waitForSelector('#flt');
+    await pg.click('[data-per="neo"]');
+    await naarHash('kaart-VP-0014'); await pg.waitForTimeout(400);
+    const neo = await vpAantal();
+    ok(neo > 0 && neo < voor, `filter Neolithicum geldt ook voor de punten (${voor} → ${neo})`);
+    await naarHash('gebieden'); await pg.click('#wis');
+    // laag uit verbergt de punten, laag aan toont ze weer
+    await naarHash('lagen'); await pg.waitForSelector('#vp');
+    await pg.uncheck('#vp');
+    ok(await vpAantal() === 0, 'laag Vindplaatsen uit verbergt de punten');
+    await pg.check('#vp');
+    ok(await vpAantal() > 0, 'laag Vindplaatsen aan toont ze weer');
+    await naarHash('gebieden'); // de volgende test verwacht Gebieden als vorig scherm
+  }
+
   // fase 2: afgeleid stuifzandgebied met echte begrenzing (deeplink)
   await pg.goto(BASIS + 'index.html#gebied-GB-0104');
   await pg.waitForSelector('#paneel-inhoud h1');
@@ -286,12 +339,17 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await pg.locator('.fotolijst li').count() === afbeeldingen.length, `Over noemt de herkomst van alle ${afbeeldingen.length} foto's`);
   }
 
+  // 1.7.0: alleen een ligging die de bron zelf afschermt blijft gegeneraliseerd (Assen); Esbeek staat open in RAM 243
+  await pg.goto(BASIS + 'index.html#gebied-GB-0006');
+  await pg.waitForSelector('h1:has-text("Assen")');
+  ok(await pg.locator('.foto-hoofd').count() === 0, 'afgeschermde vindplaats krijgt geen foto');
+  const tekst = await pg.locator('#paneel-inhoud').textContent();
+  ok(!/52\.99470/.test(tekst), 'afgeschermde vindplaats toont geen coördinaat');
+  ok(await pg.locator('.badge.gev').count() === 1, 'afgeschermde vindplaats gemarkeerd');
+  ok(await pg.locator('.vindplaats .opkaart-vp').count() === 0, 'afgeschermde vindplaats heeft geen knop "Op de kaart"');
   await pg.goto(BASIS + 'index.html#gebied-GB-0005');
   await pg.waitForSelector('h1:has-text("Esbeek")');
-  ok(await pg.locator('.foto-hoofd').count() === 0, 'kwetsbare vindplaats krijgt geen foto');
-  const tekst = await pg.locator('#paneel-inhoud').textContent();
-  ok(!/51\.46700/.test(tekst), 'gevoelige vindplaats toont geen coördinaat');
-  ok(await pg.locator('.badge.gev').count() === 1, 'gevoelige vindplaats gemarkeerd');
+  ok(await pg.locator('.badge.gev').count() === 0 && /138\.450\/385\.450|onderzoeksgebied/i.test(await pg.locator('#paneel-inhoud').textContent()), 'Esbeek: ligging uit RAM 243, niet meer gegeneraliseerd');
 
   await pg.goto(BASIS + 'index.html#bronnen');
   await pg.waitForSelector('#blijst .bron');
@@ -520,9 +578,14 @@ for (const [naam, profiel] of PROFIELEN) {
     const kopie = structuredClone(ruw);
     kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-1', licentie: 'Alle rechten voorbehouden' });
     kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-2', maker: '' });
-    kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-3', onderwerp: 'GB-0005' });
+    kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-3', onderwerp: 'GB-0006' });
     const f = valideer(kopie).filter(r => r.niveau === 'fout').map(r => r.object + ': ' + r.melding).join(' | ');
-    ok(/IMG-test-1: licentie/.test(f) && /IMG-test-2: foto zonder maker/.test(f) && /IMG-test-3: GB-0005 is een kwetsbare/.test(f), 'gegevenscontrole weigert foto zonder vrije licentie, zonder maker of van een kwetsbare vindplaats');
+    const k2 = structuredClone(ruw);
+    const vp12 = k2.vindplaatsen.features.find(x => x.properties.id === 'VP-0012'); vp12.properties.ligging.bronnen = [];
+    const vp13 = k2.vindplaatsen.features.find(x => x.properties.id === 'VP-0013'); vp13.geometry = { type: 'Point', coordinates: [5.79, 52.18] };
+    const f2 = valideer(k2).filter(r => r.niveau === 'fout').map(r => r.object + ': ' + r.melding).join(' | ');
+    ok(/VP-0012: ligging: geen bron/.test(f2) && /VP-0013: punt op de kaart terwijl/.test(f2), 'gegevenscontrole: geen punt zonder bron of bij ligging "alleen gebied"');
+    ok(/IMG-test-1: licentie/.test(f) && /IMG-test-2: foto zonder maker/.test(f) && /IMG-test-3: GB-0006 is een kwetsbare/.test(f), 'gegevenscontrole weigert foto zonder vrije licentie, zonder maker of van een kwetsbare vindplaats');
   }
   const fout = [...html.matchAll(/\.(?:js|css)\?v=([\d.]+)/g)].map(m => m[1]).filter(v => v !== versie && v !== '1.9.4');
   ok(fout.length === 0, `alle eigen bestanden hebben ?v=${versie}${fout.length ? ' (afwijkend: ' + fout.join(', ') + ')' : ''}`);

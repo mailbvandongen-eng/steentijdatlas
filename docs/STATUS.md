@@ -1,4 +1,8 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.6.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.7.0)
+
+**Nieuw in 1.7.0:** vindplaatsen als eigen punten (ruitjes) op de kaart, volgens de nieuwe regel van Bob: staat de ligging in een openbare bron, dan mag hij op de kaart, met bron en nauwkeurigheid. 15 van de 41 vindplaatsen hebben nu een ligging op de kaart (57 punten): exact uit een coördinaat in de bron (Kootwijk 2, Drouwen 3×, Wekeromse Zand A3, D52a), afgelezen van een kaartfiguur met RD-raster (Kootwijkerzand: 37 + 8 punten uit figuur 13 van RAAP 7988), afgeleid van een beschrijving bij een coördinaat in de bron (Harskamp 2×, Beekhuizerzand) of de bekende plek zelf (Zandmotor, Kwintelooijen, Esbeek-onderzoeksgebied). 26 vindplaatsen hebben alleen een beschrijving ('alleen gebied'); zie CHANGELOG 1.7.0 voor waarom. Esbeek is niet meer gegeneraliseerd (RAM 243 publiceert het onderzoeksgebied); Assen blijft gegeneraliseerd (de bron schermt de ligging af).
+
+**Nog te doen voor vindplaatsen:** Loonse en Drunense Duinen (9), Wekeromse Zand 238/259/260/732/733, Hulshorsterzand, Kootwijk 3/4, Lutterzand: de ligging staat alleen op kaartfiguren (IKAW-kaarten met RD-raster) of nergens; figuren aflezen zoals bij Kootwijk kan nog. Schelmeer (klokbeker) staat niet op een open kaart.
 
 **Nieuw in 1.6.0:** echte foto's met een vrije licentie (Wikimedia Commons). 12 gebieden met een landschapsfoto (gebiedspagina, kaartjes, kaartje op de kaart), 13 voorbeeldfoto's van vondsttypen (ook gebruikt voor trapezium, segment en microkling). Registratie in `data/afbeeldingen.json`, bestanden in `img/` (4,3 MB), ophalen met `python3 -I scripts/afbeeldingen/haal.py`. Geen foto: Den Hout (status O), Esbeek en Omgeving Assen (kwetsbaar, bewust), Geertjesgolf, Zeeland Ridges, Harskampsche Zand, Wapserzand, Buurserzand (geen passende foto op Commons).
 

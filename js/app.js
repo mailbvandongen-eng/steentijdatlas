@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.6.0';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.7.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -33,10 +33,11 @@ let selectieVlak = null; // geopend gebied: altijd met echte begrenzing, ook ver
 let legendaOpen = false;
 let zoekterm = '';    // zoeken geeft een lijst; het filtert de kaart niet
 
-const standaardFilters = () => ({ cats: null, status: ['A', 'B', 'C', 'O'], perioden: [], provincie: '', vondsttype: '', zoek: '', vindplaatsen: false, basis: null, thema: [] });
+const standaardFilters = () => ({ cats: null, status: ['A', 'B', 'C', 'O'], perioden: [], provincie: '', vondsttype: '', zoek: '', vindplaatsen: true, vpVersie: 1, basis: null, thema: [] });
 let F = standaardFilters();
 try { Object.assign(F, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch { /* geen opslag beschikbaar */ }
 F.zoek = ''; // 1.2.0 bewaarde een zoekterm als kaartfilter; die telt niet meer mee
+if (!F.vpVersie) { F.vindplaatsen = true; F.vpVersie = 1; } // 1.7.0: vindplaatsen staan standaard aan (oude opslag had ze uit)
 const bewaar = () => { try { localStorage.setItem(OPSLAG, JSON.stringify(F)); } catch { /* negeren */ } };
 
 // ---------- start ----------
@@ -45,6 +46,7 @@ async function start() {
   try {
     const ruw = await laadRuweData('', (n, t) => { $('#laden').textContent = `Atlas laden… ${n} van ${t} bestanden`; }, { snel: true });
     D = indexeer(ruw);
+    D.vp = new Map(D.ruw.vindplaatsen.features.map(f => [f.properties.id, f]));
     if (!F.cats) F.cats = D.ruw.classificatie.categorieen.map(c => c.id);
     maakKaart();
     tekenLegenda();
@@ -120,7 +122,7 @@ function maakKaart() {
   tekenGebieden();
   let vorigeZoom = kaart.getZoom();
   kaart.on('zoomend', () => {
-    werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); wisselVlakken(); zetLabels();
+    werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); wisselVlakken(); zetLabels(); tekenVindplaatsen();
     const z = kaart.getZoom(), grens = x => (x < 8 ? 0 : x < 9.5 ? 1 : 2);
     if (grens(z) !== grens(vorigeZoom)) for (const [id, lagen] of markers) { const f = D.gebied.get(id); if (f.geometry?.type !== 'Point' && !f.properties.locatie?.gevoelig) lagen.forEach(l => { if (!(l instanceof L.GeoJSON) && l.setStyle) l.setStyle(ankerStijl(f, id === geselecteerd)); }); }
     vorigeZoom = z;
@@ -183,7 +185,7 @@ function zetThema(id, aan) {
 }
 function zetLagenTeller() {
   const t = document.querySelector('#lagenknop .tel'); if (!t) return;
-  const n = themaLagen.size + (F.vindplaatsen ? 1 : 0);
+  const n = themaLagen.size;
   t.textContent = n || ''; t.hidden = !n;
   document.getElementById('lagenknop').setAttribute('aria-label', n ? `Kaartlagen kiezen (${n} aan)` : 'Kaartlagen kiezen');
 }
@@ -277,18 +279,94 @@ function tekenGebieden() {
   requestAnimationFrame(plaatsLabels);
   zetFilterTellers();
   wisselVlakken();
-  if (F.vindplaatsen) {
-    for (const vp of D.ruw.vindplaatsen.features) {
-      const g = D.gebied.get(vp.properties.gebied_id);
-      if (!vp.geometry || vp.properties.gevoelig || !g || !zichtbaar(g) || vp.geometry.type !== 'Point') continue;
-      const [lon, lat] = vp.geometry.coordinates;
-      L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<span class="sym vp"></span>', iconSize: [9, 9] }), keyboard: false, zIndexOffset: 500 })
-        .bindTooltip(esc(vp.properties.naam), { direction: 'bottom', className: 'lbl' })
-        .on('click', () => kiesOpKaart(g.properties.id))
+  tekenVindplaatsen();
+}
+
+// ---------- vindplaatsen (1.7.0) ----------
+// Een vindplaats staat als eigen punt op de kaart als de ligging in een openbare bron staat: met bron en nauwkeurigheid.
+// Onzekere ligging: een cirkel met de straal van de nauwkeurigheid (100 m alleen bij de gekozen vindplaats, anders wordt het een wirwar). Zichtbaar vanaf VP_ZOOM, en altijd binnen een geopend gebied.
+const VP_ZOOM = 11;
+const STRAAL = { 'ca. 100 m': 100, 'ca. 500 m': 500, 'ca. 1 km': 1000 };
+const opKaart = vp => !!(vp?.geometry && !vp.properties.gevoelig && vp.properties.ligging && vp.properties.ligging.nauwkeurigheid !== 'alleen gebied' && vp.properties.ligging.bronnen?.length);
+const vpVondsten = vp => D.ruw.vondsten.filter(v => v.vindplaats_id === vp.properties.id);
+const vpPunten = vp => { const g = vp.geometry; return g.type === 'Point' ? [g.coordinates] : g.coordinates; };
+function vpStatus(vp) { const st = vpVondsten(vp).map(v => v.status); return ['A', 'B', 'C', 'O'].find(x => st.includes(x)) || hoofdstatus(D.gebied.get(vp.properties.gebied_id).properties); }
+// filters (periode, bewijs, vondsttype) gelden ook voor de punten
+function vpZichtbaar(vp) {
+  const g = D.gebied.get(vp.properties.gebied_id);
+  if (!g || !zichtbaar(g)) return false;
+  const vs = vpVondsten(vp);
+  if (vs.length && !vs.some(v => F.status.includes(v.status))) return false;
+  if (F.perioden.length && !vs.some(v => F.perioden.includes(v.periode))) return false;
+  if (F.vondsttype && !vs.some(v => v.vondsttype === F.vondsttype)) return false;
+  return true;
+}
+let vpGeselecteerd = null;
+function tekenVindplaatsen() {
+  if (!vpLaag) return;
+  vpLaag.clearLayers();
+  const kv = document.getElementById('kaartvlak');
+  if (!F.vindplaatsen) { kaart.removeLayer(vpLaag); kv.dataset.vindplaatsen = 0; return; }
+  const dichtbij = kaart.getZoom() >= VP_ZOOM;
+  let n = 0;
+  for (const vp of D.ruw.vindplaatsen.features) {
+    if (!opKaart(vp) || !vpZichtbaar(vp)) continue;
+    const p = vp.properties;
+    if (!dichtbij && p.gebied_id !== geselecteerd && p.id !== vpGeselecteerd) continue;
+    const r = STRAAL[p.ligging.nauwkeurigheid], st = vpStatus(vp), actief = p.id === vpGeselecteerd;
+    vpPunten(vp).forEach(([lon, lat], i) => {
+      if (r && (actief || r >= 500)) L.circle([lat, lon], { radius: r, interactive: false, className: 'vp-cirkel' + (actief ? ' actief' : ''), color: 'currentColor', weight: actief ? 2 : 1.2, dashArray: '4 4', fillOpacity: actief ? .14 : .07 }).addTo(vpLaag);
+      const label = p.ligging.labels?.[i];
+      L.marker([lat, lon], { icon: L.divIcon({ className: 'vp-ico', iconSize: [30, 30], iconAnchor: [15, 15], html: `<span class="vp-sym st-${st}${actief ? ' actief' : ''}"></span>` }),
+        title: p.naam + (label ? ` (${label})` : ''), alt: p.naam, zIndexOffset: actief ? 900 : 600, riseOnHover: true })
+        .bindTooltip(esc(p.naam) + (label ? ` · ${esc(label)}` : ''), { direction: 'top', offset: [0, -10], className: 'lbl' })
+        .on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); kiesVindplaats(p.id); })
         .addTo(vpLaag);
-    }
-    vpLaag.addTo(kaart);
-  } else kaart.removeLayer(vpLaag);
+      n++;
+    });
+  }
+  vpLaag.addTo(kaart);
+  kv.dataset.vindplaatsen = n; // voor de tests: aantal getekende punten
+}
+function kiesVindplaats(id) {
+  geenVlucht = true;
+  if (huidig().startsWith('kaart-')) vervang('kaart-' + id); else location.hash = 'kaart-' + id;
+}
+function vliegNaarVp(vp) {
+  const pts = vpPunten(vp).map(([lon, lat]) => L.latLng(lat, lon)), m = mobiel();
+  const z = Math.max(kaart.getZoom(), STRAAL[vp.properties.ligging.nauwkeurigheid] >= 500 ? 13 : 15);
+  if (pts.length > 1) { kaart.flyToBounds(L.latLngBounds(pts), m ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 190], duration: .6, maxZoom: 15 } : { padding: [40, 40], duration: .6, maxZoom: 15 }); return; }
+  if (m) { const q = kaart.project(pts[0], z).add([0, 70]); kaart.flyTo(kaart.unproject(q, z), z, { duration: .6 }); }
+  else kaart.flyTo(pts[0], z, { duration: .6 });
+}
+// korte beschrijving van wat er gevonden is: perioden/culturen en vondsttypen
+function vpSamenvatting(vp) {
+  const vs = vpVondsten(vp), volg = D.ruw.classificatie.perioden.map(x => x.id);
+  const per = [...new Set(vs.map(v => v.periode).filter(x => D.periode.has(x)))].sort((a, b) => volg.indexOf(a) - volg.indexOf(b))
+    .map(x => kortPeriode(D.periode.get(x).naam));
+  const cul = [...new Set(vs.map(v => v.cultuur).filter(Boolean))].map(x => D.cultuur.get(x)?.naam).filter(Boolean);
+  const typen = [...new Set(vs.map(v => D.vondsttype.get(v.vondsttype)?.naam).filter(Boolean))];
+  return { per, cul, typen, n: vs.length };
+}
+const bronLinks = lijst => (lijst || []).map(r => { const b = D.bron.get(r.id); return `<a class="bref kort" href="#bron-${esc(r.id)}" title="${esc(bronKort(b))}: ${esc(b?.titel)}">${esc(r.id)}</a>`; }).join(' ');
+
+function toonVpKaartje(id) {
+  const el = $('#kaartje'), vp = D.vp.get(id);
+  const g = vp && D.gebied.get(vp.properties.gebied_id);
+  werk.classList.toggle('kaartje-open', !!g);
+  if (!g) { el.hidden = true; el.innerHTML = ''; return; }
+  if (legendaOpen) zetLegenda(false);
+  const p = vp.properties, l = p.ligging, s = vpSamenvatting(vp), st = vpStatus(vp);
+  el.classList.remove('met-foto');
+  el.innerHTML = `<div class="kaartje-link vp-kaartje" style="--c:${D.categorie.get(g.properties.categorie).kleur}">
+      <span class="kaartje-kop"><b>${esc(p.naam)}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
+      <small>${[s.per.join(', '), s.cul.join(', ')].filter(Boolean).map(esc).join(' · ') || 'Periode niet bekend'}${s.n ? ` · <b>${s.n}</b> vondst${s.n > 1 ? 'en' : ''}` : ''}</small>
+      ${s.typen.length ? `<small class="vp-typen">${esc(s.typen.slice(0, 4).join(', '))}${s.typen.length > 4 ? ' …' : ''}</small>` : ''}
+      <small class="vp-ligging">${ICO.pin}<span>Ligging ${esc(l.nauwkeurigheid)} · bron ${bronLinks(l.bronnen)}</span></small>
+      <a class="kaartje-meer" href="#gebied-${esc(g.properties.id)}">${esc(g.properties.naam)} ${ICO.verder}</a></div>
+    <button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
+  el.hidden = false;
+  $('#kaartje-sluit').onclick = () => vervang('kaart');
 }
 
 // ---------- filters ----------
@@ -382,6 +460,16 @@ function route(alleenOpnieuw = false) {
   if (soort !== 'kaart') toonKaartje(null);
   if (soort === 'kaart') {
     const id = h.startsWith('kaart-') ? h.slice(6) : null;
+    const vp = id && id.startsWith('VP-') ? D.vp.get(id) : null;
+    if (vp && opKaart(vp)) { // vindplaats: punt oplichten, kaartje (telefoon) of gebiedspagina met de vindplaats (desktop)
+      vpGeselecteerd = id;
+      selecteer(vp.properties.gebied_id);
+      if (vlucht) vliegNaarVp(vp);
+      if (m) toonVpKaartje(id); else toonGebied(vp.properties.gebied_id, id);
+      if (terugGegaan && scrollPos.has(h)) inhoud.scrollTop = scrollPos.get(h);
+      return;
+    }
+    if (vpGeselecteerd) { vpGeselecteerd = null; tekenVindplaatsen(); }
     const f = id && D.gebied.get(id);
     selecteer(f ? id : null);
     if (f && vlucht) vliegNaar(f);
@@ -389,6 +477,7 @@ function route(alleenOpnieuw = false) {
     else if (f) toonGebied(id);
     else if (inhoud.dataset.pagina !== 'start' || alleenOpnieuw === true) toonLijst('start');
   } else {
+    if (vpGeselecteerd) vpGeselecteerd = null;
     if (soort !== 'gebied') selecteer(null);
     if (soort === 'gebied') toonGebied(h.slice(7));
     else if (soort === 'gebieden') toonLijst('lijst');
@@ -625,12 +714,12 @@ function toonLagen() {
       <fieldset><legend>Landschapslagen</legend>
       ${D.ruw.lagen.themalagen.map(l => `<label><input type="checkbox" name="thema" value="${l.id}" ${themaLagen.has(l.id) ? 'checked' : ''}> ${esc(l.naam)} ${l.status !== 'getest' ? '<span class="st">(ongetest)</span>' : ''}</label>`).join('')}</fieldset>
       <fieldset><legend>Vindplaatsen</legend>
-      <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen als aparte punten tonen</label></fieldset>
+      <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen met ligging uit de bron</label></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value));
   inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => zetThema(r.value, r.checked));
-  $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenGebieden(); tekenLegenda(); zetLagenTeller(); };
+  $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
 }
 
@@ -643,6 +732,7 @@ function selecteer(id) {
     selectieVlak = L.geoJSON(sf, { interactive: false, style: () => ({ ...vlakStijl(sf, true), renderer: undefined }) }).addTo(kaart);
   }
   document.getElementById('kaartvlak').dataset.selectie = selectieVlak ? 'vlak' : '';
+  tekenVindplaatsen();
   for (const k of [oud, id]) {
     const f = k && D.gebied.get(k);
     if (!f || f.properties.locatie?.gevoelig) continue;
@@ -654,12 +744,12 @@ function selecteer(id) {
   }
 }
 
-function toonGebied(id) {
+function toonGebied(id, focusVp = null) {
   const f = D.gebied.get(id);
   if (!f) return zetInhoud(`${paginakop()}<p class="leeg">Gebied ${esc(id)} bestaat niet.</p>`, 'gebied');
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
   selecteer(id);
-  if (!mobiel()) vliegNaar(f); // op de telefoon ligt de kaart achter de pagina: pas vliegen bij 'Op de kaart'
+  if (!mobiel() && !focusVp) vliegNaar(f); // vindplaats gekozen: daar vliegt de kaart al heen. Op de telefoon ligt de kaart achter de pagina: pas vliegen bij 'Op de kaart'
   const vondsten = vondstenVanGebied(D, id);
   const vps = D.vindplaatsenPerGebied.get(id) || [];
   const bronnen = new Set();
@@ -689,6 +779,16 @@ function toonGebied(id) {
     return `${breuk}<li class="${esc(x.soort)}"><span class="wanneer">${esc(x.label)}</span><span class="soort">${{ mens: 'mens', landschap: 'landschap', onderzoek: 'onderzoek' }[x.soort] || ''}${x.onzeker ? ' · onzeker' : ''}</span><br>${esc(x.tekst)} <small>${ref(x.bronnen)}</small></li>`;
   }).join('')}</ol>` : '<p class="ontbreekt">Nog geen tijdlijn: er zijn nog geen gedateerde landschaps- of bewoningsfasen met bron vastgelegd.</p>';
 
+  // vindplaats met ligging volgens de bron; met een punt op de kaart: knop "Op de kaart"
+  function vpItem(v) {
+    const q = v.properties, l = q.ligging || {}, s = vpSamenvatting(v);
+    (l.bronnen || []).forEach(r => bronnen.add(r.id));
+    return `<li class="vindplaats${q.id === focusVp ? ' focus' : ''}" id="vp-${esc(q.id)}">
+      <div class="vp-kop"><b>${esc(q.naam)}</b>${opKaart(v) ? `<a class="knop klein opkaart-vp" href="#kaart-${esc(q.id)}" aria-label="${esc(q.naam)} op de kaart">${ICO.pin}<span>Op de kaart</span></a>` : ''}</div>
+      <small>${esc(D.context.get(q.context)?.naam || '')}${s.per.length ? ' · ' + esc(s.per.join(', ')) : ''}${s.n ? ` · ${s.n} vondst${s.n > 1 ? 'en' : ''}` : ''}</small>
+      <p class="vp-ligging-tekst"><span class="badge nauwk">${q.gevoelig ? 'afgeschermd door de bron' : esc(l.nauwkeurigheid || '')}</span> ${esc(l.tekst || '')}${l.bronnen?.length ? ` <span class="refs">${bronLinks(l.bronnen)}</span>` : ''}</p></li>`;
+  }
+
   zetInhoud(`
     ${paginakop(heeftLocatie(f) ? `<a class="knop opkaart" href="#kaart-${esc(p.id)}" id="opkaart">${ICO.pin}<span>Op de kaart</span></a>` : '')}
     ${(a => a ? `<figure class="foto-hoofd"><button type="button" class="foto-knop" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '(max-width:800px) 100vw, 560px', laden: 'eager' })}</button><figcaption>${fotoVermelding(a)}</figcaption></figure>` : '')(D.foto.get(p.id))}
@@ -708,7 +808,7 @@ function toonGebied(id) {
       <dt>Toestand</dt><dd>${esc(p.toestand || 'onbekend')}</dd>
       <dt>Toegang</dt><dd>${esc(p.toegankelijkheid || 'onbekend')}</dd>
     </dl>
-    ${p.locatie?.gevoelig ? '<div class="kader" style="font-size:14px">Om de vindplaats te beschermen toont de atlas alleen een gegeneraliseerd gebied (cirkel van ca. 4 km). De exacte ligging staat niet in de openbare gegevens.</div>' : ''}
+    ${p.locatie?.gevoelig ? '<div class="kader" style="font-size:14px">De bron noemt de exacte ligging bewust niet. De atlas toont daarom alleen een gegeneraliseerd gebied (cirkel van ca. 4 km).</div>' : ''}
 
     <h2>Perioden</h2>
     ${(p.perioden || []).length ? `<div class="rij">${p.perioden.map(x => `<span class="chip" style="cursor:default">${esc(D.periode.get(x.periode)?.naam)}${x.cultuur ? ' · ' + esc(D.cultuur.get(x.cultuur)?.naam) : ''} <span class="badge st-${x.status}">${x.status}</span></span>`).join('')}</div>
@@ -721,7 +821,7 @@ function toonGebied(id) {
     ${per.toestand.length ? `<h2>Huidige toestand</h2>${per.toestand.map(bewering).join('')}` : ''}
 
     <h2 id="sec-vondsten">Vondsten</h2>
-    ${vps.length ? `<p class="ontbreekt">${vps.length} vindplaats${vps.length > 1 ? 'en' : ''}: ${vps.map(v => `${esc(v.properties.naam)} <small>(${esc(D.context.get(v.properties.context)?.naam)})</small>`).join('; ')}</p>` : ''}
+    ${vps.length ? `<h3>Vindplaatsen</h3><ul class="vp-lijst">${vps.map(vpItem).join('')}</ul>` : ''}
     <h3>Archeologisch</h3>${vtab(arch, true)}
     <h3>Paleontologisch</h3>${vtab(pal, false)}
 
@@ -732,6 +832,7 @@ function toonGebied(id) {
     ${[...bronnen].sort().map(bid => bronHtml(D.bron.get(bid), false)).join('') || '<p class="ontbreekt">Geen bronnen.</p>'}
   `, 'gebied');
   inhoud.querySelectorAll('[data-naar]').forEach(b => b.onclick = () => document.getElementById(b.dataset.naar)?.scrollIntoView({ block: 'start' })); // direct: soepel scrollen over duizenden pixels duurt te lang
+  if (focusVp) document.getElementById('vp-' + focusVp)?.scrollIntoView({ block: 'center' });
 }
 // ---------- bronnenregister ----------
 function bronHtml(b, metGebruik = true) {
@@ -819,7 +920,7 @@ function toonOver() {
     <ul>
       <li>Er worden geen vindplaatsen, vondsten, dateringen of coördinaten verzonnen. Elke bewering verwijst naar een bron in het register.</li>
       <li>Een oppervlaktevondst is niet automatisch de oorspronkelijke vindplaats: ploegen, erosie, verstuiving, rivierwerking, baggeren en zandwinning kunnen materiaal verplaatsen. De context staat bij elke vindplaats.</li>
-      <li>Kwetsbare vindplaatsen worden alleen gegeneraliseerd getoond. Exacte coördinaten horen niet in de openbare data.</li>
+      <li>Staat de ligging van een vindplaats in een openbare bron, dan staat hij op de kaart, met bron en nauwkeurigheid. Alleen als de bron zelf de ligging afschermt, toont de atlas een gegeneraliseerd gebied.</li>
       <li>Archeologische en paleontologische vondsten worden apart geregistreerd.</li>
     </ul>
     <h2>Categorieën</h2>
@@ -855,7 +956,11 @@ function tekenLegenda() {
       <li><span class="sym C" style="--c:var(--ink)"></span>C · landschapscontext</li>
       <li><span class="sym O"></span>O · onvoldoende onderbouwd</li>
       <li><span class="sym gev" style="--c:var(--ink)"></span>Kwetsbaar: gegeneraliseerd</li>
-      ${F.vindplaatsen ? '<li><span class="sym vp"></span>Vindplaats</li>' : ''}</ul>`;
+      </ul>
+    ${F.vindplaatsen ? `<h4>Vindplaatsen (vanaf zoom ${VP_ZOOM})</h4><ul>
+      <li><span class="vp-sym st-A"></span>Vindplaats met vondst (A)</li>
+      <li><span class="vp-sym st-C"></span>Andere vindplaats</li>
+      <li><span class="sym vp-cirkel-sym"></span>Ligging bij benadering</li></ul>` : ''}`;
   $('#legenda-sluit').onclick = () => zetLegenda(false);
 }
 }

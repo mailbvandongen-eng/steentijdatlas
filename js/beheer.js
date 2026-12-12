@@ -1,8 +1,8 @@
 // Beheeromgeving van de Steentijdatlas.
 // Werkt op een lokale werkkopie in de browser. Publiceren = exporteren en de bestanden in data/ vervangen (zie docs/BEHEER.md).
-import { laadRuweData, esc, labelTabellen } from './data.js?v=1.6.0';
-import { valideer, maakProvincieZoeker } from './validatie.js?v=1.6.0';
-import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, bronNaarRij, rijNaarBron } from './csv.js?v=1.6.0';
+import { laadRuweData, esc, labelTabellen } from './data.js?v=1.7.0';
+import { valideer, maakProvincieZoeker } from './validatie.js?v=1.7.0';
+import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, bronNaarRij, rijNaarBron } from './csv.js?v=1.7.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -123,9 +123,9 @@ function formGebied(id) {
         <div class="breed"><div id="mk" class="minikaart" aria-label="Klik op de kaart om de locatie te kiezen"></div><p class="hint">Klik op de kaart om de coördinaat over te nemen. Gebruik alleen een coördinaat die uit een bron komt en vul die bron hieronder in. ${g && g.type !== 'Point' ? 'Dit gebied heeft een vlakgeometrie; die wordt bewaard zolang je lat/lon leeg laat.' : ''}</p></div>
         <div class="breed"><label class="veld" for="nauwk">Nauwkeurigheid *</label><input type="text" id="nauwk" value="${esc(p.locatie?.nauwkeurigheid || '')}" placeholder="bijv. indicatief punt, gegeneraliseerd naar dorpskern"></div>
         <div><label class="veld" for="lbron">Bron(nen) voor de locatie</label><input type="text" id="lbron" list="bronlijst" value="${esc(bronRefs(p.locatie?.bronnen))}" placeholder="B-001 B-002@p.12"></div>
-        <div><label class="vink"><input type="checkbox" id="gevoelig" ${p.locatie?.gevoelig ? 'checked' : ''}> Kwetsbare vindplaats (alleen gegeneraliseerd tonen)</label></div>
+        <div><label class="vink"><input type="checkbox" id="gevoelig" ${p.locatie?.gevoelig ? 'checked' : ''}> Ligging afgeschermd door de bron (alleen gegeneraliseerd tonen)</label></div>
       </div>
-      <p class="hint">Bij een kwetsbare vindplaats hoort in de openbare data alleen een gegeneraliseerde coördinaat (bijv. dorpskern). Exacte coördinaten niet hier invoeren.</p>
+      <p class="hint">Staat de ligging in een openbare bron, dan mag die op de kaart (met bron en nauwkeurigheid). Alleen als de bron zelf de ligging afschermt: vink dit aan en voer een gegeneraliseerde coördinaat in (bijv. dorpskern).</p>
 
       <h2>Beweringen</h2>
       <p class="hint">Eén bewering per feit. Status A = bevestigde vondst, B = verwachting, C = landschapscontext, O = onvoldoende onderbouwd. Bronnen als ID's, eventueel met pagina: <code>B-001@22081</code>.</p>
@@ -248,16 +248,18 @@ function lijstVondsten() {
         <div><label class="veld" for="vpg">Gebied</label><select id="vpg">${opties(R.gebieden.features.map(f => ({ id: f.properties.id, naam: f.properties.id + ' ' + f.properties.naam })))}</select></div>
         <div><label class="veld" for="vpn">Naam</label><input type="text" id="vpn"></div>
         <div><label class="veld" for="vpc">Context</label><select id="vpc">${opties(C().contexten)}</select></div>
-        <div><label class="veld" for="vpk">Nauwkeurigheid</label><input type="text" id="vpk" placeholder="bijv. gebiedsniveau"></div>
-        <div><label class="vink"><input type="checkbox" id="vps"> Gevoelig</label></div>
-        <div class="breed"><button class="knop" type="submit">Vindplaats toevoegen (ligging = ligging van het gebied)</button></div>
+        <div><label class="veld" for="vpk">Ligging volgens de bron</label><input type="text" id="vpk" placeholder="bijv. zuidrand van het stuifzand"></div>
+        <div><label class="vink"><input type="checkbox" id="vps"> Gevoelig (alleen als de bron de ligging afschermt)</label></div>
+        <div class="breed"><button class="knop" type="submit">Vindplaats toevoegen (zonder punt op de kaart)</button></div>
       </form></details>`;
   $('#fvp').onsubmit = e => {
     e.preventDefault();
     const g = R.gebieden.features.find(f => f.properties.id === $('#vpg').value);
     if (!$('#vpn').value.trim()) return toast('Geef de vindplaats een naam');
     const id = volgendId('VP-', R.vindplaatsen.features.map(f => f.properties.id), 4);
-    R.vindplaatsen.features.push({ type: 'Feature', geometry: g.geometry ? kopie(g.geometry) : null, properties: { id, gebied_id: g.properties.id, naam: $('#vpn').value.trim(), context: $('#vpc').value, locatie_nauwkeurigheid: $('#vpk').value.trim() || 'gebiedsniveau', gevoelig: $('#vps').checked || !!g.properties.locatie?.gevoelig, registratie: 'voorbeeld', opmerking: null } });
+    // 1.7.0: een nieuwe vindplaats krijgt geen punt; een ligging uit een bron voeg je toe via GeoJSON-import (veld ligging)
+    R.vindplaatsen.features.push({ type: 'Feature', geometry: null, properties: { id, gebied_id: g.properties.id, naam: $('#vpn').value.trim(), context: $('#vpc').value, locatie_nauwkeurigheid: 'alleen gebied (geen ligging in de bron)', gevoelig: $('#vps').checked || !!g.properties.locatie?.gevoelig, registratie: 'voorbeeld', opmerking: null,
+      ligging: { tekst: $('#vpk').value.trim() || 'Binnen het gebied; geen precieze plek in de bron.', nauwkeurigheid: 'alleen gebied', bronnen: [] } } });
     bewaar(id, 'aangemaakt', `Vindplaats ${$('#vpn').value.trim()}`); toast('Vindplaats toegevoegd'); lijstVondsten();
   };
 }

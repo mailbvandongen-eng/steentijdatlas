@@ -61,7 +61,7 @@ Een bronverwijzing is `{ "id": "B-001", "pagina": "22081" }` (pagina optioneel).
 
 ### `data/vindplaatsen.geojson`: Vindplaats
 
-`{ id, gebied_id, naam, context, locatie_nauwkeurigheid, gevoelig, registratie, opmerking }`. `context` geeft aan of materiaal in situ ligt, een oppervlaktevondst is, verspoeld is of opgezogen/opgespoten.
+`{ id, gebied_id, naam, context, locatie_nauwkeurigheid, gevoelig, registratie, opmerking, ligging }`. `ligging = { tekst, nauwkeurigheid (exact / ca. 100 m / ca. 500 m / ca. 1 km / alleen gebied), bronnen[{ id, pagina?, citaat?, figuur? }], labels? }`. Geometrie: Point of MultiPoint (bijv. alle stippen van een verzamelrecord), `null` bij 'alleen gebied'. Een punt zonder bron of bij 'alleen gebied' keurt de validatie af. `context` geeft aan of materiaal in situ ligt, een oppervlaktevondst is, verspoeld is of opgezogen/opgespoten.
 
 ### `data/vondsten.json`: Vondst
 
@@ -96,7 +96,7 @@ Op de kaart bepaalt de *hoogste* status van een gebied het symbool: gevuld (A), 
 
 ## Gevoelige locaties
 
-De publieke data is openbaar zodra de site online staat. Daarom bevat `gevoelig: true` in de openbare bestanden alleen een gegeneraliseerde coördinaat (bijv. dorpskern), die de kaart als cirkel van 4 km toont, zonder coördinaat in de tekst. Exacte coördinaten van kwetsbare vindplaatsen horen in een afgeschermde bron (ARCHIS, eigen administratie), niet in deze repository.
+Regel sinds 1.7.0 (Bob, 12-12-2026): Staat de ligging van een vindplaats in een openbare, vrij toegankelijke bron, dan mag hij op de kaart, met bronvermelding en nauwkeurigheid. Generaliseren alleen als de bron zelf de ligging afschermt. Nooit raden of afleiden; ARCHIS achter inlog is niet openbaar. Alleen dan staat `gevoelig: true`, met een gegeneraliseerde coördinaat (bijv. dorpskern) die de kaart als cirkel van 4 km toont, zonder coördinaat in de tekst.
 
 ## Schaalbaarheid
 
