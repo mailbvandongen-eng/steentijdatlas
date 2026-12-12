@@ -24,6 +24,12 @@ const afbeeldingen = JSON.parse(await readFile(join(ROOT, 'data/afbeeldingen.jso
 let fouten = 0;
 const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); if (!cond) fouten++; };
 
+{
+  const namen = gebieden.filter(f => f.properties.import === 'hgn1900').map(f => f.properties.naam);
+  ok(namen.length > 0 && !namen.some(n => / \d+$/.test(n)), '1.9.1: geen verdwenen stuifzand met een volgnummer in de naam');
+  ok(new Set(namen).size === namen.length, '1.9.1: namen van verdwenen stuifzanden zijn uniek');
+}
+
 const PROFIELEN = [
   ['iPhone 13', devices['iPhone 13']],
   ['Pixel 7 (Android)', devices['Pixel 7']],
@@ -437,6 +443,29 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(await pg.getAttribute('#kaartvlak', 'data-weergave') === 'vlakken', 'ingezoomd: echte begrenzingen');
   await pg.evaluate(() => { location.hash = 'kaart'; }); await pg.waitForTimeout(200);
   ok(await pg.locator('.leaflet-control-scale').evaluate(e => getComputedStyle(e).visibility) === 'visible', 'kaartje dicht: schaalbalk weer zichtbaar');
+
+  // 1.9.1: bronvermelding compact achter een ©-knopje, nooit onder het kaartje
+  {
+    const attr = () => pg.locator('.leaflet-control-attribution').evaluate(e => ({ zicht: getComputedStyle(e).display !== 'none', r: e.getBoundingClientRect() }));
+    const knop = await pg.locator('#bronknop').evaluate(e => ({ zicht: getComputedStyle(e).display !== 'none', r: e.getBoundingClientRect() }));
+    ok(knop.zicht && knop.r.width >= 44 && knop.r.height >= 44, '1.9.1: ©-knopje voor de bronvermelding (≥ 44 px)');
+    ok(!(await attr()).zicht, '1.9.1: volledige bronvermelding standaard verborgen op de telefoon');
+    await pg.click('#bronknop'); await pg.waitForTimeout(100);
+    const a = await attr();
+    const tab = await pg.locator('.tabbalk').evaluate(e => e.getBoundingClientRect());
+    ok(a.zicht && a.r.bottom <= tab.top && a.r.height < 120, '1.9.1: tik op © toont de bronvermelding boven de tabbalk');
+    ok((await pg.locator('.leaflet-control-attribution').textContent()).includes('Kadaster'), '1.9.1: bronvermelding noemt de achtergrondkaart');
+    await pg.click('#bronknop'); await pg.waitForTimeout(100);
+    ok(!(await attr()).zicht, '1.9.1: nog eens tikken sluit de bronvermelding');
+    await pg.click('#bronknop');
+    await pg.evaluate(() => { location.hash = 'kaart-GB-0002'; });
+    await pg.waitForSelector('#kaartje:not([hidden])'); await pg.waitForTimeout(400);
+    const k = await pg.locator('#kaartje').evaluate(e => e.getBoundingClientRect());
+    const onder = await pg.evaluate(k => [...document.querySelectorAll('.leaflet-control-attribution, #bronknop')].filter(e => getComputedStyle(e).display !== 'none' && e.offsetParent !== null).some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && !(r.bottom <= k.top || r.top >= k.bottom || r.right <= k.left || r.left >= k.right); }), k);
+    ok(!onder, '1.9.1: met het kaartje open ligt er geen bronvermelding onder het kaartje');
+    await pg.evaluate(() => { location.hash = 'kaart'; }); await pg.waitForTimeout(200);
+    ok(await pg.locator('#bronknop').isVisible(), '1.9.1: kaartje dicht: ©-knopje weer zichtbaar');
+  }
 
   // naam van een speld vlak bij de rechterrand: niet achter de kaartknoppen
   const vak = await pg.locator('#kaartvlak').evaluate(e => e.getBoundingClientRect().width);

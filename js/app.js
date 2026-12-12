@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.9.0';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.9.1';
 
 {
 const $ = s => document.querySelector(s);
@@ -79,6 +79,11 @@ async function vlakkenLaden(poging = 1) {
 const heeftLocatie = f => !!(f.geometry || f.bbox);
 
 // ---------- kaart ----------
+function zetBronvermelding(open) {
+  werk.classList.toggle('bron-open', open);
+  document.getElementById('bronknop')?.setAttribute('aria-expanded', String(open));
+}
+
 function maakKaart() {
   kaart = L.map('kaartvlak', { zoomSnap: 0.5, minZoom: 5.5, maxZoom: 18, zoomControl: false, attributionControl: true,
     maxBounds: [[49.8, 1.5], [54.6, 8.6]], preferCanvas: false });
@@ -107,6 +112,16 @@ function maakKaart() {
   kaart.createPane('thema').style.zIndex = 250; // WMS-lagen apart, zodat het donkerfilter alleen de achtergrond raakt
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(kaart);
   kaart.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  // 1.9.1: op de telefoon is de bronvermelding een klein ©-knopje; tik toont de volledige vermelding
+  const Bron = L.Control.extend({ onAdd() {
+    const d = L.DomUtil.create('div', 'leaflet-control bronknop-houder');
+    d.innerHTML = '<button type="button" class="bronknop" id="bronknop" aria-label="Bronvermelding kaart tonen" aria-expanded="false" title="Bronvermelding">©</button>';
+    L.DomEvent.disableClickPropagation(d);
+    d.firstChild.onclick = () => zetBronvermelding(!werk.classList.contains('bron-open'));
+    return d;
+  } });
+  new Bron({ position: 'bottomleft' }).addTo(kaart);
+  kaart.on('click movestart', () => zetBronvermelding(false));
   zoomNaarNederland(false);
   zetLabels();
   kaart.on('moveend resize', plaatsLabels);
@@ -362,7 +377,7 @@ const bronLinks = lijst => (lijst || []).map(r => { const b = D.bron.get(r.id); 
 function toonVpKaartje(id) {
   const el = $('#kaartje'), vp = D.vp.get(id);
   const g = vp && D.gebied.get(vp.properties.gebied_id);
-  werk.classList.toggle('kaartje-open', !!g);
+  werk.classList.toggle('kaartje-open', !!g); if (g) zetBronvermelding(false);
   if (!g) { el.hidden = true; el.innerHTML = ''; return; }
   if (legendaOpen) zetLegenda(false);
   const p = vp.properties, l = p.ligging, s = vpSamenvatting(vp), st = vpStatus(vp);
@@ -565,7 +580,7 @@ inhoud.addEventListener('click', e => { const k = e.target.closest('[data-foto]'
 function toonKaartje(id) {
   const el = $('#kaartje');
   const f = id && D.gebied.get(id);
-  werk.classList.toggle('kaartje-open', !!f);
+  werk.classList.toggle('kaartje-open', !!f); if (f) zetBronvermelding(false);
   if (!f) { el.hidden = true; el.innerHTML = ''; return; }
   if (legendaOpen) zetLegenda(false);
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);

@@ -411,3 +411,15 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .badge.nauwk{background:var(--soft);font-weight:650}
 .knop.opkaart-vp{flex:none;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));min-height:44px}
 .knop.opkaart-vp svg{width:16px;height:16px}
+
+/* 1.9.1: bronvermelding op de telefoon compact achter een ©-knopje, nooit onder het kaartje */
+.bronknop-houder{display:none}
+@media (max-width:800px){
+  .bronknop-houder{display:block;margin:0 0 10px max(10px,env(safe-area-inset-left))!important}
+  .bronknop{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:600 17px/1 system-ui,sans-serif;box-shadow:var(--schaduw);cursor:pointer}
+  .werk.bron-open .bronknop{color:var(--accent);border-color:var(--accent)}
+  .leaflet-control-attribution{display:none}
+  .werk.bron-open .leaflet-control-attribution{display:block;position:fixed;left:max(62px,calc(env(safe-area-inset-left) + 62px));right:max(10px,env(safe-area-inset-right));bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 10px);margin:0!important;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:12px;line-height:1.45;box-shadow:var(--schaduw);white-space:normal}
+  .werk.kaartje-open :is(.bronknop-houder,.leaflet-control-attribution){display:none!important}
+  .werk.bron-open .leaflet-control-scale{visibility:hidden}
+}

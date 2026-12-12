@@ -147,6 +147,96 @@ def vlakken(hou, tf):
     return [g for g in uit if g.geom_type == 'Polygon' and ha(g) >= MIN_HA_1900]
 
 
+RICHTING = ['ten oosten', 'ten noordoosten', 'ten noorden', 'ten noordwesten',
+            'ten westen', 'ten zuidwesten', 'ten zuiden', 'ten zuidoosten']
+
+
+def dichtste_plaats(geom, plaatsen_idx, plaatsen):
+    # zelfde keuze als plaatsnaam() in bouw_stuifzand.py, maar geeft de plaats zelf terug
+    c = geom.representative_point()
+    kand = [plaatsen[i] for i in plaatsen_idx.query(c.buffer(15000))]
+    kand = [k for k in kand if k[2]] or kand
+    return min(kand, key=lambda x: x[1].distance(c), default=None)
+
+
+def ligging_t_o_v(plaats, punt):
+    # richting en afstand van het gebied ten opzichte van de woonplaats, berekend uit de kaart (RD, meters)
+    import math
+    if plaats[1].contains(punt):
+        return None, 0
+    m = plaats[1].centroid
+    hoek = math.degrees(math.atan2(punt.y - m.y, punt.x - m.x)) % 360
+    return RICHTING[int(((hoek + 22.5) % 360) // 45)], plaats[1].distance(punt)
+
+
+def unieke_namen(nieuw, plekken, bezet, p_idx, plaatsen):
+    # Dubbele namen ("bij Deelen" vijf keer) krijgen geen volgnummer maar hun echte ligging ten opzichte van de
+    # plaats: "ten noorden van Deelen", zo nodig met de afstand ("ca. 3 km ten noorden van Deelen").
+    groep = defaultdict(list)
+    for f in nieuw:
+        groep[norm(f['properties']['naam'])].append(f)
+    for k, fs in groep.items():
+        if len(fs) == 1 and k not in bezet:
+            continue
+        info = {}
+        for f in fs:
+            plaats, rp = plekken[f['properties']['id']]
+            if not plaats:
+                continue
+            r, afst = ligging_t_o_v(plaats, rp)
+            info[f['properties']['id']] = (plaats[0], r, afst)
+        tel = defaultdict(int)
+        for i, (pl, r, a) in info.items():
+            tel[(pl, r)] += 1
+        for f in fs:
+            i = f['properties']['id']
+            if i not in info:
+                continue
+            pl, r, a = info[i]
+            if r is None:
+                naam = f'Voormalig stuifzand in {pl}'
+            elif tel[(pl, r)] == 1:
+                naam = f'Voormalig stuifzand {r} van {pl}'
+            else:
+                km = max(1, round(a / 1000))
+                naam = f'Voormalig stuifzand ca. {km} km {r} van {pl}' if a >= 750 else f'Voormalig stuifzand direct {r} van {pl}'
+            f['properties']['naam'] = naam
+    # wat dan nog dubbel is: de dichtstbijzijnde andere woonplaats erbij ("tussen Beekbergen en Loenen")
+    def dubbel():
+        tel = defaultdict(int)
+        for f in nieuw:
+            tel[norm(f['properties']['naam'])] += 1
+        return [f for f in nieuw if tel[norm(f['properties']['naam'])] > 1 or norm(f['properties']['naam']) in bezet]
+    for f in dubbel():
+        i = f['properties']['id']
+        plaats, rp = plekken[i]
+        if not plaats:
+            continue
+        kand = [plaatsen[j] for j in p_idx.query(rp.buffer(15000))]
+        kand = [k for k in kand if k[2] and k[0] != plaats[0]]
+        ander = min(kand, key=lambda x: x[1].distance(rp), default=None)
+        if ander:
+            f['properties']['naam'] = f'Voormalig stuifzand tussen {plaats[0]} en {ander[0]}'
+    # liggen twee stukken vlak naast elkaar (zelfde plaatsen, zelfde richting): noordelijk/zuidelijk of
+    # westelijk/oostelijk deel, berekend uit hun onderlinge ligging
+    groep = defaultdict(list)
+    for f in dubbel():
+        groep[norm(f['properties']['naam'])].append(f)
+    for fs in groep.values():
+        pts = [plekken[f['properties']['id']][1] for f in fs]
+        dx = max(q.x for q in pts) - min(q.x for q in pts)
+        dy = max(q.y for q in pts) - min(q.y for q in pts)
+        if len(fs) == 2:
+            if dy >= dx:
+                woorden = ['zuidelijk', 'noordelijk']; sleutel = lambda f: plekken[f['properties']['id']][1].y
+            else:
+                woorden = ['westelijk', 'oostelijk']; sleutel = lambda f: plekken[f['properties']['id']][1].x
+            for w, f in zip(woorden, sorted(fs, key=sleutel)):
+                f['properties']['naam'] = f"{f['properties']['naam']}, {w} deel"
+    rest = dubbel()
+    if rest:
+        print('LET OP, nog dubbele namen:', sorted({f['properties']['naam'] for f in rest}), file=sys.stderr)
+
 def main():
     print('HGN 1900 inlezen en maskeren…', file=sys.stderr)
     hou, tf, stats = masker()
@@ -201,7 +291,7 @@ def main():
 
     oud_rd = [(i, rd(f)) for i, f in oud.items()]
     hoogste = max(int(f['properties']['id'][3:]) for f in feats)
-    nieuw, gekoppeld = [], defaultdict(float)
+    nieuw, gekoppeld, plekken = [], defaultdict(float), {}
     for g in sorted(kandidaten, key=lambda x: -x.area):
         # ligt het op een bestaand cat3-gebied? dan daaraan koppelen
         raak = [(f, cg) for f, cg in cat3 if cg.intersects(g) and cg.intersection(g).area > 0.2 * g.area]
@@ -220,7 +310,9 @@ def main():
         gem = next((gemeenten[i] for i in g_idx.query(rp, predicate='intersects')), None)
         if gem is None:
             gem = min(gemeenten, key=lambda x: x[2].distance(rp))
-        naam = plaatsnaam(g, p_idx, plaatsen).replace('Stuifzand bij', 'Voormalig stuifzand bij')
+        plaats = dichtste_plaats(g, p_idx, plaatsen)
+        naam = f'Voormalig stuifzand bij {plaats[0]}' if plaats else 'Voormalig stuifzand (naamloos)'
+        plekken[gid] = (plaats, rp)
         bew = [
             {'onderwerp': 'landschap', 'status': 'C', 'betrouwbaarheid': 'middel',
              'tekst': f'Op de kaart van het grondgebruik rond 1900 (HGN 1900) ligt hier ongeveer {fmt_ha(ha(g))} hectare kaal stuifzand.',
@@ -242,16 +334,7 @@ def main():
             'toestand': 'Rond 1900 kaal stuifzand; nu geen stuifzand meer.', 'toegankelijkheid': None,
             'samenvatting': f'Stuifzand dat rond 1900 nog open lag, van ongeveer {fmt_ha(ha(g))} hectare. Afgeleid uit de kaart van het grondgebruik rond 1900; nu staat hier geen stuifzand meer op de kaart. Archeologie is hier nog niet onderzocht voor de atlas.',
             'beweringen': bew, 'perioden': [], 'tijdlijn': [], 'open_vragen': [], 'afbeeldingen': []}})
-    tel = defaultdict(int)
-    for f in nieuw: tel[f['properties']['naam']] += 1
-    for f in nieuw:
-        p = f['properties']
-        if tel[p['naam']] > 1: p['naam'] = f"{p['naam']} ({p['gemeente']})"
-    tel = defaultdict(int); bezet = {norm(f['properties']['naam']) for f in rest}
-    for f in sorted(nieuw, key=lambda f: f['properties']['id']):
-        p = f['properties']; k = norm(p['naam'])
-        tel[k] += 1
-        if tel[k] > 1 or k in bezet: p['naam'] = f"{p['naam']} {tel[k] + (1 if k in bezet else 0)}"
+    unieke_namen(nieuw, plekken, {norm(f['properties']['naam']) for f in rest}, p_idx, plaatsen)
 
     # alle bestaande stuifzandgebieden: kaal zand rond 1900 binnen het gebied
     for f, g in stuif:

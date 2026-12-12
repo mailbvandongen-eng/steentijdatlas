@@ -34,6 +34,8 @@ Werking:
 5. Wat rond 1900 stuifzand was en nu buiten elk huidig stuifzandgebied valt (50 m speling), stukken binnen 100 m samen en ≥ 3 ha, wordt categorie 3: 84 gebieden, samen ca. 1.380 ha, met naam "Voormalig stuifzand bij <plaats>". De meeste stuifzand van rond 1900 ligt nog binnen de huidige gebieden: de GMK kartert de landvorm, ook onder bos.
 6. Elk bestaand stuifzandgebied krijgt `stuifzand1900_ha` en een automatische bewering (`auto: "hgn1900"`).
 
+Namen: zoals fase 2 ("Voormalig stuifzand bij <woonplaats>"). Komt een naam vaker voor, dan krijgt elk gebied zijn ligging ten opzichte van die woonplaats, berekend uit de kaart: richting (8 windstreken), zo nodig met afstand in km, daarna "tussen <plaats> en <dichtstbijzijnde andere woonplaats>" en voor twee stukken vlak naast elkaar "noordelijk/zuidelijk deel". Nooit een volgnummer.
+
 Let op: de kaartbladen achter HGN 1900 zijn verkend tussen ongeveer 1880 en 1925, gemiddeld 1888 (rapport p. 15). Brabant en Drenthe rond 1900, West- en Midden-Nederland rond 1880, Friesland rond 1925. Niet geschikt op perceelniveau.
 
 Fase 3 (`scripts/fase3/importeer.py`) leest `werk/fase3/*.json` (bronnenonderzoek met citaten; niet in git omdat de citaten coördinaten uit rapporten kunnen bevatten; kopie in `/root/gisdata/steentijd/werk-fase3`).

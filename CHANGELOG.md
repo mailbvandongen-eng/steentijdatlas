@@ -1,5 +1,10 @@
 # Changelog Steentijdatlas
 
+## 1.9.1 — 12 december 2026: rustiger kaart
+- Bronvermelding van de kaart op de telefoon compact achter een ©-knopje linksonder (44 px). Tik toont de volledige vermelding in een vast blok boven de tabbalk; tik op de kaart, schuiven of het kaartje sluit hem. Met het kaartje open staat er niets meer achter het kaartje. Desktop ongewijzigd.
+- Dubbele namen bij verdwenen stuifzanden: geen volgnummers meer ("bij Deelen (Ede) 2"), maar de echte ligging t.o.v. de woonplaats, berekend uit de kaart: "ten noorden van Deelen", zo nodig met afstand ("ca. 3 km ten westen van Deelen"), "tussen Beekbergen en Ugchelen" of "noordelijk/zuidelijk deel" voor twee stukken vlak naast elkaar. ID's en verder alle gegevens ongewijzigd. In `scripts/fase2/bouw_hgn1900.py`, dus herhaalbaar.
+- Getest: validatie 0 fouten; `npm test` groen met regressietests (©-knopje ≥ 44 px, bronvermelding boven de tabbalk, niets onder het kaartje, geen namen met volgnummer, unieke namen); schermafbeeldingen iPhone 13 licht en donker.
+
 
 
 ## 1.9.0 — 12 december 2026: stuifzand rond 1900 (HGN 1900)

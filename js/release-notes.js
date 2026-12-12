@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.9.1',
+    date: '2026-12-12',
+    title: 'Rustiger kaart',
+    notes: [
+      'De bronvermelding van de kaart zit op de telefoon achter een klein ©-knopje linksonder. Zo ligt er niets meer achter het kaartje.',
+      'Verdwenen stuifzanden met dezelfde naam hebben nu een echte ligging in de naam, zoals "ten noorden van Deelen", in plaats van een nummer.',
+    ],
+  },
+  {
     version: '1.9.0',
     date: '2026-12-12',
     title: 'Stuifzand rond 1900',
