@@ -7,7 +7,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importeer as I
 
-MARKER = 'aanvulling-2026-12-12'
+MARKER = 'aanvulling-1.17.0'   # per ronde; GB-0443 (ronde 6) kreeg 'aanvulling-2026-12-12'
 
 
 def main():

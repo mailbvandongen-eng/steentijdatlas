@@ -2,6 +2,17 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.17.0',
+    date: '2026-12-12',
+    title: 'Tachtig stuifzanden erbij',
+    notes: [
+      'Het oude landelijke register ARCHIS (stand 2002) staat open bij DANS. Daaruit zijn de meldingen met steentijdvondsten gehaald die in of vlak bij een actief stuifzand liggen. Ze staan nu als punten op de kaart.',
+      '80 actieve stuifzanden zijn uitgewerkt, onder andere Quin, Loozerheide, Nieuwe Heide, Stroesche Zand, Uffelterveen, Hijkerveld, Grote Zand en Weerter- en Budelerbergen. Bij 41 van deze gebieden stond eerst dat er niets was gevonden. Dat klopte niet.',
+      '48 gebieden die al klaar waren, kregen extra meldingen erbij.',
+      'Let op: dit zijn meldingen uit 2002. De periode is vaak een ruim bereik, de vondsten zijn niet opnieuw bekeken en nieuwere meldingen staan er niet bij.',
+    ],
+  },
+  {
     version: '1.16.0',
     date: '2026-12-12',
     title: 'Zeegse, Taarlo en Mantingerveld erbij',

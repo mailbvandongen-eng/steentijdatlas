@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.16.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.17.0)
+
+**Nieuw in 1.17.0:** ronde 7 van de actieve stuifzanden, via het meldingenbestand (`scripts/fase3/meldingen.py`, zie docs/MELDINGEN.md). 80 gebieden uitgewerkt met waarnemingen uit de open ARCHIS-1-database (DANS, stand 2002, RD-coördinaten, status O bij een ruime periode); 41 daarvan stonden ten onrechte als doorzocht-niets. 48 al uitgewerkte gebieden aangevuld. Rapportbijlagen met meldingentabellen zijn zeldzaam (38 van 4.891 rapporten). Nu 508 vindplaatsen, 1.207 vondsten, 155 bronnen. Nog open: 62 actieve stuifzanden zonder melding binnen 100 m, 37 doorzocht-niets, 1 later. Niet gedaan: waarnemingen met alleen sporen of graven (zonder vondsten), meldingen na 2002 (ARCHIS 2/3 niet open).
 
 **Nieuw in 1.16.0:** ronde 6 van de actieve stuifzanden. Uitgewerkt: Mooi Zeegse, Zeegserduinen, Stuifzand bij Taarlo, Stuifzand ten zuidwesten van Zuidlaren en Mantingerveld (ARCHIS-vondstmeldingen uit bijlage 3 van RAAP 5083 en 4966, status O waar de periode een bereik is); Mantingerzand aangevuld met een vondstmelding; Benderse Heide niet vast te stellen (notitie). Tien doorzocht zonder resultaat. Nu 114 vindplaatsen, 196 vondsten, 153 bronnen, 45 foto's. Van de actieve stuifzanden staan er 96 nog open in de wachtrij.
 

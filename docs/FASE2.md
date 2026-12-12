@@ -40,4 +40,6 @@ Namen: zoals fase 2 ("Voormalig stuifzand bij <woonplaats>"). Komt een naam vake
 
 Let op: de kaartbladen achter HGN 1900 zijn verkend tussen ongeveer 1880 en 1925, gemiddeld 1888 (rapport p. 15). Brabant en Drenthe rond 1900, West- en Midden-Nederland rond 1880, Friesland rond 1925. Niet geschikt op perceelniveau.
 
+Meldingen ruimtelijk snijden (ARCHIS-1 en rapportbijlagen): zie docs/MELDINGEN.md.
+
 Fase 3 (`scripts/fase3/importeer.py`) leest `werk/fase3/*.json` (bronnenonderzoek met citaten; niet in git omdat de citaten coördinaten uit rapporten kunnen bevatten; kopie in `/root/gisdata/steentijd/werk-fase3`).

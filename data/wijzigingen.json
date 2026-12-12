@@ -341,5 +341,773 @@
   "door": "Claude (bronnenonderzoek fase 3)",
   "object": "GB-0443",
   "toelichting": "Aanvulling Mantingerzand: 1 vindplaats, 3 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0105",
+  "toelichting": "Archeologische verdieping Nieuwe Heide: 7 beweringen, 7 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0110",
+  "toelichting": "Archeologische verdieping Stroesche Zand: 7 beweringen, 7 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0113",
+  "toelichting": "Archeologische verdieping Gertenkamp: 3 beweringen, 3 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0115",
+  "toelichting": "Archeologische verdieping Nieuw Milligsche Zand: 8 beweringen, 8 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0123",
+  "toelichting": "Archeologische verdieping Spelderholt: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0124",
+  "toelichting": "Archeologische verdieping Beerzerzand: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0125",
+  "toelichting": "Archeologische verdieping Planken Wambuis: 4 beweringen, 4 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0129",
+  "toelichting": "Archeologische verdieping Boschhuizerbergen: 8 beweringen, 8 vindplaatsen, 17 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0131",
+  "toelichting": "Archeologische verdieping Doornspijksche Heide: 5 beweringen, 5 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0137",
+  "toelichting": "Archeologische verdieping Dieverzand: 1 beweringen, 1 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0155",
+  "toelichting": "Archeologische verdieping Quin: 8 beweringen, 8 vindplaatsen, 24 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0165",
+  "toelichting": "Archeologische verdieping Lheederzand: 1 beweringen, 1 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0181",
+  "toelichting": "Archeologische verdieping Leuvenhorst (Nunspeet): 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0183",
+  "toelichting": "Archeologische verdieping Oosterzand: 2 beweringen, 2 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0190",
+  "toelichting": "Archeologische verdieping Paddenhoek: 1 beweringen, 1 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0219",
+  "toelichting": "Archeologische verdieping De Heetdelle: 3 beweringen, 3 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0222",
+  "toelichting": "Archeologische verdieping Grote Zand (Midden-Drenthe): 5 beweringen, 5 vindplaatsen, 15 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0224",
+  "toelichting": "Archeologische verdieping Hollandsche Veld: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0225",
+  "toelichting": "Archeologische verdieping Echtenerzand: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0232",
+  "toelichting": "Archeologische verdieping Stuifzand bij Gastel: 6 beweringen, 6 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0247",
+  "toelichting": "Archeologische verdieping Caitwickerzand: 4 beweringen, 4 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0282",
+  "toelichting": "Archeologische verdieping Ter Horsterzand: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0285",
+  "toelichting": "Archeologische verdieping Hijkerveld: 6 beweringen, 6 vindplaatsen, 22 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0288",
+  "toelichting": "Archeologische verdieping Kamperzand: 4 beweringen, 4 vindplaatsen, 9 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0290",
+  "toelichting": "Archeologische verdieping Hoog Buurlosche Heide: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0294",
+  "toelichting": "Archeologische verdieping Uddelsche Buurtveld: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0306",
+  "toelichting": "Archeologische verdieping Mepperdennen: 3 beweringen, 3 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0311",
+  "toelichting": "Archeologische verdieping Loozerheide: 8 beweringen, 8 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0330",
+  "toelichting": "Archeologische verdieping Kootwijkerduinen: 3 beweringen, 3 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0360",
+  "toelichting": "Archeologische verdieping Orvelterzand: 4 beweringen, 4 vindplaatsen, 20 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0363",
+  "toelichting": "Archeologische verdieping Leggelderveld: 3 beweringen, 3 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0432",
+  "toelichting": "Archeologische verdieping Kraloërheide: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0437",
+  "toelichting": "Archeologische verdieping Zuursche Duinen: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0459",
+  "toelichting": "Archeologische verdieping Boerbosch: 1 beweringen, 1 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0466",
+  "toelichting": "Archeologische verdieping Hulshorsterheide: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0474",
+  "toelichting": "Archeologische verdieping Junnerkoeland: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0485",
+  "toelichting": "Archeologische verdieping Zilvense Heide: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0502",
+  "toelichting": "Archeologische verdieping Oosterduinen: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0520",
+  "toelichting": "Archeologische verdieping Stuifzand ten westen van Westerbork: 3 beweringen, 3 vindplaatsen, 18 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0526",
+  "toelichting": "Archeologische verdieping Voorste Zandduinen: 1 beweringen, 1 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0527",
+  "toelichting": "Archeologische verdieping Langbosch: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0531",
+  "toelichting": "Archeologische verdieping Bedafsche Bergen: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0546",
+  "toelichting": "Archeologische verdieping Stuifzand bij Spier: 1 beweringen, 1 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0547",
+  "toelichting": "Archeologische verdieping De Riegels: 8 beweringen, 8 vindplaatsen, 24 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0548",
+  "toelichting": "Archeologische verdieping Zuiderveld (Westerveld): 3 beweringen, 3 vindplaatsen, 9 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0566",
+  "toelichting": "Archeologische verdieping Berg en Dal: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0579",
+  "toelichting": "Archeologische verdieping Stuifzand bij Grolloo: 2 beweringen, 2 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0594",
+  "toelichting": "Archeologische verdieping Brunstingerveld: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0599",
+  "toelichting": "Archeologische verdieping Blesdijkerheide of Friesche Veld: 1 beweringen, 1 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0622",
+  "toelichting": "Archeologische verdieping Benderse Heide: 3 beweringen, 3 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0659",
+  "toelichting": "Archeologische verdieping Weerter- en Budelerbergen: 8 beweringen, 8 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0699",
+  "toelichting": "Archeologische verdieping Uffelterveen: 8 beweringen, 8 vindplaatsen, 39 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0704",
+  "toelichting": "Archeologische verdieping Stuifzand ten zuiden van Vledder: 3 beweringen, 3 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0719",
+  "toelichting": "Archeologische verdieping Stuifzand bij Ruinen: 1 beweringen, 1 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0721",
+  "toelichting": "Archeologische verdieping Oosterveld: 3 beweringen, 3 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0723",
+  "toelichting": "Archeologische verdieping Meersche Duinen: 1 beweringen, 1 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0724",
+  "toelichting": "Archeologische verdieping 't Rieselo: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0729",
+  "toelichting": "Archeologische verdieping Geeserveld: 1 beweringen, 1 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0736",
+  "toelichting": "Archeologische verdieping Appelbergen: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0742",
+  "toelichting": "Archeologische verdieping Mosselsche Veld: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0747",
+  "toelichting": "Archeologische verdieping Limitische Heide: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0761",
+  "toelichting": "Archeologische verdieping Boswachterij Gees: 4 beweringen, 4 vindplaatsen, 18 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0766",
+  "toelichting": "Archeologische verdieping Stuifzand ten noordwesten van Aalden: 8 beweringen, 8 vindplaatsen, 21 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0774",
+  "toelichting": "Archeologische verdieping Noord Hijkerzand: 3 beweringen, 3 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0778",
+  "toelichting": "Archeologische verdieping Wildenberg: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0797",
+  "toelichting": "Archeologische verdieping Nuilerveld: 2 beweringen, 2 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0800",
+  "toelichting": "Archeologische verdieping Stuifzand ten westen van Vledder: 1 beweringen, 1 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0827",
+  "toelichting": "Archeologische verdieping Marke van Een: 1 beweringen, 1 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0861",
+  "toelichting": "Archeologische verdieping Achterste Zandduinen: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0909",
+  "toelichting": "Archeologische verdieping Het Reestdal: 4 beweringen, 4 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0910",
+  "toelichting": "Archeologische verdieping Zuid Hijkerzand: 4 beweringen, 4 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0933",
+  "toelichting": "Archeologische verdieping Klateresch: 1 beweringen, 1 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0994",
+  "toelichting": "Archeologische verdieping Gasselterveld: 4 beweringen, 4 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1031",
+  "toelichting": "Archeologische verdieping Stuifzand ten noordoosten van Pesse: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1052",
+  "toelichting": "Archeologische verdieping Stuifzand ten noordwesten van Wittelte: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1095",
+  "toelichting": "Archeologische verdieping Stuifzand bij Hijken: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1185",
+  "toelichting": "Archeologische verdieping Het Zand (Aa en Hunze): 8 beweringen, 8 vindplaatsen, 26 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1258",
+  "toelichting": "Archeologische verdieping Gasselterdennen: 4 beweringen, 4 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1283",
+  "toelichting": "Archeologische verdieping Stuifzand tussen Eursinge en Westerbork: 2 beweringen, 2 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1311",
+  "toelichting": "Archeologische verdieping De Mars, oostelijk deel: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0001",
+  "toelichting": "Aanvulling Hulshorsterzand: 3 vindplaats, 6 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0002",
+  "toelichting": "Aanvulling Kootwijkerzand: 5 vindplaats, 12 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0003",
+  "toelichting": "Aanvulling Loonse en Drunense Duinen: 4 vindplaats, 12 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0100",
+  "toelichting": "Aanvulling Harskampsche Zand: 5 vindplaats, 9 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0102",
+  "toelichting": "Aanvulling Wapserzand: 5 vindplaats, 22 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0104",
+  "toelichting": "Aanvulling De Hoge Veluwe: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0106",
+  "toelichting": "Aanvulling Dwingelderveld: 5 vindplaats, 9 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0112",
+  "toelichting": "Aanvulling Aekingerzand (Kale Duinen): 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0114",
+  "toelichting": "Aanvulling Weerterheide: 5 vindplaats, 14 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0120",
+  "toelichting": "Aanvulling Beekhuizerzand: 5 vindplaats, 25 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0134",
+  "toelichting": "Aanvulling Meinweg: 5 vindplaats, 15 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0138",
+  "toelichting": "Aanvulling Strabrechtse Heide: 5 vindplaats, 8 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0148",
+  "toelichting": "Aanvulling Boswachterij Sleenerzand: 1 vindplaats, 5 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0150",
+  "toelichting": "Aanvulling Otterlose Zand: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0154",
+  "toelichting": "Aanvulling Drouwenerzand: 5 vindplaats, 11 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0160",
+  "toelichting": "Aanvulling Holtingerveld: 5 vindplaats, 30 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0164",
+  "toelichting": "Aanvulling Lutterzand: 1 vindplaats, 3 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0185",
+  "toelichting": "Aanvulling Wekeromse Zand: 5 vindplaats, 15 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0192",
+  "toelichting": "Aanvulling Lange Duinen: 5 vindplaats, 19 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0206",
+  "toelichting": "Aanvulling Boshoverheide: 5 vindplaats, 10 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0210",
+  "toelichting": "Aanvulling Zuiderheide: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0213",
+  "toelichting": "Aanvulling Oirschotse Heide: 5 vindplaats, 5 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0215",
+  "toelichting": "Aanvulling Kootwijksche Veld: 5 vindplaats, 10 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0245",
+  "toelichting": "Aanvulling Zeegserduinen: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0280",
+  "toelichting": "Aanvulling Mosselse Zand: 5 vindplaats, 5 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0295",
+  "toelichting": "Aanvulling Buurserzand: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0332",
+  "toelichting": "Aanvulling Westerzand: 5 vindplaats, 29 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0373",
+  "toelichting": "Aanvulling Gasterse Duinen: 1 vindplaats, 5 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0374",
+  "toelichting": "Aanvulling Mantingerveld: 3 vindplaats, 13 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0396",
+  "toelichting": "Aanvulling Heuvingerzand: 5 vindplaats, 12 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0423",
+  "toelichting": "Aanvulling Schaopedobbe: 1 vindplaats, 2 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0443",
+  "toelichting": "Aanvulling Mantingerzand: 1 vindplaats, 4 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0447",
+  "toelichting": "Aanvulling Noorderduinen: 2 vindplaats, 6 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0465",
+  "toelichting": "Aanvulling Hooge Stoep: 5 vindplaats, 20 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0477",
+  "toelichting": "Aanvulling De Strubben-Kniphorstbosch: 5 vindplaats, 16 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0513",
+  "toelichting": "Aanvulling Cadettenkamp: 5 vindplaats, 13 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0528",
+  "toelichting": "Aanvulling De Zanding: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0545",
+  "toelichting": "Aanvulling De Malpie: 3 vindplaats, 3 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0574",
+  "toelichting": "Aanvulling Postiljon: 2 vindplaats, 7 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0586",
+  "toelichting": "Aanvulling Balingerzand: 1 vindplaats, 6 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0646",
+  "toelichting": "Aanvulling Stuifzand ten zuidwesten van Zuidlaren: 1 vindplaats, 1 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0687",
+  "toelichting": "Aanvulling Holtingerzand: 5 vindplaats, 30 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0701",
+  "toelichting": "Aanvulling Voorste Veen: 2 vindplaats, 6 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0858",
+  "toelichting": "Aanvulling Spaarbankbosch (Hoogeveen): 1 vindplaats, 2 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0908",
+  "toelichting": "Aanvulling Balloërveld: 3 vindplaats, 5 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-0950",
+  "toelichting": "Aanvulling Hullenzand: 1 vindplaats, 6 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1237",
+  "toelichting": "Aanvulling Stuifzand bij Taarlo: 5 vindplaats, 6 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-12",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1412",
+  "toelichting": "Aanvulling Holtesch: 3 vindplaats, 5 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
  }
 ]

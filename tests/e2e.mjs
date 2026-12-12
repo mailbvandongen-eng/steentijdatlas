@@ -134,7 +134,7 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(!/Steentijd, niet nader gedateerd/.test(await pg.locator('#lijstpagina .kaartjes').textContent()), 'korte periodenaam op de kaartjes');
     await pg.click('details.groep[data-groep="cat1"] summary');
     await pg.waitForTimeout(150);
-    ok(await pg.locator('details.groep[data-groep="cat1"] .item').count() > 100, 'groep actieve stuifzanden klapt open met de lijst');
+    ok(await pg.locator('details.groep[data-groep="cat1"] .item').count() > 50, 'groep actieve stuifzanden klapt open met de lijst');
     const eerste = (await pg.locator('#lijstpagina .kaartje b').first().textContent()).trim();
     await pg.click('#lijstpagina .kaartje >> nth=0');
     await pg.waitForSelector(`#paneel-inhoud h1:has-text("${eerste}")`);
@@ -277,7 +277,7 @@ for (const [naam, profiel] of PROFIELEN) {
   }
 
   // fase 2: afgeleid stuifzandgebied met echte begrenzing (deeplink)
-  await pg.goto(BASIS + 'index.html#gebied-GB-0124');
+  await pg.goto(BASIS + 'index.html#gebied-GB-0158');
   await pg.waitForSelector('#paneel-inhoud h1');
   ok(await pg.locator('.badge:has-text("Afgeleid uit landelijke kaarten")').count() === 1, 'afgeleid gebied gemarkeerd');
   ok(/ha stuifzand/.test(await pg.locator('.feiten').textContent()), 'oppervlakte getoond');
