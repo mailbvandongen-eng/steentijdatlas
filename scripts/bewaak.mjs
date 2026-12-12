@@ -125,7 +125,9 @@ export async function bewaak({ bronnenPad, lagenPad, alleenLagen = false } = {})
   }
 
   // lagen uit een eigen bestand (type geojson) staan in de repo zelf: die bewaken we niet als externe bron
-  const alleLagen = [...(lagen.achtergronden || []), ...(lagen.themalagen || [])].filter(l => l.type !== 'geojson');
+  const alleLagen = [...(lagen.achtergronden || []), ...(lagen.themalagen || [])].filter(l => l.type !== 'geojson')
+    // Esri: ook de labellaag en de donkere variant bewaken
+    .flatMap(l => [l, ...['labelUrl', 'donkerUrl', 'donkerLabelUrl'].filter(k => l[k]).map(k => ({ ...l, id: `${l.id}:${k}`, naam: `${l.naam} (${k})`, url: l[k] }))]);
   rapport.lagen = await inPartijen(alleLagen, 4, async def => {
     const url = def.type === 'wms' ? wmsUrl(def) : tegelUrl(def.url);
     const res = await haal(url);

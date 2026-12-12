@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.10.0',
+    date: '2026-12-13',
+    title: 'Nieuwe achtergrondkaart',
+    notes: [
+      'De kaart heeft nu de rustige lichtgrijze kaart van Esri als achtergrond, net als Detect. Plaatsnamen staan boven de gebieden.',
+      'In de donkere stand is de achtergrondkaart donkergrijs.',
+      'Had je zelf een andere achtergrond gekozen? Die blijft staan. De oude kaarten kun je kiezen bij Kaartlagen.',
+    ],
+  },
+  {
     version: '1.9.2',
     date: '2026-12-12',
     title: 'Betere namen',

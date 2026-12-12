@@ -42,6 +42,7 @@ Getest met `npm test` op iPhone 13, Pixel 7, iPad (gen 7) en desktop (Chromium-e
 - Bronnenregister: compacte lijst met zoeken en filter op type; elke bron een eigen pagina (`#bron-<id>`) met de gebieden en vondsten die hem gebruiken.
 - Beginscherm-app en offline (1.4.0): manifest, iconen, service worker met cache per versie; getest in Chromium (Playwright), niet op een echte iPhone.
 - Telefoon (1.3.0): tabbalk onderin, kaart over het hele scherm met zoekbalk en filterknop, vast kaartje bij een tik op een gebied, volledige pagina's met terugknop, browser-terug/veeg-terug via adressen per scherm, geen overlap en geen horizontale overloop.
+- Achtergrond: Esri lichtgrijs (donker: Esri donkergrijs) met plaatsnamen boven de gebieden (1.10.0); BRT, luchtfoto en OSM kiesbaar.
 - Fallbackkaart met provinciegrenzen als de achtergrondtegels niet laden.
 - Beheeromgeving: gebieden, vondsten, vindplaatsen en bronnen toevoegen en wijzigen met directe controle; CSV- en GeoJSON-import met voorcontrole; export naar GeoJSON, JSON en CSV; logboek.
 - Gegevenscontrole (`npm run validate`): 0 fouten, 10 waarschuwingen (7 bronnen zonder online versie, 2 zonder jaartal, B-019 link werkt niet).

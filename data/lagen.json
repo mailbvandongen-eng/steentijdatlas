@@ -1,11 +1,24 @@
 {
-  "toelichting": "Achtergrond- en themalagen. status 'getest' = in een browser gecontroleerd (11-12-2026); 'ongetest' = URL volgens documentatie, nog niet in de echte omgeving gecontroleerd. De app meldt het als een laag niet laadt.",
+  "toelichting": "Achtergrond- en themalagen. status 'getest' = in een browser gecontroleerd (11-12-2026; Esri lichtgrijs 13-12-2026); 'ongetest' = URL volgens documentatie, nog niet in de echte omgeving gecontroleerd. De app meldt het als een laag niet laadt.",
   "achtergronden": [
+    {
+      "id": "esri-licht",
+      "naam": "Esri lichtgrijs",
+      "type": "xyz",
+      "standaard": true,
+      "status": "getest",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      "labelUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      "donkerUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      "donkerLabelUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      "maxNativeZoom": 16,
+      "maxZoom": 19,
+      "attributie": "© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community"
+    },
     {
       "id": "brt-grijs",
       "naam": "Topografie (grijs)",
       "type": "xyz",
-      "standaard": true,
       "status": "getest",
       "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png",
       "maxZoom": 19,

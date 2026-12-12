@@ -1,5 +1,13 @@
 # Changelog Steentijdatlas
 
+## 1.10.0 — 13 december 2026: Esri lichtgrijs als achtergrondkaart
+- Standaard achtergrond is nu Esri World Light Gray (zoals Detect), met de labellaag World Light Gray Reference in een eigen laag (z-index 450): plaatsnamen boven de gebiedsvlakken, onder spelden en vindplaatsen. Tegels tot niveau 16, daarna vergroot (maxNativeZoom 16, zoals Detect). Naamsvermelding: "© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community".
+- Donker: Esri World Dark Gray (+ Reference) in plaats van de omgekeerde lichte kaart. Wisselt mee als het systeem van licht naar donker gaat.
+- BRT grijs/pastel, luchtfoto en OSM blijven kiesbaar in Kaartlagen. Een bewuste keuze blijft staan (nieuw veld `basisBewust`); oude opslag met de vorige standaard (brt-grijs) gaat naar Esri, een andere oude keuze blijft.
+- Naden: Leaflet legt tegels met `mix-blend-mode: plus-lighter`; bij halve zoomstappen gaf dat lichte lijnen op de Esri-kaart. Voor Esri gewoon over elkaar, met de zeekleur als ondergrond.
+- Bewaking controleert ook de Esri-labellaag en de donkere variant (12/12 lagen werken).
+- **Getest**: validatie 0 fouten; `npm test` twee keer groen, met nieuwe tests (Esri-basis + labellaag, laagvolgorde, donker = Dark Gray zonder omkeerfilter, oude opslag, bewuste keuze OSM/pastel blijft, naamsvermelding). Schermafbeeldingen iPhone 13 licht/donker (heel Nederland, Kootwijkerzand met punten).
+
 ## 1.9.2 — 12 december 2026: betere namen (reparatie)
 - 169 namen van stuifzanden uit fase 2 aangepast. Weg: "Stuifzand bij Vught (Vught)" en andere herhalingen. Dubbele "Stuifzand bij <plaats>" heten nu naar hun ligging t.o.v. de woonplaats, berekend uit de kaart ("Stuifzand ten noorden van Bennekom", "Stuifzand ca. 2 km ten zuidwesten van Wezep", "Stuifzand tussen Bakel en Milheeze"); een echte TOP10NL-naam in meer gemeenten houdt de gemeente ("Molenheide (Laarbeek)"), in dezelfde gemeente het deel ("Lommerheide, noordelijk deel"). ID's, vlakken en gegevens ongewijzigd; uitgewerkte gebieden niet aangeraakt.
 - Regel in `scripts/fase2/bouw_stuifzand.py` (`unieke_namen`, zelfde als HGN 1900), herhaalbaar; alleen namen opnieuw: `--alleen-namen`.

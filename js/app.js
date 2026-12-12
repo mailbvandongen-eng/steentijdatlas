@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.9.2';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.10.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -38,6 +38,9 @@ let F = standaardFilters();
 try { Object.assign(F, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch { /* geen opslag beschikbaar */ }
 F.zoek = ''; // 1.2.0 bewaarde een zoekterm als kaartfilter; die telt niet meer mee
 if (!F.vpVersie) { F.vindplaatsen = true; F.vpVersie = 1; } // 1.7.0: vindplaatsen staan standaard aan (oude opslag had ze uit)
+// 1.10.0: Esri lichtgrijs is de standaard. Oudere versies bewaarden de standaardkaart (brt-grijs) ook als niemand koos;
+// alleen een andere keuze was bewust. Die blijft staan.
+if (!F.basisBewust) { if (!F.basis || F.basis === 'brt-grijs') F.basis = null; else F.basisBewust = true; }
 const bewaar = () => { try { localStorage.setItem(OPSLAG, JSON.stringify(F)); } catch { /* negeren */ } };
 
 // ---------- start ----------
@@ -110,6 +113,8 @@ function maakKaart() {
   setTimeout(zetLagenTeller);
   kaart.on('click', () => { if (legendaOpen && mobiel()) zetLegenda(false); if (huidig().startsWith('kaart-')) vervang('kaart'); });
   kaart.createPane('thema').style.zIndex = 250; // WMS-lagen apart, zodat het donkerfilter alleen de achtergrond raakt
+  const lp = kaart.createPane('basislabels'); lp.style.zIndex = 450; lp.style.pointerEvents = 'none'; // plaatsnamen boven de vlakken, onder spelden en punten
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => zetBasislaag(F.basis));
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(kaart);
   kaart.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   // 1.9.1: op de telefoon is de bronvermelding een klein ©-knopje; tik toont de volledige vermelding
@@ -127,7 +132,7 @@ function maakKaart() {
   kaart.on('moveend resize', plaatsLabels);
 
   provLaag = L.geoJSON(D.ruw.provincies, { interactive: false, style: { color: '#8b928d', weight: .8, opacity: .45, fill: false } }).addTo(kaart);
-  zetBasislaag(F.basis || D.ruw.lagen.achtergronden.find(l => l.standaard).id);
+  zetBasislaag(F.basis);
   F.thema.forEach(id => zetThema(id, true));
 
   tekenaar = L.canvas({ padding: 0.4, tolerance: 6 }); // canvas: vlot met >1000 gebieden; tolerance = ruimer tikdoel
@@ -166,11 +171,19 @@ function zoomNaarNederland(anim = true) {
   kaart.fitBounds([[50.75, 3.36], [53.55, 7.23]], m ? { paddingTopLeft: [10, 70], paddingBottomRight: [56, 10], animate: anim } : { padding: [20, 20], animate: anim });
 }
 
-function zetBasislaag(id) {
-  const def = D.ruw.lagen.achtergronden.find(l => l.id === id) || D.ruw.lagen.achtergronden[0];
+// donker volgt het systeem, tenzij de pagina zelf een thema vastzet
+const donker = () => { const th = document.documentElement.dataset.theme; return th ? th === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+
+let labellaag;
+function zetBasislaag(id, bewust = false) {
+  const lijst = D.ruw.lagen.achtergronden;
+  const def = lijst.find(l => l.id === id) || lijst.find(l => l.standaard) || lijst[0];
   if (basislaag) kaart.removeLayer(basislaag);
+  if (labellaag) { kaart.removeLayer(labellaag); labellaag = null; }
+  const eigenDonker = donker() && def.donkerUrl; // Esri heeft een eigen donkere kaart; andere kaarten worden in donker gedimd
   let geladen = 0, fouten = 0;
-  basislaag = L.tileLayer(def.url, { maxZoom: def.maxZoom || 19, attribution: def.attributie, crossOrigin: false, detectRetina: false });
+  const opties = { maxZoom: def.maxZoom || 19, maxNativeZoom: def.maxNativeZoom || def.maxZoom || 19, crossOrigin: false, detectRetina: false };
+  basislaag = L.tileLayer(eigenDonker ? def.donkerUrl : def.url, { ...opties, attribution: def.attributie });
   basislaag.on('tileload', () => { geladen++; provLaag?.setStyle({ fill: false }); verbergMelding('basis'); });
   basislaag.on('tileerror', () => {
     fouten++;
@@ -180,8 +193,12 @@ function zetBasislaag(id) {
     }
   });
   basislaag.addTo(kaart).bringToBack();
-  document.getElementById('kaartvlak').dataset.basis = def.id === 'luchtfoto' ? 'foto' : 'kaart'; // donker: kaart dimmen, luchtfoto niet
-  F.basis = def.id; bewaar();
+  const lu = eigenDonker ? def.donkerLabelUrl : def.labelUrl;
+  if (lu) labellaag = L.tileLayer(lu, { ...opties, pane: 'basislabels' }).addTo(kaart);
+  document.getElementById('kaartvlak').dataset.basis = def.id === 'luchtfoto' ? 'foto' : eigenDonker ? 'donker' : 'kaart'; // donker: kaart dimmen, luchtfoto en eigen donkere kaart niet
+  document.getElementById('kaartvlak').dataset.basisId = def.id + (eigenDonker ? '-donker' : '');
+  if (bewust) F.basisBewust = true;
+  F.basis = F.basisBewust ? def.id : null; bewaar();
 }
 
 function zetThema(id, aan) {
@@ -422,7 +439,7 @@ function zetFilterTellers() {
   const n = aantalFilters();
   document.querySelectorAll('[data-filtertel]').forEach(t => { t.textContent = n || ''; t.hidden = !n; });
 }
-function wisFilters() { const b = F.basis, th = F.thema, vp = F.vindplaatsen; F = { ...standaardFilters(), cats: D.ruw.classificatie.categorieen.map(c => c.id), basis: b, thema: th, vindplaatsen: vp }; bewaar(); tekenGebieden(); }
+function wisFilters() { const b = F.basis, bb = F.basisBewust, th = F.thema, vp = F.vindplaatsen; F = { ...standaardFilters(), cats: D.ruw.classificatie.categorieen.map(c => c.id), basis: b, basisBewust: bb, thema: th, vindplaatsen: vp }; bewaar(); tekenGebieden(); }
 
 // ---------- routes en geschiedenis ----------
 // Elk scherm heeft een eigen adres (#kaart, #kaart-GB-0002, #gebieden, #gebied-GB-0002, #zoeken, #filters, #lagen, #bronnen, #over).
@@ -744,14 +761,14 @@ function toonLagen() {
       <div class="paginakop sluitkop"><b class="kop-titel">Kaartlagen</b>
         <button type="button" class="sluit" data-terug="kaart" aria-label="Kaartlagen sluiten">${ICO.sluit}</button></div>
       <fieldset><legend>Achtergrond</legend>
-      ${D.ruw.lagen.achtergronden.map(l => `<label><input type="radio" name="basis" value="${l.id}" ${F.basis === l.id ? 'checked' : ''}> ${esc(l.naam)}</label>`).join('')}</fieldset>
+      ${D.ruw.lagen.achtergronden.map(l => `<label><input type="radio" name="basis" value="${l.id}" ${(F.basis || D.ruw.lagen.achtergronden.find(x => x.standaard)?.id) === l.id ? 'checked' : ''}> ${esc(l.naam)}</label>`).join('')}</fieldset>
       <fieldset><legend>Landschapslagen</legend>
       ${D.ruw.lagen.themalagen.map(l => `<label><input type="checkbox" name="thema" value="${l.id}" ${themaLagen.has(l.id) ? 'checked' : ''}> ${esc(l.naam)} ${l.status !== 'getest' ? '<span class="st">(ongetest)</span>' : ''}</label>`).join('')}</fieldset>
       <fieldset><legend>Vindplaatsen</legend>
       <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen met ligging uit de bron</label></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
-  inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value));
+  inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value, true));
   inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => { zetThema(r.value, r.checked); tekenLegenda(); });
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
@@ -969,7 +986,7 @@ function toonOver() {
     <p class="ontbreekt">Alle foto's komen van Wikimedia Commons en hebben een vrije licentie. Foto's van vondsten zijn voorbeelden van het vondsttype, niet de vondsten uit de gebieden zelf.</p>
     <ul class="lijst fotolijst">${D.ruw.afbeeldingen.map(a => `<li><button type="button" class="foto-type" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '112px' })}</button><span>${esc(a.beschrijving)}<br><small>${fotoVermelding(a)}${a.licentieUrl ? ` · <a href="${esc(a.licentieUrl)}" rel="noopener" target="_blank">licentie</a>` : ''}</small></span></li>`).join('')}</ul>` : ''}
     <h2>Kaartgegevens</h2>
-    <p class="ontbreekt">Achtergrond: BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Stuifzand rond 1900 en de verdwenen stuifzanden: HGN 1900, CC BY 4.0 Wageningen Environmental Research (bewerkt). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
+    <p class="ontbreekt">Achtergrond: Esri lichtgrijs (© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community), BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Stuifzand rond 1900 en de verdwenen stuifzanden: HGN 1900, CC BY 4.0 Wageningen Environmental Research (bewerkt). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
 }
 // ---------- legenda: compact vast blok, open en dicht met de knop op de kaart ----------
 function zetLegenda(open) {

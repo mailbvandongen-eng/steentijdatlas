@@ -462,7 +462,7 @@ for (const [naam, profiel] of PROFIELEN) {
     const a = await attr();
     const tab = await pg.locator('.tabbalk').evaluate(e => e.getBoundingClientRect());
     ok(a.zicht && a.r.bottom <= tab.top && a.r.height < 120, '1.9.1: tik op © toont de bronvermelding boven de tabbalk');
-    ok((await pg.locator('.leaflet-control-attribution').textContent()).includes('Kadaster'), '1.9.1: bronvermelding noemt de achtergrondkaart');
+    ok((await pg.locator('.leaflet-control-attribution').textContent()).includes('Esri, HERE, Garmin'), '1.9.1/1.10.0: bronvermelding noemt de achtergrondkaart (Esri)');
     await pg.click('#bronknop'); await pg.waitForTimeout(100);
     ok(!(await attr()).zicht, '1.9.1: nog eens tikken sluit de bronvermelding');
     await pg.click('#bronknop');
@@ -671,6 +671,51 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(fout.length === 0, `alle eigen bestanden hebben ?v=${versie}${fout.length ? ' (afwijkend: ' + fout.join(', ') + ')' : ''}`);
   const pkg = JSON.parse(await readFile(join(ROOT, 'package.json')));
   ok(pkg.version === versie, 'package.json heeft dezelfde versie');
+}
+
+// 1.10.0: Esri lichtgrijs als standaard met labellaag; donker = Esri donkergrijs; bewuste keuze blijft
+{
+  console.log('\n— 1.10.0 achtergrondkaart Esri');
+  const tegels = pg => pg.evaluate(() => ({
+    basis: [...document.querySelectorAll('.leaflet-tile-pane img.leaflet-tile')].map(i => i.src),
+    label: [...document.querySelectorAll('.leaflet-basislabels-pane img.leaflet-tile')].map(i => i.src),
+    labelZ: Number(getComputedStyle(document.querySelector('.leaflet-basislabels-pane')).zIndex),
+    filter: getComputedStyle(document.querySelector('.leaflet-tile-pane')).filter,
+  }));
+  for (const schema of ['light', 'dark']) {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'], colorScheme: schema, serviceWorkers: 'block' });
+    await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+    const pg = await ctx.newPage();
+    const fout = []; pg.on('pageerror', e => fout.push(e.message));
+    await pg.goto(BASIS + 'index.html');
+    // oude opslag van vóór 1.10.0: de standaardkaart van toen was zonder keuze bewaard
+    await pg.evaluate(() => localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify({ basis: 'brt-grijs', status: ['A', 'B', 'C', 'O'] })));
+    await pg.reload();
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+    await pg.waitForTimeout(300);
+    const t = await tegels(pg);
+    const naam = schema === 'light' ? 'Light' : 'Dark';
+    ok(t.basis.length > 0 && t.basis.every(s => s.includes(`Canvas/World_${naam}_Gray_Base`)), `${schema}: achtergrond is Esri ${naam} Gray (ook na oude opslag met brt-grijs)`);
+    ok(t.label.length > 0 && t.label.every(s => s.includes(`Canvas/World_${naam}_Gray_Reference`)), `${schema}: labellaag met plaatsnamen staat erboven`);
+    ok(t.labelZ > 400 && t.labelZ < 600, `${schema}: labellaag boven de vlakken (400) en onder spelden/punten (600): ${t.labelZ}`);
+    if (schema === 'dark') ok(t.filter === 'none', 'donker: Esri donkergrijs wordt niet nog eens omgekeerd');
+    ok(await pg.evaluate(() => !JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')).basis), `${schema}: standaardkaart wordt niet als keuze bewaard`);
+    if (schema === 'light') {
+      // bewuste keuze in Kaartlagen blijft na herladen
+      await pg.evaluate(() => { location.hash = 'lagen'; }); await pg.waitForSelector('input[name=basis]');
+      ok(await pg.isChecked('input[name=basis][value=esri-licht]'), 'Kaartlagen: Esri lichtgrijs staat aangevinkt als standaard');
+      await pg.check('input[name=basis][value=osm]'); await pg.waitForTimeout(200);
+      await pg.reload(); await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0); await pg.waitForTimeout(300);
+      const t2 = await tegels(pg);
+      ok(t2.basis.length > 0 && t2.basis.every(s => s.includes('tile.openstreetmap.org')) && t2.label.length === 0, 'bewust gekozen OpenStreetMap blijft na herladen, zonder Esri-labels');
+      // oude opslag met een bewuste andere keuze (pastel) blijft ook staan
+      await pg.evaluate(() => localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify({ basis: 'brt-pastel', status: ['A', 'B', 'C', 'O'] })));
+      await pg.reload(); await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0); await pg.waitForTimeout(300);
+      ok((await tegels(pg)).basis.every(s => s.includes('/pastel/')), 'oude opslag met pastel (bewust gekozen) blijft pastel');
+    }
+    ok(fout.length === 0, `${schema}: geen scriptfouten${fout.length ? ': ' + fout.join(' | ') : ''}`);
+    await ctx.close();
+  }
 }
 
 // 1.8.1: alle perioden aan = geen periodefilter; gekozen chips duidelijk zichtbaar (ook donker); oude opslag genormaliseerd

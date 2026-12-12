@@ -423,3 +423,11 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
   .werk.kaartje-open :is(.bronknop-houder,.leaflet-control-attribution){display:none!important}
   .werk.bron-open .leaflet-control-scale{visibility:hidden}
 }
+
+
+
+/* 1.10.0 Esri: Leaflet telt tegelranden op (plus-lighter); bij halve zoomstappen geeft dat lichte naden. Gewoon over elkaar leggen,
+   met de zeekleur van de Esri-kaart als ondergrond, zodat een halve randpixel niet opvalt. */
+.kaartvlak[data-basis-id^=esri] img.leaflet-tile{mix-blend-mode:normal}
+.kaartvlak[data-basis-id=esri-licht]{background:#d0cfd4}
+.kaartvlak[data-basis-id=esri-licht-donker]{background:#222327}
