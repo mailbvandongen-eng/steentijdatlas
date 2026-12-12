@@ -3034,6 +3034,294 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0090",
+    "gebied_id": "GB-0104",
+    "naam": "De Hoge Veluwe, vuursteenvindplaats(en) (park noemt Otterlose en Pampelse Zand samen)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'in uitgestoven delen van het Pampelse en Otterlose Zand'; geen plek of coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-146",
+       "pagina": "22",
+       "citaat": "De vondst van verschillende soorten vuurstenen werktuigen, in uitgestoven delen van het Pampelse en Otterlose Zand, maakt duidelijk dat dit ge ... bied in het Neolithicum bezocht werd door jagers."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0091",
+    "gebied_id": "GB-0150",
+    "naam": "Otterlose Zand, vuursteenvindplaats(en) (park noemt Otterlose en Pampelse Zand samen)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'in uitgestoven delen van het Pampelse en Otterlose Zand'; geen plek of coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-146",
+       "pagina": "22",
+       "citaat": "De vondst van verschillende soorten vuurstenen werktuigen, in uitgestoven delen van het Pampelse en Otterlose Zand, maakt duidelijk dat dit ge ... bied in het Neolithicum bezocht werd door jagers."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0092",
+    "gebied_id": "GB-0280",
+    "naam": "Mosselsche Zand/Arnhemseweg, Otterlo (AMK 3268): haardplaatsen en vuursteen",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'ten zuiden van het onderzoeksgebied' (vakantiepark De Zanding) en de naam Mosselsche Zand/Arnhemseweg; geen coördinaat in het rapport.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-147",
+       "pagina": "19",
+       "citaat": "Ten zuiden van het onderzoeksgebied ligt een terrein van hoge archeologische waarde met 2 haardplaatsen en vuursteenartefacten (Gravette-spitsen) te Otterlo, Mosselsche Zand/Arnhemseweg (monumentnummer 3268)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0093",
+    "gebied_id": "GB-0280",
+    "naam": "Mosselsche Zand, opgraving met bewoningssporen",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Opgraving door de ROB, volgens de tabel.",
+    "ligging": {
+     "tekst": "Alleen 'op het Mosselsche Zand'; de tabel noemt circa 1,0 km ten zuiden van het plangebied, zonder coördinaat.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-147",
+       "pagina": "23",
+       "citaat": "Uit de directe omgeving van het onderzoeksgebied zijn (vuursteen)vindplaatsen uit het Laat-Paleolithicum, het Mesolithicum en het Neolithicum bekend, waarvan enkele zijn aangetroffen bij veldkarteringen. In één geval zijn bij een opgraving op het Mosselsche Zand bewoningssporen uit het Mesolithicum aangetroffen."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78226,
+     52.09883
+    ]
+   },
+   "properties": {
+    "id": "VP-0094",
+    "gebied_id": "GB-0528",
+    "naam": "De Zanding, concentratie A II (knoopschrabbers)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Gebiedje van ca. 20 bij 5 m; de schrabbers lagen in een kerngebied van ca. 2 bij 2 m.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de knoopschrabbers van concentratie A II in de vondstenlijst (bijlage 6) van het artikel.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-148",
+       "pagina": "23",
+       "citaat": "AII 001 182069 456805 Knoopschrabber"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78916,
+     52.09369
+    ]
+   },
+   "properties": {
+    "id": "VP-0095",
+    "gebied_id": "GB-0528",
+    "naam": "De Zanding, concentratie A III (vuursteenbewerking)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Gebiedje van ca. 5 bij 10 m waar vuursteen bewerkt is.",
+    "ligging": {
+     "tekst": "RD-coördinaat in de vondstenlijst (bijlage 6), met vijf cijfers per as opgegeven (18254 / 45623); middelpunt van dat vak van 10 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-148",
+       "pagina": "23",
+       "citaat": "AIII 002 18254 45623 Geofact"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      5.78819,
+      52.093185
+     ],
+     [
+      5.788146,
+      52.093149
+     ],
+     [
+      5.788145,
+      52.093113
+     ],
+     [
+      5.78829,
+      52.093023
+     ],
+     [
+      5.785337,
+      52.09403
+     ],
+     [
+      5.785249,
+      52.093986
+     ],
+     [
+      5.787165,
+      52.0945
+     ],
+     [
+      5.788905,
+      52.093272
+     ],
+     [
+      5.783431,
+      52.097929
+     ]
+    ]
+   },
+   "properties": {
+    "id": "VP-0096",
+    "gebied_id": "GB-0528",
+    "naam": "De Zanding, losse spitsen (gebied A I)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Losse vondsten op uitgestoven plekken; niet in situ.",
+    "ligging": {
+     "tekst": "RD-coördinaten van negen spitsen in de vondstenlijst (bijlage 6), afbeelding 3.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-148",
+       "pagina": "24",
+       "citaat": "AI 005 182479 456179 Kremser-spits"
+      }
+     ],
+     "labels": [
+      "Kremser-spits (AI 005)",
+      "Trapezium (AI 006)",
+      "Trapezium (AI 001)",
+      "Vierhoek (AI 079)",
+      "Transversaalspits (AI 009)",
+      "Transversaalspits (AI 010)",
+      "Transversaalspits (AI 061)",
+      "Spits met weerhaken (AI 080)",
+      "Driehoek met holle basis (AI 016)"
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0097",
+    "gebied_id": "GB-0556",
+    "naam": "Pampelse Zand, vuursteenvindplaats(en) (park noemt Otterlose en Pampelse Zand samen)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'in uitgestoven delen van het Pampelse en Otterlose Zand'; geen plek of coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-146",
+       "pagina": "22",
+       "citaat": "De vondst van verschillende soorten vuurstenen werktuigen, in uitgestoven delen van het Pampelse en Otterlose Zand, maakt duidelijk dat dit ge ... bied in het Neolithicum bezocht werd door jagers."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0098",
+    "gebied_id": "GB-0687",
+    "naam": "Havelte-Holtingerzand (vindplaats Voerman 1935/36)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "De werktuigen lagen op de scheiding van los jong zand en het oude dekzand, verspreid over een ellips van 12 bij 4 m.",
+    "ligging": {
+     "tekst": "Beschreven als 'in de meest noordelijke van de stuifzandkuilen' van het Holtingerzand; er staat een schetskaartje bij B in het artikel, maar geen coördinaat.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-149",
+       "pagina": "2",
+       "citaat": "In de meest Noordelijke van deze kuilen, vermoedelijk, evenals de zoo juist vermelde rug (waarin ze ligt), ontstaan tijdens orkaanperioden van den laatsten, of Würm-IJstijd, vond ik de voorwerpen"
+      }
+     ]
+    }
+   }
   }
  ]
 }

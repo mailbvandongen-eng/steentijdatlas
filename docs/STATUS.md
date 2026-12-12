@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.13.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.14.0)
+
+**Nieuw in 1.14.0:** ronde 4 van de actieve stuifzanden. Uitgewerkt: De Zanding, Otterlose Zand, Pampelse Zand, De Hoge Veluwe, Mosselse Zand, Holtingerzand (Havelte Groep). Vijftien doorzocht zonder resultaat. Let op: de volgorde in de wachtrij (DANS-vermeldingen bij de naam) werd bij de bovenste gebieden vervuild door naamgenoten elders. Nu 98 vindplaatsen, 162 vondsten, 148 bronnen, 44 foto's. Van de actieve stuifzanden staan er 133 nog open in de wachtrij.
 
 **Nieuw in 1.13.0:** ronde 3 van de actieve stuifzanden. Uitgewerkt: De Strubben-Kniphorstbosch (Hamburgcultuur, Mesolithicum, TRB, hunebedden D7/D8), Boswachterij Sleenerzand (hunebed D49), Balloërveld, Gasterse Duinen (hunebed D10), Noorderduinen (hunebed D1), Holtesch (status O). Veertien doorzocht zonder resultaat, twee op "later". Nu 89 vindplaatsen, 147 vondsten, 143 bronnen, 41 foto's. Van de actieve stuifzanden staan er 154 nog open in de wachtrij.
 

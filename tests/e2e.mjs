@@ -277,7 +277,7 @@ for (const [naam, profiel] of PROFIELEN) {
   }
 
   // fase 2: afgeleid stuifzandgebied met echte begrenzing (deeplink)
-  await pg.goto(BASIS + 'index.html#gebied-GB-0104');
+  await pg.goto(BASIS + 'index.html#gebied-GB-0124');
   await pg.waitForSelector('#paneel-inhoud h1');
   ok(await pg.locator('.badge:has-text("Afgeleid uit landelijke kaarten")').count() === 1, 'afgeleid gebied gemarkeerd');
   ok(/ha stuifzand/.test(await pg.locator('.feiten').textContent()), 'oppervlakte getoond');

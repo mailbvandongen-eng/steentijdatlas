@@ -378,6 +378,69 @@
   "bewerking": "verkleind en omgezet naar WebP"
  },
  {
+  "id": "IMG-gb-0150",
+  "soort": "gebied",
+  "onderwerp": "GB-0150",
+  "bestand": "img/gb-0150-800.webp",
+  "varianten": {
+   "400": "img/gb-0150-400.webp",
+   "800": "img/gb-0150-800.webp",
+   "1600": "img/gb-0150-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Het Otterlose Zand (zuidzijde) met een boomstronk op de voorgrond",
+  "titel": "20160906 Otterlose Zand1.jpg",
+  "maker": "Gouwenaar",
+  "licentie": "CC0",
+  "licentieUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "bron": "https://commons.wikimedia.org/wiki/File%3A20160906_Otterlose_Zand1.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0556",
+  "soort": "gebied",
+  "onderwerp": "GB-0556",
+  "bestand": "img/gb-0556-800.webp",
+  "varianten": {
+   "400": "img/gb-0556-400.webp",
+   "800": "img/gb-0556-800.webp",
+   "1600": "img/gb-0556-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Het Pampelse Zand in de Hoge Veluwe met bloeiende heide",
+  "titel": "20160830 Pampelse Zand.jpg",
+  "maker": "Gouwenaar",
+  "licentie": "CC0",
+  "licentieUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "bron": "https://commons.wikimedia.org/wiki/File%3A20160830_Pampelse_Zand.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0687",
+  "soort": "gebied",
+  "onderwerp": "GB-0687",
+  "bestand": "img/gb-0687-800.webp",
+  "varianten": {
+   "400": "img/gb-0687-400.webp",
+   "800": "img/gb-0687-800.webp",
+   "1600": "img/gb-0687-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Het Holtingerzand in de gemeente Westerveld met een bloeiende struik",
+  "titel": "Holtingerzand.jpg",
+  "maker": "Gouwenaar",
+  "licentie": "Public domain",
+  "licentieUrl": "",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AHoltingerzand.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
   "id": "IMG-gb-0206",
   "soort": "gebied",
   "onderwerp": "GB-0206",

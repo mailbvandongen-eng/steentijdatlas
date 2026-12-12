@@ -394,18 +394,18 @@
    "naam": "Zuiderveld (Westerveld)",
    "oppervlakte_ha": 46.5,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "28 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS vindt alleen Zuiderveld in Nijmegen en Putten; webzoekopdracht niets."
   },
   {
    "id": "GB-0721",
    "naam": "Oosterveld",
    "oppervlakte_ha": 28.1,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "10 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS vindt alleen andere Oosterveld-plaatsen (Norg, Hoogeveen, Emmen, Hengelo)."
   },
   {
    "id": "GB-0387",
@@ -421,27 +421,27 @@
    "naam": "Het Reestdal",
    "oppervlakte_ha": 17.5,
    "gemeente": "De Wolden",
-   "status": "open",
-   "datum": null,
-   "notitie": "6 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS-rapporten over het Reestdal bij Balkbrug geven alleen verwachtingen; niets over steentijdvondsten in dit stuifzand."
   },
   {
    "id": "GB-0566",
    "naam": "Berg en Dal",
    "oppervlakte_ha": 43.8,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "5 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS vindt alleen Berg en Dal bij Nijmegen."
   },
   {
    "id": "GB-0400",
    "naam": "Molenheide (Heeze-Leende)",
    "oppervlakte_ha": 74.8,
    "gemeente": "Heeze-Leende",
-   "status": "open",
-   "datum": null,
-   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS vindt Molenheide bij Soerendonk, Alphen en Schijndel; rijksmonument 45430 (Grote Heide) ligt ca. 4 km noordelijker."
   },
   {
    "id": "GB-0908",
@@ -466,27 +466,27 @@
    "naam": "Oosterzand",
    "oppervlakte_ha": 217.3,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "3 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS vindt alleen Oosterzand bij Heiloo en Grootegast."
   },
   {
    "id": "GB-0633",
    "naam": "Westerveld",
    "oppervlakte_ha": 35.6,
    "gemeente": "Tynaarlo",
-   "status": "open",
-   "datum": null,
-   "notitie": "3 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en webzoekopdracht: niets over dit Westerveld."
   },
   {
    "id": "GB-0104",
    "naam": "De Hoge Veluwe",
    "oppervlakte_ha": 780.3,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "2 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "De Hoge Veluwe: Cultuurhistorische Visie NPDHV 2023."
   },
   {
    "id": "GB-0508",
@@ -511,36 +511,36 @@
    "naam": "Beerzerzand",
    "oppervlakte_ha": 363.6,
    "gemeente": "Ommen",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS (Beerzerveld/Beerzerhaar): geen steentijdvondst in het zand; webzoekopdracht niets."
   },
   {
    "id": "GB-0129",
    "naam": "Boschhuizerbergen",
    "oppervlakte_ha": 336.5,
    "gemeente": "Venray",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS geen treffers; webzoekopdracht alleen Ysselsteyn (ca. 8 km ten zuiden)."
   },
   {
    "id": "GB-0131",
    "naam": "Doornspijksche Heide",
    "oppervlakte_ha": 335.6,
    "gemeente": "Elburg",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS geen treffers; webzoekopdracht alleen Doornspijk en Oldebroek."
   },
   {
    "id": "GB-0135",
    "naam": "Kriekelareduinen",
    "oppervlakte_ha": 322.7,
    "gemeente": "Woensdrecht",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS geen treffers; webzoekopdracht niets over Brabantse Wal-duinen."
   },
   {
    "id": "GB-0137",
@@ -565,18 +565,18 @@
    "naam": "Otterlose Zand",
    "oppervlakte_ha": 263.5,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Otterlose Zand: Cultuurhistorische Visie NPDHV 2023."
   },
   {
    "id": "GB-0155",
    "naam": "Quin",
    "oppervlakte_ha": 253.8,
    "gemeente": "Bergen (L)",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS geen treffers; webzoekopdracht Maasduinen niets."
   },
   {
    "id": "GB-0158",
@@ -610,9 +610,9 @@
    "naam": "Paddenhoek",
    "oppervlakte_ha": 199.6,
    "gemeente": "Bergen (L)",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS geen treffers; webzoekopdracht Maasduinen niets."
   },
   {
    "id": "GB-0191",
@@ -637,9 +637,9 @@
    "naam": "Gemeenteheide",
    "oppervlakte_ha": 194.3,
    "gemeente": "Bergen (L)",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS geen treffers; webzoekopdracht Maasduinen niets."
   },
   {
    "id": "GB-0200",
@@ -700,9 +700,9 @@
    "naam": "Bosserheide",
    "oppervlakte_ha": 126.4,
    "gemeente": "Bergen (L)",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS vindt alleen Bosserheide in Koningsbosch (Echt-Susteren); webzoekopdracht niets."
   },
   {
    "id": "GB-0259",
@@ -736,9 +736,9 @@
    "naam": "Mosselse Zand",
    "oppervlakte_ha": 117.6,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Mosselse Zand: SOB Research 2009 (ARCHIS2, AMK 3268)."
   },
   {
    "id": "GB-0285",
@@ -747,7 +747,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten. Aanwijzing: Steekproef 2005-12/08 noemt grafheuvelterrein (ARCHIS 8612, Neolithicum-IJzertijd, vuursteen en aardewerk) ca. 500 m ten oosten van een plangebied bij Hijkerveld; ligging t.o.v. het stuifzand nog uitzoeken."
   },
   {
    "id": "GB-0288",
@@ -1078,9 +1078,9 @@
    "naam": "De Zanding",
    "oppervlakte_ha": 49.6,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "De Zanding: Vonhof (amateurartikel, RD-coördinaten)."
   },
   {
    "id": "GB-0531",
@@ -1114,9 +1114,9 @@
    "naam": "Pampelse Zand",
    "oppervlakte_ha": 46.0,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Pampelse Zand: Cultuurhistorische Visie NPDHV 2023."
   },
   {
    "id": "GB-0576",
@@ -1222,9 +1222,9 @@
    "naam": "Holtingerzand",
    "oppervlakte_ha": 31.1,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Holtingerzand: Voerman 1937, Stapert 2005 (Havelte Groep)."
   },
   {
    "id": "GB-0699",

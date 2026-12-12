@@ -3114,5 +3114,324 @@
   "omschrijving": "Klopsteen, wrijfsteen met twee gepolijste vlakken en een zadelvormige maalsteen.",
   "onzekerheid": "Wrijfsteen Mesolithicum tot IJzertijd; maalsteen Neolithicum tot IJzertijd.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0148",
+  "vindplaats_id": "VP-0090",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-146",
+    "pagina": "22"
+   }
+  ],
+  "omschrijving": "Verschillende soorten vuurstenen werktuigen uit uitgestoven delen van het Pampelse en Otterlose Zand.",
+  "onzekerheid": "Aantal, soort en vindplek niet genoemd. Het park rekent ze tot het Neolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0149",
+  "vindplaats_id": "VP-0091",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-146",
+    "pagina": "22"
+   }
+  ],
+  "omschrijving": "Verschillende soorten vuurstenen werktuigen uit uitgestoven delen van het Pampelse en Otterlose Zand.",
+  "onzekerheid": "Aantal, soort en vindplek niet genoemd. Het park rekent ze tot het Neolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0150",
+  "vindplaats_id": "VP-0092",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-147",
+    "pagina": "19"
+   }
+  ],
+  "omschrijving": "Gravette-spitsen en twee haardplaatsen op het terrein Mosselsche Zand/Arnhemseweg.",
+  "onzekerheid": "Gemeld uit ARCHIS2; aantal en datering niet genoemd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0151",
+  "vindplaats_id": "VP-0093",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-147",
+    "pagina": "23"
+   }
+  ],
+  "omschrijving": "Bewoningssporen bij een opgraving op het Mosselsche Zand.",
+  "onzekerheid": "Tekst zegt Mesolithicum, tabel zegt Laat-Paleolithicum (Gravette-spits, twee haardkuilen); niet vast te stellen welke klopt.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0152",
+  "vindplaats_id": "VP-0096",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-148",
+    "pagina": "10"
+   }
+  ],
+  "omschrijving": "Gebroken lange, tweezijdig geretoucheerde spits met glanspatina, gedetermineerd als Kremser-spits.",
+  "onzekerheid": "Typologische determinatie door de vinder; in het bijschrift 'mogelijk fragment'. De Kremser-spits komt voor in de Tjonger- of Federmesser-cultuur; die cultuur is hier niet vastgesteld.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0153",
+  "vindplaats_id": "VP-0096",
+  "domein": "archeologie",
+  "vondsttype": "trapezium",
+  "aantal": 3,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-148",
+    "pagina": "10"
+   }
+  ],
+  "omschrijving": "Drie brede symmetrische trapezia.",
+  "onzekerheid": "Typologische datering; dit type komt ook voor in de Swifterbantcultuur.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0154",
+  "vindplaats_id": "VP-0096",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 3,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-148",
+    "pagina": "10"
+   }
+  ],
+  "omschrijving": "Drie transversaalspitsen.",
+  "onzekerheid": "Waarschijnlijk mesolithisch; een vroeg-neolithische datering is niet uitgesloten.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0155",
+  "vindplaats_id": "VP-0096",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-148",
+    "pagina": "10"
+   }
+  ],
+  "omschrijving": "Twee neolithische spitsen met oppervlakteretouche: een spits met weerhaken en langere schachtdoorn en een gelijkbenige driehoek met holle basis.",
+  "onzekerheid": "Typologische datering. De spits met weerhaken komt vooral voor in de Enkelgrafcultuur en beperkt in de Klokbekercultuur; de driehoek hoort 'zeer waarschijnlijk' bij de Klokbekercultuur.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0156",
+  "vindplaats_id": "VP-0094",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 22,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-148",
+    "pagina": "10"
+   }
+  ],
+  "omschrijving": "22 zeer kleine knoopschrabbers op een plek van ca. 2 bij 2 m, met kernen, afslagen, verbrande vuursteen en 9 aardewerkscherven in de omgeving (concentratie A II).",
+  "onzekerheid": "Datering onzeker: de vondstenlijst noemt 'Meso/neo'; volgens een mondelinge mededeling van E. Drenth kan het geheel bij het eind van het Neolithicum of het begin van de Bronstijd horen.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0157",
+  "vindplaats_id": "VP-0095",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 16,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-148",
+    "pagina": "11"
+   }
+  ],
+  "omschrijving": "16 artefacten (afslagen, retoucheerafslagen, een kling met gebruiksretouche, microdebitage) van een plek waar vuursteen is bewerkt (concentratie A III).",
+  "onzekerheid": "Niet gedateerd; ook mogelijk deels in situ onder een podzol.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0158",
+  "vindplaats_id": "VP-0097",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-146",
+    "pagina": "22"
+   }
+  ],
+  "omschrijving": "Verschillende soorten vuurstenen werktuigen uit uitgestoven delen van het Pampelse en Otterlose Zand.",
+  "onzekerheid": "Aantal, soort en vindplek niet genoemd. Het park rekent ze tot het Neolithicum.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0159",
+  "vindplaats_id": "VP-0098",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 9,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-149",
+    "pagina": "7"
+   },
+   {
+    "id": "B-150",
+    "pagina": "144"
+   }
+  ],
+  "omschrijving": "Steelspitsen (pijlspitsen); negen zijn afgebeeld.",
+  "onzekerheid": "Afgebeeld zijn 30 van de ca. 700 werktuigjes; het totaal aan spitsen noemt de bron niet.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0160",
+  "vindplaats_id": "VP-0098",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 9,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-149",
+    "pagina": "7"
+   }
+  ],
+  "omschrijving": "Steelschrabbers, waaronder vier dubbele; negen zijn afgebeeld.",
+  "onzekerheid": "Afgebeeld zijn 30 van de ca. 700 werktuigjes.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0161",
+  "vindplaats_id": "VP-0098",
+  "domein": "archeologie",
+  "vondsttype": "steker",
+  "aantal": 5,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-149",
+    "pagina": "7"
+   }
+  ],
+  "omschrijving": "Graveerstiften (burins, ook dubbele); vijf zijn afgebeeld.",
+  "onzekerheid": "Afgebeeld zijn 30 van de ca. 700 werktuigjes.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0162",
+  "vindplaats_id": "VP-0098",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 700,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-149",
+    "pagina": "3"
+   }
+  ],
+  "omschrijving": "Ongeveer 700 werktuigjes van vuursteen, plus een paar duizend slagsplinters en een tiental platte kwartsietstenen.",
+  "onzekerheid": "Aantal naar de vinder zelf; het totaal is in 1937 niet nagemeten en de stukken zijn niet opnieuw geteld.",
+  "registratie": "voorbeeld"
  }
 ]

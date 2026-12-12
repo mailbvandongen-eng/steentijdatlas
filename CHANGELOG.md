@@ -1,5 +1,17 @@
 # Changelog Steentijdatlas
 
+## 1.14.0 — 12 december 2026: actieve stuifzanden, ronde 4
+- De wachtrij is op naam gesorteerd op "steentijdvermeldingen bij de naam in DANS". Bij de bovenste gebieden bleken dat bijna allemaal naamgenoten (Zuiderveld in Nijmegen, Oosterveld bij Norg, Berg en Dal bij Nijmegen, Molenheide bij Soerendonk). Die zijn dus niet uitgewerkt maar doorzocht-niets. Echte bronnen vonden we via het Hoge Veluwe-cluster.
+- Zes uitgewerkt, met letterlijke citaten (citaatcheck: 31/31 teruggevonden; liggingscitaten 9/9):
+  - **De Zanding** (Otterlo): amateurartikel van D. Vonhof met RD-coördinaten: Kremser-spits (Laat-Paleolithicum, status O voor cultuur), drie mesolithische trapezia, drie transversaalspitsen, twee neolithische spitsen, concentratie A II (22 knoopschrabbers) en A III. Betrouwbaarheid laag/middel: alles ligt op uitgestoven plekken, dateringen typologisch.
+  - **Otterlose Zand**, **Pampelse Zand** en **De Hoge Veluwe**: Cultuurhistorische Visie NPDHV 2023: vuurstenen werktuigen in uitgestoven delen van het Pampelse en Otterlose Zand, volgens het park uit het Neolithicum. Zonder details; ligging alleen gebied.
+  - **Mosselse Zand**: ARCHIS2-gegevens in een SOB-rapport over een vakantiepark (DANS XVP-6FHT): terrein met twee haardplaatsen en Gravette-spitsen (AMK 3268) en een opgraving met bewoningssporen; het rapport spreekt zichzelf tegen over de periode (tekst Mesolithicum, tabel Laat-Paleolithicum), status O.
+  - **Holtingerzand** (Havelte): Voerman (De Levende Natuur 1937): werkplaats met ca. 700 werktuigjes in een stuifzandkuil, 1935-1936; Stapert (2005, De Steentijd van Nederland): de vindplaats gaf de Havelte Groep (Hamburgien II) zijn naam. Voermans Magdalénien-toeschrijving is verouderd.
+- Vijftien actieve stuifzanden doorzocht zonder resultaat: Zuiderveld (Westerveld), Oosterveld (Midden-Drenthe), Het Reestdal, Berg en Dal (Ede), Molenheide (Heeze-Leende), Oosterzand, Westerveld (Tynaarlo), Beerzerzand, Boschhuizerbergen, Doornspijksche Heide, Kriekelareduinen, Quin, Paddenhoek, Gemeenteheide, Bosserheide (Bergen).
+- Aanwijzing genoteerd: Hijkerveld (grafheuvelterrein ARCHIS 8612 ca. 500 m van een plangebied; ligging t.o.v. het stuifzand nog uitzoeken).
+- Foto's (Commons, CC0/PD, plek in beschrijving gecontroleerd): Otterlose Zand, Pampelse Zand, Holtingerzand. Geen foto voor De Zanding (alleen een extreme panorama), Mosselse Zand en De Hoge Veluwe.
+- Wachtrij: 133 actieve stuifzanden nog open. Nu 98 vindplaatsen, 162 vondsten, 148 bronnen.
+
 ## 1.13.0 — 12 december 2026: actieve stuifzanden, ronde 3
 - Kandidaten ook gezocht via de open linked data van de RCE: archeologische rijksmonumenten met steentijdtermen (933) gesneden met de open actieve stuifzanden.
 - Zes uitgewerkt, met letterlijke citaten (citaatcheck: 33/33 teruggevonden; liggingscitaten handmatig nagezocht):

@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.14.0',
+    date: '2026-12-12',
+    title: 'Hoge Veluwe en Holtingerzand erbij',
+    notes: [
+      'Zes actieve stuifzanden zijn uitgewerkt: De Zanding bij Otterlo (vuurstenen spitsen en twee plekken met vuursteen, gevonden door een amateur), Otterlose Zand, Pampelse Zand en De Hoge Veluwe (vuurstenen werktuigen), Mosselse Zand (haardplaatsen met Gravette-spitsen) en Holtingerzand (een werkplaats uit het Laat-Paleolithicum, naar wie de Havelte Groep heet).',
+      'Vijftien andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+      'Drie nieuwe foto\'s: Otterlose Zand, Pampelse Zand en Holtingerzand.',
+    ],
+  },
+  {
     version: '1.13.0',
     date: '2026-12-12',
     title: 'Hunebedden en zes stuifzanden erbij',

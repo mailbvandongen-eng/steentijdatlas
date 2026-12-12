@@ -1585,5 +1585,60 @@
   "doi": "10.17026/AR/J3EEWZ",
   "url": "https://archaeology.datastations.nl/api/access/datafile/2691625",
   "opmerking": "Paginanummers zijn pdf-pagina's. Vat een veldkartering uit 2005 samen (Archis-zaak 3192553100)."
+ },
+ {
+  "id": "B-146",
+  "type": "beleidsrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Het Nationale Park De Hoge Veluwe",
+  "titel": "Cultuurhistorische Visie Het Nationale Park De Hoge Veluwe",
+  "jaar": 2023,
+  "uitgave": "Het Nationale Park De Hoge Veluwe, Hoenderloo",
+  "url": "https://hogeveluwe.nl/media/0psjqr12/npdhv-cultuurhistorische-visie-2023-web.pdf",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Beleidsdocument van het park; noemt de vondsten alleen in het algemeen, zonder bronverwijzing."
+ },
+ {
+  "id": "B-147",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Wilgen, L.R. van",
+  "titel": "Archeologisch Bureauonderzoek en Verkennend Inventariserend Veldonderzoek door middel van grondboringen Vakantiepark De Zanding, Otterlo, Gemeente Ede",
+  "jaar": 2009,
+  "uitgave": "SOB Research, Heinenoord",
+  "doi": "10.17026/DANS-XVP-6FHT",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1112833",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Het rapport gaat over een vakantiepark bij Otterlo; de gegevens over het Mosselsche Zand zijn de ARCHIS2-gegevens (RACM, 24 november 2008) uit de omgeving van dat plangebied."
+ },
+ {
+  "id": "B-148",
+  "type": "populairwetenschappelijk-artikel",
+  "betrouwbaarheid": "laag",
+  "auteurs": "Vonhof, D.",
+  "titel": "Losse oppervlakte vondsten van vuurstenen artefacten: waardevol of niet?",
+  "uitgave": "Artikel op pari-daeza.nl (zonder jaartal)",
+  "url": "https://www.pari-daeza.nl/index_htm_files/Artikel%20over%20vondsten%20Otterlo%20definitief%20A4%202e%20versie.pdf",
+  "opmerking": "Beschrijving door een amateur-archeoloog die het gebied sinds ca. 2017 systematisch afzoekt; dateringen zijn typologisch, de vondsten liggen niet in situ. Paginanummers zijn de paginanummers van het artikel."
+ },
+ {
+  "id": "B-149",
+  "type": "historische-publicatie",
+  "betrouwbaarheid": "laag",
+  "auteurs": "Voerman, G.H.",
+  "titel": "Nieuwe vondsten van Jong-palaeolithische artefacten in de gemeente Havelte",
+  "jaar": 1937,
+  "uitgave": "De Levende Natuur 42",
+  "url": "https://natuurtijdschriften.nl/pub/491925/DLN0421091164.pdf",
+  "opmerking": "Beschrijving door de vinder zelf (amateur), 1937. Paginanummers zijn pdf-pagina's. De toeschrijving aan het Magdalénien en Solutréen is verouderd; Stapert (2005) rekent de vondsten tot het Hamburgien."
+ },
+ {
+  "id": "B-150",
+  "type": "wetenschappelijk-artikel",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Stapert, D.",
+  "titel": "Het Laat-Paleolithicum in Noord-Nederland. In: Deeben, J., E. Drenth, M.-F. van Oorsouw & L. Verhart (red.), De Steentijd van Nederland",
+  "jaar": 2005,
+  "uitgave": "Archeologie 11/12, Stichting Archeologie, Meppel (tweede druk)",
+  "url": "https://www.awn-archeologie.nl/werkgroep/steentijd/wp-content/uploads/2022/12/Archeologie_11-12_Totaal.pdf",
+  "opmerking": "Hoofdstuk op boekpagina 143-170; paginanummers zijn pdf-pagina's van het hele boek (boekpagina 143-144 staat op pdf-pagina 144)."
  }
 ]
