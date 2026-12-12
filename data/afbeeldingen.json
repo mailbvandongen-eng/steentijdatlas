@@ -504,6 +504,90 @@
   "bewerking": "verkleind en omgezet naar WebP"
  },
  {
+  "id": "IMG-gb-0908",
+  "soort": "gebied",
+  "onderwerp": "GB-0908",
+  "bestand": "img/gb-0908-800.webp",
+  "varianten": {
+   "400": "img/gb-0908-400.webp",
+   "800": "img/gb-0908-800.webp",
+   "1600": "img/gb-0908-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 500,
+  "beschrijving": "Open stuifzand met heide op het Balloërveld",
+  "titel": "Balloërveld, natuurgebied in Drenthe 021.jpg",
+  "maker": "Agnes Monkelbaan",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3ABallo%C3%ABrveld%2C_natuurgebied_in_Drenthe_021.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0477",
+  "soort": "gebied",
+  "onderwerp": "GB-0477",
+  "bestand": "img/gb-0477-800.webp",
+  "varianten": {
+   "400": "img/gb-0477-400.webp",
+   "800": "img/gb-0477-800.webp",
+   "1600": "img/gb-0477-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 469,
+  "beschrijving": "Oude eik op de heide van de Strubben-Kniphorstbosch",
+  "titel": "Hondsrug, De Strubben-Kniphorstbosch 004.jpg",
+  "maker": "Agnes Monkelbaan",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AHondsrug%2C_De_Strubben-Kniphorstbosch_004.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0373",
+  "soort": "gebied",
+  "onderwerp": "GB-0373",
+  "bestand": "img/gb-0373-800.webp",
+  "varianten": {
+   "400": "img/gb-0373-400.webp",
+   "800": "img/gb-0373-800.webp",
+   "1600": "img/gb-0373-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Heide en berken in de Gasterse Duinen",
+  "titel": "Zicht op de Gasterse Duinen - Gasteren - 20528303 - RCE.jpg",
+  "maker": "Bert van As",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AZicht_op_de_Gasterse_Duinen_-_Gasteren_-_20528303_-_RCE.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0447",
+  "soort": "gebied",
+  "onderwerp": "GB-0447",
+  "bestand": "img/gb-0447-800.webp",
+  "varianten": {
+   "400": "img/gb-0447-400.webp",
+   "800": "img/gb-0447-800.webp",
+   "1600": "img/gb-0447-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 450,
+  "beschrijving": "Hunebed D1 op de helling van een zandheuvel bij Steenbergen",
+  "titel": "D1 op de helling van een zandheuvel.jpg",
+  "maker": "Encyacht",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3AD1_op_de_helling_van_een_zandheuvel.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
   "id": "IMG-vuistbijl",
   "soort": "vondsttype",
   "onderwerp": "vuistbijl",

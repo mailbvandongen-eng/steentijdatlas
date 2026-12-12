@@ -1467,5 +1467,123 @@
   "uitgave": "Geraadpleegd 2026-12-12",
   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45641",
   "opmerking": "Ligging (middelpunt van het beschermde terrein) uit de open linked data van de RCE (rijksmonument 44053)."
+ },
+ {
+  "id": "B-135",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Van Popta, Y.T.",
+  "titel": "Plangebied Sleenerzand te Noord-Sleen, gemeente Coevorden. Archeologisch vooronderzoek: een bureauonderzoek",
+  "jaar": 2025,
+  "uitgave": "RAAP-rapport 7544, Weesp",
+  "doi": "10.17026/AR/BXZIB5",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/4115076",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Het plangebied (900 ha) is groter dan het stuifzand."
+ },
+ {
+  "id": "B-136",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45998 (Schoonoord, Papeloze Kerk)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45998",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-137",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45999 (Sleen, grafheuvels)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45999",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-138",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45015 (Gasteren, Schipborgerweg)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45015",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-139",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45014 (Gasteren, grafheuvel)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45014",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-140",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45032 (Gasteren, 3 grafheuvels)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45032",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-141",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 467460 (Roden, Noorderduinen, hunebed D1)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/467460",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-142",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Jager, S.W.",
+  "titel": "Anloo - De Strubben, Kniphorstbos. Een archeologische kartering, inventarisatie en waardering",
+  "jaar": 1988,
+  "uitgave": "Nederlandse Archeologische Rapporten 7, Rijksdienst voor het Oudheidkundig Bodemonderzoek, Amersfoort",
+  "doi": "10.17026/DANS-XEA-V7Z5",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1737078",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Het onderzoeksgebied is het militaire oefenterrein Anloo (238 ha), groter dan het stuifzand zelf."
+ },
+ {
+  "id": "B-143",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 522161 (Anloo, Strubben/Kniphorstbos)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/522161",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) berekend uit de begrenzing in de open linked data van de RCE."
+ },
+ {
+  "id": "B-144",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Kerkhoven, A.A.",
+  "titel": "Crabbeweg 2 te Balloo (Schaapskooi). Archeologisch Bureauonderzoek en Inventariserend Veldonderzoek (verkennend en karterende fase)",
+  "jaar": 2012,
+  "uitgave": "Transect-rapport 188, Utrecht",
+  "doi": "10.17026/DANS-25T-QXDN",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/660851",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Vat eerdere vondsten samen; noemt als bron voor de pingoruïne Spek & Zomer (jaar onbekend)."
+ },
+ {
+  "id": "B-145",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Boekema, Y.",
+  "titel": "Plangebied Holtesch nabij Hooghalen, gemeente Midden-Drenthe; archeologisch vooronderzoek: een inventariserend veldonderzoek (verkennend booronderzoek)",
+  "jaar": 2023,
+  "uitgave": "RAAP-rapport 6377, Weesp",
+  "doi": "10.17026/AR/J3EEWZ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2691625",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Vat een veldkartering uit 2005 samen (Archis-zaak 3192553100)."
  }
 ]

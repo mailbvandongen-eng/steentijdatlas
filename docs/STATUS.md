@@ -1,6 +1,8 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.12.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.13.0)
 
-**Nieuw in 1.12.0:** ronde 2 van de actieve stuifzanden. Uitgewerkt: Weerterheide, Westerzand, Cadettenkamp, Postiljon (Trechterbekercultuur, rijksmonument, punt ca. 100 m), Lemelerberg (status O), Heuvingerzand (status O). Veertien doorzocht zonder resultaat. Nu 73 vindplaatsen, 137 vondsten, 132 bronnen. Van de actieve stuifzanden staan er 176 nog open in de wachtrij.
+**Nieuw in 1.13.0:** ronde 3 van de actieve stuifzanden. Uitgewerkt: De Strubben-Kniphorstbosch (Hamburgcultuur, Mesolithicum, TRB, hunebedden D7/D8), Boswachterij Sleenerzand (hunebed D49), Balloërveld, Gasterse Duinen (hunebed D10), Noorderduinen (hunebed D1), Holtesch (status O). Veertien doorzocht zonder resultaat, twee op "later". Nu 89 vindplaatsen, 147 vondsten, 143 bronnen, 41 foto's. Van de actieve stuifzanden staan er 154 nog open in de wachtrij.
+
+**In 1.12.0:** ronde 2 van de actieve stuifzanden. Uitgewerkt: Weerterheide, Westerzand, Cadettenkamp, Postiljon (Trechterbekercultuur, rijksmonument, punt ca. 100 m), Lemelerberg (status O), Heuvingerzand (status O). Veertien doorzocht zonder resultaat. Nu 73 vindplaatsen, 137 vondsten, 132 bronnen. Van de actieve stuifzanden staan er 176 nog open in de wachtrij.
 
 **Nieuw in 1.11.0:** wachtrij voor alle actieve stuifzanden (categorie 1) in `docs/wachtrij-actief-stuifzand.json` (Bob 12-12: eerst alle actieve stuifzanden, daarna alleen plekken waar echt zand op de kaart ligt). Zes uitgewerkt: Kootwijksche Veld (Hamburgcultuur, RAM 184, exact punt), Lange Duinen, Boshoverheide (RAM 209), Zuiderheide (RAM 271), Oirschotse Heide (Ahrensburgcultuur, BAAC 2023 en RAAP 1394), Schaopedobbe (CMA 8228, punt ca. 100 m). Dertien doorzocht zonder resultaat (open vraag in de data, `scripts/fase3/doorzocht.py`). Nu 32 uitgewerkte gebieden, 67 vindplaatsen, 131 vondsten, 124 bronnen. Van de actieve stuifzanden staan er 196 nog open in de wachtrij.
 

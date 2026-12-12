@@ -2604,6 +2604,436 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.77327,
+     52.8202
+    ]
+   },
+   "properties": {
+    "id": "VP-0074",
+    "gebied_id": "GB-0148",
+    "naam": "Hunebed D49, de Papeloze Kerk (rijksmonument 45998)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Ligt ca. 300 m buiten de huidige stuifzandgrens.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-136",
+       "citaat": "POINT(6.773265 52.820199)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.77289,
+     52.81357
+    ]
+   },
+   "properties": {
+    "id": "VP-0075",
+    "gebied_id": "GB-0148",
+    "naam": "Sleenerzand, terrein met 34 grafheuvels (rijksmonument 45999)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Datering Neolithicum tot IJzertijd; ligt net buiten de huidige stuifzandgrens.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-137",
+       "citaat": "POINT(6.772894 52.813571)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0076",
+    "gebied_id": "GB-0148",
+    "naam": "Sleenerzand, mesolithische vindplaats op de rand van een mogelijke pingoruïne (AMK-terrein 9582)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "In het uiterste westen van het plangebied; geen coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-135",
+       "pagina": "15",
+       "citaat": "In het uiterste westen van het onderzoeksgebied ligt nog een terrein van archeologische waarde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0077",
+    "gebied_id": "GB-0148",
+    "naam": "Sleenerzand, mesolithische werktuigen in de landduinen (vondst 1989)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Zone met landduinen in het uiterste zuidoosten van het plangebied; de bron toont de plek alleen op een kaartfiguur.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-135",
+       "pagina": "16",
+       "citaat": "De derde vondstlocatie ligt in de zone met landduinen in het uiterste zuidoosten"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65874,
+     53.04243
+    ]
+   },
+   "properties": {
+    "id": "VP-0078",
+    "gebied_id": "GB-0373",
+    "naam": "Hunebed D10 (rijksmonument 45015)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-138",
+       "citaat": "POINT(6.658735 53.042432)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65921,
+     53.04678
+    ]
+   },
+   "properties": {
+    "id": "VP-0079",
+    "gebied_id": "GB-0373",
+    "naam": "Gasterse Duinen, grafheuvel (rijksmonument 45014)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Datering Neolithicum en/of Bronstijd.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-139",
+       "citaat": "POINT(6.659212 53.046777)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65107,
+     53.05161
+    ]
+   },
+   "properties": {
+    "id": "VP-0080",
+    "gebied_id": "GB-0373",
+    "naam": "Gasterse Duinen, drie grafheuvels (rijksmonument 45032)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Datering Neolithicum en/of Bronstijd.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-140",
+       "citaat": "POINT(6.651066 53.051613)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.41051,
+     53.10487
+    ]
+   },
+   "properties": {
+    "id": "VP-0081",
+    "gebied_id": "GB-0447",
+    "naam": "Hunebed D1 (rijksmonument 467460)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-141",
+       "citaat": "POINT(6.410506 53.104866)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0082",
+    "gebied_id": "GB-0477",
+    "naam": "Strubben-Kniphorstbos, dekzandrug bij het Boekweitenveentje (codenr. 64)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Ook de enige Hamburg-vindplaats die op de kaart staat, ligt volgens de bron op de zuidflank van een dekzandrug (codenr. 64).",
+    "ligging": {
+     "tekst": "Dekzandrug nabij het Boekweitenveentje; de bron geeft de plek alleen op een kaartbijlage zonder coördinaten.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-142",
+       "pagina": "24",
+       "citaat": "Het gaat hier om een mesolithisch kernbijltje, dat afkomstig is van een dekzandrug nabij het Boekweitenveentje"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0083",
+    "gebied_id": "GB-0477",
+    "naam": "Strubben-Kniphorstbos, drie Hamburg-vindplaatsen van verzamelaars",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": true,
+    "registratie": "voorbeeld",
+    "opmerking": "De bron schermt de ligging bewust af.",
+    "ligging": {
+     "tekst": "Geheim gehouden op verzoek van de verzamelaars.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-142",
+       "pagina": "24",
+       "citaat": "De overige vindplaatsen worden op verzoek van de betreffende verzamelaars geheim gehouden"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0084",
+    "gebied_id": "GB-0477",
+    "naam": "Hunebed D7 (Schipborg)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Op het oefenterrein; de bron noemt geen coördinaat.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-142",
+       "pagina": "25",
+       "citaat": "Op het oefenterrein zelf liggen twee hunebedden, namelijk hunebed D7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0085",
+    "gebied_id": "GB-0477",
+    "naam": "Hunebed D8 (Kniphorstbos)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Op het oefenterrein; de bron noemt geen coördinaat.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-142",
+       "pagina": "25",
+       "citaat": "Op het oefenterrein zelf liggen twee hunebedden, namelijk hunebed D7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0086",
+    "gebied_id": "GB-0477",
+    "naam": "Strubben-Kniphorstbos, TRB-aardewerk op verschillende plaatsen",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Codenrs. 10, 31, 43, 64, 82, 84 en 91 op de kaartbijlage van de bron; geen coördinaten.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-142",
+       "pagina": "25",
+       "citaat": "zijn aardewerkvondsten aangetroffen, die wijzen op bewoning van de TRB-cultuur"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0087",
+    "gebied_id": "GB-0908",
+    "naam": "Balloërveld, oppervlaktevondsten (Mesolithicum en Trechterbekercultuur)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen \"op het Balloërveld\"; geen plek of coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-144",
+       "pagina": "12",
+       "citaat": "Ook zijn op het Balloërveld oppervlaktevondsten gedaan, die uit het Mesolithicum"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0088",
+    "gebied_id": "GB-0908",
+    "naam": "Balloërveld, mesolithische vindplaatsen bij de pingoruïne",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Bij de pingoruïne op het Balloërveld; de bron geeft geen coördinaat.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-144",
+       "pagina": "12",
+       "citaat": "Mesolithische vindplaatsen zijn ook gevonden bij de pingoruïne op het Balloërveld"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0089",
+    "gebied_id": "GB-1412",
+    "naam": "Holtesch, vuursteen en natuursteen uit een veldkartering (Archis-zaak 3192553100)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Circa 120 m ten noordoosten van het plangebied, op de Holtesch; geen eigen coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-145",
+       "pagina": "14",
+       "citaat": "circa 120 m ten noordoosten van het huidige plangebied, is in 2005 tijdens een veldkartering een hoeveelheid vuursteen daterend uit de"
+      }
+     ]
+    }
+   }
   }
  ]
 }

@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.13.0',
+    date: '2026-12-12',
+    title: 'Hunebedden en zes stuifzanden erbij',
+    notes: [
+      'Zes actieve stuifzanden zijn uitgewerkt: De Strubben-Kniphorstbosch (Hamburgcultuur, een mesolithisch bijltje en de hunebedden D7 en D8), Boswachterij Sleenerzand (hunebed D49), Balloërveld, Gasterse Duinen (hunebed D10), Noorderduinen (hunebed D1) en Holtesch.',
+      'Veertien andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+    ],
+  },
+  {
     version: '1.12.0',
     date: '2026-12-13',
     title: 'Weer zes stuifzanden erbij',

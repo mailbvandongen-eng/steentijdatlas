@@ -2904,5 +2904,215 @@
   "omschrijving": "Vondsten die wijzen op bewoning uit het Laat-Paleolithicum en het Mesolithicum.",
   "onzekerheid": "Soort en aantal vondsten niet beschreven.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0138",
+  "vindplaats_id": "VP-0076",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-135",
+    "pagina": "15"
+   }
+  ],
+  "omschrijving": "Vuursteenvondsten van een mesolithische vindplaats.",
+  "onzekerheid": "Aantal en typen niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0139",
+  "vindplaats_id": "VP-0077",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-135",
+    "pagina": "16"
+   }
+  ],
+  "omschrijving": "Verschillende vuurstenen werktuigen.",
+  "onzekerheid": "Typen niet beschreven; gevonden door een particulier.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0140",
+  "vindplaats_id": "VP-0082",
+  "domein": "archeologie",
+  "vondsttype": "bijl",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-142",
+    "pagina": "24"
+   }
+  ],
+  "omschrijving": "Mesolithisch kernbijltje.",
+  "onzekerheid": "Globaal gedateerd ca. 8800–6700 BP.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0141",
+  "vindplaats_id": "VP-0082",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-142",
+    "pagina": "24"
+   }
+  ],
+  "omschrijving": "Een aantal mesolithische pijlpunten.",
+  "onzekerheid": "Aantal niet genoemd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0142",
+  "vindplaats_id": "VP-0083",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": "hamburg",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-142",
+    "pagina": "24"
+   }
+  ],
+  "omschrijving": "Werktuigen, veel afslagmateriaal en een collectie klingen van één Hamburg-vindplaats.",
+  "onzekerheid": "Aantallen niet genoemd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0143",
+  "vindplaats_id": "VP-0086",
+  "domein": "archeologie",
+  "vondsttype": "aardewerk",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "trb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-142",
+    "pagina": "25"
+   }
+  ],
+  "omschrijving": "Aardewerk van de Trechterbekercultuur.",
+  "onzekerheid": "Aantal niet genoemd; deels rond het oefenterrein.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0144",
+  "vindplaats_id": "VP-0089",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-145",
+    "pagina": "14"
+   }
+  ],
+  "omschrijving": "Twee klingen.",
+  "onzekerheid": "Gedateerd Mesolithicum tot en met Bronstijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0145",
+  "vindplaats_id": "VP-0089",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-145",
+    "pagina": "14"
+   }
+  ],
+  "omschrijving": "Een stuk van een schrabber.",
+  "onzekerheid": "Gedateerd Mesolithicum tot en met Bronstijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0146",
+  "vindplaats_id": "VP-0089",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 2,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-145",
+    "pagina": "14"
+   }
+  ],
+  "omschrijving": "Twee afslagen.",
+  "onzekerheid": "Gedateerd Mesolithicum tot en met Bronstijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0147",
+  "vindplaats_id": "VP-0089",
+  "domein": "archeologie",
+  "vondsttype": "steen-alg",
+  "aantal": 3,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-145",
+    "pagina": "15"
+   }
+  ],
+  "omschrijving": "Klopsteen, wrijfsteen met twee gepolijste vlakken en een zadelvormige maalsteen.",
+  "onzekerheid": "Wrijfsteen Mesolithicum tot IJzertijd; maalsteen Neolithicum tot IJzertijd.",
+  "registratie": "voorbeeld"
  }
 ]

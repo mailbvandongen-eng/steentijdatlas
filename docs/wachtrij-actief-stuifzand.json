@@ -1,6 +1,6 @@
 {
  "toelichting": "Wachtrij fase 3: alle actieve stuifzanden (categorie 1) die nog niet uitgewerkt waren op 12-12-2026. Volgorde van open gebieden: eerst gebieden met aanwijzingen in bronnen, dan het aantal steentijdvermeldingen bij de naam in DANS-rapporten, dan oppervlakte. Doorzoeken = DANS (naam in de metadata, daarna de volledige tekst van de gevonden rapporten) plus een webzoekopdracht. Bob (12-12-2026): eerst alle actieve stuifzanden, daarna alleen plekken waar echt zand op de kaart ligt.",
- "bijgewerkt": "2026-12-13",
+ "bijgewerkt": "2026-12-12",
  "gebieden": [
   {
    "id": "GB-0213",
@@ -358,36 +358,36 @@
    "naam": "Trimunt",
    "oppervlakte_ha": 50.8,
    "gemeente": "Westerkwartier",
-   "status": "open",
-   "datum": null,
-   "notitie": "Paleo-aktueel: mesolithische afslagbijl op een akker bij Trimunt; ligging t.o.v. het stuifzand nog na te gaan."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Trimunt: pingoruïne-onderzoek 2011 vond geen steentijdresten; de afslagbijl uit Paleo-aktueel komt van een akker bij Trimunt, niet uit het stuifzand."
   },
   {
    "id": "GB-0374",
    "naam": "Mantingerveld",
    "oppervlakte_ha": 80.0,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "RAAP-notitie 5119 en bureauonderzoek: veel LP/meso-vondsten in de omgeving van Mantingerveld/-zand."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Mantingerveld: RAAP-notitie 5119 noemt alleen vondsten in de wijdere omgeving."
   },
   {
    "id": "GB-1412",
    "naam": "Holtesch",
    "oppervlakte_ha": 3.4,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "RAAP 6377: klopsteen en wrijfsteen bij booronderzoek; datering nagaan."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Holtesch: RAAP 6377 (veldkartering 2005)."
   },
   {
    "id": "GB-0115",
    "naam": "Nieuw Milligsche Zand",
    "oppervlakte_ha": 494.8,
    "gemeente": "Apeldoorn",
-   "status": "open",
-   "datum": null,
-   "notitie": "Notae Praehistoricae 44: Plättbolzen uit Nieuw-Milligen (Mottenkuil); nagaan of dat in dit stuifzand ligt."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Nieuw Milligsche Zand: Plättbolzen uit Nieuw-Milligen-Mottenkuil (Notae Praehistoricae 44, 2024) staat achter een inlog; ligging t.o.v. het stuifzand nog na te gaan."
   },
   {
    "id": "GB-0548",
@@ -412,9 +412,9 @@
    "naam": "Beerzerveld",
    "oppervlakte_ha": 77.4,
    "gemeente": "Ommen",
-   "status": "open",
-   "datum": null,
-   "notitie": "6 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Beerzerveld: 12 DANS-rapporten zonder steentijdvondsten in het gebied; web niets."
   },
   {
    "id": "GB-0909",
@@ -448,18 +448,18 @@
    "naam": "Balloërveld",
    "oppervlakte_ha": 17.6,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Balloërveld: Transect-rapport 188."
   },
   {
    "id": "GB-1185",
    "naam": "Het Zand (Aa en Hunze)",
    "oppervlakte_ha": 8.1,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "4 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Het Zand (Aa en Hunze): ligt deels in rijksmonument 522161 (Strubben-Kniphorstbos); nagaan of NAR 7 vondsten in dit deel noemt."
   },
   {
    "id": "GB-0183",
@@ -493,18 +493,18 @@
    "naam": "De Pollen",
    "oppervlakte_ha": 53.4,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "1 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "De Pollen: DANS-rapport 2002 over deze zandverstuiving noemt geen vondsten."
   },
   {
    "id": "GB-0110",
    "naam": "Stroesche Zand",
    "oppervlakte_ha": 644.1,
    "gemeente": "Barneveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Stroesche Zand: DANS niets; rijksmonument 45112 (Mesolithicum) ligt grotendeels in het Kootwijksche Veld."
   },
   {
    "id": "GB-0124",
@@ -547,18 +547,18 @@
    "naam": "Dieverzand",
    "oppervlakte_ha": 316.2,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Dieverzand: DANS en web gaven niets."
   },
   {
    "id": "GB-0148",
    "naam": "Boswachterij Sleenerzand",
    "oppervlakte_ha": 268.4,
    "gemeente": "Coevorden",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Boswachterij Sleenerzand: RAAP 7544, rijksmonumenten 45998 (D49) en 45999."
   },
   {
    "id": "GB-0150",
@@ -691,9 +691,9 @@
    "naam": "Echtenerzand",
    "oppervlakte_ha": 150.1,
    "gemeente": "De Wolden",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Echtenerzand: DANS en web gaven niets."
   },
   {
    "id": "GB-0257",
@@ -718,9 +718,9 @@
    "naam": "Rozendaalsche Zand",
    "oppervlakte_ha": 125.0,
    "gemeente": "Rozendaal",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Rozendaalsche Zand: DANS en web gaven niets."
   },
   {
    "id": "GB-0273",
@@ -754,9 +754,9 @@
    "naam": "Kamperzand",
    "oppervlakte_ha": 113.5,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Kamperzand: DANS en web gaven niets."
   },
   {
    "id": "GB-0290",
@@ -781,18 +781,18 @@
    "naam": "Uddelsche Buurtveld",
    "oppervlakte_ha": 109.2,
    "gemeente": "Apeldoorn",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Uddelsche Buurtveld: DANS en web gaven niets."
   },
   {
    "id": "GB-0311",
    "naam": "Loozerheide",
    "oppervlakte_ha": 103.1,
    "gemeente": "Cranendonck",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Loozerheide: DANS en web gaven niets."
   },
   {
    "id": "GB-0313",
@@ -871,9 +871,9 @@
    "naam": "Orvelterzand",
    "oppervlakte_ha": 84.1,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Orvelterzand: DANS en web gaven niets."
   },
   {
    "id": "GB-0362",
@@ -889,9 +889,9 @@
    "naam": "Gasterse Duinen",
    "oppervlakte_ha": 80.2,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Gasterse Duinen: rijksmonumenten 45015 (D10), 45014, 45032."
   },
   {
    "id": "GB-0416",
@@ -916,9 +916,9 @@
    "naam": "Kraloërheide",
    "oppervlakte_ha": 67.2,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Kraloërheide: DANS en web gaven niets."
   },
   {
    "id": "GB-0435",
@@ -943,9 +943,9 @@
    "naam": "Noorderduinen",
    "oppervlakte_ha": 63.5,
    "gemeente": "Noordenveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Noorderduinen: rijksmonument 467460 (D1)."
   },
   {
    "id": "GB-0451",
@@ -1006,9 +1006,9 @@
    "naam": "De Strubben-Kniphorstbosch",
    "oppervlakte_ha": 57.3,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "De Strubben-Kniphorstbosch: NAR 7 (Jager 1988), rijksmonument 522161."
   },
   {
    "id": "GB-0478",
@@ -1087,9 +1087,9 @@
    "naam": "Bedafsche Bergen",
    "oppervlakte_ha": 49.5,
    "gemeente": "Maashorst",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "Bedafsche Bergen: DANS en web gaven niets."
   },
   {
    "id": "GB-0547",

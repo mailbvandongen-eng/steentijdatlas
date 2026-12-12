@@ -1,5 +1,19 @@
 # Changelog Steentijdatlas
 
+## 1.13.0 — 12 december 2026: actieve stuifzanden, ronde 3
+- Kandidaten ook gezocht via de open linked data van de RCE: archeologische rijksmonumenten met steentijdtermen (933) gesneden met de open actieve stuifzanden.
+- Zes uitgewerkt, met letterlijke citaten (citaatcheck: 33/33 teruggevonden; liggingscitaten handmatig nagezocht):
+  - **De Strubben-Kniphorstbosch** (Anloo): Hamburgcultuur (vier vindplaatsen, drie op verzoek van verzamelaars geheim → `gevoelig`), mesolithisch kernbijltje en pijlpunten bij het Boekweitenveentje, TRB-aardewerk, hunebedden D7 en D8, Enkelgrafcultuur (vijf graven), aanwijzingen Klokbeker (status O). Bron: NAR 7 (Jager 1988, kartering 1986) en rijksmonument 522161. Onderzoeksgebied = oefenterrein Anloo (238 ha), groter dan het stuifzand: als onzekerheid vermeld.
+  - **Boswachterij Sleenerzand**: hunebed D49 (Papeloze Kerk, rijksmonument 45998, punt ca. 100 m, ca. 300 m buiten de stuifzandgrens), 34 grafheuvels (45999, Neolithicum–IJzertijd, status O), mesolithische vindplaats op de rand van een mogelijke pingoruïne (AMK 9582), mesolithische werktuigen in de landduinen (1989), vuursteen uit booronderzoek 2010 (RAAP 7544).
+  - **Balloërveld**: oppervlaktevondsten Mesolithicum en Trechterbekercultuur, mesolithische vindplaatsen bij de pingoruïne (Transect-rapport 188, via Spek & Zomer).
+  - **Gasterse Duinen**: hunebed D10 (rijksmonument 45015) en grafheuvels Neolithicum en/of Bronstijd (45014, 45032), punten ca. 100 m.
+  - **Noorderduinen** (Steenbergen): hunebed D1 (rijksmonument 467460), punt ca. 100 m.
+  - **Holtesch** (Hooghalen): veldkartering 2005 met vuursteen Mesolithicum–Bronstijd (klingen, schrabberfragment, afslagen) en klop-, wrijf- en maalsteen (RAAP 6377); perioden status O.
+- Veertien actieve stuifzanden doorzocht zonder resultaat: Trimunt (afslagbijl komt van een akker), Mantingerveld (alleen wijdere omgeving), Dieverzand, Echtenerzand, Beerzerveld, Kraloërheide, Orvelterzand, Uddelsche Buurtveld, Rozendaalsche Zand, Kamperzand, De Pollen, Loozerheide, Bedafsche Bergen, Stroesche Zand (rijksmonument 45112 ligt grotendeels in het Kootwijksche Veld).
+- Op "later": Nieuw Milligsche Zand (Plättbolzen-artikel in Notae Praehistoricae 44 staat achter een inlog), Het Zand (Aa en Hunze) (deels in rijksmonument 522161).
+- Foto's: Balloërveld, Strubben-Kniphorstbosch, Gasterse Duinen, Noorderduinen (hunebed D1). Geen passende foto voor Sleenerzand en Holtesch.
+- Wachtrij: 154 actieve stuifzanden nog open.
+
 ## 1.12.0 — 13 december 2026: actieve stuifzanden, ronde 2
 - Zes uitgewerkt, met letterlijke citaten (citaatcheck: 26/26 teruggevonden):
   - **Weerterheide** (Weerter- en Budelerbergen): verspreide vuursteenvondsten Laat-Paleolithicum B t/m Neolithicum op het oefenterrein (BAAC V-11.0218, 2011); Federmesser, Ahrensburg, Mesolithicum en Midden-Neolithicum volgens Mildner (via RAM 209); afslag uit booronderzoek 2012 (BAAC V-12.0309). Punt: midden van het onderzochte terrein uit de RD-hoekpunten, ca. 1 km.
