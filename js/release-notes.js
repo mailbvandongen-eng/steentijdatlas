@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.12.0',
+    date: '2026-12-13',
+    title: 'Weer zes stuifzanden erbij',
+    notes: [
+      'Zes actieve stuifzanden zijn uitgewerkt: Weerterheide, Westerzand, Cadettenkamp, Postiljon (een nederzetting van de Trechterbekercultuur), Lemelerberg en Heuvingerzand.',
+      'Veertien andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+    ],
+  },
+  {
     version: '1.11.0',
     date: '2026-12-12',
     title: 'Zes stuifzanden erbij',

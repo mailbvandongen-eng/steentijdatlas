@@ -1,5 +1,18 @@
 # Changelog Steentijdatlas
 
+## 1.12.0 — 13 december 2026: actieve stuifzanden, ronde 2
+- Zes uitgewerkt, met letterlijke citaten (citaatcheck: 26/26 teruggevonden):
+  - **Weerterheide** (Weerter- en Budelerbergen): verspreide vuursteenvondsten Laat-Paleolithicum B t/m Neolithicum op het oefenterrein (BAAC V-11.0218, 2011); Federmesser, Ahrensburg, Mesolithicum en Midden-Neolithicum volgens Mildner (via RAM 209); afslag uit booronderzoek 2012 (BAAC V-12.0309). Punt: midden van het onderzochte terrein uit de RD-hoekpunten, ca. 1 km.
+  - **Westerzand** (Havelte): atelier met werktuigjes die Voerman in 1933 raapte en aan het 'Magdalénien' toeschreef (De Levende Natuur 41, 1936); laag betrouwbaar, geen moderne herdeterminatie bekend.
+  - **Cadettenkamp** (Teteringen): steentijdvindplaatsen in het Cadettenkamp (ErfgoedRapport Breda 5), AMK 4885 met Laat-Paleolithicum en Mesolithicum, vijf mesolithische waarnemingen; proefsleuf 2009 in het bos zelf leverde niets op (ErfgoedRapport Breda 35).
+  - **Postiljon** (Laren): nederzetting van de Trechterbekercultuur, Midden-Neolithicum B (RAM 271), rijksmonument 45641 sinds 1983. Ligging uit het Rijksmonumentenregister (open linked data RCE), ca. 100 m.
+  - **Lemelerberg**: alleen een losse vuurstenen dolk, Laat-Neolithicum t/m Midden-Bronstijd (RAAP 1573); periode status O.
+  - **Heuvingerzand**: urn met een krans van twaalf pijlspitsen, ca. 1880 (Bezaan & Popping 1931); status O, datering onbekend.
+- Veertien actieve stuifzanden doorzocht zonder resultaat (DANS-naam + volledige tekst van gevonden rapporten, webzoekopdracht): Steenbergeroosterveld, Zuursche Duinen, Spelderholt, Zinkgat, Gertenkamp, Benderse Heide, Molenveen, Leggelderveld, Gasselterveld (rapporten gaan over terreinen ca. 700 m buiten het stuifzand), Zeegserduinen, Langeloër Duinen, Lheederzand, Planken Wambuis, Caitwickerzand.
+- Aanwijzingen genoteerd in de wachtrij (bovenaan): Trimunt (mesolithische afslagbijl), Mantingerveld, Holtesch, Nieuw Milligsche Zand (Plättbolzen).
+- Foto's: Lemelerberg, Cadettenkamp. Geen passende foto voor Weerterheide, Westerzand, Postiljon, Heuvingerzand.
+- Wachtrij: 176 actieve stuifzanden nog open.
+
 ## 1.11.0 — 12 december 2026: actieve stuifzanden, ronde 1
 - Wachtrij voor alle actieve stuifzanden (categorie 1, 215 nog niet uitgewerkt): `docs/wachtrij-actief-stuifzand.json` (kopie in `werk/fase3/wachtrij.json`). Volgorde: eerst gebieden met aanwijzingen in bronnen, dan steentijdvermeldingen bij de naam in DANS-rapporten (metadata + volledige tekst van de gevonden pdf's), dan oppervlakte. Statussen: open / uitgewerkt / doorzocht-niets / later.
 - Zes uitgewerkt, met letterlijke citaten (citaatcheck: 52/52 teruggevonden; liggingscitaten 13/13):

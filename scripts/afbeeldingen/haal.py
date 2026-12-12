@@ -41,6 +41,8 @@ KEUZES = [
     ('gebied', 'GB-0210', 'Zuiderheide-8.jpg', 'Heide en eiken op de Zuiderheide', []),
     ('gebied', 'GB-0213', 'Een mistige ochtend op de Oirschotse Heide (2021).jpg', 'Zandpad op het oefenterrein van de Oirschotse Heide op een mistige ochtend', []),
     ('gebied', 'GB-0423', 'Wandeltocht door bloeiende heidevelden en zandverstuivingen van de Schaopedobbe (Schapenpoel) 29.jpg', 'Bloeiende heide op een stuifduin in de Schaopedobbe', []),
+    ('gebied', 'GB-0420', 'Lemelerberg.jpg', 'Heide met jeneverbessen op de Lemelerberg, met uitzicht over Salland', []),
+    ('gebied', 'GB-0513', 'Cadettenkamp P1120703.jpg', 'Open stuifzand in het Cadettenkamp bij Teteringen', []),
     ('vondsttype', 'vuistbijl', 'Vuistbijl Rhenen ± 200.000 v.Chr.jpg', 'Vuistbijl uit oude Maasafzettingen bij Rhenen', []),
     ('vondsttype', 'keilmesser', 'Smac Paläolithikum 034.jpg', 'Keilmesser uit Löbnitz (Duitsland), Staatliches Museum für Archäologie Chemnitz', []),
     ('vondsttype', 'kern', 'Top or Topic (CC, Maastricht), vuursteenknol uit Maastricht - 2.jpg', 'Weer in elkaar gezette vuursteenknol (kern met afslagen) uit Maastricht, ca. 250.000 jaar oud', []),

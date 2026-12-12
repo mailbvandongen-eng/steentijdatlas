@@ -1377,5 +1377,95 @@
   "doi": "10.17026/DANS-ZKQ-HE86",
   "url": "https://archaeology.datastations.nl/api/access/datafile/2276620",
   "opmerking": "Gescande pdf; paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-127",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Boer, E.A.M. de",
+  "titel": "Gemeente Cranendonck en Weert, plangebied FFA Oefenterrein Weerterheide. Archeologisch bureauonderzoek",
+  "jaar": 2011,
+  "uitgave": "BAAC-rapport V-11.0218, 's-Hertogenbosch",
+  "doi": "10.17026/DANS-XUX-K3VT",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1261387",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-128",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Voeten, D.F.A.E.",
+  "titel": "Gemeenten Cranendonck en Weert, plangebied FFA Oefenterrein Weerterheide. Inventariserend veldonderzoek (waarderende fase)",
+  "jaar": 2012,
+  "uitgave": "BAAC-rapport V-12.0309, 's-Hertogenbosch",
+  "doi": "10.17026/DANS-23W-GHFT",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1359556",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-129",
+  "type": "historische-publicatie",
+  "betrouwbaarheid": "laag",
+  "auteurs": "Voerman, G.H.",
+  "titel": "Vondsten van jong-palaeolithische artefacten in de gemeente Havelte",
+  "jaar": 1936,
+  "uitgave": "De Levende Natuur 41 (6), p. 172-176",
+  "url": "https://natuurtijdschriften.nl/pub/491774/DLN0411721776.pdf",
+  "opmerking": "Amateurverslag uit 1936. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-130",
+  "type": "historische-publicatie",
+  "betrouwbaarheid": "laag",
+  "auteurs": "Bezaan, J. & Popping, H.J.",
+  "titel": "Nederlandsche praehistorie. Een depot en een nederzetting uit het neolithicum van de Veluwe",
+  "jaar": 1931,
+  "uitgave": "De Levende Natuur 36 (4), p. 105-113",
+  "url": "https://natuurtijdschriften.nl/pub/490878/DLN0361051134.pdf",
+  "opmerking": "De vondst wordt in één zin genoemd. Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-131",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Scholte Lubberink, H.B.G.",
+  "titel": "Aardgastransportleidingen Bornerbroek-Enschede en Ommen-Hankate. Archeologisch vooronderzoek: een inventariserend veldonderzoek, opgravingen en archeologische begeleiding",
+  "jaar": 2007,
+  "uitgave": "RAAP-rapport 1573, Weesp",
+  "doi": "10.17026/DANS-ZU4-JF35",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/951788",
+  "opmerking": "Paginanummers zijn pdf-pagina's van deel 1."
+ },
+ {
+  "id": "B-132",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Nollen, J. & Jonge, L. de",
+  "titel": "Breda Cadettenkamp. Inventariserend veldonderzoek door middel van proefsleuven",
+  "jaar": 2010,
+  "uitgave": "ErfgoedRapport Breda 35, Gemeente Breda",
+  "url": "https://erfgoed.breda.nl/upload/downloads/breda_cadettenkamp.pdf",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-133",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Bink, M.",
+  "titel": "Breda Teteringen. Inventariserend veldonderzoek door middel van proefsleuven",
+  "jaar": 2008,
+  "uitgave": "ErfgoedRapport Breda 5, Gemeente Breda",
+  "url": "https://erfgoed.breda.nl/upload/downloads/teteringen.pdf",
+  "opmerking": "Paginanummers zijn pdf-pagina's."
+ },
+ {
+  "id": "B-134",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45641 (Laren, Postiljon)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45641",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) uit de open linked data van de RCE (rijksmonument 44053)."
  }
 ]

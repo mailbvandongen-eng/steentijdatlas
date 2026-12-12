@@ -462,6 +462,48 @@
   "bewerking": "verkleind en omgezet naar WebP"
  },
  {
+  "id": "IMG-gb-0420",
+  "soort": "gebied",
+  "onderwerp": "GB-0420",
+  "bestand": "img/gb-0420-800.webp",
+  "varianten": {
+   "400": "img/gb-0420-400.webp",
+   "800": "img/gb-0420-800.webp",
+   "1600": "img/gb-0420-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 598,
+  "beschrijving": "Heide met jeneverbessen op de Lemelerberg, met uitzicht over Salland",
+  "titel": "Lemelerberg.jpg",
+  "maker": "Dorsm at Dutch Wikipedia ( Original text: Melissa )",
+  "licentie": "CC BY-SA 3.0",
+  "licentieUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "bron": "https://commons.wikimedia.org/wiki/File%3ALemelerberg.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
+  "id": "IMG-gb-0513",
+  "soort": "gebied",
+  "onderwerp": "GB-0513",
+  "bestand": "img/gb-0513-800.webp",
+  "varianten": {
+   "400": "img/gb-0513-400.webp",
+   "800": "img/gb-0513-800.webp",
+   "1600": "img/gb-0513-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 345,
+  "beschrijving": "Open stuifzand in het Cadettenkamp bij Teteringen",
+  "titel": "Cadettenkamp P1120703.jpg",
+  "maker": "G.Lanting",
+  "licentie": "CC BY 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3ACadettenkamp_P1120703.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
   "id": "IMG-vuistbijl",
   "soort": "vondsttype",
   "onderwerp": "vuistbijl",

@@ -2443,6 +2443,167 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.61496,
+     51.25521
+    ]
+   },
+   "properties": {
+    "id": "VP-0068",
+    "gebied_id": "GB-0114",
+    "naam": "Weerterheide, verspreide vuursteenvondsten op het oefenterrein",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Midden van het onderzochte deel van het oefenterrein (90 ha), berekend uit de vier RD-hoekpunten in het rapport. De vondsten liggen verspreid over dat terrein.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-127",
+       "pagina": "4",
+       "citaat": "170.913/ 363.373"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0069",
+    "gebied_id": "GB-0332",
+    "naam": "Westerzand, atelier van Voerman (1933)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "De stukken waren in 1936 in het bezit van de schrijver.",
+    "ligging": {
+     "tekst": "Een afgeplagd driehoekje heide (50 x 40 x 25 m) aan de voet van een stuifduinwal in het westelijk deel van het Westerzand, aangeduid met A op een schetskaartje zonder coördinaten.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-129",
+       "pagina": "4",
+       "citaat": "Onmiddellijk bij mijn komst kon ik links en rechts artefacten rapen, alle van vuursteen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0070",
+    "gebied_id": "GB-0396",
+    "naam": "Heuvingerzand, urn met twaalf pijlspitsen (ca. 1880)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'in het Heuvingerzand onder Hooghalen'.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-130",
+       "pagina": "3",
+       "citaat": "Heuvingerzand onder genoemd dorp een urn, omgeven door een krans van 12 pijlspitsen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0071",
+    "gebied_id": "GB-0420",
+    "naam": "Lemelerberg, losse vuurstenen dolk (ARCHIS-waarneming 13601)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Alleen 'op de Lemelerberg'; geen plek of coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-131",
+       "pagina": "23",
+       "citaat": "uit de periode Laat Neolithicum t/m Midden Bronstijd op de Lemelerberg"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0072",
+    "gebied_id": "GB-0513",
+    "naam": "Cadettenkamp, terrein met steentijdvondsten (AMK 4885)",
+    "context": "oppervlakte",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Op 900 m ten oosten van het bosperceel aan het Cadettenkamp; vondsten vooral op de zandweg. Geen coördinaat in de bron.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-132",
+       "pagina": "14",
+       "citaat": "Op 900 meter ten oosten van het plangebied ligt een terrein met een hoge archeologische waarde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.22979,
+     52.24514
+    ]
+   },
+   "properties": {
+    "id": "VP-0073",
+    "gebied_id": "GB-0574",
+    "naam": "Laren-Postiljon, nederzetting van de Trechterbekercultuur (rijksmonument 45641)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Het monument beschermt het terrein gedeeltelijk.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-134",
+       "citaat": "POINT(5.2297863369685 52.245135772195)"
+      }
+     ]
+    }
+   }
   }
  ]
 }

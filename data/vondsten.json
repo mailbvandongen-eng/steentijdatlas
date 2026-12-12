@@ -2778,5 +2778,131 @@
   "omschrijving": "Vuurstenen werktuigen en afslagen.",
   "onzekerheid": "Aantal en typen niet beschreven.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0132",
+  "vindplaats_id": "VP-0068",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-127",
+    "pagina": "29"
+   }
+  ],
+  "omschrijving": "Vuurstenen artefacten uit het Laat-Paleolithicum B tot het Neolithicum, verspreid aan het oppervlak.",
+  "onzekerheid": "Aantallen en typen niet beschreven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0133",
+  "vindplaats_id": "VP-0068",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": 1,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-128",
+    "pagina": "7"
+   }
+  ],
+  "omschrijving": "Vuurstenen afslag uit een boring (2012).",
+  "onzekerheid": "Niet gedateerd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0134",
+  "vindplaats_id": "VP-0069",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-129",
+    "pagina": "6"
+   }
+  ],
+  "omschrijving": "Vuurstenen werktuigjes: spitsen met afgestompte zijde, schrabbers, een schaaf, een boorpunt en messen (17 afgebeeld).",
+  "onzekerheid": "Determinatie uit 1936, niet opnieuw bekeken.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0135",
+  "vindplaats_id": "VP-0070",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": 12,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-130",
+    "pagina": "3"
+   }
+  ],
+  "omschrijving": "Twaalf pijlspitsen in een krans rond een urn.",
+  "onzekerheid": "Materiaal (vuursteen of brons) en datering niet vermeld.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0136",
+  "vindplaats_id": "VP-0071",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-131",
+    "pagina": "23"
+   }
+  ],
+  "omschrijving": "Vuurstenen dolk, losse vondst.",
+  "onzekerheid": "Gedateerd Laat-Neolithicum t/m Midden-Bronstijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0137",
+  "vindplaats_id": "VP-0072",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-132",
+    "pagina": "14"
+   }
+  ],
+  "omschrijving": "Vondsten die wijzen op bewoning uit het Laat-Paleolithicum en het Mesolithicum.",
+  "onzekerheid": "Soort en aantal vondsten niet beschreven.",
+  "registratie": "voorbeeld"
  }
 ]
