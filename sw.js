@@ -16,7 +16,7 @@ const v = '?v=' + VERSIE;
 const SCHIL = ['./', 'css/atlas.css' + v, 'js/app.js' + v, 'js/data.js' + v, 'js/app-update.js' + v, 'js/release-notes.js' + v,
   'vendor/leaflet/leaflet.css?v=1.9.4', 'vendor/leaflet/leaflet.js?v=1.9.4', 'favicon.svg', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icoon-192.png'];
-const DATA = ['data/classificatie.json', 'data/bronnen.json', 'data/gebieden-kern.geojson', 'data/gebieden-vlakken.json',
+const DATA = ['data/classificatie.json', 'data/bronnen.json', 'data/gebieden-kern.geojson', 'data/gebieden-vlakken.json', 'data/gebieden-details.json',
   'data/vindplaatsen.geojson', 'data/vondsten.json', 'data/lagen.json', 'data/provincies.geojson', 'data/wijzigingen.json', 'data/afbeeldingen.json'];
 
 self.addEventListener('install', e => {

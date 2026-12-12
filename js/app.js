@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.17.0';
+import { laadRuweData, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.17.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -58,6 +58,7 @@ async function start() {
     matchMedia('(max-width:800px)').addEventListener('change', () => { route(true); setTimeout(() => kaart.invalidateSize(), 50); });
     route();
     vlakkenLaden();
+    detailsLaden();
   } catch (e) {
     werk.dataset.scherm = 'pagina';
     inhoud.innerHTML = `<div class="kader waarsch"><b>De atlas kon niet laden.</b><br>${esc(e.message)}<br><small>Open de site via een webserver (zie README), niet als los bestand.</small></div>`;
@@ -78,6 +79,22 @@ async function vlakkenLaden(poging = 1) {
   } catch {
     if (poging < 3) setTimeout(() => vlakkenLaden(poging + 1), 4000 * poging); // stippen blijven staan tot het lukt
   }
+}
+// De zware teksten (beweringen, tijdlijn, ligging met bronnen) komen na het eerste scherm binnen (data/gebieden-details.json).
+// Pagina's die ze nodig hebben (gebied, bronnen) wachten er kort op: zie metDetails().
+let detailsKlaar = false, detailsKlaar_;
+const detailsBelofte = new Promise(klaar => { detailsKlaar_ = klaar; });
+function detailsLaden(poging = 1) {
+  return laadDetails(D).then(() => { detailsKlaar = true; detailsKlaar_(); document.getElementById('kaartvlak').dataset.details = 'geladen'; },
+    () => { if (poging < 3) setTimeout(() => detailsLaden(poging + 1), 3000 * poging); });
+}
+// geeft true als de pagina moet wachten; `opnieuw` tekent haar daarna opnieuw (alleen als je nog op dezelfde pagina bent)
+function metDetails(opnieuw, pagina) {
+  if (detailsKlaar) return false;
+  const hash = location.hash;
+  zetInhoud(`${paginakop()}<p class="leeg">Laden…</p>`, pagina);
+  detailsBelofte.then(() => { if (location.hash === hash) opnieuw(); });
+  return true;
 }
 const heeftLocatie = f => !!(f.geometry || f.bbox);
 
@@ -796,6 +813,7 @@ function selecteer(id) {
 }
 
 function toonGebied(id, focusVp = null) {
+  if (metDetails(() => toonGebied(id, focusVp), 'gebied')) return;
   const f = D.gebied.get(id);
   if (!f) return zetInhoud(`${paginakop()}<p class="leeg">Gebied ${esc(id)} bestaat niet.</p>`, 'gebied');
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
@@ -895,11 +913,13 @@ function bronHtml(b, metGebruik = true) {
   return `<div class="bron" id="b-${esc(b.id)}"><div class="rij"><b>${esc(b.id)}</b><span class="badge">${esc(b.type.replace(/-/g, ' '))}</span><span class="badge">betrouwbaarheid: ${esc(b.betrouwbaarheid)}</span>${linkKapot(b) ? '<span class="badge link-kapot">link werkt niet</span>' : ''}</div>
     <div>${esc(b.auteurs)}${b.jaar ? ` (${esc(b.jaar)})` : ''}. <i>${esc(b.titel)}</i>. ${esc(b.uitgave || '')}${b.pagina ? ', p. ' + esc(b.pagina) : ''}.</div>
     ${b.url ? `<div class="cit"><a href="${esc(b.url)}" rel="noopener" target="_blank">${esc(b.doi ? 'doi:' + b.doi : b.url.replace(/^https:\/\//, '').slice(0, 70) + (b.url.length > 78 ? '…' : ''))}</a></div>` : ''}
+    ${b.bronvermelding ? `<div class="cit">${esc(b.bronvermelding)}</div>` : ''}
     ${b.opmerking ? `<p class="onzeker">${esc(b.opmerking)}</p>` : ''}
     ${metGebruik ? `<div class="gebruik">Gebruikt bij: ${gebieden.join(', ') || '–'}${vondsten.length ? ` · ${vondsten.length} vondst${vondsten.length > 1 ? 'en' : ''}` : ''}</div>` : ''}</div>`;
 }
 
 function toonBronnen(focus) {
+  if (metDetails(() => toonBronnen(focus), 'bronnen')) return;
   if (focus) return toonBron(focus);
   const typen = [...new Set(D.ruw.bronnen.map(b => b.type))].sort();
   zetInhoud(`
@@ -936,6 +956,7 @@ function bronItem(b) {
 }
 
 function toonBron(id) {
+  if (metDetails(() => toonBron(id), 'bron')) return;
   const b = D.bron.get(id);
   if (!b) return zetInhoud(`${paginakop()}<p class="leeg">Bron ${esc(id)} bestaat niet.</p>`, 'bron');
   const gebruik = [...(D.bronGebruik.get(b.id) || [])];
@@ -986,7 +1007,8 @@ function toonOver() {
     <p class="ontbreekt">Alle foto's komen van Wikimedia Commons en hebben een vrije licentie. Foto's van vondsten zijn voorbeelden van het vondsttype, niet de vondsten uit de gebieden zelf.</p>
     <ul class="lijst fotolijst">${D.ruw.afbeeldingen.map(a => `<li><button type="button" class="foto-type" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '112px' })}</button><span>${esc(a.beschrijving)}<br><small>${fotoVermelding(a)}${a.licentieUrl ? ` · <a href="${esc(a.licentieUrl)}" rel="noopener" target="_blank">licentie</a>` : ''}</small></span></li>`).join('')}</ul>` : ''}
     <h2>Kaartgegevens</h2>
-    <p class="ontbreekt">Achtergrond: Esri lichtgrijs (© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community), BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Stuifzand rond 1900 en de verdwenen stuifzanden: HGN 1900, CC BY 4.0 Wageningen Environmental Research (bewerkt). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
+    <p class="ontbreekt">Achtergrond: Esri lichtgrijs (© Esri, HERE, Garmin, OpenStreetMap contributors en de GIS-community), BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Stuifzand rond 1900 en de verdwenen stuifzanden: HGN 1900, CC BY 4.0 Wageningen Environmental Research (bewerkt). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>
+    <p class="ontbreekt">Gegevens uit ARCHIS versie 1 (Brandt &amp; Wiemer 2002, DANS, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>) vallen, zoals ze hier staan, ook onder CC BY-SA 4.0.</p>`, 'over');
 }
 // ---------- legenda: compact vast blok, open en dicht met de knop op de kaart ----------
 function zetLegenda(open) {

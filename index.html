@@ -17,6 +17,17 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4">
 <link rel="stylesheet" href="css/atlas.css?v=1.17.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- 1.17.0: begin het laden van de gegevens meteen, niet pas als app.js en data.js binnen zijn -->
+<link rel="modulepreload" href="js/data.js?v=1.17.0">
+<link rel="preload" as="fetch" href="data/gebieden-kern.geojson" crossorigin>
+<link rel="preload" as="fetch" href="data/vindplaatsen.geojson" crossorigin>
+<link rel="preload" as="fetch" href="data/vondsten.json" crossorigin>
+<link rel="preload" as="fetch" href="data/bronnen.json" crossorigin>
+<link rel="preload" as="fetch" href="data/classificatie.json" crossorigin>
+<link rel="preload" as="fetch" href="data/provincies.geojson" crossorigin>
+<link rel="preload" as="fetch" href="data/lagen.json" crossorigin>
+<link rel="preload" as="fetch" href="data/wijzigingen.json" crossorigin>
+<link rel="preload" as="fetch" href="data/afbeeldingen.json" crossorigin>
 </head>
 <body>
 <a class="skip" href="#paneel">Naar de inhoud</a>

@@ -440,6 +440,22 @@ for (const [naam, profiel] of PROFIELEN) {
   await pg.waitForFunction(() => document.querySelector('#kaartvlak').dataset.vlakken === 'geladen', null, { timeout: 10000 });
   ok(geladen.includes('/data/gebieden-vlakken.json'), 'begrenzingen komen op de achtergrond binnen');
   ok(await getAttr(pg, 'data-getekend') == metLocatie, 'na de vlakken nog steeds alle gebieden op de kaart');
+  // 1.17.0: zware teksten (beweringen, tijdlijn) staan niet in het kernbestand maar komen op de achtergrond
+  await pg.waitForFunction(() => document.querySelector('#kaartvlak').dataset.details === 'geladen', null, { timeout: 10000 });
+  ok(geladen.includes('/data/gebieden-details.json'), 'details (beweringen, tijdlijn, ligging met bronnen) komen op de achtergrond binnen');
+  {
+    const kernTekst = await readFile(join(ROOT, 'data/gebieden-kern.geojson'), 'utf8');
+    ok(!/"beweringen"|"tijdlijn"/.test(kernTekst) && kernTekst.length < 2.2e6, `kernbestand klein en zonder beweringen (${Math.round(kernTekst.length / 1024)} KB)`);
+  }
+  // een gebied direct openen voordat de details binnen zijn: de pagina wacht en toont daarna alles
+  {
+    const pg2 = await ctx.newPage();
+    await pg2.route('**/data/gebieden-details.json', async r => { await new Promise(x => setTimeout(x, 1500)); r.continue(); });
+    await pg2.goto(BASIS + 'index.html#gebied-GB-0002');
+    await pg2.waitForSelector('.bewering', { timeout: 15000 });
+    ok(await pg2.locator('.bewering').count() > 0, 'gebied direct geopend: beweringen verschijnen zodra de details binnen zijn');
+    await pg2.close();
+  }
 
   // kaartje open: schaalbalk weg, geen overlap
   await pg.evaluate(() => { location.hash = 'kaart-GB-0002'; });
@@ -810,6 +826,18 @@ console.log('\n— Beheeromgeving (desktop)');
   await pg.waitForSelector('h1:has-text("Bronnen")');
   ok(await pg.locator('.lijst .item:has-text("Testtitel")').count() === 1, 'nieuwe bron opgeslagen in werkkopie');
   ok(await pg.locator('#werkkopie').isVisible(), 'werkkopie-melding zichtbaar');
+  // regressie 1.17.0: de atlasdata past niet in localStorage; gebieden zonder wijziging worden niet (met vlakken) bewaard
+  const opslag = await pg.evaluate(() => localStorage.getItem('steentijdatlas.werkkopie.v1'));
+  ok(!!opslag && opslag.length < 2.5e6, `werkkopie klein genoeg voor localStorage (${Math.round((opslag || '').length / 1024)} KB)`);
+  const bewaard = JSON.parse(opslag).data.gebieden.features;
+  ok(bewaard.filter(f => f.gelijk).length > 1000 && bewaard.every(f => f.gelijk || f.geometry !== undefined), 'ongewijzigde gebieden zonder vlakken bewaard');
+  await pg.goto(BASIS + 'beheer.html#uitwisselen');
+  await pg.reload();
+  await pg.waitForSelector('[data-exp="gebieden.geojson"]');
+  const [dlg] = await Promise.all([pg.waitForEvent('download'), pg.click('[data-exp="gebieden.geojson"]')]);
+  const gj = JSON.parse(await readFile(await dlg.path(), 'utf8'));
+  const orig = JSON.parse(await readFile(join(ROOT, 'data/gebieden.geojson'), 'utf8'));
+  ok(gj.features.length === orig.features.length && gj.features.every((f, i) => JSON.stringify(f) === JSON.stringify(orig.features[i])), 'na herladen: export bevat alle gebieden met vlakken, ongewijzigd');
 
   await pg.goto(BASIS + 'beheer.html#gebieden:GB-0002');
   await pg.click('#bew-plus');

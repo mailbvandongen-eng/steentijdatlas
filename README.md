@@ -48,3 +48,7 @@ Onder een eigen domein (bijvoorbeeld als submap van een bestaande site) werkt he
 ## Licenties van kaartmateriaal
 
 Achtergrondkaarten via PDOK (Kadaster, Beeldmateriaal Nederland) of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025, vereenvoudigd via [cartomap/nl](https://github.com/cartomap/nl). Leaflet 1.9.4 (BSD-2).
+
+## Licentie van de gegevens
+
+De gebieds- en vindplaatsgegevens die zijn afgeleid van ARCHIS versie 1 (Brandt & Wiemer 2002, doi 10.17026/DANS-ZAT-AZ7M, DANS Data Station Archeologie) vallen onder [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wie die gegevens hergebruikt, vermeldt "Brandt & Wiemer 2002, ARCHIS versie 1, DANS, CC BY-SA 4.0" en deelt bewerkingen onder dezelfde licentie. Bron en licentie staan bij B-156 en B-157 in `data/bronnen.json`. Andere bronnen houden hun eigen licentie (zie de bronpagina's en Over).

@@ -26,6 +26,7 @@ async function start() {
     let lokaal = null;
     try { lokaal = JSON.parse(localStorage.getItem(SLEUTEL) || 'null'); } catch { /* geen opslag */ }
     R = lokaal?.data ? { ...kopie(gepubliceerd), ...lokaal.data } : kopie(gepubliceerd);
+    if (lokaal?.data?.gebieden) R.gebieden = herstelVlakken(lokaal.data.gebieden);
     toonWerkkopieMelding(lokaal?.opgeslagen);
     addEventListener('hashchange', route);
     route();
@@ -34,11 +35,24 @@ async function start() {
   }
 }
 
+// Werkkopie-opslag: de atlasdata is te groot voor localStorage. Gebieden die niet afwijken van data/ worden niet bewaard
+// (alleen hun id, dus ook hun polygoon niet); gewijzigde en nieuwe gebieden gaan volledig mee, met hun eigen vlakken.
+// Exports blijven volledig. Past het toch niet, dan meldt bewaar() dat duidelijk.
+let gepubTekst; // id -> JSON-tekst van het gepubliceerde gebied
+function zonderVlakken(gebieden) {
+  gepubTekst ??= new Map(gepubliceerd.gebieden.features.map(f => [f.properties.id, JSON.stringify(f)]));
+  return { ...gebieden, features: gebieden.features.map(f => gepubTekst.get(f.properties.id) === JSON.stringify(f) ? { gelijk: f.properties.id } : f) };
+}
+function herstelVlakken(opgeslagen) {
+  const pub = new Map(gepubliceerd.gebieden.features.map(f => [f.properties.id, f]));
+  return { ...opgeslagen, features: opgeslagen.features.map(f => f.gelijk ? (pub.has(f.gelijk) ? kopie(pub.get(f.gelijk)) : null) : f).filter(Boolean) };
+}
+
 function bewaar(object, actie, toelichting) {
   R.wijzigingen.push({ datum: vandaag(), door: 'beheer (lokaal)', object, actie, toelichting });
-  const data = { gebieden: R.gebieden, vindplaatsen: R.vindplaatsen, vondsten: R.vondsten, bronnen: R.bronnen, wijzigingen: R.wijzigingen };
+  const data = { gebieden: zonderVlakken(R.gebieden), vindplaatsen: R.vindplaatsen, vondsten: R.vondsten, bronnen: R.bronnen, wijzigingen: R.wijzigingen };
   try { localStorage.setItem(SLEUTEL, JSON.stringify({ opgeslagen: new Date().toISOString(), data })); toonWerkkopieMelding(new Date().toISOString()); }
-  catch { toast('Let op: deze browser kan niet lokaal opslaan. Exporteer je wijzigingen direct.'); }
+  catch { toast('Let op: dit past niet in de lokale opslag van deze browser. Exporteer je wijzigingen direct.'); }
 }
 
 function toonWerkkopieMelding(tijd) {

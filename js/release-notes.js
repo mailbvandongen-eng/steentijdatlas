@@ -6,9 +6,11 @@ const RELEASES = [
     date: '2026-12-12',
     title: 'Tachtig stuifzanden erbij',
     notes: [
+      'Bron: ARCHIS versie 1 (Brandt & Wiemer 2002, DANS, CC BY-SA 4.0). Gegevens daaruit vallen ook onder CC BY-SA 4.0.',
       'Het oude landelijke register ARCHIS (stand 2002) staat open bij DANS. Daaruit zijn de meldingen met steentijdvondsten gehaald die in of vlak bij een actief stuifzand liggen. Ze staan nu als punten op de kaart.',
       '80 actieve stuifzanden zijn uitgewerkt, onder andere Quin, Loozerheide, Nieuwe Heide, Stroesche Zand, Uffelterveen, Hijkerveld, Grote Zand en Weerter- en Budelerbergen. Bij 41 van deze gebieden stond eerst dat er niets was gevonden. Dat klopte niet.',
       '48 gebieden die al klaar waren, kregen extra meldingen erbij.',
+      'De kaart start sneller: de lange teksten komen er pas achteraan bij.',
       'Let op: dit zijn meldingen uit 2002. De periode is vaak een ruim bereik, de vondsten zijn niet opnieuw bekeken en nieuwere meldingen staan er niet bij.',
     ],
   },

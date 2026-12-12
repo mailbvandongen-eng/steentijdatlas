@@ -26,7 +26,7 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 - Desktop/iPad (> 800 px): bovenbalk met tabs en een vast zijpaneel links naast de kaart (geen overlap).
 
 ## Snel laden en offline (sinds 1.4.0)
-- `data/gebieden.geojson` is de enige bron (beheer, scripts). De site laadt `data/gebieden-kern.geojson` en daarna `data/gebieden-vlakken.json`. Na elke wijziging van gebieden.geojson: `npm run kaartbestanden` (validate faalt anders).
+- `data/gebieden.geojson` is de enige bron (beheer, scripts). De site laadt `data/gebieden-kern.geojson` en daarna `data/gebieden-vlakken.json` en `data/gebieden-details.json` (beweringen, tijdlijn, ligging met bronnen; `laadDetails` in js/data.js, pagina's wachten via `metDetails` in app.js). Na elke wijziging van gebieden.geojson: `npm run kaartbestanden` (validate faalt anders).
 - `sw.js`: cache per versie, versie uit `sw.js?v=` (door app-update.js uit release-notes.js). Nooit vanzelf herladen. Nieuwe bestanden die de app nodig heeft offline: toevoegen aan `SCHIL` of `DATA` in sw.js én aan de `cp`-regel in `.github/workflows/pages.yml`.
 - Iconen opnieuw maken: `CHROMIUM_PAD=/usr/bin/chromium node scripts/iconen.mjs` (uit het favicon-ontwerp).
 

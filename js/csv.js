@@ -73,7 +73,7 @@ export const rijNaarVondst = r => ({
   bronnen: (r.bronnen || '').split(/\s+/).filter(Boolean).map(x => { const [id, pagina] = x.split('@'); return pagina ? { id, pagina } : { id }; })
 });
 
-export const BRON_KOLOMMEN = ['id', 'type', 'betrouwbaarheid', 'auteurs', 'titel', 'jaar', 'uitgave', 'pagina', 'doi', 'url', 'opmerking', 'link_werkt', 'link_gecontroleerd'];
+export const BRON_KOLOMMEN = ['id', 'type', 'betrouwbaarheid', 'auteurs', 'titel', 'jaar', 'uitgave', 'pagina', 'doi', 'url', 'opmerking', 'licentie', 'licentieUrl', 'bronvermelding', 'link_werkt', 'link_gecontroleerd'];
 // linkStatus ({ werkt, gecontroleerd }) gaat als twee platte kolommen mee in de CSV.
 export const bronNaarRij = b => {
   const { linkStatus, ...rest } = b;

@@ -1704,6 +1704,9 @@
   "uitgave": "DANS Data Station Archeologie (open dataset)",
   "doi": "10.17026/DANS-ZAT-AZ7M",
   "url": "https://archaeology.datastations.nl/api/access/datafile/1246095",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bronvermelding": "Brandt & Wiemer 2002, ARCHIS versie 1, DANS, CC BY-SA 4.0",
   "opmerking": "Open export van ARCHIS 1 (pipe-gescheiden tekstbestand). Coördinaten in gehele meters (RD); precisie per waarneming. Alleen waarnemingsnummer, kaartblad, coördinaten, toponiem en artefactregels zijn gebruikt. Stand 2002: latere meldingen ontbreken."
  },
  {
@@ -1716,6 +1719,9 @@
   "uitgave": "DANS Data Station Archeologie (open dataset)",
   "doi": "10.17026/DANS-ZAT-AZ7M",
   "url": "https://archaeology.datastations.nl/api/access/datafile/1246065",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bronvermelding": "Brandt & Wiemer 2002, ARCHIS versie 1, DANS, CC BY-SA 4.0",
   "opmerking": "Open export van ARCHIS 1 (pipe-gescheiden tekstbestand). Coördinaten in gehele meters (RD); precisie per waarneming. Alleen waarnemingsnummer, kaartblad, coördinaten, toponiem en artefactregels zijn gebruikt. Stand 2002: latere meldingen ontbreken."
  }
 ]

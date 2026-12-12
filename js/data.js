@@ -15,7 +15,7 @@ export const BESTANDEN = {
 
 // snel = true (publiekssite): gebieden uit het kleine kernbestand; de begrenzingen van de afgeleide
 // stuifzandvlakken komen daarna met laadVlakken(). Zie scripts/kaartbestanden.mjs.
-export const KERN = 'data/gebieden-kern.geojson', VLAKKEN = 'data/gebieden-vlakken.json';
+export const KERN = 'data/gebieden-kern.geojson', VLAKKEN = 'data/gebieden-vlakken.json', DETAILS = 'data/gebieden-details.json';
 
 export async function laadRuweData(basis = '', voortgang = () => {}, { snel = false } = {}) {
   const sleutels = Object.keys(BESTANDEN);
@@ -48,6 +48,32 @@ export async function laadVlakken(gebieden, basis = '') {
     if (g && !f.geometry) { f.geometry = g; delete f.bbox; n++; }
   }
   return n;
+}
+
+// Zet de zware teksten (beweringen, tijdlijn, ligging met bronnen, ...) terug in de gebieden uit het kernbestand
+// en vult de bron-gebruikstabel aan. Idempotent. Zie scripts/kaartbestanden.mjs.
+export async function laadDetails(idx, basis = '') {
+  const r = await fetch(basis + DETAILS, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`Kon ${DETAILS} niet laden (${r.status})`);
+  const d = await r.json();
+  for (const f of idx.gebieden) {
+    const x = d[f.properties.id];
+    if (!x) continue;
+    Object.assign(f.properties, x);
+    gebruikBronnen(idx, f.properties);
+  }
+  return Object.keys(d).length;
+}
+
+function gebruikBronnen(idx, p) {
+  const gebruik = (bronnen, objId) => (bronnen || []).forEach(b => {
+    if (!idx.bronGebruik.has(b.id)) idx.bronGebruik.set(b.id, new Set());
+    idx.bronGebruik.get(b.id).add(objId);
+  });
+  gebruik(p.locatie?.bronnen, p.id);
+  (p.beweringen || []).forEach(b => gebruik(b.bronnen, p.id));
+  (p.perioden || []).forEach(b => gebruik(b.bronnen, p.id));
+  (p.tijdlijn || []).forEach(b => gebruik(b.bronnen, p.id));
 }
 
 // Bouwt opzoektabellen en afgeleide velden. Muteert de ruwe data niet.
@@ -85,12 +111,8 @@ export function indexeer(ruw) {
   });
 
   for (const f of ruw.gebieden.features) {
-    const p = f.properties;
-    idx.gebied.set(p.id, f);
-    gebruik(p.locatie?.bronnen, p.id);
-    (p.beweringen || []).forEach(b => gebruik(b.bronnen, p.id));
-    (p.perioden || []).forEach(b => gebruik(b.bronnen, p.id));
-    (p.tijdlijn || []).forEach(b => gebruik(b.bronnen, p.id));
+    idx.gebied.set(f.properties.id, f);
+    gebruikBronnen(idx, f.properties);
   }
   for (const f of ruw.vindplaatsen.features) {
     idx.vindplaats.set(f.properties.id, f);
@@ -113,6 +135,7 @@ export function vondstenVanGebied(idx, gebiedId) {
 
 // Hoogste bewijsniveau van een gebied: A > B > C > O
 export function hoofdstatus(p) {
+  if (p.status_hoofd) return p.status_hoofd; // het kernbestand levert dit zonder de beweringen
   const s = new Set((p.beweringen || []).map(b => b.status));
   for (const k of ['A', 'B', 'C', 'O']) if (s.has(k)) return k;
   return 'O';
