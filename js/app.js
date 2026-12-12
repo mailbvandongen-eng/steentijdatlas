@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.17.0';
+import { laadRuweData, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.18.0';
 
 {
 const $ = s => document.querySelector(s);

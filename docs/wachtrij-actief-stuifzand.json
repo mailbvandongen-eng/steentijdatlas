@@ -826,9 +826,9 @@
    "naam": "Zeven Kolken",
    "oppervlakte_ha": 96.4,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: SOB-rapporten Wekeromse Zand (DANS-X29-ERPM, 282-9M5X) noemen algemeen steentijdvindplaatsen in het Wekeromse Zand, zonder ligging of vondsten. Nog uitzoeken."
   },
   {
    "id": "GB-0330",
@@ -853,9 +853,9 @@
    "naam": "Molenduinen",
    "oppervlakte_ha": 94.6,
    "gemeente": "Noordenveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: DANS-rapporten bij Norg (8 stuks, o.a. Tonckensbosch: ijzertijd-grafheuvels) zonder steentijdvondst in of bij het vlak; geen AMK-terrein (Drenthe) of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0342",
@@ -925,9 +925,9 @@
    "naam": "Hart van Drenthe|Boswachterij Grolloo",
    "oppervlakte_ha": 65.9,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: RAAP-notitie 132 (DANS-283-H3ZR, 2002) noemt twee steentijdvindplaatsen (ARCHIS-waarnemingen 214742 en 214748) bij Grolloo-Schoonlo West; coordinaten niet in het rapport. Nog uitzoeken."
   },
   {
    "id": "GB-0439",
@@ -1042,9 +1042,9 @@
    "naam": "Noordlaarderbosch",
    "oppervlakte_ha": 53.6,
    "gemeente": "Groningen",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: proefsleuvenrapport Noordlaarderbos (DANS-24J-YVWG, 2013) noemt ten oosten van het bos een terrein met resten uit Paleolithicum, Mesolithicum en Neolithicum (AMK); afstand tot het vlak niet vast te stellen (AMK Groningen niet open). Nog uitzoeken."
   },
   {
    "id": "GB-0517",
@@ -1105,9 +1105,9 @@
    "naam": "Teesselinksveld",
    "oppervlakte_ha": 46.3,
    "gemeente": "Hellendoorn",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: DANS-rapporten bij Nijverdal (Erve Broekmate 2013) zonder aanwijzingen; geen AMK-terrein (Overijssel) of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0556",
@@ -1357,18 +1357,18 @@
    "naam": "Hart van Drenthe|Boswachterij Schoonloo",
    "oppervlakte_ha": 24.0,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Boswachterij Schoonloo: AMK-monument 2051 (Elpermeer, Zwarte Water; Laat-Paleolithicum en Mesolithicum, provinciale kaartlaag Drenthe) overlapt het vlak (afstand 0 m); ronde 8."
   },
   {
    "id": "GB-0802",
    "naam": "Noetseleres",
    "oppervlakte_ha": 23.5,
    "gemeente": "Hellendoorn",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: Nijverdal, Holterweg 88 (Transect 1291, DANS-ZBJ-WNAG) noemt vondstmelding 2699101100 (Neolithicum) op ca. 100 m van dat plangebied; ligging t.o.v. het vlak onbekend (geen coordinaat in het rapport). Nog uitzoeken."
   },
   {
    "id": "GB-0827",
@@ -1393,18 +1393,18 @@
    "naam": "Sahara",
    "oppervlakte_ha": 21.7,
    "gemeente": "Ommen",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam, geen DANS-rapport met coordinaten in of bij het vlak, geen provinciale AMK-terrein of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0840",
    "naam": "Kremboong",
    "oppervlakte_ha": 21.6,
    "gemeente": "Hoogeveen",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam, geen DANS-rapport met coordinaten bij het vlak; geen AMK-terrein (Drenthe) of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0842",
@@ -1420,9 +1420,9 @@
    "naam": "Schoonloër Strubben",
    "oppervlakte_ha": 21.1,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: rapport Warmenbossenweg Schoonloo (DANS-XBJ-6PF3, 2008) noemt ARCHIS-waarnemingen 401910 (vuursteen schaaf en krabber) en 214742 (3 stuks bewerkt vuursteen) ten zuiden/zuidwesten van het plangebied; coordinaten niet in het rapport. Nog uitzoeken."
   },
   {
    "id": "GB-0858",
@@ -1465,9 +1465,9 @@
    "naam": "Krolsbergen",
    "oppervlakte_ha": 17.4,
    "gemeente": "Steenwijkerland",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS-1 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam; DANS-rapporten bij Paasloo/Oldemarkt (2007, 2016) zonder vondst bij het vlak; geen AMK-terrein of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0929",

@@ -24367,5 +24367,25 @@
   "omschrijving": "1 afslag van vuursteen, Mesolithicum tot Neolithicum.",
   "onzekerheid": "Gegevens uit de ARCHIS-1-database (stand 1 juni 2002); de vondsten zelf zijn niet opnieuw bekeken en de datering is die van de melding. Periode volgens de melding: Mesolithicum tot Neolithicum. De coördinaat is volgens de bron ca. 10 m nauwkeurig en ligt ca. 32 m buiten het vlak (begrenzing uit landelijke kaarten).",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-1208",
+  "vindplaats_id": "VP-0509",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-158"
+   }
+  ],
+  "omschrijving": "Een vrij groot aantal vuurstenen artefacten, volgens de provincie uit het Laat-Paleolithicum en het Mesolithicum.",
+  "onzekerheid": "Samenvatting zonder aantallen en zonder aanduiding welk stuk uit welke periode komt; daarom periode niet nader gedateerd. De vondsten zelf zijn niet opnieuw bekeken.",
+  "registratie": "voorbeeld"
  }
 ]

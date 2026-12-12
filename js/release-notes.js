@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.18.0',
+    date: '2026-12-12',
+    title: 'Boswachterij Schoonloo erbij',
+    notes: [
+      'Boswachterij Schoonloo is uitgewerkt: een archeologisch terrein bij het Elpermeer (Zwarte Water) ligt voor een deel in het zand. Volgens de provincie Drenthe zijn hier sporen van bewoning uit het Laat-Paleolithicum en het Mesolithicum, met veel vuursteen. De bron is de open kaart van de provincie.',
+      'Vijf andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+      'Voor nog vijf gebieden zijn aanwijzingen gevonden, maar de plek ten opzichte van het zand is niet vast te stellen. Die staan op "later".',
+    ],
+  },
+  {
     version: '1.17.0',
     date: '2026-12-12',
     title: 'Tachtig stuifzanden erbij',

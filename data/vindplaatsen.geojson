@@ -15628,6 +15628,36 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.67616,
+     52.89512
+    ]
+   },
+   "properties": {
+    "id": "VP-0509",
+    "gebied_id": "GB-0793",
+    "naam": "Elp, Zwarte Water / Elpermeer (AMK-monument 2051)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van hoge archeologische waarde; Midden-Drenthe, plaats Elp.",
+    "ligging": {
+     "tekst": "Punt in het midden van de terreinbegrenzing van AMK-monument 2051 in de open kaartlaag van de provincie (RD 241739 / 546107). Het terrein meet ca. 310 bij 190 m en overlapt het stuifzandvlak (afstand 0 m); de plek van de sporen binnen het terrein is niet gegeven.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-158",
+       "citaat": "Terrein van hoge archeologische waarde"
+      }
+     ]
+    }
+   }
   }
  ]
 }

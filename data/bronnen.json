@@ -1723,5 +1723,16 @@
   "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "bronvermelding": "Brandt & Wiemer 2002, ARCHIS versie 1, DANS, CC BY-SA 4.0",
   "opmerking": "Open export van ARCHIS 1 (pipe-gescheiden tekstbestand). Coördinaten in gehele meters (RD); precisie per waarneming. Alleen waarnemingsnummer, kaartblad, coördinaten, toponiem en artefactregels zijn gebruikt. Stand 2002: latere meldingen ontbreken."
+ },
+ {
+  "id": "B-158",
+  "type": "overheid",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Provincie Drenthe",
+  "titel": "Archeologische monumentenkaart (AMK), kaartlaag GBI_WELZ_CULTHIS_AMK_2014_V, monument 2051 (Elp, Zwarte Water; Elpermeer)",
+  "jaar": 2014,
+  "uitgave": "Kaartportaal Provincie Drenthe (open kaartdienst)",
+  "url": "https://kaartportaal.drenthe.nl/server/rest/services/GDB_actueel/GBI_WELZ_CULTHIS_AMK_2014_V/MapServer/0/query?where=monumentnr%3D2051&outFields=monumentnr,waarde,f_plaats,f_toponiem,f_toelichting&returnGeometry=false&f=json",
+  "opmerking": "Open kaartdienst van de provincie (ArcGIS-dienst); de link geeft de tekst van monument 2051 als JSON. Licentie niet op de dienst zelf vermeld. Korte beschrijving van het terrein; de onderliggende vondstmeldingen en rapporten staan hier niet bij. De begrenzing van het terrein komt uit dezelfde kaartlaag."
  }
 ]
