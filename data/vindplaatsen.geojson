@@ -3322,6 +3322,214 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-0099",
+    "gebied_id": "GB-0465",
+    "naam": "Hooge Stoep, laat-paleolithische vindplaats (Van der Kley 1939)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "De werktuigen zaten diep in de heuvelrand; bij de wegaanleg was de helling afgegraven.",
+    "ligging": {
+     "tekst": "Aan de heuvelrand naast een nieuw aangelegde weg, op de Hooge Stoep bij Gees, langs het Loodiep. Er staat een kaartje bij het artikel zonder coördinaten.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-151",
+       "pagina": "332",
+       "citaat": "eendeels heuvelachtig, deels moerassig terrein, aan de grens van het Staatsbos, in de nabijheid van Gees, gem. Oosterhesselen. Het Loodiep loopt er bij langs."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.62878,
+     52.79085
+    ]
+   },
+   "properties": {
+    "id": "VP-0100",
+    "gebied_id": "GB-0586",
+    "naam": "Balingerzand, mesolithische vuursteenvondsten (ARCHIS-vondstmelding 3001879100)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: bewoning, niet nader bepaald.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport (afgerond op 50 m).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-107",
+       "pagina": "141",
+       "citaat": "3001879100 238750 534450 MiddenDrenthe Mantinge"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.65874,
+     53.04243
+    ]
+   },
+   "properties": {
+    "id": "VP-0101",
+    "gebied_id": "GB-0701",
+    "naam": "Hunebed D10 (rijksmonument 45015)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Ligt ca. 20 m buiten het stuifzandvlak.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-138",
+       "citaat": "POINT(6.658735 53.042432)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.47326,
+     52.75215
+    ]
+   },
+   "properties": {
+    "id": "VP-0102",
+    "gebied_id": "GB-0858",
+    "naam": "Spaarbankbosch, mesolithische vuursteen (ARCHIS-vondstmelding 3168189100)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype niet te bepalen.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport (afgerond op 25 m).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-107",
+       "pagina": "139",
+       "citaat": "3168189100 228325 529975 Hoogeveen Pesse"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.58481,
+     52.78231
+    ]
+   },
+   "properties": {
+    "id": "VP-0103",
+    "gebied_id": "GB-0950",
+    "naam": "Hullenzand, vuursteenvondsten (ARCHIS-vondstmelding 3001862100)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Complextype: bewoning, niet nader bepaald.",
+    "ligging": {
+     "tekst": "RD-coördinaat van de vondstmelding in Bijlage 3 van het RAAP-rapport (afgerond op 50 m).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-107",
+       "pagina": "139",
+       "citaat": "3001862100 235800 533450 MiddenDrenthe NieuwBalinge"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.17187,
+     52.19809
+    ]
+   },
+   "properties": {
+    "id": "VP-0104",
+    "gebied_id": "GB-1027",
+    "naam": "Zuiderheide, vier grafheuvels (rijksmonument 45545)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein overlapt het stuifzandgebied. Datering Neolithicum en/of Bronstijd.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-152",
+       "citaat": "POINT(5.171868 52.198091)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.16996,
+     52.20096
+    ]
+   },
+   "properties": {
+    "id": "VP-0105",
+    "gebied_id": "GB-1027",
+    "naam": "Zuiderheide, twee of drie grafheuvels (rijksmonument 45546)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Ligt ca. 200 m buiten het stuifzandgebied. Datering Neolithicum en/of Bronstijd.",
+    "ligging": {
+     "tekst": "Middelpunt van het beschermde terrein volgens het Rijksmonumentenregister (open data van de RCE).",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-153",
+       "citaat": "POINT(5.169959 52.200964)"
+      }
+     ]
+    }
+   }
   }
  ]
 }

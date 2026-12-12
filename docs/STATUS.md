@@ -1,6 +1,8 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.14.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.15.0)
 
-**Nieuw in 1.14.0:** ronde 4 van de actieve stuifzanden. Uitgewerkt: De Zanding, Otterlose Zand, Pampelse Zand, De Hoge Veluwe, Mosselse Zand, Holtingerzand (Havelte Groep). Vijftien doorzocht zonder resultaat. Let op: de volgorde in de wachtrij (DANS-vermeldingen bij de naam) werd bij de bovenste gebieden vervuild door naamgenoten elders. Nu 98 vindplaatsen, 162 vondsten, 148 bronnen, 44 foto's. Van de actieve stuifzanden staan er 133 nog open in de wachtrij.
+**Nieuw in 1.15.0:** ronde 5 van de actieve stuifzanden. Uitgewerkt: Hooge Stoep (Van der Kley 1939, Laat-Paleolithicum, laag betrouwbaar), Hullenzand, Balingerzand en Spaarbankbosch (Hoogeveen) (ARCHIS-vondstmeldingen met RD-coördinaten uit RAAP 4966, Mesolithicum), Uilenbergjes (rijksmonument, grafheuvels Neolithicum en/of Bronstijd, status O) en Voorste Veen (hunebed D10, 20 m buiten het vlak). Veertien doorzocht zonder resultaat, vijf op "later" met werkbestand. Aanwijzing: Benderse Heide (RAAP-notitie 1297). Nu 105 vindplaatsen, 176 vondsten, 151 bronnen, 45 foto's. Van de actieve stuifzanden staan er 108 nog open in de wachtrij.
+
+**In 1.14.0:** ronde 4 van de actieve stuifzanden. Uitgewerkt: De Zanding, Otterlose Zand, Pampelse Zand, De Hoge Veluwe, Mosselse Zand, Holtingerzand (Havelte Groep). Vijftien doorzocht zonder resultaat. Let op: de volgorde in de wachtrij (DANS-vermeldingen bij de naam) werd bij de bovenste gebieden vervuild door naamgenoten elders. Nu 98 vindplaatsen, 162 vondsten, 148 bronnen, 44 foto's. Van de actieve stuifzanden staan er 133 nog open in de wachtrij.
 
 **Nieuw in 1.13.0:** ronde 3 van de actieve stuifzanden. Uitgewerkt: De Strubben-Kniphorstbosch (Hamburgcultuur, Mesolithicum, TRB, hunebedden D7/D8), Boswachterij Sleenerzand (hunebed D49), Balloërveld, Gasterse Duinen (hunebed D10), Noorderduinen (hunebed D1), Holtesch (status O). Veertien doorzocht zonder resultaat, twee op "later". Nu 89 vindplaatsen, 147 vondsten, 143 bronnen, 41 foto's. Van de actieve stuifzanden staan er 154 nog open in de wachtrij.
 

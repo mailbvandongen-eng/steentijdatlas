@@ -288,7 +288,7 @@
    "gemeente": "Westerveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-13",
-   "notitie": "DANS (booronderzoek Dwingelerveld nabij Benderse Heide: geen indicatoren) en web: niets."
+   "notitie": "DANS (booronderzoek Dwingelerveld nabij Benderse Heide: geen indicatoren) en web: niets. Let op (ronde 5): RAAP-notitie 1297 noemt ARCHIS-waarnemingen 300055 en 300065 (vuursteen Paleolithicum-Mesolithicum) in een stuifzandvlakte ten oosten van de plangebieden; waarschijnlijk dit stuifzand, nog uitzoeken."
   },
   {
    "id": "GB-1162",
@@ -592,9 +592,9 @@
    "naam": "Worth-Rhederzand",
    "oppervlakte_ha": 240.9,
    "gemeente": "Rheden",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in het Worth-Rhederzand."
   },
   {
    "id": "GB-0181",
@@ -628,9 +628,9 @@
    "naam": "Bakelsbosch",
    "oppervlakte_ha": 197.6,
    "gemeente": "Helmond",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in het Bakelsbosch (alleen bosgeschiedenis)."
   },
   {
    "id": "GB-0196",
@@ -673,9 +673,9 @@
    "naam": "Gebergten",
    "oppervlakte_ha": 158.4,
    "gemeente": "Someren",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Gebergten (alleen landschapsbeschrijvingen)."
   },
   {
    "id": "GB-0222",
@@ -709,9 +709,9 @@
    "naam": "Ossendrechtse Duinen",
    "oppervlakte_ha": 125.8,
    "gemeente": "Woensdrecht",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Ossendrechtse Duinen."
   },
   {
    "id": "GB-0263",
@@ -727,9 +727,9 @@
    "naam": "Deelense Zand",
    "oppervlakte_ha": 120.2,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en Cultuurhistorische Visie Hoge Veluwe: geen steentijdvondsten genoemd bij het Deelense Zand. Web: niets."
   },
   {
    "id": "GB-0280",
@@ -745,9 +745,9 @@
    "naam": "Hijkerveld",
    "oppervlakte_ha": 114.6,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten. Aanwijzing: Steekproef 2005-12/08 noemt grafheuvelterrein (ARCHIS 8612, Neolithicum-IJzertijd, vuursteen en aardewerk) ca. 500 m ten oosten van een plangebied bij Hijkerveld; ligging t.o.v. het stuifzand nog uitzoeken."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Hijkerveld: DANS-rapporten (Steekproef 2005-12/08 en 2001-11/2) noemen alleen natuurlijke vuursteen; wel een grafheuvelterrein (ARCHIS 8612, Neolithicum-IJzertijd) ca. 500 m van een plangebied; ligging t.o.v. het stuifzand nog uitzoeken."
   },
   {
    "id": "GB-0288",
@@ -772,9 +772,9 @@
    "naam": "Heukelomsche Heide",
    "oppervlakte_ha": 110.2,
    "gemeente": "Bergen (L)",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Heukelomsche Heide."
   },
   {
    "id": "GB-0294",
@@ -799,9 +799,9 @@
    "naam": "Rheder- en Worth-Rhederheide",
    "oppervlakte_ha": 101.7,
    "gemeente": "Rheden",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Rheder- en Worth-Rhederheide."
   },
   {
    "id": "GB-0322",
@@ -835,9 +835,9 @@
    "naam": "Kootwijkerduinen",
    "oppervlakte_ha": 96.0,
    "gemeente": "Barneveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Kootwijkerduinen."
   },
   {
    "id": "GB-0331",
@@ -880,9 +880,9 @@
    "naam": "Bergerheide (Bergen (L))",
    "oppervlakte_ha": 83.6,
    "gemeente": "Bergen (L)",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Bergerheide (Bergen, Limburg)."
   },
   {
    "id": "GB-0373",
@@ -934,9 +934,9 @@
    "naam": "Schoonloërveld",
    "oppervlakte_ha": 65.1,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in het Schoonloërveld."
   },
   {
    "id": "GB-0447",
@@ -979,9 +979,9 @@
    "naam": "Hooge Stoep",
    "oppervlakte_ha": 58.5,
    "gemeente": "Coevorden",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Hooge Stoep: Van der Kley 1939 (De Levende Natuur 43), laat-paleolithische vindplaats bij Gees."
   },
   {
    "id": "GB-0466",
@@ -997,9 +997,9 @@
    "naam": "Junnerkoeland",
    "oppervlakte_ha": 57.7,
    "gemeente": "Ommen",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS en web: niets over steentijd in de Junnerkoeland (alleen een grafveld uit de Bronstijd en/of IJzertijd, rijksmonument 45806)."
   },
   {
    "id": "GB-0477",
@@ -1132,18 +1132,18 @@
    "naam": "Balingerzand",
    "oppervlakte_ha": 40.9,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Balingerzand: ARCHIS-vondstmelding 3001879100 (RAAP 4966, bijlage 3), mesolithische vuursteen."
   },
   {
    "id": "GB-0594",
    "naam": "Brunstingerveld",
    "oppervlakte_ha": 40.0,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS (twee Grontmij-rapporten Brunstingerveld, Beilen): alleen natuurlijke vuursteen, geen archeologische indicatoren. Web: niets."
   },
   {
    "id": "GB-0599",
@@ -1177,18 +1177,18 @@
    "naam": "De Moraine",
    "oppervlakte_ha": 35.5,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS (Grontmij GAR 1259 en 843, ecopassage Ter Horsterzand-De Moraine): binnen 500 m geen waarnemingen. Web: niets."
   },
   {
    "id": "GB-0636",
    "naam": "Dwingeloosche Heide",
    "oppervlakte_ha": 35.5,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "doorzocht-niets",
+   "datum": "2026-12-12",
+   "notitie": "DANS (RAAP-notitie 1297, Dwingeloosche Heide/Benderse Heide): geen indicatoren in de plangebieden. Web: niets."
   },
   {
    "id": "GB-0658",
@@ -1231,18 +1231,18 @@
    "naam": "Uffelterveen",
    "oppervlakte_ha": 29.8,
    "gemeente": "Westerveld",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Uffelterveen: bureauonderzoek Havelterberg (Steekproef 2024-12/14) noemt laat-paleolithische vondsten in het Uffelterveen (naar Jager 2013, nog niet ingezien); rijksmonument 508040 (hunebedden D53/D54, Neolithicum) ca. 380 m. Werkbestand in /root/gisdata/steentijd/werk-fase3/_later."
   },
   {
    "id": "GB-0701",
    "naam": "Voorste Veen",
    "oppervlakte_ha": 29.5,
    "gemeente": "Aa en Hunze",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Voorste Veen: hunebed D10 (rijksmonument 45015) ca. 20 m buiten het gebied."
   },
   {
    "id": "GB-0718",
@@ -1285,9 +1285,9 @@
    "naam": "Mosselsche Veld",
    "oppervlakte_ha": 26.9,
    "gemeente": "Ede",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Mosselsche Veld: grafheuvel (rijksmonument 45417, Neolithicum en/of Bronstijd) ca. 360 m buiten het gebied. Werkbestand in /root/gisdata/steentijd/werk-fase3/_later."
   },
   {
    "id": "GB-0747",
@@ -1429,9 +1429,9 @@
    "naam": "Spaarbankbosch (Hoogeveen)",
    "oppervlakte_ha": 20.8,
    "gemeente": "Hoogeveen",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Spaarbankbosch (Hoogeveen): ARCHIS-vondstmelding 3168189100 (RAAP 4966, bijlage 3), mesolithische kern en kling."
   },
   {
    "id": "GB-0861",
@@ -1492,9 +1492,9 @@
    "naam": "Hullenzand",
    "oppervlakte_ha": 15.6,
    "gemeente": "Midden-Drenthe",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Hullenzand: ARCHIS-vondstmelding 3001862100 (RAAP 4966, bijlage 3), mesolithische vuursteen."
   },
   {
    "id": "GB-0980",
@@ -1512,7 +1512,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "Zandslagen: RAAP 4966 (Mantingerzand) heeft hier geen vondstmelding in of vlak bij het gebied; verder zoeken."
   },
   {
    "id": "GB-1018",
@@ -1528,9 +1528,9 @@
    "naam": "Uilenbergjes",
    "oppervlakte_ha": 12.7,
    "gemeente": "Hilversum",
-   "status": "open",
-   "datum": null,
-   "notitie": "0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-12",
+   "notitie": "Uilenbergjes: rijksmonument 45545 (4 grafheuvels, Neolithicum en/of Bronstijd) overlapt het gebied; 45546 op ca. 200 m."
   },
   {
    "id": "GB-1114",
@@ -1852,18 +1852,18 @@
    "naam": "Stuifzand bij Stuifzand",
    "oppervlakte_ha": 7.4,
    "gemeente": "Hoogeveen",
-   "status": "open",
-   "datum": null,
-   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Stuifzand bij Stuifzand: RAAP 4966 bijlage 3 meldt vuursteen (transversale spits, schrabber, spits, trapezium; Mesolithicum-Neolithicum, melding 3024104100) ca. 245 m buiten het gebied; nog uitwerken als de ligging dichterbij blijkt."
   },
   {
    "id": "GB-1237",
    "naam": "Stuifzand bij Taarlo",
    "oppervlakte_ha": 7.0,
    "gemeente": "Assen",
-   "status": "open",
-   "datum": null,
-   "notitie": "Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "status": "later",
+   "datum": "2026-12-12",
+   "notitie": "Stuifzand bij Taarlo: hunebed D15 (rijksmonument 421080) ca. 200 m buiten het gebied. Werkbestand in /root/gisdata/steentijd/werk-fase3/_later."
   },
   {
    "id": "GB-1239",

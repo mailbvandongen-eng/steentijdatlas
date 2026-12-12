@@ -1640,5 +1640,36 @@
   "uitgave": "Archeologie 11/12, Stichting Archeologie, Meppel (tweede druk)",
   "url": "https://www.awn-archeologie.nl/werkgroep/steentijd/wp-content/uploads/2022/12/Archeologie_11-12_Totaal.pdf",
   "opmerking": "Hoofdstuk op boekpagina 143-170; paginanummers zijn pdf-pagina's van het hele boek (boekpagina 143-144 staat op pdf-pagina 144)."
+ },
+ {
+  "id": "B-151",
+  "type": "historische-publicatie",
+  "betrouwbaarheid": "laag",
+  "auteurs": "Kley, K. van der",
+  "titel": "Een nieuwe Laat-Palaeolitische vindplaats in Drenthe",
+  "jaar": 1939,
+  "uitgave": "De Levende Natuur 43 (11), blz. 332-338",
+  "url": "https://natuurtijdschriften.nl/pub/492166/DLN0433323381.pdf",
+  "opmerking": "Beschrijving door de vinders zelf (amateurs), 1939. Paginanummers zijn de bladzijden van het tijdschrift. De cultuurnaam 'Zonhoven' is verouderd; een moderne determinatie is niet gevonden."
+ },
+ {
+  "id": "B-152",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45545 (Hilversum, Zuiderheide)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45545",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) uit de open data van de RCE (PDOK, beschermde gebieden)."
+ },
+ {
+  "id": "B-153",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister, monument 45546 (Hilversum, Zuiderheide)",
+  "uitgave": "Geraadpleegd 2026-12-12",
+  "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/45546",
+  "opmerking": "Ligging (middelpunt van het beschermde terrein) uit de open data van de RCE (PDOK, beschermde gebieden)."
  }
 ]

@@ -1,5 +1,18 @@
 # Changelog Steentijdatlas
 
+## 1.15.0 — 12 december 2026: actieve stuifzanden, ronde 5
+- Zes uitgewerkt, met letterlijke citaten (citaatcheck: 24/24 teruggevonden; liggingscitaten: 3 RD-punten uit bijlage 3 en 1 locatiezin in de tekst nagelopen, 3 punten uit de RCE-open data):
+  - **Hooge Stoep** (Gees): K. van der Kley, De Levende Natuur 43 (1939): amateurs vonden op de Hooge Stoep vuursteen en groeven op een plekje van enkele m2 veel werktuigen van rode vuursteen op (steelschrabbers, pijlspitsen, mesjes, stekers), toegeschreven aan het Laat-Paleolithicum ('type Zonhoven', verouderde naam); ook vermoedelijk neolithische messen en kernen (status O). Ligging alleen gebied (kaartje zonder coördinaten). Betrouwbaarheid laag.
+  - **Hullenzand**, **Balingerzand** en **Spaarbankbosch (Hoogeveen)**: RAAP-rapport 4966 (Van der Veen & Van Popta 2021), bijlage 3, met de ARCHIS-vondstmeldingen en hun RD-coördinaten. Per gebied een melding in het stuifzandvlak: mesolithische vuursteen (afslagen, kernen, klingen, schrabber, spits; Hullenzand ook twee stukken Laat-Paleolithicum tot Mesolithicum, status O). Punten ca. 100 m (RD afgerond op 25 of 50 m).
+  - **Uilenbergjes** (Hilversum): rijksmonument 45545, vier grafheuvels, Neolithicum en/of Bronstijd (status O), overlapt het gebied; rijksmonument 45546 ligt op ca. 200 m.
+  - **Voorste Veen**: hunebed D10 (rijksmonument 45015, Neolithicum) ca. 20 m buiten het gebied; het hunebed staat ook bij de Gasterse Duinen.
+- Veertien actieve stuifzanden doorzocht zonder resultaat: Worth-Rhederzand, Rheder- en Worth-Rhederheide, Gebergten, Ossendrechtse Duinen, Kootwijkerduinen, Bakelsbosch, Brunstingerveld (Grontmij-rapporten: alleen natuurlijke vuursteen), De Moraine, Dwingeloosche Heide, Deelense Zand, Heukelomsche Heide, Bergerheide (Bergen), Junnerkoeland (alleen een grafveld uit de Bronstijd/IJzertijd), Schoonloërveld.
+- Op "later" gezet (kandidaten met ligging net buiten het vlak, werkbestanden in /root/gisdata/steentijd/werk-fase3/_later): Uffelterveen (bureauonderzoek Havelterberg noemt laat-paleolithische vondsten in het Uffelterveen, naar Jager 2013; rijksmonument 508040 op ca. 380 m), Stuifzand bij Taarlo (hunebed D15 op ca. 200 m), Mosselsche Veld (grafheuvel op ca. 360 m), Stuifzand bij Stuifzand (ARCHIS-melding 3024104100 met mesolithische/neolithische vuursteen op ca. 245 m), Hijkerveld.
+- Aanwijzing: bij Benderse Heide (eerder doorzocht-niets) noemt RAAP-notitie 1297 ARCHIS-waarnemingen 300055 en 300065 (vuursteen Paleolithicum-Mesolithicum) in een stuifzandvlakte oostelijk van de plangebieden; waarschijnlijk dit stuifzand, nog uitzoeken. Ook staan de vondstmeldingen in RAAP 4966 bijlage 3 nog niet bij Mantingerzand (GB-0443).
+- Les: de volgorde in de wachtrij (0 DANS-vermeldingen) zegt niets meer; werkzaam bleek: bijlagen met vondstmeldingen in landschapsrapporten (RAAP 4966) en de RCE-open data (rijksmonumenten binnen 300 m van het vlak).
+- Foto: Hooge Stoep (Commons, CC BY-SA 4.0, bestandsbeschrijving noemt de Hooge Stoep). Geen foto voor de andere vijf (geen foto van die plek gevonden; 'Voorste Veen' op Commons is een ven bij Gasteren, twijfel).
+- Wachtrij: 108 actieve stuifzanden nog open. Nu 105 vindplaatsen, 176 vondsten, 151 bronnen.
+
 ## 1.14.0 — 12 december 2026: actieve stuifzanden, ronde 4
 - De wachtrij is op naam gesorteerd op "steentijdvermeldingen bij de naam in DANS". Bij de bovenste gebieden bleken dat bijna allemaal naamgenoten (Zuiderveld in Nijmegen, Oosterveld bij Norg, Berg en Dal bij Nijmegen, Molenheide bij Soerendonk). Die zijn dus niet uitgewerkt maar doorzocht-niets. Echte bronnen vonden we via het Hoge Veluwe-cluster.
 - Zes uitgewerkt, met letterlijke citaten (citaatcheck: 31/31 teruggevonden; liggingscitaten 9/9):

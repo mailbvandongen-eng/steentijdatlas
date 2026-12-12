@@ -651,6 +651,27 @@
   "bewerking": "verkleind en omgezet naar WebP"
  },
  {
+  "id": "IMG-gb-0465",
+  "soort": "gebied",
+  "onderwerp": "GB-0465",
+  "bestand": "img/gb-0465-800.webp",
+  "varianten": {
+   "400": "img/gb-0465-400.webp",
+   "800": "img/gb-0465-800.webp",
+   "1600": "img/gb-0465-1600.webp"
+  },
+  "breedte": 800,
+  "hoogte": 533,
+  "beschrijving": "Heide met een eik en een zandpad op de Hooge Stoep, natuurgebied ten westen van Gees",
+  "titel": "20200507 Hoge Stoep6.jpg",
+  "maker": "Gouwenaar",
+  "licentie": "CC BY-SA 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "bron": "https://commons.wikimedia.org/wiki/File%3A20200507_Hoge_Stoep6.jpg",
+  "opgehaald": "2026-12-12",
+  "bewerking": "verkleind en omgezet naar WebP"
+ },
+ {
   "id": "IMG-vuistbijl",
   "soort": "vondsttype",
   "onderwerp": "vuistbijl",

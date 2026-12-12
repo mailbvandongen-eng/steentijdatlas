@@ -3433,5 +3433,299 @@
   "omschrijving": "Ongeveer 700 werktuigjes van vuursteen, plus een paar duizend slagsplinters en een tiental platte kwartsietstenen.",
   "onzekerheid": "Aantal naar de vinder zelf; het totaal is in 1937 niet nagemeten en de stukken zijn niet opnieuw geteld.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0163",
+  "vindplaats_id": "VP-0099",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-151",
+    "pagina": "337"
+   }
+  ],
+  "omschrijving": "Kleine steelschrabbers van rode vuursteen; de vinders hadden er veel meer dan afgebeeld is.",
+  "onzekerheid": "Amateurdeterminatie 1939; geen aantal genoemd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0164",
+  "vindplaats_id": "VP-0099",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "laag",
+  "bronnen": [
+   {
+    "id": "B-151",
+    "pagina": "337"
+   }
+  ],
+  "omschrijving": "Pijlspitsen; sommige van een laat-paleolithisch type, andere al bijna als de kleine vormen van het Tardenoisien (Mesolithicum).",
+  "onzekerheid": "Amateurdeterminatie 1939; de overgang naar de 'kleinere vormen van het Tardenoisien' wijst volgens de auteur op een late fase, maar is geen aparte mesolithische vondst.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0165",
+  "vindplaats_id": "VP-0100",
+  "domein": "archeologie",
+  "vondsttype": "spits",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Een vuursteenspits.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0166",
+  "vindplaats_id": "VP-0100",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Een schrabber van vuursteen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0167",
+  "vindplaats_id": "VP-0100",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Vuursteenklingen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0168",
+  "vindplaats_id": "VP-0100",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Vuursteenkernen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0169",
+  "vindplaats_id": "VP-0100",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "141"
+   }
+  ],
+  "omschrijving": "Vuursteenafslagen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0170",
+  "vindplaats_id": "VP-0102",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Een vuursteenkern.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0171",
+  "vindplaats_id": "VP-0102",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 1,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Een vuursteenkling.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0172",
+  "vindplaats_id": "VP-0103",
+  "domein": "archeologie",
+  "vondsttype": "afslag",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Vuursteenafslagen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0173",
+  "vindplaats_id": "VP-0103",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Vuursteenkernen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0174",
+  "vindplaats_id": "VP-0103",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Vuursteenklingen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0175",
+  "vindplaats_id": "VP-0103",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Een schrabber van vuursteen.",
+  "onzekerheid": "Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-0176",
+  "vindplaats_id": "VP-0103",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": null,
+  "determinatie": "melding",
+  "periode": "lp",
+  "cultuur": null,
+  "status": "O",
+  "betrouwbaarheid": "middel",
+  "bronnen": [
+   {
+    "id": "B-107",
+    "pagina": "139"
+   }
+  ],
+  "omschrijving": "Een vuursteenkern met de periode Laat-Paleolithicum tot Mesolithicum.",
+  "onzekerheid": "Periode van de melding is een bereik (Laat-Paleolithicum tot Mesolithicum); niet nader bepaald. Gegevens uit een ARCHIS-vondstmelding, overgenomen in een bureauonderzoek; de vondsten zelf zijn niet opnieuw bekeken en het rapport geeft geen aantallen. De periode is die van de melding.",
+  "registratie": "voorbeeld"
  }
 ]

@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.15.0',
+    date: '2026-12-12',
+    title: 'Hooge Stoep en Hullenzand erbij',
+    notes: [
+      'Zes actieve stuifzanden zijn uitgewerkt: Hooge Stoep bij Gees (een plek met vuursteen uit het Laat-Paleolithicum, gevonden door amateurs in 1937), Hullenzand, Balingerzand en Spaarbankbosch bij Hoogeveen (vuursteen uit het Mesolithicum, uit meldingen in het landelijke register ARCHIS), Uilenbergjes bij Hilversum (grafheuvels uit het Neolithicum of de Bronstijd) en Voorste Veen (hunebed D10 vlak naast het gebied).',
+      'Veertien andere actieve stuifzanden zijn doorzocht. In openbare bronnen stond daar niets over de steentijd; dat staat nu bij die gebieden.',
+      'Een nieuwe foto: Hooge Stoep.',
+    ],
+  },
+  {
     version: '1.14.0',
     date: '2026-12-12',
     title: 'Hoge Veluwe en Holtingerzand erbij',

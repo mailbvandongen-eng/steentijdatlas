@@ -50,6 +50,7 @@ KEUZES = [
     ('gebied', 'GB-0477', 'Hondsrug, De Strubben-Kniphorstbosch 004.jpg', 'Oude eik op de heide van de Strubben-Kniphorstbosch', []),
     ('gebied', 'GB-0373', 'Zicht op de Gasterse Duinen - Gasteren - 20528303 - RCE.jpg', 'Heide en berken in de Gasterse Duinen', []),
     ('gebied', 'GB-0447', 'D1 op de helling van een zandheuvel.jpg', 'Hunebed D1 op de helling van een zandheuvel bij Steenbergen', []),
+    ('gebied', 'GB-0465', '20200507 Hoge Stoep6.jpg', 'Heide met een eik en een zandpad op de Hooge Stoep, natuurgebied ten westen van Gees', []),
     ('vondsttype', 'vuistbijl', 'Vuistbijl Rhenen ± 200.000 v.Chr.jpg', 'Vuistbijl uit oude Maasafzettingen bij Rhenen', []),
     ('vondsttype', 'keilmesser', 'Smac Paläolithikum 034.jpg', 'Keilmesser uit Löbnitz (Duitsland), Staatliches Museum für Archäologie Chemnitz', []),
     ('vondsttype', 'kern', 'Top or Topic (CC, Maastricht), vuursteenknol uit Maastricht - 2.jpg', 'Weer in elkaar gezette vuursteenknol (kern met afslagen) uit Maastricht, ca. 250.000 jaar oud', []),
