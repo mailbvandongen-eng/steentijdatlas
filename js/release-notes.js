@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.6.0',
+    date: '2026-12-12',
+    title: "Echte foto's",
+    notes: [
+      "Twaalf gebieden hebben nu een foto bovenaan, ook klein op de kaartjes. Tik op een foto om hem groot te zien.",
+      "Bij de vondsten staat een voorbeeldfoto van het soort vondst, zoals een vuistbijl of een kerfspits. Dat is een voorbeeld uit een museum, niet de vondst zelf.",
+      "Alle foto's komen van Wikimedia Commons, met een vrije licentie. Onder elke foto staat wie hem maakte.",
+    ],
+  },
+  {
     version: '1.5.0',
     date: '2026-12-12',
     title: 'Zes stuifzanden erbij uitgewerkt',

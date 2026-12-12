@@ -8,6 +8,7 @@
 //  - Bestanden met ?v=<versie> veranderen nooit: die komen uit de cache.
 //  - Per versie een eigen cache; oude caches worden bij het overnemen opgeruimd.
 //    Instellingen, filters en de gelezen-versie staan in localStorage en blijven staan.
+//  - Foto's (img/) veranderen niet onder dezelfde naam: na het eerste bekijken uit de cache, ook offline.
 //  - Kaarttegels en kaartlagen van andere sites gaan er buiten om.
 const VERSIE = new URL(self.location.href).searchParams.get('v') || '0';
 const CACHE = 'steentijdatlas-' + VERSIE;
@@ -16,7 +17,7 @@ const SCHIL = ['./', 'css/atlas.css' + v, 'js/app.js' + v, 'js/data.js' + v, 'js
   'vendor/leaflet/leaflet.css?v=1.9.4', 'vendor/leaflet/leaflet.js?v=1.9.4', 'favicon.svg', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icoon-192.png'];
 const DATA = ['data/classificatie.json', 'data/bronnen.json', 'data/gebieden-kern.geojson', 'data/gebieden-vlakken.json',
-  'data/vindplaatsen.geojson', 'data/vondsten.json', 'data/lagen.json', 'data/provincies.geojson', 'data/wijzigingen.json'];
+  'data/vindplaatsen.geojson', 'data/vondsten.json', 'data/lagen.json', 'data/provincies.geojson', 'data/wijzigingen.json', 'data/afbeeldingen.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -48,7 +49,7 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     if (pad !== '' && pad !== 'index.html') return;
     e.respondWith(netwerkEerst(req, './'));
-  } else if (url.searchParams.has('v')) {
+  } else if (url.searchParams.has('v') || pad.startsWith('img/')) {
     e.respondWith(cacheEerst(req));
   } else if (url.searchParams.has('t')) {
     return;                                         // versiecontrole van app-update.js: altijd echt online kijken

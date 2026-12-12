@@ -15,8 +15,15 @@ const res = valideer(ruw, { provincieVan: maakProvincieZoeker(ruw.provincies) })
     if (nu !== t[k]) res.push({ niveau: 'fout', object: pad, melding: 'loopt niet gelijk met data/gebieden.geojson: draai npm run kaartbestanden' });
   }
 }
+// elke foto moet echt in img/ staan, in alle formaten
+{
+  const { access } = await import('node:fs/promises');
+  for (const a of ruw.afbeeldingen || []) for (const pad of new Set([a.bestand, ...Object.values(a.varianten || {})])) {
+    try { await access(new URL('../' + pad, import.meta.url)); } catch { res.push({ niveau: 'fout', object: a.id, melding: `bestand ${pad} ontbreekt` }); }
+  }
+}
 const fouten = res.filter(r => r.niveau === 'fout');
 for (const r of res) console.log(`${r.niveau === 'fout' ? '✗' : '!'} ${r.object}: ${r.melding}`);
-console.log(`\n${ruw.gebieden.features.length} gebieden, ${ruw.vindplaatsen.features.length} vindplaatsen, ${ruw.vondsten.length} vondsten, ${ruw.bronnen.length} bronnen`);
+console.log(`\n${ruw.gebieden.features.length} gebieden, ${ruw.vindplaatsen.features.length} vindplaatsen, ${ruw.vondsten.length} vondsten, ${ruw.bronnen.length} bronnen, ${(ruw.afbeeldingen || []).length} foto's`);
 console.log(`${fouten.length} fouten, ${res.length - fouten.length} waarschuwingen`);
 process.exit(fouten.length ? 1 : 0);

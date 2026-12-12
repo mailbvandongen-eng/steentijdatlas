@@ -1,5 +1,19 @@
 # Changelog Steentijdatlas
 
+## 1.6.0 — 12 december 2026: echte foto's (akkoord Bob: "Foto's en meer gebieden uitwerken")
+
+**Foto's** (Wikimedia Commons, alleen vrije licenties; maker en licentie uit Commons zelf):
+- 12 gebiedsfoto's: Hulshorsterzand, Kootwijkerzand, Loonse en Drunense Duinen, Kwintelooijen, Zandmotor (luchtfoto Rijkswaterstaat), Maasvlakte 2, Aekingerzand, Drouwenerzand, Wekeromse Zand, Beekhuizerzand, Lutterzand, Mantingerzand. Elke foto gecontroleerd op titel, beschrijving en categorie op Commons.
+- Geen foto: Den Hout (status O, geen goede foto), Esbeek en Omgeving Assen (kwetsbaar: bewust geen foto), Geertjesgolf/Westplas, Zeeland Ridges, Harskampsche Zand, Wapserzand en Buurserzand (niets passends op Commons; Wapserzand alleen een onderduikershol, Buurserzand alleen een bord).
+- 13 voorbeeldfoto's van vondsttypen: vuistbijl (Rhenen, RMO), keilmesser, kern (Maastricht-Belvédère), afslag, kling, spits en steker (Hamburgcultuur), schrabber, microliet (ook voor trapezium, segment, microkling), gepolijste bijl (Vriesland, RMO), aardewerk (Trechterbeker, Hunebedcentrum), harpoen (Maasvlakte, Museum Rotterdam), mammoet. Niet: Levallois (alleen tekeningen), bijl/dissel, berkenpek, megafauna; menselijke resten bewust niet.
+- `data/afbeeldingen.json` + `img/` (WebP 400/800/1600 px, 4,3 MB); script `scripts/afbeeldingen/haal.py`.
+
+**App**: foto van rand tot rand bovenaan de gebiedspagina (vaste verhouding 3:2, niets verspringt), naamsvermelding (maker · licentie) die naar Commons linkt, tik = volledig scherm met sluiten (kruisje, Escape of tik ernaast). Kleine foto op de kaartjes in de lijst en op het vaste kaartje bij een speld. Voorbeeldfoto in de vondstentabel, groot met "Voorbeeld van dit type". Over: lijst met herkomst van alle foto's. Lazy loading en srcset. Service worker: bekeken foto's uit de cache, ook offline. Zonder `afbeeldingen.json` werkt de atlas gewoon (vangnet). Oude lege sectie "Foto's en afbeeldingen" weg.
+
+**Validatie**: elke foto heeft maker, bron, beschrijving, bestaand bestand en een licentie uit de lijst; foto van een kwetsbaar gebied = fout.
+
+**Getest**: `npm run validate` (0 fouten), `CHROMIUM_PAD=/usr/bin/chromium npm test` groen, nieuwe tests: foto + naamsvermelding, geen verspringen bij traag laden, volledig scherm openen/sluiten (kruisje, Escape), voorbeeldlabel, kleine foto's in de lijst, Over-lijst, geen foto bij kwetsbare vindplaats, offline foto uit de cache, publicatiestap neemt img/ mee, validatie weigert foto zonder licentie/maker of van kwetsbaar gebied.
+
 ## 1.5.0 — 12 december 2026: fase 3, tweede zes stuifzanden (akkoord Bob: "Foto's en meer gebieden uitwerken")
 
 **Gebieden** (bestaande fase 2-vlakken, nu `registratie: voorbeeld`):

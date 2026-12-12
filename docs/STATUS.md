@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.5.0)
+# Wat werkt en wat ontbreekt (stand 12 december 2026, versie 1.6.0)
+
+**Nieuw in 1.6.0:** echte foto's met een vrije licentie (Wikimedia Commons). 12 gebieden met een landschapsfoto (gebiedspagina, kaartjes, kaartje op de kaart), 13 voorbeeldfoto's van vondsttypen (ook gebruikt voor trapezium, segment en microkling). Registratie in `data/afbeeldingen.json`, bestanden in `img/` (4,3 MB), ophalen met `python3 -I scripts/afbeeldingen/haal.py`. Geen foto: Den Hout (status O), Esbeek en Omgeving Assen (kwetsbaar, bewust), Geertjesgolf, Zeeland Ridges, Harskampsche Zand, Wapserzand, Buurserzand (geen passende foto op Commons).
 
 **Nieuw in 1.5.0:** zes stuifzanden extra uitgewerkt (Beekhuizerzand, Harskampsche Zand, Wapserzand, Lutterzand, Mantingerzand, Buurserzand). Nu 41 vindplaatsen, 93 vondsten, 105 bronnen. Nieuwe vindplaatsen hebben een veld `ligging` (plek volgens de bron, nauwkeurigheid, bron-ID's); alleen D52a heeft een coördinaat. De kaart toont vindplaatsen nog niet als punten (volgende ronde).
 
@@ -62,6 +64,6 @@ Te verifiëren bronnen: afgewerkt op 12-12-2026 (zie CHANGELOG 1.4.1). Nog open:
 - Historische kaartlaag (bijv. TMK 1850): open bron nog kiezen.
 - Datering van Laat-Paleolithicum, Mesolithicum en Neolithicum: bewust leeg tot er een bron (ABR van de RCE) is gekoppeld.
 - Culturen zonder bron (Hamburg, Federmesser/Tjonger, Ahrensburg, neolithische culturen) staan als `bron_nodig`.
-- Afbeeldingen: nog geen afbeeldingen met vrije licentie.
+- Foto's: 8 uitgewerkte gebieden zonder foto (zie boven). Vondsttypen zonder voorbeeldfoto: o.a. Levallois, bijl/dissel, berkenpek, megafauna, menselijke resten (bewust niet).
 - Puntclustering en opsplitsing per provincie (pas nodig bij honderden records).
 - Publicatie vanuit de beheeromgeving gaat nu via export → commit. Rechtstreeks publiceren kan later via de GitHub API.

@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.5.0';
+import { laadRuweData, laadVlakken, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.6.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -435,6 +435,34 @@ function vliegNaar(f) {
   } else kaart.flyToBounds(L.geoJSON(g).getBounds(), opties);
 }
 
+// ---------- foto's (data/afbeeldingen.json, alleen vrije licenties) ----------
+// srcset uit de opgeslagen formaten; breedte en hoogte vast in het element, dus niets verspringt tijdens het laden
+function fotoImg(a, { sizes = '100vw', laden = 'lazy', cls = '' } = {}) {
+  const v = Object.entries(a.varianten || {}).sort((x, y) => x[0] - y[0]);
+  return `<img class="${cls}" src="${esc(a.bestand)}" ${v.length > 1 ? `srcset="${v.map(([w, f]) => `${esc(f)} ${w}w`).join(', ')}" sizes="${sizes}"` : ''} width="${a.breedte}" height="${a.hoogte}" alt="${esc(a.beschrijving)}" loading="${laden}" decoding="async">`;
+}
+const fotoVermelding = a => `<a class="foto-bron" href="${esc(a.bron)}" rel="noopener" target="_blank">Foto: ${esc(a.maker)} · ${esc(a.licentie)}</a>`;
+const fotoKlein = a => a ? `<span class="foto-klein">${fotoImg(a, { sizes: '160px' })}</span>` : '';
+
+// volledig scherm: de foto zo groot mogelijk, met beschrijving en naamsvermelding; sluiten met de knop, Escape of tik ernaast
+function toonFotoGroot(id) {
+  const a = D.ruw.afbeeldingen.find(x => x.id === id);
+  if (!a) return;
+  let dlg = $('#fotogroot');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'fotogroot'; dlg.className = 'fotogroot'; dlg.setAttribute('aria-label', 'Foto');
+    document.body.append(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.fotogroot-sluit')) dlg.close(); });
+  }
+  const groot = Object.entries(a.varianten || {}).sort((x, y) => y[0] - x[0])[0]?.[1] || a.bestand;
+  dlg.innerHTML = `<button type="button" class="sluit fotogroot-sluit" aria-label="Foto sluiten">${ICO.sluit}</button>
+    <figure><img src="${esc(groot)}" width="${a.breedte}" height="${a.hoogte}" alt="${esc(a.beschrijving)}">
+    <figcaption>${a.soort === 'vondsttype' ? '<b>Voorbeeld van dit type</b> · ' : ''}${esc(a.beschrijving)}<br>${fotoVermelding(a)}</figcaption></figure>`;
+  dlg.showModal();
+}
+inhoud.addEventListener('click', e => { const k = e.target.closest('[data-foto]'); if (k) { e.preventDefault(); toonFotoGroot(k.dataset.foto); } });
+
 // ---------- vast kaartje onderin (telefoon) ----------
 function toonKaartje(id) {
   const el = $('#kaartje');
@@ -444,7 +472,9 @@ function toonKaartje(id) {
   if (legendaOpen) zetLegenda(false);
   const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
   const n = vondstenVanGebied(D, id).length;
-  el.innerHTML = `<a class="kaartje-link" href="#gebied-${esc(id)}" style="--c:${cat.kleur}">
+  const fk = D.foto.get(id);
+  el.classList.toggle('met-foto', !!fk);
+  el.innerHTML = `<a class="kaartje-link" href="#gebied-${esc(id)}" style="--c:${cat.kleur}">${fotoKlein(fk)}
       <span class="kaartje-kop"><b>${esc(p.naam)}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
       <small>${esc(cat.kort)} · ${esc(String(p.provincie || '').split(/[,;/]/)[0])}${n ? ` · <b>${n}</b> vondst${n > 1 ? 'en' : ''}` : ''}</small>
       <span class="kaartje-meer">Bekijk gebied ${ICO.verder}</span></a>
@@ -483,7 +513,8 @@ function kaartje(f) {
   const n = vondstenVanGebied(D, p.id).length;
   const volg = D.ruw.classificatie.perioden.map(x => x.id);
   const ps = [...periodenVanGebied(D, f)].filter(x => D.periode.has(x)).sort((a, b) => volg.indexOf(a) - volg.indexOf(b)).map(x => kortPeriode(D.periode.get(x).naam));
-  return `<li><a class="kaartje" href="#gebied-${p.id}" style="--c:${cat.kleur}">
+  const fk = D.foto.get(p.id);
+  return `<li><a class="kaartje${fk ? ' met-foto' : ''}" href="#gebied-${p.id}" style="--c:${cat.kleur}">${fotoKlein(fk)}
     <span class="kaartje-kop"><b>${esc(p.naam)}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
     <small>${esc(cat.kort)} · ${esc(String(p.provincie || '').split(/[,;/]/)[0])}${n ? ` · <b>${n}</b> vondst${n > 1 ? 'en' : ''}` : ''}</small>
     ${ps.length ? `<span class="perioden">${ps.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</a></li>`;
@@ -647,7 +678,7 @@ function toonGebied(id) {
   const coord = f.geometry?.type === 'Point' && !p.locatie?.gevoelig ? `${f.geometry.coordinates[1].toFixed(5)}, ${f.geometry.coordinates[0].toFixed(5)}` : null;
   const arch = vondsten.filter(v => v.domein === 'archeologie'), pal = vondsten.filter(v => v.domein === 'paleontologie');
   const vtab = (lijst, isArch) => lijst.length ? `<table class="stack"><thead><tr><th>Vondst</th>${isArch ? '<th>Periode</th>' : ''}<th>Determinatie</th><th>Status</th><th>Bron</th></tr></thead><tbody>${lijst.map(v => `
-    <tr><td><b>${esc(D.vondsttype.get(v.vondsttype)?.naam)}</b>${v.aantal ? ` (${v.aantal}×)` : ''}<br><small>${esc(v.omschrijving)}</small>${v.onzekerheid ? `<br><small class="onzeker">${esc(v.onzekerheid)}</small>` : ''}</td>
+    <tr><td>${(t => t ? `<button type="button" class="foto-type" data-foto="${esc(t.id)}" aria-label="Voorbeeldfoto: ${esc(t.beschrijving)}">${fotoImg(t, { sizes: '112px' })}</button>` : '')(D.typeFoto.get(v.vondsttype))}<b>${esc(D.vondsttype.get(v.vondsttype)?.naam)}</b>${v.aantal ? ` (${v.aantal}×)` : ''}<br><small>${esc(v.omschrijving)}</small>${v.onzekerheid ? `<br><small class="onzeker">${esc(v.onzekerheid)}</small>` : ''}</td>
     ${isArch ? `<td>${esc(D.periode.get(v.periode)?.naam || '–')}${v.cultuur ? '<br><small>' + esc(D.cultuur.get(v.cultuur)?.naam) + '</small>' : ''}</td>` : ''}
     <td>${esc(D.determinatie.get(v.determinatie)?.naam)}</td><td><span class="badge st-${v.status}">${v.status}</span> <small>${esc(v.betrouwbaarheid)}</small></td><td>${ref(v.bronnen)}</td></tr>`).join('')}</tbody></table>` : '<p class="ontbreekt">Nog geen vondsten geregistreerd.</p>';
 
@@ -660,6 +691,7 @@ function toonGebied(id) {
 
   zetInhoud(`
     ${paginakop(heeftLocatie(f) ? `<a class="knop opkaart" href="#kaart-${esc(p.id)}" id="opkaart">${ICO.pin}<span>Op de kaart</span></a>` : '')}
+    ${(a => a ? `<figure class="foto-hoofd"><button type="button" class="foto-knop" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '(max-width:800px) 100vw, 560px', laden: 'eager' })}</button><figcaption>${fotoVermelding(a)}</figcaption></figure>` : '')(D.foto.get(p.id))}
     <div class="rij" style="margin-top:6px"><span class="badge" style="background:${cat.kleur}22;color:inherit"><span class="sym" style="--c:${cat.kleur};width:10px;height:10px"></span>${esc(cat.naam)}</span>
       ${p.registratie === 'voorbeeld' ? '<span class="badge voorbeeld">Voorbeeldregistratie, nog te controleren</span>' : p.registratie === 'afgeleid' ? '<span class="badge">Afgeleid uit landelijke kaarten</span>' : '<span class="badge st-A">Gecontroleerd</span>'}
       ${p.locatie?.gevoelig ? '<span class="badge gev">Kwetsbare vindplaats</span>' : ''}</div>
@@ -692,9 +724,6 @@ function toonGebied(id) {
     ${vps.length ? `<p class="ontbreekt">${vps.length} vindplaats${vps.length > 1 ? 'en' : ''}: ${vps.map(v => `${esc(v.properties.naam)} <small>(${esc(D.context.get(v.properties.context)?.naam)})</small>`).join('; ')}</p>` : ''}
     <h3>Archeologisch</h3>${vtab(arch, true)}
     <h3>Paleontologisch</h3>${vtab(pal, false)}
-
-    <h2>Foto's en afbeeldingen</h2>
-    ${(p.afbeeldingen || []).length ? p.afbeeldingen.map(a => `<figure><img src="${esc(a.url)}" alt="${esc(a.alt)}" loading="lazy" style="max-width:100%"><figcaption>${esc(a.bijschrift)} ${ref(a.bronnen)}</figcaption></figure>`).join('') : '<p class="leeg">Nog geen afbeeldingen met een vrije licentie of toestemming toegevoegd.</p>'}
 
     ${(p.open_vragen || []).length ? `<h2>Open onderzoeksvragen</h2><ul>${p.open_vragen.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
     ${ontbreekt.length ? `<p class="ontbreekt"><b>Nog niet beschreven:</b> ${ontbreekt.map(esc).join(', ')}.</p>` : ''}
@@ -800,6 +829,9 @@ function toonOver() {
     <p><a class="knop" href="beheer.html">Naar de beheeromgeving</a></p>
     <h2>Wijzigingslogboek</h2>
     <table class="stack"><thead><tr><th>Datum</th><th>Door</th><th>Object</th><th>Toelichting</th></tr></thead><tbody>${D.ruw.wijzigingen.slice().reverse().map(w => `<tr><td>${esc(w.datum)}</td><td>${esc(w.door)}</td><td>${esc(w.object)}</td><td>${esc(w.toelichting)}</td></tr>`).join('')}</tbody></table>
+    ${D.ruw.afbeeldingen.length ? `<h2>Foto's</h2>
+    <p class="ontbreekt">Alle foto's komen van Wikimedia Commons en hebben een vrije licentie. Foto's van vondsten zijn voorbeelden van het vondsttype, niet de vondsten uit de gebieden zelf.</p>
+    <ul class="lijst fotolijst">${D.ruw.afbeeldingen.map(a => `<li><button type="button" class="foto-type" data-foto="${esc(a.id)}" aria-label="Foto groot bekijken">${fotoImg(a, { sizes: '112px' })}</button><span>${esc(a.beschrijving)}<br><small>${fotoVermelding(a)}${a.licentieUrl ? ` · <a href="${esc(a.licentieUrl)}" rel="noopener" target="_blank">licentie</a>` : ''}</small></span></li>`).join('')}</ul>` : ''}
     <h2>Kaartgegevens</h2>
     <p class="ontbreekt">Achtergrond: BRT-Achtergrondkaart en luchtfoto via PDOK, of OpenStreetMap. Provinciegrenzen: CBS/PDOK 2025 (vereenvoudigd). Bronnen per kaartlaag staan in <code>data/lagen.json</code>.</p>`, 'over');
 }

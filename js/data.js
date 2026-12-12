@@ -9,7 +9,8 @@ export const BESTANDEN = {
   vondsten: 'data/vondsten.json',
   lagen: 'data/lagen.json',
   provincies: 'data/provincies.geojson',
-  wijzigingen: 'data/wijzigingen.json'
+  wijzigingen: 'data/wijzigingen.json',
+  afbeeldingen: 'data/afbeeldingen.json'
 };
 
 // snel = true (publiekssite): gebieden uit het kleine kernbestand; de begrenzingen van de afgeleide
@@ -28,6 +29,8 @@ export async function laadRuweData(basis = '', voortgang = () => {}, { snel = fa
   await Promise.all(sleutels.map(async k => {
     if (snel && k === 'gebieden') {
       try { uit[k] = await haal(KERN); } catch { uit[k] = await haal(BESTANDEN[k]); } // vangnet: het volledige bestand
+    } else if (k === 'afbeeldingen') {
+      try { uit[k] = await haal(BESTANDEN[k]); } catch { uit[k] = []; } // foto's zijn een extra: zonder foto's werkt de atlas ook
     } else uit[k] = await haal(BESTANDEN[k]);
     voortgang(++klaar, sleutels.length);
   }));
@@ -65,8 +68,14 @@ export function indexeer(ruw) {
     vindplaats: new Map(),
     vindplaatsenPerGebied: new Map(),
     vondstenPerVindplaats: new Map(),
-    bronGebruik: new Map() // bron-id -> Set van object-id's
+    bronGebruik: new Map(), // bron-id -> Set van object-id's
+    foto: new Map(),        // gebied-id -> foto (data/afbeeldingen.json)
+    typeFoto: new Map()     // vondsttype-id -> voorbeeldfoto van dat type
   };
+  for (const a of ruw.afbeeldingen || []) {
+    if (a.soort === 'gebied') { if (!idx.foto.has(a.onderwerp)) idx.foto.set(a.onderwerp, a); }
+    else if (a.soort === 'vondsttype') for (const t of [a.onderwerp, ...(a.ookVoor || [])]) if (!idx.typeFoto.has(t)) idx.typeFoto.set(t, a);
+  }
   for (const dom of ['archeologie', 'paleontologie'])
     for (const t of c.vondsttypen[dom]) idx.vondsttype.set(t.id, { ...t, domein: dom });
 

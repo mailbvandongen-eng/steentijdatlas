@@ -55,7 +55,7 @@ Een gebied kan meerdere vindplaatsen, perioden en beweringen hebben. Een bron ka
 | `beweringen[]` | `{ onderwerp, status, betrouwbaarheid, tekst, bronnen[], onzekerheid }`. Onderwerp: geologie, ontstaan, landschap, relatie (waterlopen/beekdalen/vennen/dekzandruggen), archeologie, paleontologie, onderzoek, toestand. |
 | `perioden[]` | `{ periode, cultuur, status, betrouwbaarheid, bronnen[], opmerking }` |
 | `tijdlijn[]` | `{ t, label, soort (mens/landschap/onderzoek), tekst, bronnen[], onzeker }`. `t` is alleen een sorteerwaarde in kalenderjaren; de datering staat in `label`. |
-| `open_vragen[]`, `afbeeldingen[]` | Onderzoeksvragen; afbeeldingen `{ url, alt, bijschrift, bronnen[] }` |
+| `open_vragen[]` | Onderzoeksvragen. Foto's staan los in `data/afbeeldingen.json` (zie onder). |
 
 Een bronverwijzing is `{ "id": "B-001", "pagina": "22081" }` (pagina optioneel).
 
@@ -105,3 +105,9 @@ Tot enkele duizenden punten werkt dit model zonder aanpassing. Daarboven:
 1. Data per provincie splitsen (`data/gebieden/<provincie>.geojson`) en laden wat in beeld is.
 2. Puntclustering toevoegen (Leaflet.markercluster).
 3. Voor vlakken: vereenvoudigde geometrie per zoomniveau of vectortegels (PMTiles), nog steeds statisch te hosten.
+
+## Foto's (`data/afbeeldingen.json`, sinds 1.6.0)
+
+Eén record per foto: `id` (IMG-…), `soort` (`gebied` of `vondsttype`), `onderwerp` (gebied-ID of vondsttype-ID), optioneel `ookVoor[]` (andere vondsttypen waarbij de foto als voorbeeld mag), `bestand` + `varianten` (WebP in `img/`, 400/800/1600 px breed), `breedte`/`hoogte`, `beschrijving`, `titel` (bestandsnaam op Commons), `maker`, `licentie`, `licentieUrl`, `bron` (Commons-pagina), `opgehaald`, `bewerking`.
+
+Regels (gecontroleerd door `npm run validate`): maker, bron en beschrijving verplicht; licentie uit de lijst `LICENTIES` in `js/validatie.js`; elk bestand bestaat; een kwetsbaar gebied (`gevoelig`) krijgt geen foto. Een vondsttype-foto is altijd een voorbeeld van het type, nooit de vondst uit een gebied.

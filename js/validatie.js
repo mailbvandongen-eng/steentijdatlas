@@ -2,6 +2,8 @@
 // Geeft een lijst { niveau: 'fout'|'waarschuwing', object, melding } terug.
 
 const ID = { gebied: /^GB-\d{4}$/, vindplaats: /^VP-\d{4}$/, vondst: /^V-\d{4}$/, bron: /^B-\d{3}$/ };
+// vrije licenties waaronder de atlas foto's mag tonen (met naamsvermelding)
+export const LICENTIES = new Set(['CC0', 'Public domain', 'CC BY 2.0', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5', 'CC BY-SA 2.5 nl', 'CC BY-SA 3.0', 'CC BY-SA 3.0 nl', 'CC BY-SA 4.0']);
 const NL_BBOX = { minLon: 2.9, maxLon: 7.3, minLat: 50.7, maxLat: 53.7 };
 
 export function valideer(ruw, { provincieVan } = {}) {
@@ -131,6 +133,28 @@ export function valideer(ruw, { provincieVan } = {}) {
 
   for (const cu of c.culturen) if (!cu.bron_nodig) checkBronnen(cu.id, cu.bronnen, 'cultuur');
   for (const pe of c.perioden) if (!pe.bron_nodig && pe.id !== 'onb') checkBronnen(pe.id, pe.bronnen, 'periode');
+
+  // foto's: alleen met maker, vrije licentie en bron; een kwetsbare vindplaats krijgt geen foto
+  const afbIds = new Set();
+  for (const a of ruw.afbeeldingen || []) {
+    const o = a.id || '(foto zonder ID)';
+    if (!/^IMG-[a-z0-9-]+$/.test(a.id || '')) fout(o, 'ongeldig foto-ID');
+    if (afbIds.has(a.id)) fout(o, 'dubbel foto-ID');
+    afbIds.add(a.id);
+    if (!a.maker) fout(o, 'foto zonder maker');
+    if (!LICENTIES.has(a.licentie)) fout(o, `licentie ${a.licentie || '(geen)'} staat niet in de lijst van vrije licenties`);
+    if (!a.licentieUrl && !/^(Public domain)$/.test(a.licentie || '')) fout(o, 'foto zonder link naar de licentie');
+    if (!/^https:\/\//.test(a.bron || '')) fout(o, 'foto zonder bron-URL');
+    if (!a.beschrijving) fout(o, 'foto zonder beschrijving');
+    if (!a.bestand || !(a.breedte > 0) || !(a.hoogte > 0)) fout(o, 'foto zonder bestand of afmetingen');
+    if (a.soort === 'gebied') {
+      const g = ruw.gebieden.features.find(f => f.properties.id === a.onderwerp);
+      if (!g) fout(o, `onbekend gebied ${a.onderwerp}`);
+      else if (g.properties.locatie?.gevoelig) fout(o, `${a.onderwerp} is een kwetsbare vindplaats: geen foto die de plek kan verraden`);
+    } else if (a.soort === 'vondsttype') {
+      for (const t of [a.onderwerp, ...(a.ookVoor || [])]) if (!typen.archeologie.has(t) && !typen.paleontologie.has(t)) fout(o, `onbekend vondsttype ${t}`);
+    } else fout(o, `onbekende soort foto ${a.soort}`);
+  }
 
   // ongebruikte bronnen zijn geen fout, wel een signaal
   const gebruikt = new Set(JSON.stringify([ruw.gebieden, ruw.vondsten, c]).match(/B-\d{3}/g));

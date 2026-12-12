@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, devices } from 'playwright';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/geo+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.geojson': 'application/geo+json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
   const pad = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
   try { const body = await readFile(join(ROOT, pad || 'index.html')); res.writeHead(200, { 'content-type': TYPES[extname(pad)] || 'application/octet-stream' }); res.end(body); }
@@ -19,6 +19,7 @@ const gebieden = JSON.parse(await readFile(join(ROOT, 'data/gebieden.geojson')))
 const bronnen = JSON.parse(await readFile(join(ROOT, 'data/bronnen.json')));
 const metLocatie = gebieden.filter(f => f.geometry).length;
 const uitgewerkt = gebieden.filter(f => f.properties.registratie !== 'afgeleid');
+const afbeeldingen = JSON.parse(await readFile(join(ROOT, 'data/afbeeldingen.json')));
 
 let fouten = 0;
 const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); if (!cond) fouten++; };
@@ -249,8 +250,45 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(kopTop >= 0 && kopTop < 60, 'terugknop blijft bovenaan staan bij scrollen');
   }
 
+  // 1.5.0: foto bovenaan de gebiedspagina, met naamsvermelding; niets verspringt; tik = volledig scherm
+  {
+    // foto's bewust traag laden: de tekst eronder mag dan niet verschuiven
+    await ctx.route('**/img/**', async r => { await new Promise(t => setTimeout(t, 900)); await r.continue(); });
+    await pg.goto(BASIS + 'index.html#gebied-GB-0001');
+    await pg.waitForSelector('h1:has-text("Hulshorsterzand")');
+    const yVoor = await pg.locator('#paneel-inhoud h1').evaluate(e => e.getBoundingClientRect().top);
+    await pg.waitForFunction(() => { const i = document.querySelector('.foto-hoofd img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 8000 });
+    const yNa = await pg.locator('#paneel-inhoud h1').evaluate(e => e.getBoundingClientRect().top);
+    ok(Math.abs(yNa - yVoor) < 1, `foto laden laat de pagina niet verspringen (${yVoor} → ${yNa})`);
+    await ctx.unroute('**/img/**');
+    const a = afbeeldingen.find(x => x.onderwerp === 'GB-0001');
+    const verm = await pg.locator('.foto-hoofd figcaption a').first();
+    ok(new RegExp(`Foto: ${a.maker}.*${a.licentie}`).test(await verm.textContent()) && (await verm.getAttribute('href')) === a.bron, 'foto met naamsvermelding (maker · licentie) die naar de bron linkt');
+    const fotoB = await pg.locator('.foto-hoofd').evaluate(e => e.getBoundingClientRect().width);
+    const vlakB = await pg.locator('#paneel-inhoud').evaluate(e => e.clientWidth);
+    ok(fotoB >= vlakB - 1, `foto loopt van rand tot rand (${fotoB}/${vlakB})`);
+    ok(await pg.locator('table.stack .foto-type').count() > 0, 'vondstentabel toont voorbeeldfoto’s van vondsttypen');
+    await pg.click('.foto-knop');
+    ok(await pg.locator('#fotogroot[open] img').isVisible(), 'tik op de foto: volledig scherm');
+    const dlg = await pg.locator('#fotogroot').evaluate(e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; });
+    ok(dlg[0] >= (profiel.viewport?.width ?? 0) - 1, `volledig-schermfoto vult de breedte (${dlg[0]})`);
+    await pg.click('.fotogroot-sluit');
+    ok(!(await pg.locator('#fotogroot').evaluate(e => e.open)), 'kruisje sluit de foto');
+    await pg.click('table.stack .foto-type >> nth=0');
+    ok(/Voorbeeld van dit type/.test(await pg.locator('#fotogroot figcaption').textContent()), 'vondsttype-foto staat er als voorbeeld van het type');
+    await pg.keyboard.press('Escape');
+    ok(!(await pg.locator('#fotogroot').evaluate(e => e.open)), 'Escape sluit de foto');
+    ok(await pg.evaluate(() => location.hash) === '#gebied-GB-0001', 'na sluiten nog op dezelfde gebiedspagina');
+    await naarHash('gebieden'); await pg.waitForSelector('#lijstpagina .kaartjes');
+    const nFoto = afbeeldingen.filter(x => x.soort === 'gebied').length;
+    ok(await pg.locator('#lijstpagina .kaartje .foto-klein').count() === nFoto, `kaartjes in de lijst tonen ${nFoto} kleine foto's`);
+    await naarHash('over');
+    ok(await pg.locator('.fotolijst li').count() === afbeeldingen.length, `Over noemt de herkomst van alle ${afbeeldingen.length} foto's`);
+  }
+
   await pg.goto(BASIS + 'index.html#gebied-GB-0005');
   await pg.waitForSelector('h1:has-text("Esbeek")');
+  ok(await pg.locator('.foto-hoofd').count() === 0, 'kwetsbare vindplaats krijgt geen foto');
   const tekst = await pg.locator('#paneel-inhoud').textContent();
   ok(!/51\.46700/.test(tekst), 'gevoelige vindplaats toont geen coördinaat');
   ok(await pg.locator('.badge.gev').count() === 1, 'gevoelige vindplaats gemarkeerd');
@@ -424,6 +462,11 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(true, 'app en gegevens staan in de cache van deze versie');
   await pg.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
   await pg.evaluate(() => localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify({ cats: ['cat1', 'cat2', 'cat3', 'cat4', 'cat5'] })));
+  // foto van het Kootwijkerzand één keer online bekijken: daarna ook offline
+  await pg.evaluate(() => { location.hash = 'gebied-GB-0002'; });
+  await pg.waitForFunction(() => { const i = document.querySelector('.foto-hoofd img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 });
+  ok(await pg.waitForFunction(async () => !!(await caches.match(document.querySelector('.foto-hoofd img').currentSrc)), null, { timeout: 8000 }).then(() => true, () => false), 'bekeken foto staat in de cache');
+  await pg.evaluate(() => { location.hash = 'kaart'; });
   await ctx.setOffline(true);
   const cdp = await ctx.newCDPSession(pg);
   await cdp.send('Network.clearBrowserCache'); // gewone browsercache leeg: wat nu nog laadt, komt uit de service worker
@@ -433,6 +476,7 @@ for (const [naam, profiel] of PROFIELEN) {
   ok(offlineOk && await pg.locator('#kaartvlak .speld').count() > 0, 'zonder internet: spelden op de kaart');
   await pg.evaluate(() => { location.hash = 'gebied-GB-0002'; });
   ok(await pg.waitForSelector('h1:has-text("Kootwijkerzand")', { timeout: 5000 }).then(() => true, () => false), 'zonder internet: gebiedspagina opent');
+  ok(await pg.waitForFunction(() => { const i = document.querySelector('.foto-hoofd img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 8000 }).then(() => true, () => false), 'zonder internet: foto komt uit de cache');
   await ctx.setOffline(false);
 
   // nieuwere versie online: bolletje, niet vanzelf herladen (de versiecontrole gaat langs de service worker heen)
@@ -466,6 +510,20 @@ for (const [naam, profiel] of PROFIELEN) {
   const html = await readFile(join(ROOT, 'index.html'), 'utf8') + await readFile(join(ROOT, 'beheer.html'), 'utf8') + await readFile(join(ROOT, 'js/app.js'), 'utf8') + await readFile(join(ROOT, 'js/beheer.js'), 'utf8');
   const pub = await readFile(join(ROOT, '.github/workflows/pages.yml'), 'utf8');
   ok(['manifest.webmanifest', 'sw.js', 'icons'].every(x => pub.includes(x)), 'publicatiestap neemt manifest, service worker en iconen mee');
+  ok(/\bimg\b/.test(pub), "publicatiestap neemt de foto's (img/) mee");
+  // regressie: de gegevenscontrole weigert foto's zonder vrije licentie of maker, en foto's van kwetsbare vindplaatsen
+  {
+    const { valideer } = await import(new URL('../js/validatie.js', import.meta.url));
+    const ruw = {};
+    for (const [k, pad] of Object.entries((await import(new URL('../js/data.js', import.meta.url))).BESTANDEN)) ruw[k] = JSON.parse(await readFile(join(ROOT, pad)));
+    ok(valideer(ruw).filter(r => r.niveau === 'fout').length === 0, "foto's: gegevenscontrole zonder fouten");
+    const kopie = structuredClone(ruw);
+    kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-1', licentie: 'Alle rechten voorbehouden' });
+    kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-2', maker: '' });
+    kopie.afbeeldingen.push({ ...kopie.afbeeldingen[0], id: 'IMG-test-3', onderwerp: 'GB-0005' });
+    const f = valideer(kopie).filter(r => r.niveau === 'fout').map(r => r.object + ': ' + r.melding).join(' | ');
+    ok(/IMG-test-1: licentie/.test(f) && /IMG-test-2: foto zonder maker/.test(f) && /IMG-test-3: GB-0005 is een kwetsbare/.test(f), 'gegevenscontrole weigert foto zonder vrije licentie, zonder maker of van een kwetsbare vindplaats');
+  }
   const fout = [...html.matchAll(/\.(?:js|css)\?v=([\d.]+)/g)].map(m => m[1]).filter(v => v !== versie && v !== '1.9.4');
   ok(fout.length === 0, `alle eigen bestanden hebben ?v=${versie}${fout.length ? ' (afwijkend: ' + fout.join(', ') + ')' : ''}`);
   const pkg = JSON.parse(await readFile(join(ROOT, 'package.json')));

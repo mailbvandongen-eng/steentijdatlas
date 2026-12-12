@@ -40,6 +40,12 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
   - Met de hand starten: `systemctl start steentijdatlas-bewaking.service` (met melding) of `npm run bewaak` (alleen rapport).
 - Beheer-CSV van bronnen: `linkStatus` gaat mee als kolommen `link_werkt` (ja/nee) en `link_gecontroleerd` (JJJJ-MM-DD).
 
+## Foto's (1.6.0)
+- Alleen echte foto's met een vrije licentie (Wikimedia Commons). Keuzes staan in `scripts/afbeeldingen/haal.py` (KEUZES); draai `python3 -I scripts/afbeeldingen/haal.py` om `img/` en `data/afbeeldingen.json` opnieuw te maken. Maker en licentie komen uit Commons zelf.
+- Gebiedsfoto: alleen als titel/beschrijving/categorie echt dat gebied noemen. Liever geen foto dan een verkeerde. Kwetsbare vindplaatsen nooit (validatie weigert het).
+- Vondsttype-foto: voorbeeld van het type (bij voorkeur Nederlands of Noordwest-Europees museumstuk), in beeld gelabeld "Voorbeeld van dit type".
+- `img/` moet in de publicatiestap (`pages.yml`) staan; de service worker bewaart bekeken foto's (cache-eerst).
+
 ## Versie en publicatie
 - Versienummer staat alleen in `js/release-notes.js` (bovenste item). Bij een nieuwe versie ook `?v=` in index.html, beheer.html, js/app.js, js/beheer.js en package.json gelijk zetten (de test controleert dat).
 - Tests lokaal zonder eigen Playwright-browser: `CHROMIUM_PAD=/usr/bin/chromium npm test`.
