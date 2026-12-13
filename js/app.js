@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.26.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.27.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -34,7 +34,7 @@ let selectieVlak = null; // geopend gebied: altijd met echte begrenzing, ook ver
 let legendaOpen = false;
 let zoekterm = '';    // zoeken geeft een lijst; het filtert de kaart niet
 
-const standaardFilters = () => ({ cats: null, status: ['A', 'B', 'C', 'O'], perioden: [], provincie: '', vondsttype: '', zoek: '', vindplaatsen: true, vpVersie: 1, basis: null, thema: [] });
+const standaardFilters = () => ({ cats: null, status: ['A', 'B', 'C', 'O'], perioden: [], provincie: '', vondsttype: '', zoek: '', vindplaatsen: true, subUit: [], vpVersie: 1, basis: null, thema: [] });
 let F = standaardFilters();
 try { Object.assign(F, JSON.parse(localStorage.getItem(OPSLAG) || '{}')); } catch { /* geen opslag beschikbaar */ }
 F.zoek = ''; // 1.2.0 bewaarde een zoekterm als kaartfilter; die telt niet meer mee
@@ -51,6 +51,7 @@ async function start() {
     const ruw = await laadRuweData('', (n, t) => { $('#laden').textContent = `Atlas laden… ${n} van ${t} bestanden`; }, { snel: true });
     D = indexeer(ruw);
     if (!F.cats) F.cats = D.ruw.classificatie.categorieen.map(c => c.id);
+    if (!Array.isArray(F.subUit)) F.subUit = [];
     normaliseerPerioden(); bewaar(); // 1.8.1: oude opslag met alle perioden aan = geen periodefilter
     maakKaart();
     tekenLegenda();
@@ -318,7 +319,12 @@ function verbergMelding(sleutel) {
   if (!meldingen.size) $('#melding').hidden = true;
 }
 
-function kleur(f) { return D.categorie.get(f.properties.categorie)?.kleur || '#666'; }
+// 1.27.0: een subtype (rivierduin/donk binnen cat4) heeft een eigen kleur, korte naam en filter; zonder subtype geldt de categorie
+function catVan(p) {
+  const c = D.categorie.get(p.categorie), sub = p.subtype && D.subtype?.get(p.subtype);
+  return sub ? { ...c, kleur: sub.kleur, kort: sub.kort, naam: sub.naam } : c;
+}
+function kleur(f) { return catVan(f.properties)?.kleur || '#666'; }
 
 function stijl(f, actief = false) {
   const st = hoofdstatus(f.properties), c = kleur(f);
@@ -570,7 +576,7 @@ function toonVpKaartje(id, deel = null) {
   if (legendaOpen) zetLegenda(false);
   const p = vp.properties, l = p.ligging, s = vpSamenvatting(vp), st = vpStatus(vp);
   el.classList.remove('met-foto');
-  el.innerHTML = `<div class="kaartje-link vp-kaartje" style="--c:${D.categorie.get(g.properties.categorie).kleur}">
+  el.innerHTML = `<div class="kaartje-link vp-kaartje" style="--c:${catVan(g.properties).kleur}">
       <span class="kaartje-kop"><b>${esc(p.naam)}${deel !== null && l.labels?.[deel] ? ` <span class="vp-deel">${esc(l.labels[deel])}</span>` : ''}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
       <small>${[s.per.join(', '), s.cul.join(', ')].filter(Boolean).map(esc).join(' · ') || 'Periode niet bekend'}${s.n ? ` · <b>${s.n}</b> vondst${s.n > 1 ? 'en' : ''}` : ''}</small>
       ${s.typen.length ? `<small class="vp-typen">${esc(s.typen.slice(0, 4).join(', '))}${s.typen.length > 4 ? ' …' : ''}</small>` : ''}
@@ -606,7 +612,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.26.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.27.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -659,6 +665,7 @@ function sluitArchisKaartje(herteken = true) {
 function zichtbaar(f, negeer = '') {
   const p = f.properties;
   if (negeer !== 'cat' && !F.cats.includes(p.categorie)) return false;
+  if (negeer !== 'cat' && p.subtype && F.subUit?.includes(p.subtype)) return false;
   if (negeer !== 'status' && !F.status.includes(hoofdstatus(p))) return false;
   if (F.provincie && !String(p.provincie).includes(F.provincie)) return false;
   if (negeer !== 'periode' && F.perioden.length) {
@@ -678,7 +685,7 @@ function filtersGewijzigd() { bewaar(); tekenGebieden(); if (inhoud.querySelecto
 // Hoeveel filtergroepen staan anders dan standaard? (voor de teller op de knop "Filters")
 function aantalFilters() {
   const alle = D.ruw.classificatie.categorieen.length;
-  return (F.cats.length !== alle) + (F.status.length !== 4) + (F.perioden.length > 0) + !!F.provincie + !!F.vondsttype;
+  return (F.cats.length !== alle || !!F.subUit?.length) + (F.status.length !== 4) + (F.perioden.length > 0) + !!F.provincie + !!F.vondsttype;
 }
 function zetFilterTellers() {
   const n = aantalFilters();
@@ -856,7 +863,7 @@ function toonKaartje(id) {
   werk.classList.toggle('kaartje-open', !!f); if (f) zetBronvermelding(false);
   if (!f) { el.hidden = true; el.innerHTML = ''; return; }
   if (legendaOpen) zetLegenda(false);
-  const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
+  const p = f.properties, cat = catVan(p), st = hoofdstatus(p);
   const n = vondstenVanGebied(D, id).length;
   const fk = D.foto.get(id);
   el.classList.toggle('met-foto', !!fk);
@@ -896,7 +903,7 @@ function toonLijst(modus) {
 }
 
 function kaartje(f) {
-  const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
+  const p = f.properties, cat = catVan(p), st = hoofdstatus(p);
   const n = vondstenVanGebied(D, p.id).length;
   const volg = D.ruw.classificatie.perioden.map(x => x.id);
   const ps = [...periodenVanGebied(D, f)].filter(x => D.periode.has(x)).sort((a, b) => volg.indexOf(a) - volg.indexOf(b)).map(x => kortPeriode(D.periode.get(x).naam));
@@ -952,6 +959,7 @@ function toonFilters(alleenTellers = false) {
   const zonderLocatie = D.gebieden.filter(f => !heeftLocatie(f) && zichtbaar(f)).length;
   if (alleenTellers && inhoud.querySelector('#flt')) {
     inhoud.querySelectorAll('[data-cat]').forEach(b => { b.querySelector('.n').textContent = D.gebieden.filter(f => f.properties.categorie === b.dataset.cat && zichtbaar(f, 'cat')).length; b.setAttribute('aria-pressed', F.cats.includes(b.dataset.cat)); });
+    inhoud.querySelectorAll('[data-sub]').forEach(b => { b.querySelector('.n').textContent = D.gebieden.filter(f => f.properties.subtype === b.dataset.sub && zichtbaar(f, 'cat')).length; b.setAttribute('aria-pressed', !F.subUit.includes(b.dataset.sub)); });
     inhoud.querySelectorAll('[data-status]').forEach(b => b.setAttribute('aria-pressed', F.status.includes(b.dataset.status)));
     inhoud.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === 'alle' ? !F.perioden.length : F.perioden.includes(b.dataset.per)));
     $('#teller').innerHTML = tellerTekst(n, zonderLocatie);
@@ -970,6 +978,8 @@ function toonFilters(alleenTellers = false) {
 
       <label class="veld">Soort gebied</label>
       <div class="rij">${c.categorieen.map(k => `<button type="button" class="chip" data-cat="${k.id}" aria-pressed="${F.cats.includes(k.id)}"><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)} <span class="n">${D.gebieden.filter(f => f.properties.categorie === k.id && zichtbaar(f, 'cat')).length}</span></button>`).join('')}</div>
+
+      ${(c.subtypes || []).length ? `<div class="rij">${c.subtypes.map(k => `<button type="button" class="chip" data-sub="${k.id}" aria-pressed="${!F.subUit.includes(k.id)}"><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)} <span class="n">${D.gebieden.filter(f => f.properties.subtype === k.id && zichtbaar(f, 'cat')).length}</span></button>`).join('')}</div>` : ''}
 
       <label class="veld">Periode</label>
       <div class="rij"><button type="button" class="chip" data-per="alle" aria-pressed="${!F.perioden.length}">Alle</button>${c.perioden.map(p => `<button type="button" class="chip" data-per="${p.id}" aria-pressed="${F.perioden.includes(p.id)}">${esc(kortPeriode(p.naam))}</button>`).join('')}</div>
@@ -990,6 +1000,7 @@ function toonFilters(alleenTellers = false) {
     </div>`, 'filters');
 
   inhoud.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { schakel(F.cats, b.dataset.cat); filtersGewijzigd(); });
+  inhoud.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { F.subUit = F.subUit || []; schakel(F.subUit, b.dataset.sub); filtersGewijzigd(); });
   inhoud.querySelectorAll('[data-status]').forEach(b => b.onclick = () => { schakel(F.status, b.dataset.status); filtersGewijzigd(); });
   inhoud.querySelectorAll('[data-per]').forEach(b => b.onclick = () => {
     if (b.dataset.per === 'alle') F.perioden = []; else { schakel(F.perioden, b.dataset.per); normaliseerPerioden(); }
@@ -1062,7 +1073,7 @@ function toonGebied(id, focusVp = null) {
   if (metDetails(() => toonGebied(id, focusVp), 'gebied')) return;
   const f = D.gebied.get(id);
   if (!f) return zetInhoud(`${paginakop()}<p class="leeg">Gebied ${esc(id)} bestaat niet.</p>`, 'gebied');
-  const p = f.properties, cat = D.categorie.get(p.categorie), st = hoofdstatus(p);
+  const p = f.properties, cat = catVan(p), st = hoofdstatus(p);
   selecteer(id);
   if (!mobiel() && !focusVp) vliegNaar(f); // vindplaats gekozen: daar vliegt de kaart al heen. Op de telefoon ligt de kaart achter de pagina: pas vliegen bij 'Op de kaart'
   const vondsten = vondstenVanGebied(D, id);
@@ -1271,7 +1282,7 @@ function tekenLegenda() {
     <h4>Op de kaart</h4><ul>
       <li><span class="sym speld-sym" style="--c:var(--accent)"></span>Uitgewerkt gebied</li>
       <li><span class="sym klein" style="--c:var(--ink)"></span>Stuifzand uit landelijke kaart</li></ul>
-    <h4>Soort gebied</h4><ul>${c.categorieen.map(k => `<li><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)}</li>`).join('')}</ul>
+    <h4>Soort gebied</h4><ul>${c.categorieen.map(k => `<li><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)}</li>`).join('')}${(c.subtypes || []).map(k => `<li><span class="sym" style="--c:${k.kleur}"></span>${esc(k.kort)}</li>`).join('')}</ul>
     <h4>Bewijs (vulling)</h4><ul>
       <li><span class="sym A" style="--c:var(--ink)"></span>A · bevestigde vondst</li>
       <li><span class="sym B" style="--c:var(--ink)"></span>B · verwachting</li>

@@ -100,6 +100,7 @@ export function indexeer(ruw) {
   const idx = {
     ruw,
     categorie: new Map(c.categorieen.map(x => [x.id, x])),
+    subtype: new Map((c.subtypes || []).map(x => [x.id, x])),
     status: new Map(c.statussen.map(x => [x.id, x])),
     periode: new Map(c.perioden.map(x => [x.id, x])),
     cultuur: new Map(c.culturen.map(x => [x.id, x])),

@@ -5735,5 +5735,749 @@
   "door": "Claude (bronnenonderzoek fase 3)",
   "object": "GB-1851",
   "toelichting": "Aanvulling Dekzandrug bij Exloo: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-14",
+  "door": "Claude (import fase 4)",
+  "object": "fase 4 stap 2",
+  "toelichting": "Rivierduinen en donken (categorie 4, subtype rivierduin) afgeleid uit de geomorfologische kaart (B57) en ARCHIS/AMK: 86 gebieden (zie docs/FASE4.md)."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1853",
+  "toelichting": "Archeologische verdieping Donk ten zuidoosten van Puiflijk: 12 beweringen, 12 vindplaatsen, 25 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1854",
+  "toelichting": "Archeologische verdieping Rivierduin bij Angerlo: 4 beweringen, 4 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1855",
+  "toelichting": "Archeologische verdieping Donk bij Druten: 9 beweringen, 9 vindplaatsen, 19 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1856",
+  "toelichting": "Archeologische verdieping Donk tussen Deventer en Diepenveen: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1857",
+  "toelichting": "Archeologische verdieping Donk tussen Warnsveld en Eefde, westelijk deel: 10 beweringen, 10 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1858",
+  "toelichting": "Archeologische verdieping Rivierduin bij Ressen: 5 beweringen, 5 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1859",
+  "toelichting": "Archeologische verdieping Donk bij Duiven: 9 beweringen, 9 vindplaatsen, 26 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1860",
+  "toelichting": "Archeologische verdieping Donk ten zuidwesten van Puiflijk: 12 beweringen, 12 vindplaatsen, 15 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1861",
+  "toelichting": "Archeologische verdieping Rivierduin bij Valburg: 3 beweringen, 3 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1862",
+  "toelichting": "Archeologische verdieping Donk bij Vierakker: 7 beweringen, 7 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1863",
+  "toelichting": "Archeologische verdieping Donk ten noordwesten van Wijchen: 9 beweringen, 9 vindplaatsen, 23 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1864",
+  "toelichting": "Archeologische verdieping Donk ca. 100 m ten zuidwesten van Warnsveld: 4 beweringen, 4 vindplaatsen, 16 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1865",
+  "toelichting": "Archeologische verdieping Donk tussen Warnsveld en Vierakker, zuidoostelijk deel: 8 beweringen, 8 vindplaatsen, 22 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1866",
+  "toelichting": "Archeologische verdieping Donk ca. 2 km ten zuidwesten van Dalfsen: 3 beweringen, 3 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1867",
+  "toelichting": "Archeologische verdieping Donk ca. 3 km ten zuidwesten van Dalfsen: 3 beweringen, 3 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1868",
+  "toelichting": "Archeologische verdieping Rivierduin bij Altforst: 5 beweringen, 5 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1869",
+  "toelichting": "Archeologische verdieping Donk bij Steenderen: 3 beweringen, 3 vindplaatsen, 9 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1870",
+  "toelichting": "Archeologische verdieping Donk ten westen van Wijchen: 2 beweringen, 2 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1871",
+  "toelichting": "Archeologische verdieping Donk ten zuiden van Warnsveld: 3 beweringen, 3 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1873",
+  "toelichting": "Archeologische verdieping Donk ca. 650 m ten zuidwesten van Warnsveld: 4 beweringen, 4 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1874",
+  "toelichting": "Archeologische verdieping Donk ca. 2 km ten zuidoosten van Nagele: 16 beweringen, 16 vindplaatsen, 54 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1875",
+  "toelichting": "Archeologische verdieping Donk bij Grave: 4 beweringen, 4 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1876",
+  "toelichting": "Archeologische verdieping Donk tussen Wijchen en Niftrik: 5 beweringen, 5 vindplaatsen, 9 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1877",
+  "toelichting": "Archeologische verdieping Donk bij Marle: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1878",
+  "toelichting": "Archeologische verdieping Keizers- en Stobbenwaarden: 3 beweringen, 3 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1879",
+  "toelichting": "Archeologische verdieping Donk ca. 2 km ten zuidwesten van Warnsveld: 3 beweringen, 3 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1880",
+  "toelichting": "Archeologische verdieping Donk ten noorden van Wijchen: 3 beweringen, 3 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1881",
+  "toelichting": "Archeologische verdieping Donk bij Dreumel: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1883",
+  "toelichting": "Archeologische verdieping Donk ten oosten van Nagele: 5 beweringen, 5 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1884",
+  "toelichting": "Archeologische verdieping Donk in Wijchen: 5 beweringen, 5 vindplaatsen, 13 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1885",
+  "toelichting": "Archeologische verdieping Donk tussen Deventer en Steenenkamer: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1886",
+  "toelichting": "Archeologische verdieping Dreumelsveld: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1887",
+  "toelichting": "Archeologische verdieping Donk ca. 3 km ten zuidoosten van Zwolle: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1889",
+  "toelichting": "Archeologische verdieping Donk bij Laag Zuthem: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1890",
+  "toelichting": "Archeologische verdieping Donk ten zuiden van Eefde: 5 beweringen, 5 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1892",
+  "toelichting": "Archeologische verdieping Donk tussen Nagele en Urk, zuidelijk deel: 9 beweringen, 9 vindplaatsen, 27 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1894",
+  "toelichting": "Archeologische verdieping Donk bij Almen: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1895",
+  "toelichting": "Archeologische verdieping Donk bij Teeffelen: 5 beweringen, 5 vindplaatsen, 13 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1896",
+  "toelichting": "Archeologische verdieping Groeningsche Bergen, zuidelijk deel: 8 beweringen, 8 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1897",
+  "toelichting": "Archeologische verdieping Donk tussen Nagele en Urk, noordelijk deel: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1898",
+  "toelichting": "Archeologische verdieping Rivierduin bij Geijsteren: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1899",
+  "toelichting": "Archeologische verdieping Donk tussen Warnsveld en Vierakker, oostelijk deel: 5 beweringen, 5 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1900",
+  "toelichting": "Archeologische verdieping Oude Wei: 1 beweringen, 1 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1901",
+  "toelichting": "Archeologische verdieping Donk ten noorden van Vilsteren: 3 beweringen, 3 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1902",
+  "toelichting": "Archeologische verdieping Donk ca. 2 km ten zuidoosten van Zwolle: 1 beweringen, 1 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1903",
+  "toelichting": "Archeologische verdieping Donk ten zuidwesten van Ens: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1904",
+  "toelichting": "Archeologische verdieping Donk tussen Warnsveld en Eefde, oostelijk deel: 3 beweringen, 3 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1905",
+  "toelichting": "Archeologische verdieping Donk bij Meppel: 4 beweringen, 4 vindplaatsen, 19 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1908",
+  "toelichting": "Archeologische verdieping Donk bij Hernen: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1909",
+  "toelichting": "Archeologische verdieping De Pas: 3 beweringen, 3 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1910",
+  "toelichting": "Archeologische verdieping Donk ten oosten van Zwolle: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1911",
+  "toelichting": "Archeologische verdieping Zoetepasweiden: 5 beweringen, 5 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1913",
+  "toelichting": "Archeologische verdieping Donk ten oosten van Streefkerk: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1915",
+  "toelichting": "Archeologische verdieping Donk in Hoornaar: 3 beweringen, 3 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1916",
+  "toelichting": "Archeologische verdieping Donk bij Ammerstol: 4 beweringen, 4 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1917",
+  "toelichting": "Archeologische verdieping Donk ca. 3 km ten zuidoosten van Nagele: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1918",
+  "toelichting": "Archeologische verdieping Donk ten westen van Eefde: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1920",
+  "toelichting": "Archeologische verdieping Donk bij Haren: 10 beweringen, 10 vindplaatsen, 32 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1921",
+  "toelichting": "Archeologische verdieping Groeningsche Bergen, noordelijk deel: 1 beweringen, 1 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1922",
+  "toelichting": "Archeologische verdieping Donk ten westen van Ens: 7 beweringen, 7 vindplaatsen, 27 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1923",
+  "toelichting": "Archeologische verdieping Het Molenveld: 1 beweringen, 1 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1926",
+  "toelichting": "Archeologische verdieping Donk ten noordoosten van Arkel: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1927",
+  "toelichting": "Archeologische verdieping Schoonenburgsche Heuvel: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1928",
+  "toelichting": "Archeologische verdieping Donk ca. 1250 m ten noordwesten van Arkel: 1 beweringen, 1 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1932",
+  "toelichting": "Archeologische verdieping Donk bij Hardinxveld-Giessendam: 2 beweringen, 2 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1853",
+  "toelichting": "Aanvulling Donk ten zuidoosten van Puiflijk: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1855",
+  "toelichting": "Aanvulling Donk bij Druten: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1860",
+  "toelichting": "Aanvulling Donk ten zuidwesten van Puiflijk: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1864",
+  "toelichting": "Aanvulling Donk ca. 100 m ten zuidwesten van Warnsveld: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1865",
+  "toelichting": "Aanvulling Donk tussen Warnsveld en Vierakker, zuidoostelijk deel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1866",
+  "toelichting": "Aanvulling Donk ca. 2 km ten zuidwesten van Dalfsen: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1867",
+  "toelichting": "Aanvulling Donk ca. 3 km ten zuidwesten van Dalfsen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1870",
+  "toelichting": "Aanvulling Donk ten westen van Wijchen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1871",
+  "toelichting": "Aanvulling Donk ten zuiden van Warnsveld: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1873",
+  "toelichting": "Aanvulling Donk ca. 650 m ten zuidwesten van Warnsveld: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1874",
+  "toelichting": "Aanvulling Donk ca. 2 km ten zuidoosten van Nagele: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1876",
+  "toelichting": "Aanvulling Donk tussen Wijchen en Niftrik: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1877",
+  "toelichting": "Aanvulling Donk bij Marle: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1880",
+  "toelichting": "Aanvulling Donk ten noorden van Wijchen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1883",
+  "toelichting": "Aanvulling Donk ten oosten van Nagele: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1886",
+  "toelichting": "Aanvulling Dreumelsveld: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1887",
+  "toelichting": "Aanvulling Donk ca. 3 km ten zuidoosten van Zwolle: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1892",
+  "toelichting": "Aanvulling Donk tussen Nagele en Urk, zuidelijk deel: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1896",
+  "toelichting": "Aanvulling Groeningsche Bergen, zuidelijk deel: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1897",
+  "toelichting": "Aanvulling Donk tussen Nagele en Urk, noordelijk deel: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1899",
+  "toelichting": "Aanvulling Donk tussen Warnsveld en Vierakker, oostelijk deel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1900",
+  "toelichting": "Aanvulling Oude Wei: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1902",
+  "toelichting": "Aanvulling Donk ca. 2 km ten zuidoosten van Zwolle: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1903",
+  "toelichting": "Aanvulling Donk ten zuidwesten van Ens: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1905",
+  "toelichting": "Aanvulling Donk bij Meppel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1913",
+  "toelichting": "Aanvulling Donk ten oosten van Streefkerk: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1915",
+  "toelichting": "Aanvulling Donk in Hoornaar: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1916",
+  "toelichting": "Aanvulling Donk bij Ammerstol: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1917",
+  "toelichting": "Aanvulling Donk ca. 3 km ten zuidoosten van Nagele: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1920",
+  "toelichting": "Aanvulling Donk bij Haren: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1921",
+  "toelichting": "Aanvulling Groeningsche Bergen, noordelijk deel: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1922",
+  "toelichting": "Aanvulling Donk ten westen van Ens: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1923",
+  "toelichting": "Aanvulling Het Molenveld: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1926",
+  "toelichting": "Aanvulling Donk ten noordoosten van Arkel: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1927",
+  "toelichting": "Aanvulling Schoonenburgsche Heuvel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1928",
+  "toelichting": "Aanvulling Donk ca. 1250 m ten noordwesten van Arkel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1932",
+  "toelichting": "Aanvulling Donk bij Hardinxveld-Giessendam: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1872",
+  "toelichting": "Archeologische verdieping Kamperhoek: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1882",
+  "toelichting": "Archeologische verdieping Donk tussen Arkel en Hoornaar, zuidelijk deel: 2 beweringen, 2 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1888",
+  "toelichting": "Archeologische verdieping Donk bij Vorden: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1891",
+  "toelichting": "Archeologische verdieping Donk ten noordwesten van Vilsteren: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1893",
+  "toelichting": "Archeologische verdieping Donk tussen Hoornaar en Noordeloos, noordoostelijk deel: 2 beweringen, 2 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1906",
+  "toelichting": "Archeologische verdieping Donk ca. 1 km ten zuidoosten van Zwolle: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1907",
+  "toelichting": "Archeologische verdieping Donk tussen Wijchen en Balgoij: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1912",
+  "toelichting": "Archeologische verdieping Donk ca. 200 m ten noordwesten van Hoornaar: 2 beweringen, 2 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1914",
+  "toelichting": "Archeologische verdieping Donk tussen Hoornaar en Noordeloos, westelijk deel: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1919",
+  "toelichting": "Archeologische verdieping Donk ten westen van Hoornaar: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1924",
+  "toelichting": "Archeologische verdieping Donk ten oosten van Oud-Alblas: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1925",
+  "toelichting": "Archeologische verdieping Donk ten zuidwesten van Streefkerk: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1929",
+  "toelichting": "Archeologische verdieping Donk in Streefkerk: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1930",
+  "toelichting": "Archeologische verdieping Donk ten zuiden van Streefkerk: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1931",
+  "toelichting": "Archeologische verdieping Donk ten noorden van Goudriaan: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1933",
+  "toelichting": "Archeologische verdieping Donk ten noorden van Oud-Alblas: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1934",
+  "toelichting": "Archeologische verdieping Donk ten zuidwesten van Goudriaan: 2 beweringen, 2 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1935",
+  "toelichting": "Archeologische verdieping Donk tussen Lekkerkerk en Nieuw-Lekkerland, westelijk deel: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1936",
+  "toelichting": "Archeologische verdieping Donk ca. 1150 m ten noordwesten van Arkel: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1937",
+  "toelichting": "Archeologische verdieping Donk tussen Lekkerkerk en Nieuw-Lekkerland, oostelijk deel: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-1938",
+  "toelichting": "Archeologische verdieping Donk bij Nieuw-Lekkerland: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
  }
 ]

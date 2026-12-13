@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.27.0',
+    date: '2026-12-14',
+    title: 'Rivierduinen en donken',
+    notes: [
+      'De kaart toont nu 86 rivierduinen en donken in het rivierengebied: in Gelderland, Zuid-Holland, Overijssel, Flevoland, Noord-Brabant en Limburg. Een donk is een rivierduin onder een laag klei of veen.',
+      'Een gebied staat er alleen als er steentijdvondsten gemeld zijn of een steentijdterrein ligt. Elk heeft zijn eigen kleur en een eigen knop bij de filters: Rivierduin/donk.',
+    ],
+  },
+  {
     version: '1.26.0',
     date: '2026-12-13',
     title: 'Vondstrijke zandgebieden',

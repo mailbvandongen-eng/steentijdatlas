@@ -410,5 +410,15 @@
     "naam": "Overige fossiele resten"
    }
   ]
- }
+ },
+ "subtypes": [
+  {
+   "id": "rivierduin",
+   "van": "cat4",
+   "naam": "Rivierduinen en donken",
+   "kort": "Rivierduin/donk",
+   "kleur": "#5f8f78",
+   "omschrijving": "Rivierduinen uit de laatste ijstijd in het rivierengebied, ook die onder een laag klei of veen liggen (donken), met steentijdvondsten of een steentijdterrein. Afgeleid uit de geomorfologische kaart en ARCHIS/AMK."
+  }
+ ]
 }

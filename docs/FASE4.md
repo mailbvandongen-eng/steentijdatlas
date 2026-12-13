@@ -64,6 +64,47 @@ Registratie van alle gebieden: `voorbeeld`. Ze staan in `gebieden-vlakken.json` 
 - Rapportregels (bijlagen met ARCHIS-meldingen in rapporten) tellen niet mee in de drempel.
 - Stuwwalgebieden (70) liggen vooral rond Rhenen, Amerongen, Doorwerth en op de Veluwe; de stuwwal is geen dekzand en de landschapsbeschrijving is dus apart.
 
+## Stap 2 (1.27.0): rivierduinen en donken (categorie 4, subtype rivierduin)
+
+`python3 scripts/fase4/donken.py analyse|bouw` (naar het voorbeeld van vondstrijk.py, hergebruikt zijn functies; ID's blijven bij herhalen, `import: fase4-donken`).
+
+### Landvormen en bronnen
+
+- **GMK V2025-01, landvorm B57 Rivierduin** (451 vlakken; CC0 1.0, bron B-045). De kaart heeft geen aparte landvorm "donk" of "begraven duin". Wel noemt ze de dekking: 375 van de 451 vlakken hebben een dekking met klei, veen of overstromingsmateriaal (vooral `yov` "al dan niet bedekt met overstromingsmateriaal en/of veen", 375; `s` 1, `yc` 5, geen dekking 70). Rivierduinen onder klei of veen (donken) zitten dus in B57. Naam: "Donk" als meer dan de helft van het vlak zo'n dekking heeft, anders "Rivierduin"; de samenvatting zegt dat de kaart dekking "al dan niet" noemt. Niet gekozen: B73 getij-riviermondrug, H44 rivierstrandglooiing, oeverwallen en stroomruggen (geen duinen).
+- **Donken die niet in de GMK staan:** alleen opnemen als een open landelijke donkenkaart bestaat. Zoekronde 14-12-2026 (data.overheid.nl, PDOK, Nationaal Georegister, DANS, regionale kaarten Alblasserwaard/Rivierenland): niets gevonden dat donken als vlak of punt open geeft (wel de archeologische verwachtingskaart uiterwaarden rivierengebied, RCE, CC BY 4.0, maar dat is een verwachting, geen donkenkaart). Er is dus niets toegevoegd en niets getekend. Vindt iemand later een open donkenkaart (met licentie in de metadata), dan kan die als extra laag in donken.py.
+- **Bewijs:** ARCHIS 1+2 (zelfde selectie als stap 1: steen, vuursteen, neolithisch aardewerk; niet binnen 100 m van stuifzand) en AMK-steentijdterreinen (soort of periode steentijd), binnen het vlak of op ten hoogste 100 m (`--rand`).
+
+### Drempel
+
+Verdeling over 127 stukken (aaneengesloten B57-stukken min stuifzand, minstens 0,5 ha, met minstens een melding of terrein): meldingen per stuk 0: 20, 1: 49, 2: 17, 3: 13, 4: 6, 5: 9, 7: 2, 8: 2, 9: 4, 10 of meer: 5; AMK-steentijdterreinen 0: 73, 1: 39, 2: 10, 3: 2, 4: 3.
+
+| Regel | Stukken |
+|---|---|
+| ≥ 1 melding (alleen meldingen) | 107 |
+| ≥ 2 meldingen, of ≥ 1 AMK | **86 (gekozen)** |
+| ≥ 3 meldingen, of ≥ 1 AMK | 77 |
+| ≥ 5 meldingen, of ≥ 1 AMK | 66 |
+| 1 melding en geen AMK | 41 (valt af) |
+
+Donken zijn klein (mediaan 16 ha) en vaak goed onderzocht (AMK-terreinen, boringen); daarom een lagere drempel dan bij dekzand (5 meldingen op 3 plekken). Met 1 AMK of 2 meldingen valt het kleine aantal enkelvoudige meldingen af, dat te weinig draagt; de aantallen lopen daarboven geleidelijk (geen knik). Een eis van meerdere plekken is hier niet gesteld: donken zijn zo klein dat meerdere meldingen vaak op één punt vallen.
+
+### Uitkomst
+
+86 gebieden (54 via AMK, 32 via meldingen; 20 alleen AMK), 2.671 ha, mediaan 16 ha, grootste 476 ha (Donk ten zuidoosten van Puiflijk). Gelderland 34, Zuid-Holland 23, Overijssel 14, Flevoland 8, Noord-Brabant 6, Limburg 1. 75 Donk, 11 Rivierduin (of TOP10NL-naam). 273 ARCHIS-meldingen + 85 AMK-vindplaatsen (59 terreinen) = 358 vindplaatsen, 600 vondstregels (193 status A).
+
+Bekende vindplaatsen: wel Hazendonk (AMK 786; Donk bij Hardinxveld-Giessendam met ARCHIS 26171 en 26173, Neolithicum) en het rivierduingebied Swifterbant bij Kamperhoek (AMK 12510). Niet, omdat de kaart er geen rivierduin heeft: Hardinxveld De Bruin (AMK 10506, 3,5 km van het dichtstbijzijnde B57-vlak) en Polderweg (AMK 10505, 2,7 km), Brandwijk-Kerkhof (AMK 10485, 180 m, net buiten de 100 m), Swifterbant S2/S51 en de Klokbekertocht-terreinen (AMK 1696-1699, 12499, 12500: 3,7 tot 4,5 km), Donk van Pelicaan (AMK 739, 1,6 km), Kijfhoek (AMK 6584, 8,8 km). Deze liggen onder dikke klei of veen of buiten het gekarteerde duin; zonder open bron die ze als vlak geeft komen ze er niet in.
+
+### Subtype
+
+`data/classificatie.json` `subtypes`: `rivierduin` (van cat4; kleur #5f8f78; kort "Rivierduin/donk"). Gebieden met `subtype: "rivierduin"` houden `categorie: "cat4"`, dus bestaande filters, tellingen en kleuren van de categorieën blijven gelden. Het subtype heeft een eigen kleur, een eigen regel in de legenda en een eigen knop onder Soort gebied (aan; uitzetten verbergt alleen de donken, `F.subUit`). Rustigste oplossing: geen nieuwe categorie (die zou de tellingen en de categorielijsten breken).
+
+### Beperkingen
+
+- GMK 1:50.000: randen grof. Een donk onder dikke klei is vaak niet gekarteerd; de kaart toont alleen wat de boringen als rivierduin hebben gegeven.
+- "Donk" volgt de dekking in de kaart (`yov` is "al dan niet bedekt"), niet een eigen donkenkaart.
+- Een melding binnen 100 m van zowel een rivierduin als een vondstrijk zandgebied staat bij beide.
+- ARCHIS tot 2015, AMK 2014.
+
 ### Gertenkamp (GB-0113), ARCHIS 28462
 
 ARCHIS 1 (stand 2002) heeft bij 28462 een grafheuvel (opmerking "Grafheuvel."), klokbeker-aardewerk met touwindrukversiering en een vuursteenfragment ("Kleines Feuersteinfragment (Schaber?)"), gedateerd Laat-Neolithicum B, coördinaat 209700/391600 (De Hamert). Dat staat zo in de atlas: geen fout bij ons. RAAP-notitie 1706 (Moonen 2006, p. 7) zegt dat 28462 een door Holwerda opgegraven Hallstatt-C-urnenveld uit de 7e eeuw voor Christus is en dat de coördinaten volgens de locatiebeschrijving en de figuren van Holwerda (1915) niet kloppen (het grafveld wordt ca. 700-1000 m naar het noordoosten vermoed). Dit is een verschil tussen bronnen; beide staan bij het gebied (bewering status O met beide bronnen, open vraag, opmerking bij VP-0129). Holwerda zelf is niet ingezien.

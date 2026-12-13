@@ -55,7 +55,8 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const bronGmk = bronnen.find(b => b.titel.startsWith('BRO Geomorfologische Kaart van Nederland 1:50.000'));
   const perGeb = new Map(); for (const f of vp) perGeb.set(f.properties.gebied_id, (perGeb.get(f.properties.gebied_id) || 0) + 1);
   ok(c4.length >= 300 && c4.every(f => f.properties.categorie === 'cat4' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.26.0: ${c4.length} vondstrijke zandgebieden (cat4) met een vlak, registratie voorbeeld`);
-  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + 3, '1.26.0: categorie 4 telt de nieuwe gebieden plus de drie oude puntgebieden (Den Hout e.a.)');
+  const dk = gebieden.filter(f => f.properties.import === 'fase4-donken');
+  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + 3, '1.26.0/1.27.0: categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken en de drie oude puntgebieden (Den Hout e.a.)');
   ok(bronGmk && bronGmk.licentie === 'CC0 1.0' && /V2025-01/.test(bronGmk.titel), '1.26.0: GMK-bron met versie V2025-01 en licentie CC0 1.0');
   ok(c4.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.26.0: elk cat4-gebied noemt de geomorfologische kaart als bron (ligging en landvorm)');
   ok(c4.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.26.0: elk cat4-gebied heeft minstens twee uitgewerkte vindplaatsen (meldingen of AMK-terreinen)');
@@ -63,6 +64,19 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   ok(!namen.some(n => / \d+$/.test(n) || /\((.+)\)$/.test(n) && n.match(/bij (.+?) \((.+)\)$/)?.[1] === n.match(/\((.+)\)$/)[1]), '1.26.0: geen volgnummers of "bij X (X)" in de namen van cat4');
   const vpTeksten = vp.filter(f => perGeb.has(f.properties.gebied_id)).map(f => [f.properties.naam, f.properties.opmerking, f.properties.ligging?.tekst].join(' | '));
   ok(!vpTeksten.some(t => /vinder|melder|opdrachtgever/i.test(t)), '1.26.0: geen namen van vinders of melders in de vindplaatsen (naam, opmerking, ligging)');
+  // 1.27.0: rivierduinen en donken (cat4, subtype rivierduin)
+  const sub = (JSON.parse(await readFile(join(ROOT, 'data/classificatie.json'))).subtypes || []).find(x => x.id === 'rivierduin');
+  ok(sub && sub.van === 'cat4' && sub.kleur && sub.kort, '1.27.0: subtype rivierduin hoort bij cat4 met eigen kleur en korte naam');
+  ok(dk.length === 86 && dk.every(f => f.properties.categorie === 'cat4' && f.properties.subtype === 'rivierduin' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.27.0: ${dk.length} rivierduinen en donken (cat4, subtype) met een vlak, registratie voorbeeld`);
+  ok(gebieden.filter(f => f.properties.subtype).length === dk.length, '1.27.0: alleen de rivierduinen en donken hebben een subtype');
+  ok(dk.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && /rivierduin/.test(b.tekst) && b.bronnen.some(r => r.id === bronGmk.id))), '1.27.0: elk rivierduin of elke donk noemt de geomorfologische kaart (B57) als bron');
+  ok(dk.every(f => (perGeb.get(f.properties.id) || 0) >= 1), '1.27.0: elk rivierduin of elke donk heeft minstens een uitgewerkte vindplaats (melding of AMK-terrein)');
+  const dkNamen = dk.map(f => f.properties.naam);
+  ok(!dkNamen.some(n => / \d+$/.test(n)) && new Set(gebieden.map(f => f.properties.naam)).size === gebieden.length, '1.27.0: namen van rivierduinen en donken zonder volgnummer, alle namen in de atlas uniek');
+  ok(dk.every(f => !/stuifzand/i.test(f.properties.open_vragen.join(' '))), '1.27.0: open vragen van rivierduinen en donken noemen geen stuifzand');
+  const dkVp = vp.filter(f => dk.some(g => g.properties.id === f.properties.gebied_id)).map(f => [f.properties.naam, f.properties.opmerking, f.properties.ligging?.tekst].join(' | '));
+  ok(dkVp.length > 100 && !dkVp.some(t => /vinder|melder|opdrachtgever/i.test(t)), `1.27.0: ${dkVp.length} vindplaatsen in rivierduinen en donken, zonder namen van vinders of melders`);
+  ok(dk.some(f => f.properties.beweringen.some(b => /AMK-terrein 786 /.test(b.tekst))), '1.27.0: Hazendonk (AMK 786) ligt in een donk');
   // Gertenkamp (bronnen verschillen over ARCHIS 28462): beide bronnen genoteerd, status O
   const gk = gebieden.find(f => f.properties.id === 'GB-0113').properties;
   const verschil = gk.beweringen.find(b => /28462/.test(b.tekst) && /Hallstatt/.test(b.tekst) && /Grafheuvel/i.test(b.tekst));
@@ -1154,6 +1168,42 @@ console.log('\n— Vondstrijke zandgebieden (iPhone 13)');
   const na = Number((/Toon (\d[\d.]*) gebieden/.exec(await pg.locator('#klaar').textContent()) || [])[1]?.replace('.', ''));
   const metLoc = gebieden.filter(f => f.properties.categorie === 'cat4' && (f.geometry || f.bbox)).length;
   ok(voor - na === metLoc && metLoc >= 300, `filter: categorie 4 uitzetten verbergt ${metLoc} gebieden (${voor} naar ${na})`);
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// 1.27.0: rivierduinen en donken in de browser: opent met GMK-bron en meldingen, eigen filterknop, legenda
+console.log('\n— Rivierduinen en donken (iPhone 13)');
+{
+  const dk = gebieden.filter(f => f.properties.import === 'fase4-donken');
+  const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const meld = new Map(); for (const f of vp) if (/ARCHIS-[12]-waarneming/.test(f.properties.naam)) meld.set(f.properties.gebied_id, (meld.get(f.properties.gebied_id) || 0) + 1);
+  const kies = dk.map(f => f.properties.id).filter(i => meld.get(i) >= 3).sort()[0];
+  const doel = gebieden.find(f => f.properties.id === kies).properties;
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  await pg.goto(BASIS + 'index.html#gebied-' + kies);
+  await pg.waitForSelector('#paneel-inhoud h1');
+  ok(await pg.locator('#paneel-inhoud h1').textContent().then(t => t.includes(doel.naam)), `rivierduin/donk ${kies} opent met zijn naam`);
+  await pg.waitForFunction(() => document.querySelector('#kaartvlak')?.dataset.details === 'geladen', null, { timeout: 15000 });
+  const tekst = await pg.locator('#paneel-inhoud').textContent();
+  ok(/rivierduin/i.test(tekst) && /BRO Geomorfologische Kaart/.test(tekst + await pg.locator('#paneel-inhoud a.bref').evaluateAll(a => a.map(x => x.title).join(' '))), 'rivierduin/donk noemt de geomorfologische kaart (bron GMK) bij de landvorm');
+  ok((tekst.match(/ARCHIS-[12]-waarneming/g) || []).length >= 3, 'rivierduin/donk toont zijn ARCHIS-meldingen als vindplaatsen');
+  await pg.goto(BASIS + 'index.html#filters');
+  await pg.waitForSelector('#flt');
+  const tel = async () => Number((/Toon (\d[\d.]*) gebieden/.exec(await pg.locator('#klaar').textContent()) || [])[1]?.replace('.', ''));
+  const voor = await tel();
+  ok(await pg.locator('[data-sub="rivierduin"]').count() === 1 && await pg.getAttribute('[data-sub="rivierduin"]', 'aria-pressed') === 'true', 'filters: knop Rivierduin/donk staat standaard aan');
+  await pg.click('[data-sub="rivierduin"]');
+  ok(voor - await tel() === dk.length && await pg.getAttribute('[data-sub="rivierduin"]', 'aria-pressed') === 'false', `filter: Rivierduin/donk uitzetten verbergt ${dk.length} gebieden en laat de andere cat4-gebieden staan`);
+  await pg.click('[data-sub="rivierduin"]');
+  ok(await tel() === voor, 'filter: Rivierduin/donk weer aanzetten geeft alle gebieden terug');
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForSelector('#legendaknop');
+  await pg.click('#legendaknop');
+  ok(/Rivierduin\/donk/.test(await pg.locator('#legenda-inhoud').textContent()), 'legenda heeft een regel Rivierduin/donk');
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }

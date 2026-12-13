@@ -110,6 +110,7 @@ def hoofd():
     ap.add_argument('--uitgewerkt', action='store_true', help='ook al uitgewerkte gebieden (aanvullen)'); ap.add_argument('--max', type=int, default=0, help='hooguit zoveel meldingen per gebied; standaard 0 = geen grens (alle treffers, sinds 1.19.3)')
     ap.add_argument('--alleen-a2', action='store_true', help='alleen ARCHIS-2-treffers (A2-nummers), bijvoorbeeld bij aanvullen')
     ap.add_argument('--vondstrijk', action='store_true', help='vondstrijke zandgebieden (categorie 4, fase 4): treffers uit werk/fase4/treffers.csv (scripts/fase4/vondstrijk.py), nieuw uitwerken')
+    ap.add_argument('--donken', action='store_true', help='rivierduinen en donken (categorie 4, fase 4 stap 2): treffers uit werk/fase4/treffers-donken.csv (scripts/fase4/donken.py), nieuw uitwerken')
     ap.add_argument('--zand', action='store_true', help='gebieden met zichtbaar zand (docs/wachtrij-zandzichtbaar.json, status open) nieuw uitwerken')
     a = ap.parse_args()
     geb = {f['properties']['id']: f['properties'] for f in json.load(open(os.path.join(REPO, 'data', 'gebieden.geojson'), encoding='utf-8'))['features']}
@@ -124,10 +125,10 @@ def hoofd():
     wz = os.path.join(REPO, 'docs', 'wachtrij-zandzichtbaar.json')
     if os.path.exists(wz): zand = {g['id']: g for g in json.load(open(wz, encoding='utf-8'))['gebieden']}
     per = {}
-    treffers_csv = os.path.join(REPO, 'werk', 'fase4', 'treffers.csv') if a.vondstrijk else os.path.join(MAP, 'treffers.csv')
+    treffers_csv = os.path.join(REPO, 'werk', 'fase4', 'treffers-donken.csv' if a.donken else 'treffers.csv') if (a.vondstrijk or a.donken) else os.path.join(MAP, 'treffers.csv')
     for t in csv.DictReader(open(treffers_csv, encoding='utf-8')):
         g = geb[t['gebied_id']]; uitgew = 'fase3' in (g.get('verdieping') or [])
-        if a.vondstrijk:
+        if a.vondstrijk or a.donken:
             if g.get('categorie') == 'cat4' and not uitgew and (not a.gebieden or t['gebied_id'] in a.gebieden): per.setdefault(t['gebied_id'], {}).setdefault(t['meldingnummer'], t)
             continue
         zandgeb = t['gebied_id'] in zand and zand[t['gebied_id']]['status'] == 'open' and g.get('categorie') != 'cat1'
@@ -252,7 +253,7 @@ def hoofd():
             vp.append({'tmp_id': tmp, 'naam': f"{plaats or p['naam']}, {soort} ({label})", 'context': 'onbekend', 'locatie_nauwkeurigheid': lig_n, 'gevoelig': False,
                        'coordinaat_rd': [int(r['x']), int(r['y'])],
                        'ligging': {'tekst': (f"RD-coördinaat van de waarneming in de ARCHIS-2-database (de bron geeft geen nauwkeurigheid; ca. 100 m aangehouden); " if a2 else f"RD-coördinaat van de waarneming in de ARCHIS-1-database (nauwkeurigheid volgens de bron: {prec}); " if a1 else "RD-coördinaat van de vondstmelding in een bijlage van het rapport; ")
-                                   + (('in het gebied (vlak uit de geomorfologische kaart).' if c4 else 'in het stuifzandvlak.') if d == 0 else f'ca. {d} m buiten het stuifzandvlak.'),
+                                   + (('in het gebied (vlak uit de geomorfologische kaart).' if c4 else 'in het stuifzandvlak.') if d == 0 else (f'ca. {d} m buiten het gebied (vlak uit de geomorfologische kaart).' if c4 else f'ca. {d} m buiten het stuifzandvlak.')),
                                    'nauwkeurigheid': lig_n, 'bronnen': [{'id': rid_l, **pg}], 'citaat': r['citaat'] if (a1 or a2) else ' '.join(r['cellen'][:5])},
                        'opmerking': 'Complextype en context niet overgenomen.'})
             for g in groepen[:6]:

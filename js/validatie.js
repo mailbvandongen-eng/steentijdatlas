@@ -1,7 +1,7 @@
 // Gegevenscontrole. Gedeeld door de browser (beheer) en Node (npm test).
 // Geeft een lijst { niveau: 'fout'|'waarschuwing', object, melding } terug.
 
-const ID = { gebied: /^GB-\d{4}$/, vindplaats: /^VP-\d{4}$/, vondst: /^V-\d{4}$/, bron: /^B-\d{3}$/ };
+const ID = { gebied: /^GB-\d{4}$/, vindplaats: /^VP-\d{4}$/, vondst: /^V-\d{4,}$/, bron: /^B-\d{3}$/ };
 // vrije licenties waaronder de atlas foto's mag tonen (met naamsvermelding)
 export const LICENTIES = new Set(['CC0', 'Public domain', 'CC BY 2.0', 'CC BY 2.5', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5', 'CC BY-SA 2.5 nl', 'CC BY-SA 3.0', 'CC BY-SA 3.0 nl', 'CC BY-SA 4.0']);
 const NL_BBOX = { minLon: 2.9, maxLon: 7.3, minLat: 50.7, maxLat: 53.7 };
@@ -62,6 +62,7 @@ export function valideer(ruw, { provincieVan } = {}) {
     gebiedIds.add(p.id);
     if (!p.naam) fout(o, 'naam ontbreekt');
     if (!cats.has(p.categorie)) fout(o, `onbekende categorie ${p.categorie}`);
+    if (p.subtype) { const sb = (c.subtypes || []).find(x => x.id === p.subtype); if (!sb) fout(o, `onbekend subtype ${p.subtype}`); else if (sb.van !== p.categorie) fout(o, `subtype ${p.subtype} hoort bij ${sb.van}, niet bij ${p.categorie}`); }
     if (!p.provincie) fout(o, 'provincie ontbreekt');
     if (!['voorbeeld', 'gecontroleerd', 'afgeleid'].includes(p.registratie)) fout(o, 'registratie moet voorbeeld, gecontroleerd of afgeleid zijn');
     if (p.registratie === 'afgeleid' && !p.import) fout(o, 'afgeleid gebied zonder vermelding van de import');
