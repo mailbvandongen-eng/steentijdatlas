@@ -1,5 +1,10 @@
 # Changelog Steentijdatlas
 
+## 1.20.1 — 13 december 2026: stippen in plaats van ruitjes
+- **Wat:** vindplaatsen (9 px, gekozen 12 px met accentring) en de punten van de laag ARCHIS steentijd zijn ronde stippen; zelfde kleuren, grootte en dunne lichte rand. Legenda bijgewerkt. Gebiedsspelden (20 px, dikke witte rand) en groepsspelden ongewijzigd; stippen blijven daarvan te onderscheiden door formaat en rand.
+- **Tests:** e2e controleert nu ronde vorm (border-radius 50%, geen rotatie).
+- **Toets:** schermafbeelding iPhone 13 bij De Zanding, luchtfoto en lichtgrijs.
+
 ## 1.20.0 — 13 december 2026: kaartlaag ARCHIS steentijd (heel Nederland)
 - **Wat:** nieuwe kaartlaag in Kaartlagen, standaard uit: alle ARCHIS-1- en ARCHIS-2-meldingen met een steentijdvondst en een bruikbare coördinaat, los van de gebieden. **31.129 meldingen** (30.573 ARCHIS 2, 556 alleen in ARCHIS 1), zelfde keuze als de treffers: ARCHIS 2 gaat voor, kilometerhokken en ronde hokpunten vallen weg, rapportregels niet. 1.298 punten liggen in het vlak van een gebied (link naar dat gebied in het kaartje).
 - **Bestand:** `data/archis-steentijd.json`, kolomsgewijs (lat/lon in 1e-5 graad als verschil, meldingnummer, bron, periodebitmasker, periodecombinatie, soortenmasker, gebied). 1,0 MB, **317 KB gzip**. Geen namen van vinders of melders, geen toponiemen, geen beschrijvingen. Gemaakt door `scripts/fase3/archis_laag.py` (zie docs/MELDINGEN.md). Niet in de service-worker-lijst: wordt pas na de eerste keer aanzetten bewaard (offline daarna beschikbaar).

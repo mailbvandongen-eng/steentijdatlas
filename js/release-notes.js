@@ -2,6 +2,14 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.20.1',
+    date: '2026-12-13',
+    title: 'Vindplaatsen als stippen',
+    notes: [
+      'Vindplaatsen en de punten van de ARCHIS-laag zijn nu ronde stippen in plaats van ruitjes. Kleur en grootte zijn hetzelfde gebleven.',
+    ],
+  },
+  {
     version: '1.20.0',
     date: '2026-12-13',
     title: 'ARCHIS-meldingen van heel Nederland',
@@ -195,8 +203,8 @@ const RELEASES = [
     date: '2026-12-12',
     title: 'Vindplaatsen op de kaart',
     notes: [
-      'Vindplaatsen staan nu als eigen punt (een ruitje) op de kaart, als een openbare bron de plek noemt. Je ziet ze als je inzoomt, of als je een gebied opent.',
-      'Tik op een ruitje: je ziet wat er gevonden is, hoe precies de plek bekend is en uit welke bron dat komt.',
+      'Vindplaatsen staan nu als eigen punt (een stip) op de kaart, als een openbare bron de plek noemt. Je ziet ze als je inzoomt, of als je een gebied opent.',
+      'Tik op een stip: je ziet wat er gevonden is, hoe precies de plek bekend is en uit welke bron dat komt.',
       'Is de plek niet precies bekend, dan staat er een cirkel omheen.',
       'Op de pagina van een gebied heeft elke vindplaats met een plek de knop "Op de kaart".',
       'Op het Kootwijkerzand zijn het er ruim veertig: de opgraving Kootwijk 2 en de vindplaatsen uit een rapport van 2025.',

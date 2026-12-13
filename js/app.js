@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.20.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.20.1';
 
 {
 const $ = s => document.querySelector(s);
@@ -569,7 +569,7 @@ async function zetArchis(aan) {
   }
   kv.dataset.archis = 'laden';
   try {
-    archisModule ??= await import('./archis.js?v=1.20.0');
+    archisModule ??= await import('./archis.js?v=1.20.1');
     archisData ??= await archisModule.laadArchis('data/archis-steentijd.json');
     if (!archisAan) { archisData = null; return; }            // inmiddels weer uitgezet
     archisLaag = archisModule.maakArchisLaag(L, archisData, {

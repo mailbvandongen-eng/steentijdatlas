@@ -81,7 +81,7 @@ export function maakArchisLaag(L, D, { bij, filters, attributie }) {
           const x = D.mx[i] * schaal - ox, y = D.my[i] * schaal - oy;
           if (x < -8 || y < -8 || x > w + 8 || y > h + 8 || !zichtbaar(i)) continue;
           vis.push(i);
-          ctx.beginPath(); ctx.moveTo(x, y - half); ctx.lineTo(x + half, y); ctx.lineTo(x, y + half); ctx.lineTo(x - half, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, half, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
         }
         ctx.globalAlpha = 1; getekend = vis.length; this._zichtbaar = vis;
       } else {
@@ -111,7 +111,7 @@ export function maakArchisLaag(L, D, { bij, filters, attributie }) {
         const rm = 100 / (40075016.686 * Math.cos(D.lat[this._sel] * Math.PI / 180) / schaal);
         ctx.beginPath(); ctx.arc(x, y, Math.max(rm, 7), 0, 2 * Math.PI); ctx.globalAlpha = .12; ctx.fillStyle = accent; ctx.fill();
         ctx.globalAlpha = .75; ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
-        ctx.beginPath(); ctx.moveTo(x, y - 6.5); ctx.lineTo(x + 6.5, y); ctx.lineTo(x, y + 6.5); ctx.lineTo(x - 6.5, y); ctx.closePath();
+        ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 2 * Math.PI);
         ctx.fillStyle = kleur; ctx.fill(); ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
       }
       c.style.opacity = 1;

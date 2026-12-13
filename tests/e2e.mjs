@@ -349,8 +349,8 @@ for (const [naam, profiel] of PROFIELEN) {
       ok(await pg.locator('path.vp-cirkel').count() === 1 && await pg.locator('.vp-sym.actief').count() === 1 && await pg.locator('.vp-sym.mee').count() === np - 1, `1.19.3: één cirkel en één gekozen punt; de andere ${np - 1} lichten zacht mee`);
       await pg.locator('.vp-sym.mee').nth(2).evaluate(e => e.parentElement.click()); await pg.waitForTimeout(800);
       ok(await pg.locator('path.vp-cirkel').count() === 1, '1.19.3: na een ander deelpunt nog steeds één cirkel');
-      const stijl = await pg.evaluate(() => { const g = el => { const c = getComputedStyle(el); return { w: parseFloat(c.width), b: parseFloat(c.borderTopWidth), bg: c.backgroundColor }; }; return { gewoon: g(document.querySelector('.vp-sym.mee')), actief: g(document.querySelector('.vp-sym.actief')), cirkel: (c => ({ dash: c.strokeDasharray, w: parseFloat(c.strokeWidth) }))(getComputedStyle(document.querySelector('path.vp-cirkel'))) }; });
-      ok(stijl.gewoon.w <= 10 && stijl.gewoon.b <= 1.5 && stijl.actief.w <= 13, `1.19.3: kleine zachte symbolen (${stijl.gewoon.w}px, rand ${stijl.gewoon.b}px; gekozen ${stijl.actief.w}px)`);
+      const stijl = await pg.evaluate(() => { const g = el => { const c = getComputedStyle(el); return { w: parseFloat(c.width), b: parseFloat(c.borderTopWidth), bg: c.backgroundColor, r: c.borderTopLeftRadius, t: c.transform }; }; return { gewoon: g(document.querySelector('.vp-sym.mee')), actief: g(document.querySelector('.vp-sym.actief')), cirkel: (c => ({ dash: c.strokeDasharray, w: parseFloat(c.strokeWidth) }))(getComputedStyle(document.querySelector('path.vp-cirkel'))) }; });
+      ok(stijl.gewoon.w <= 10 && stijl.gewoon.b <= 1.5 && stijl.actief.w <= 13 && stijl.gewoon.r === '50%' && stijl.actief.r === '50%' && stijl.gewoon.t === 'none', `1.19.3: kleine zachte symbolen (${stijl.gewoon.w}px, rand ${stijl.gewoon.b}px; gekozen ${stijl.actief.w}px)`);
       ok(stijl.cirkel.dash === 'none' && stijl.cirkel.w <= 1.2, '1.19.3: cirkel zonder gestippelde lijn en met dunne rand');
       if (isTel) {
         const bb = async sel => pg.locator(sel).first().boundingBox();

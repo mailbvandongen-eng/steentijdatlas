@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.20.0)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.20.1)
+
+**Nieuw in 1.20.1:** vindplaatsen en ARCHIS-punten zijn ronde stippen in plaats van ruitjes (zelfde kleur, grootte en rand); gebiedsspelden blijven groter met dikke witte rand.
 
 **Nieuw in 1.20.0:** kaartlaag ARCHIS steentijd (heel Nederland), standaard uit: 31.129 ARCHIS-1/2-meldingen (317 KB gzip, pas geladen bij aanzetten), groepen met teller onder zoom 10, losse punten erboven, kaartje met periode, soort vondst, meldingnummer, bron en licentie, link naar het gebied; filters werken mee. Laag aanzetten 2,1 s (4G, CPU 4x); laadtijd zonder laag 3,08 s. Het zijn meldingen, geen gecontroleerde vondsten; meldingen na 2015 ontbreken. Niet getest: echt op Bobs iPhone.
 
@@ -34,7 +36,7 @@
 
 **Nog te doen voor vindplaatsen (na 1.8.0):** zonder plek blijven Oppenheim 1929 en Ten Pierick (Hulshorst), Schelmeer, Appelscha, vuistbijl Drouwen, De Vijfsprong, Maasvlakte 2, Geertjesgolf, Zeeland Ridges, de Holtingerhoek-vondsten (bijlage niet leesbaar) en de 22 vindplaatsen van RAAP 2902 op de Strabrechtse Heide (kaartbijlage nog niet afgelezen).
 
-**Nieuw in 1.7.0:** vindplaatsen als eigen punten (ruitjes) op de kaart, volgens de nieuwe regel van Bob: staat de ligging in een openbare bron, dan mag hij op de kaart, met bron en nauwkeurigheid. 15 van de 41 vindplaatsen hebben nu een ligging op de kaart (57 punten): exact uit een coördinaat in de bron (Kootwijk 2, Drouwen 3×, Wekeromse Zand A3, D52a), afgelezen van een kaartfiguur met RD-raster (Kootwijkerzand: 37 + 8 punten uit figuur 13 van RAAP 7988), afgeleid van een beschrijving bij een coördinaat in de bron (Harskamp 2×, Beekhuizerzand) of de bekende plek zelf (Zandmotor, Kwintelooijen, Esbeek-onderzoeksgebied). 26 vindplaatsen hebben alleen een beschrijving ('alleen gebied'); zie CHANGELOG 1.7.0 voor waarom. Esbeek is niet meer gegeneraliseerd (RAM 243 publiceert het onderzoeksgebied); Assen blijft gegeneraliseerd (de bron schermt de ligging af).
+**Nieuw in 1.7.0:** vindplaatsen als eigen punten (stippen) op de kaart, volgens de nieuwe regel van Bob: staat de ligging in een openbare bron, dan mag hij op de kaart, met bron en nauwkeurigheid. 15 van de 41 vindplaatsen hebben nu een ligging op de kaart (57 punten): exact uit een coördinaat in de bron (Kootwijk 2, Drouwen 3×, Wekeromse Zand A3, D52a), afgelezen van een kaartfiguur met RD-raster (Kootwijkerzand: 37 + 8 punten uit figuur 13 van RAAP 7988), afgeleid van een beschrijving bij een coördinaat in de bron (Harskamp 2×, Beekhuizerzand) of de bekende plek zelf (Zandmotor, Kwintelooijen, Esbeek-onderzoeksgebied). 26 vindplaatsen hebben alleen een beschrijving ('alleen gebied'); zie CHANGELOG 1.7.0 voor waarom. Esbeek is niet meer gegeneraliseerd (RAM 243 publiceert het onderzoeksgebied); Assen blijft gegeneraliseerd (de bron schermt de ligging af).
 
 **Nog te doen voor vindplaatsen (stand 1.7.0, grotendeels gedaan in 1.8.0):** Loonse en Drunense Duinen (9), Wekeromse Zand 238/259/260/732/733, Hulshorsterzand, Kootwijk 3/4, Lutterzand: de ligging staat alleen op kaartfiguren (IKAW-kaarten met RD-raster) of nergens; figuren aflezen zoals bij Kootwijk kan nog. Schelmeer (klokbeker) staat niet op een open kaart.
 

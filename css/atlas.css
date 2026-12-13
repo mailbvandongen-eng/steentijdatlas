@@ -384,9 +384,9 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .fotogroot figcaption{padding:12px 8px 0;font-size:14px;line-height:1.4;text-align:center;color:#d6d9d7}
 .fotogroot .foto-bron{color:#aab1ad;font-size:12.5px}
 .fotogroot-sluit{position:absolute;top:calc(6px + env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));color:#fff;background:rgb(255 255 255 / .12);border-radius:999px;z-index:1}
-/* 1.19.3 vindplaatsen: kleine zachte ruit met statuskleur en dunne lichte rand; alleen het aangetikte punt heeft een nauwkeurigheidscirkel (lichte vulling, dunne rand) */
+/* 1.19.3 vindplaatsen: kleine ronde stip met statuskleur en dunne lichte rand; alleen het aangetikte punt heeft een nauwkeurigheidscirkel (lichte vulling, dunne rand) */
 .vp-ico{display:flex;align-items:center;justify-content:center}
-.vp-sym{display:inline-block;flex:none;width:9px;height:9px;transform:rotate(45deg);border-radius:1.5px;background:color-mix(in srgb,var(--muted) 75%,transparent);border:1px solid color-mix(in srgb,var(--bg) 85%,transparent);box-shadow:0 0 2px rgb(0 0 0 / .25)}
+.vp-sym{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--muted) 75%,transparent);border:1px solid color-mix(in srgb,var(--bg) 85%,transparent);box-shadow:0 0 2px rgb(0 0 0 / .25)}
 .vp-sym.st-A{background:var(--accent)}
 .vp-sym.mee{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
 .vp-sym.actief{width:12px;height:12px;border:1.5px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
@@ -440,7 +440,7 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 :root{--archis:#5b7fa6}:root[data-theme=dark]{--archis:#8fb0d4}
 .archis-canvas{pointer-events:none}
 .legenda .sym.archis-groep-sym{border-radius:50%;background:color-mix(in srgb,var(--archis) 22%,transparent);border:1px solid var(--archis)}
-.legenda .archis-punt-sym{display:inline-block;width:8px;height:8px;margin:0 5px 0 2px;transform:rotate(45deg);background:var(--archis);border:1px solid var(--bg);border-radius:1px}
+.legenda .archis-punt-sym{display:inline-block;width:8px;height:8px;margin:0 5px 0 2px;background:var(--archis);border:1px solid var(--bg);border-radius:50%}
 .legenda .legenda-bron{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .laag-uitleg{margin:2px 0 6px 28px;color:var(--muted);font-size:14px;line-height:1.4}
 .archis-popup .leaflet-popup-content{margin:10px 14px;min-width:230px}
