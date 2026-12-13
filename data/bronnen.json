@@ -1960,5 +1960,29 @@
   "doi": "10.17026/DANS-2BB-9VFE",
   "url": "https://archaeology.datastations.nl/api/access/datafile/986168",
   "opmerking": "Plangebied van ca. 1,5 ha aan de westrand van de Boschhuizer Bergen; volgens de DANS-metadata ca. 70 m van het vlak van de atlas. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-177",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Bongers, J.M.G. (auteur)",
+  "titel": "Wedde, Wedderbergen (Gemeente Bellingwedde, Gr.). Een Inventariserend Archeologisch Veldonderzoek (IVO-O). Definitief",
+  "jaar": 2017,
+  "uitgave": "Steekproefrapport 2017-06/04, De Steekproef bv, Zuidhorn",
+  "doi": "10.17026/DANS-ZMJ-TQ78",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/3121229",
+  "opmerking": "Camping Wedderbergen bij Wedde; het plangebied (2,1 ha, middelpunt RD 268330/568200 volgens het rapport) ligt ca. 43 m van het vlak van de atlas, aan de noordkant. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-178",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Jong, M. de (auteur)",
+  "titel": "Wedderbergenweg en Molenweg te Wedde (gemeente Bellingwedde). Een archeologisch bureauonderzoek",
+  "jaar": 2011,
+  "uitgave": "Libau rapport 11-132, Libau, Groningen",
+  "doi": "10.17026/DANS-XFN-QTQ8",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1172396",
+  "opmerking": "Bureauonderzoek voor kabels langs de Wedderbergenweg en Molenweg; het middelpunt (RD 268423/567809) ligt volgens het rapport in het vlak van de atlas. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
  }
 ]

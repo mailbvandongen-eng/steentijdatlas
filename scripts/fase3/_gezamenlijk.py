@@ -5,7 +5,7 @@ from shapely.geometry import shape
 from shapely.ops import transform
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DANS = os.path.join(REPO, 'werk', 'dans')          # tussenbestanden (niet in git)
+DANS = os.environ.get('DANS_MAP') or os.path.join(REPO, 'werk', 'dans')          # tussenbestanden (niet in git)
 NAAR_RD = pyproj.Transformer.from_crs(4326, 28992, always_xy=True).transform
 NAAR_WGS = pyproj.Transformer.from_crs(28992, 4326, always_xy=True).transform
 

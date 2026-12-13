@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.25.0',
+    date: '2026-12-13',
+    title: 'Slimmer zoeken in rapporten',
+    notes: [
+      'Bij Wedderbergen (Stuifzand bij Blijham) zegt een onderzoek uit 2011 dat het stuifzand in de late middeleeuwen is ontstaan, door druk gebruik van een voorde in de beek. Boringen in 2017 vonden stuifzand op veen van ongeveer de 15e en 16e eeuw. Er zijn twee neolithische vuurstenen bijlen bekend, maar niet waar precies.',
+      'Bij vijf andere stuifzanden (Noordlaarderbosch, Uddelsche Buurtveld, Het Reestdal, Gertenkamp en Dwingeloosche Heide) stond in de rapporten niets nieuws over de steentijd in of bij het gebied.',
+      'Voor de volgende rondes is eerst gekeken waar de rapporten eigenlijk liggen: bij 44 van de 75 gebieden staat in DANS geen enkel rapport binnen 100 meter.',
+    ],
+  },
+  {
     version: '1.24.0',
     date: '2026-12-13',
     title: 'ARCHIS-laag eerder zichtbaar',

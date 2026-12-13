@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.24.0)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.25.0)
+
+**Nieuw in 1.25.0:** DANS-voorselectie (`scripts/fase3/dans_voorselectie.py`, zonder rapporten te lezen): van de 75 open gebieden hebben 44 geen DANS-dataset binnen 100 m, 31 wel (7 met opgraving, proefsleuven of veldkartering). DANS-ronde D4 (de zes bovenste): Stuifzand bij Blijham (Wedderbergen: stuifzand uit de late middeleeuwen, 15e-16e eeuw bij de camping, twee neolithische bijlen tweedehands); Noordlaarderbosch, Uddelsche Buurtveld, Het Reestdal, Gertenkamp en Dwingeloosche Heide: niets aanvullends. Nog 69 open.
 
 **Nieuw in 1.24.0:** de ARCHIS-laag (standaard aan) is op de emulatie (4G 1,6 Mbit/s, CPU 4x) na ca. 5,6 s zichtbaar (was 11,5 s): het gegevensbestand wordt direct na het eerste beeld opgehaald en krijgt de lijn voor zich, bijlagen, begrenzingen en details volgen daarna; tijd tot spelden onveranderd (3,10 s). DANS-verdiepingsronde D3 (na D3 nog 75 open): Boschhuizerbergen (Synthegra 2006, Spurkterdijk: stuifzand 20-55 cm, geen indicatoren); Grote Zand, Doornspijksche Heide, Orvelterzand, Zuid Hijkerzand en Planken Wambuis doorzocht zonder nieuwe steentijdvondsten. Niet getest: echt op Bobs iPhone.
 
