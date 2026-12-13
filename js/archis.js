@@ -134,15 +134,15 @@ export function maakArchisLaag(L, D, { bij, filters, attributie }) {
           return;
         }
       }
-      // dichtstbijzijnde punt binnen 20 px
-      let best = -1, bd = 20 * 20; const klik = kaart.latLngToContainerPoint(e.latlng), min = kaart.getPixelBounds().min;
+      // dichtstbijzijnde punt binnen 22 px (tikzone 44 px, 1.21.0; de stip zelf blijft klein)
+      let best = -1, bd = 22 * 22; const klik = kaart.latLngToContainerPoint(e.latlng), min = kaart.getPixelBounds().min;
       const zoek = this._modus === 'punten' ? this._zichtbaar : null;
       const probeer = i => {
         if (!this._zicht(i)) return;
         const dx = D.mx[i] * schaal - min.x - klik.x, dy = D.my[i] * schaal - min.y - klik.y, d = dx * dx + dy * dy;
         if (d < bd) { bd = d; best = i; }
       };
-      if (zoek) zoek.forEach(probeer); else for (let i = 0; i < D.n; i++) { const wx = D.mx[i] * schaal; if (Math.abs(wx - p.x) < 24 && Math.abs(D.my[i] * schaal - p.y) < 24) probeer(i); }
+      if (zoek) zoek.forEach(probeer); else for (let i = 0; i < D.n; i++) { const wx = D.mx[i] * schaal; if (Math.abs(wx - p.x) < 26 && Math.abs(D.my[i] * schaal - p.y) < 26) probeer(i); }
       this._sel = best; this.herteken(); bij(best, e);
     }
   });

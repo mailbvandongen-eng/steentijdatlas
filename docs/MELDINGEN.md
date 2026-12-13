@@ -36,3 +36,19 @@ Alles werkt vanuit `scripts/fase3/meldingen.py`. De tussenbestanden staan in `we
 ## Kaartlaag ARCHIS steentijd, heel Nederland (1.20.0)
 
 `python3 scripts/fase3/archis_laag.py` maakt `data/archis-steentijd.json` uit `ruw-archis1.jsonl`, `ruw-archis2.jsonl` en `meldingen.csv` (na `snijd`): alle ARCHIS-1/2-meldingen met een steentijdvondst, zonder kilometerhokken en ronde hokpunten (zelfde keuze als de treffers), zonder rapportregels. Kolomsgewijs: lat/lon (1e-5 graad, verschillen), meldingnummer, bron (A1/A2), periodebitmasker (mp, lp, meso, neo, onb), periodecombinatie (index in `combinaties` → `periodetekst`), soortenmasker (4 materiaalbits + vondsttypen) en gebied (nummer van het gebied waarin het punt ligt, -1 = geen). Geen namen, toponiemen of beschrijvingen. Licenties: ARCHIS 2 CC0 1.0, ARCHIS 1 CC BY-SA 4.0. Het bestand wordt pas geladen als de laag aangaat (`js/archis.js`, dynamische import); opnieuw maken na elke nieuwe `snijd`.
+
+
+## Landelijke Archeologische Monumentenkaart (AMK 2014, sinds 1.21.0)
+
+Tweede vindroute naast ARCHIS, voor alle actieve stuifzanden en de gebieden met zichtbaar zand. Bron: RCE, open WFS `https://data.geo.cultureelerfgoed.nl/openbaar/wfs`, laag `openbaar:Archeologische_Monumentenkaart_2014` (13.010 terreinen, RD); metadata op data.overheid.nl (dataset 80257-archeologische-monumenten-kaart--2014-): licentie CC BY 4.0, stand 18-7-2014, de RCE houdt de AMK sinds 2014 niet meer bij. De kopie in Detect (`public/data/amk_monumenten_full.topojson`) is dezelfde laag; de atlas gebruikt de originele bron.
+
+| Stap | Opdracht | Wat het doet |
+|---|---|---|
+| haal | `python3 scripts/fase3/amk_landelijk.py haal` | Haalt alle terreinen op (pagina's van 3.000) naar `werk/dans/amk2014.json` (kopie in `/root/gisdata/steentijd/amk2014.json`; de citaatcheck leest dit bestand). |
+| snijd | `python3 scripts/fase3/amk_landelijk.py snijd` | Steentijdterrein = Paleolithicum, Mesolithicum of Neolithicum in soort en periode (`txt_label`), of alleen in de omschrijving (of "steentijd"). Snijdt met de vlakken van categorie 1 en de gebieden uit `wachtrij-zandzichtbaar.json`, binnen het vlak of op ≤ 100 m. Schrijft `werk/amk/treffers.csv`. |
+| werkbestand | `python3 scripts/fase3/amk_landelijk.py werkbestand [--groep actief\|zand]` | Nieuwe gebieden: `werk/fase3/<GB>.json`; al uitgewerkte: `werk/fase3/aanvullen/<GB>.json`. Terreinen waarvan het nummer al in de tekst of de vindplaatsen van het gebied staat (`AMK-terrein 3222`, `AMK 9542 en 9543`) worden overgeslagen. |
+| wachtrij | `python3 scripts/fase3/amk_landelijk.py wachtrij` | Wachtrijen: status uitgewerkt waar een nieuw gebied is gemaakt; anders notitie "AMK landelijk <datum>". |
+
+Daarna `python3 scripts/fase3/citaatcheck.py werk/fase3` (AMK-citaten worden gecontroleerd tegen het ene terrein, pagina `AMK-<nummer>`), `importeer.py`, `aanvullen.py`, `npm run kaartbestanden`, `npm run validate`.
+
+Regels: de bewering geeft soort en periode uit de AMK en de eerste zin van de omschrijving; status A alleen als het hele bereik van de periode in de steentijd ligt, anders O (breed gedateerd, bijvoorbeeld "Neolithicum laat-Bronstijd", of alleen in de omschrijving). Ligging = middelpunt van het terrein, nauwkeurigheid naar de grootte (≤ 70 m halve lengte: ca. 100 m; ≤ 400 m: ca. 500 m; ≤ 800 m: ca. 1 km; groter: alleen gebied, geen punt). Geen vondsten per soort. De laag bevat geen veld voor wettelijke bescherming; alleen de kwaliteitswaarde wordt genoemd. De AMK-periode is die van 2014 en niet opnieuw gecontroleerd.

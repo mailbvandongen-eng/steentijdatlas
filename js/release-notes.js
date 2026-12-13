@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.21.0',
+    date: '2026-12-13',
+    title: 'Monumentenkaart erbij, rustige start',
+    notes: [
+      'Uit de landelijke Archeologische Monumentenkaart (RCE) staan nu ruim 230 terreinen uit de steentijd bij de gebieden. Elk terrein heeft een punt in het midden, met de waarde en de omschrijving uit de kaart. Tien gebieden kregen hierdoor hun eerste uitwerking, waarvan zeven actieve stuifzanden.',
+      'De kaart begint nu op hetzelfde niveau als Detect. De knop "Heel Nederland" werkt nog zoals eerst.',
+      'Stippen en ARCHIS-punten zijn makkelijker aan te tikken. Liggen er twee dicht bij elkaar, dan kies je het punt dat het dichtst bij je vinger zit.',
+    ],
+  },
+  {
     version: '1.20.1',
     date: '2026-12-13',
     title: 'Vindplaatsen als stippen',

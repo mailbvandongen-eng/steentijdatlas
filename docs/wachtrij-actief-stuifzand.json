@@ -1,6 +1,6 @@
 {
  "toelichting": "Wachtrij fase 3: alle actieve stuifzanden (categorie 1) die nog niet uitgewerkt waren op 12-12-2026. Volgorde van open gebieden: eerst gebieden met aanwijzingen in bronnen, dan het aantal steentijdvermeldingen bij de naam in DANS-rapporten, dan oppervlakte. Doorzoeken = DANS (naam in de metadata, daarna de volledige tekst van de gevonden rapporten) plus een webzoekopdracht. Bob (12-12-2026): eerst alle actieve stuifzanden, daarna alleen plekken waar echt zand op de kaart ligt.",
- "bijgewerkt": "2026-12-12",
+ "bijgewerkt": "2026-12-13",
  "gebieden": [
   {
    "id": "GB-0213",
@@ -9,7 +9,7 @@
    "gemeente": "Oirschot",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Oirschotse Heide: BAAC V-22.0464, RAAP 1394."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Oirschotse Heide: BAAC V-22.0464, RAAP 1394."
   },
   {
    "id": "GB-0192",
@@ -18,7 +18,7 @@
    "gemeente": "Soest",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Lange Duinen: verzameling Bouwman (1934), Hamburg/Tjonger (ADC 4116)."
+   "notitie": "AMK landelijk 2026-12-13: 4 AMK-terreinen toegevoegd. Lange Duinen: verzameling Bouwman (1934), Hamburg/Tjonger (ADC 4116)."
   },
   {
    "id": "GB-0210",
@@ -27,7 +27,7 @@
    "gemeente": "Laren",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Zuiderheide: RAM 271."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. Zuiderheide: RAM 271."
   },
   {
    "id": "GB-0215",
@@ -36,7 +36,7 @@
    "gemeente": "Barneveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Kootwijksche Veld: RAM 184 (Hamburgcultuur bij Stroe)."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Kootwijksche Veld: RAM 184 (Hamburgcultuur bij Stroe)."
   },
   {
    "id": "GB-0423",
@@ -45,7 +45,7 @@
    "gemeente": "Ooststellingwerf",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Schaopedobbe: Steekproef 2010-05/09 en 2003-11/1."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. Schaopedobbe: Steekproef 2010-05/09 en 2003-11/1."
   },
   {
    "id": "GB-0206",
@@ -54,7 +54,7 @@
    "gemeente": "Weert",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Boshoverheide: RAM 209."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Boshoverheide: RAM 209."
   },
   {
    "id": "GB-0105",
@@ -63,7 +63,7 @@
    "gemeente": "Son en Breugel",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 7 meldingen (was doorzocht-niets); DANS en web: geen steentijd op de Nieuwe Heide zelf."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 7 meldingen (was doorzocht-niets); DANS en web: geen steentijd op de Nieuwe Heide zelf."
   },
   {
    "id": "GB-0146",
@@ -72,7 +72,7 @@
    "gemeente": "Ede",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (dataset Oud Reemsterzand) en web: geen steentijd."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (dataset Oud Reemsterzand) en web: geen steentijd."
   },
   {
    "id": "GB-0175",
@@ -81,7 +81,7 @@
    "gemeente": "Westerveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd (alleen sporen van akkers, niet gedateerd)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd (alleen sporen van akkers, niet gedateerd)."
   },
   {
    "id": "GB-0224",
@@ -108,7 +108,7 @@
    "gemeente": "Coevorden",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was doorzocht-niets); DANS en web: geen steentijd."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was doorzocht-niets); DANS en web: geen steentijd."
   },
   {
    "id": "GB-0381",
@@ -117,7 +117,7 @@
    "gemeente": "Ede",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
   },
   {
    "id": "GB-0407",
@@ -126,16 +126,16 @@
    "gemeente": "De Wolden",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; DANS en web: geen steentijd."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; DANS en web: geen steentijd."
   },
   {
    "id": "GB-0529",
    "naam": "Gastelsche Heide",
    "oppervlakte_ha": 49.6,
    "gemeente": "Cranendonck",
-   "status": "doorzocht-niets",
-   "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was doorzocht-niets); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
   },
   {
    "id": "GB-0552",
@@ -144,7 +144,7 @@
    "gemeente": "Apeldoorn",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
   },
   {
    "id": "GB-0729",
@@ -162,7 +162,7 @@
    "gemeente": "De Wolden",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: geen steentijd."
   },
   {
    "id": "GB-0797",
@@ -198,7 +198,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-13",
-   "notitie": "Westerzand: Voerman 1936 (De Levende Natuur 41)."
+   "notitie": "AMK landelijk 2026-12-13: 3 AMK-terreinen toegevoegd. Westerzand: Voerman 1936 (De Levende Natuur 41)."
   },
   {
    "id": "GB-0396",
@@ -207,7 +207,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-13",
-   "notitie": "Heuvingerzand: Bezaan & Popping 1931 (urn met 12 pijlspitsen, status O)."
+   "notitie": "AMK landelijk 2026-12-13: 4 AMK-terreinen toegevoegd. Heuvingerzand: Bezaan & Popping 1931 (urn met 12 pijlspitsen, status O)."
   },
   {
    "id": "GB-0513",
@@ -225,7 +225,7 @@
    "gemeente": "Laren",
    "status": "uitgewerkt",
    "datum": "2026-12-13",
-   "notitie": "Postiljon: RAM 271 en Rijksmonumentenregister 45641."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. Postiljon: RAM 271 en Rijksmonumentenregister 45641."
   },
   {
    "id": "GB-0994",
@@ -252,7 +252,7 @@
    "gemeente": "De Wolden",
    "status": "doorzocht-niets",
    "datum": "2026-12-13",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets."
   },
   {
    "id": "GB-0437",
@@ -279,7 +279,7 @@
    "gemeente": "Ede",
    "status": "doorzocht-niets",
    "datum": "2026-12-13",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (corridors Hoge Veluwe) en web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (corridors Hoge Veluwe) en web: niets."
   },
   {
    "id": "GB-0622",
@@ -297,7 +297,7 @@
    "gemeente": "Noordenveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-13",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (bureauonderzoek Molenveen) en web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (bureauonderzoek Molenveen) en web: niets."
   },
   {
    "id": "GB-0113",
@@ -315,7 +315,7 @@
    "gemeente": "Ede",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 4 meldingen (was doorzocht-niets); DANS en web: alleen geologie."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 4 meldingen (was doorzocht-niets); DANS en web: alleen geologie."
   },
   {
    "id": "GB-0165",
@@ -324,7 +324,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was doorzocht-niets); DANS en web: niets."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was doorzocht-niets); DANS en web: niets."
   },
   {
    "id": "GB-0245",
@@ -333,7 +333,7 @@
    "gemeente": "Tynaarlo",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Zeegserduinen: RAAP 5083, bijlage 3: vondstmeldingen 1080087 (57 m) en 1080191 (79 m) met vuursteen, grafheuvel 1111488 in het vlak. Eerder (ronde 2) ten onrechte doorzocht-niets."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Zeegserduinen: RAAP 5083, bijlage 3: vondstmeldingen 1080087 (57 m) en 1080191 (79 m) met vuursteen, grafheuvel 1111488 in het vlak. Eerder (ronde 2) ten onrechte doorzocht-niets."
   },
   {
    "id": "GB-0247",
@@ -351,7 +351,7 @@
    "gemeente": "Noordenveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-13",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets."
   },
   {
    "id": "GB-0521",
@@ -405,7 +405,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was doorzocht-niets); DANS vindt alleen andere Oosterveld-plaatsen (Norg, Hoogeveen, Emmen, Hengelo)."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was doorzocht-niets); DANS vindt alleen andere Oosterveld-plaatsen (Norg, Hoogeveen, Emmen, Hengelo)."
   },
   {
    "id": "GB-0387",
@@ -414,7 +414,7 @@
    "gemeente": "Ommen",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Beerzerveld: 12 DANS-rapporten zonder steentijdvondsten in het gebied; web niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Beerzerveld: 12 DANS-rapporten zonder steentijdvondsten in het gebied; web niets."
   },
   {
    "id": "GB-0909",
@@ -441,7 +441,7 @@
    "gemeente": "Heeze-Leende",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS vindt Molenheide bij Soerendonk, Alphen en Schijndel; rijksmonument 45430 (Grote Heide) ligt ca. 4 km noordelijker."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS vindt Molenheide bij Soerendonk, Alphen en Schijndel; rijksmonument 45430 (Grote Heide) ligt ca. 4 km noordelijker."
   },
   {
    "id": "GB-0908",
@@ -450,7 +450,7 @@
    "gemeente": "Aa en Hunze",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Balloërveld: Transect-rapport 188."
+   "notitie": "AMK landelijk 2026-12-13: 12 AMK-terreinen toegevoegd. Balloërveld: Transect-rapport 188."
   },
   {
    "id": "GB-1185",
@@ -459,7 +459,7 @@
    "gemeente": "Aa en Hunze",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was later); Het Zand (Aa en Hunze): ligt deels in rijksmonument 522161 (Strubben-Kniphorstbos); nagaan of NAR 7 vondsten in dit deel noemt."
+   "notitie": "AMK landelijk 2026-12-13: 6 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was later); Het Zand (Aa en Hunze): ligt deels in rijksmonument 522161 (Strubben-Kniphorstbos); nagaan of NAR 7 vondsten in dit deel noemt."
   },
   {
    "id": "GB-0183",
@@ -468,7 +468,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); DANS vindt alleen Oosterzand bij Heiloo en Grootegast."
+   "notitie": "AMK landelijk 2026-12-13: 3 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); DANS vindt alleen Oosterzand bij Heiloo en Grootegast."
   },
   {
    "id": "GB-0633",
@@ -477,7 +477,7 @@
    "gemeente": "Tynaarlo",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en webzoekopdracht: niets over dit Westerveld."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en webzoekopdracht: niets over dit Westerveld."
   },
   {
    "id": "GB-0104",
@@ -495,7 +495,7 @@
    "gemeente": "Ede",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); De Pollen: DANS-rapport 2002 over deze zandverstuiving noemt geen vondsten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); De Pollen: DANS-rapport 2002 over deze zandverstuiving noemt geen vondsten."
   },
   {
    "id": "GB-0110",
@@ -504,7 +504,7 @@
    "gemeente": "Barneveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 7 meldingen (was doorzocht-niets); Stroesche Zand: DANS niets; rijksmonument 45112 (Mesolithicum) ligt grotendeels in het Kootwijksche Veld."
+   "notitie": "AMK landelijk 2026-12-13: 3 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 7 meldingen (was doorzocht-niets); Stroesche Zand: DANS niets; rijksmonument 45112 (Mesolithicum) ligt grotendeels in het Kootwijksche Veld."
   },
   {
    "id": "GB-0124",
@@ -531,7 +531,7 @@
    "gemeente": "Elburg",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 5 meldingen (was doorzocht-niets); DANS geen treffers; webzoekopdracht alleen Doornspijk en Oldebroek."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 5 meldingen (was doorzocht-niets); DANS geen treffers; webzoekopdracht alleen Doornspijk en Oldebroek."
   },
   {
    "id": "GB-0135",
@@ -540,7 +540,7 @@
    "gemeente": "Woensdrecht",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS geen treffers; webzoekopdracht niets over Brabantse Wal-duinen."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS geen treffers; webzoekopdracht niets over Brabantse Wal-duinen."
   },
   {
    "id": "GB-0137",
@@ -576,7 +576,7 @@
    "gemeente": "Bergen (L)",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was doorzocht-niets); DANS geen treffers; webzoekopdracht Maasduinen niets."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was doorzocht-niets); DANS geen treffers; webzoekopdracht Maasduinen niets."
   },
   {
    "id": "GB-0158",
@@ -585,7 +585,7 @@
    "gemeente": "Ommen",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0162",
@@ -594,7 +594,7 @@
    "gemeente": "Rheden",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in het Worth-Rhederzand."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in het Worth-Rhederzand."
   },
   {
    "id": "GB-0181",
@@ -621,7 +621,7 @@
    "gemeente": "Nunspeet",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Willemsbosch: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Willemsbosch: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0193",
@@ -630,7 +630,7 @@
    "gemeente": "Helmond",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in het Bakelsbosch (alleen bosgeschiedenis)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in het Bakelsbosch (alleen bosgeschiedenis)."
   },
   {
    "id": "GB-0196",
@@ -639,7 +639,7 @@
    "gemeente": "Bergen (L)",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS geen treffers; webzoekopdracht Maasduinen niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS geen treffers; webzoekopdracht Maasduinen niets."
   },
   {
    "id": "GB-0200",
@@ -648,7 +648,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0207",
@@ -657,7 +657,7 @@
    "gemeente": "Nunspeet",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Vierhoutensche Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Vierhoutensche Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0219",
@@ -666,16 +666,16 @@
    "gemeente": "Ommen",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was doorzocht-niets); De Heetdelle: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was doorzocht-niets); De Heetdelle: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0220",
    "naam": "Gebergten",
    "oppervlakte_ha": 158.4,
    "gemeente": "Someren",
-   "status": "doorzocht-niets",
-   "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Gebergten (alleen landschapsbeschrijvingen)."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was doorzocht-niets); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Gebergten (alleen landschapsbeschrijvingen)."
   },
   {
    "id": "GB-0222",
@@ -684,7 +684,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 5 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 5 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0225",
@@ -702,7 +702,7 @@
    "gemeente": "Bergen (L)",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; DANS vindt alleen Bosserheide in Koningsbosch (Echt-Susteren); webzoekopdracht niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; DANS vindt alleen Bosserheide in Koningsbosch (Echt-Susteren); webzoekopdracht niets."
   },
   {
    "id": "GB-0259",
@@ -711,7 +711,7 @@
    "gemeente": "Woensdrecht",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Ossendrechtse Duinen."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Ossendrechtse Duinen."
   },
   {
    "id": "GB-0263",
@@ -729,7 +729,7 @@
    "gemeente": "Ede",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en Cultuurhistorische Visie Hoge Veluwe: geen steentijdvondsten genoemd bij het Deelense Zand. Web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en Cultuurhistorische Visie Hoge Veluwe: geen steentijdvondsten genoemd bij het Deelense Zand. Web: niets."
   },
   {
    "id": "GB-0280",
@@ -747,7 +747,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 6 meldingen (was later); Hijkerveld: DANS-rapporten (Steekproef 2005-12/08 en 2001-11/2) noemen alleen natuurlijke vuursteen; wel een grafheuvelterrein (ARCHIS 8612, Neolithicum-IJzertijd) ca. 500 m van een plangebied; ligging t.o.v. het stuifzand nog uitzoeken."
+   "notitie": "AMK landelijk 2026-12-13: 4 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 6 meldingen (was later); Hijkerveld: DANS-rapporten (Steekproef 2005-12/08 en 2001-11/2) noemen alleen natuurlijke vuursteen; wel een grafheuvelterrein (ARCHIS 8612, Neolithicum-IJzertijd) ca. 500 m van een plangebied; ligging t.o.v. het stuifzand nog uitzoeken."
   },
   {
    "id": "GB-0288",
@@ -756,7 +756,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 4 meldingen (was doorzocht-niets); Kamperzand: DANS en web gaven niets."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 4 meldingen (was doorzocht-niets); Kamperzand: DANS en web gaven niets."
   },
   {
    "id": "GB-0290",
@@ -765,7 +765,7 @@
    "gemeente": "Apeldoorn",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); Hoog Buurlosche Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); Hoog Buurlosche Heide: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0291",
@@ -774,7 +774,7 @@
    "gemeente": "Bergen (L)",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Heukelomsche Heide."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Heukelomsche Heide."
   },
   {
    "id": "GB-0294",
@@ -783,7 +783,7 @@
    "gemeente": "Apeldoorn",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was doorzocht-niets); Uddelsche Buurtveld: DANS en web gaven niets."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was doorzocht-niets); Uddelsche Buurtveld: DANS en web gaven niets."
   },
   {
    "id": "GB-0311",
@@ -801,7 +801,7 @@
    "gemeente": "Rheden",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Rheder- en Worth-Rhederheide."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Rheder- en Worth-Rhederheide."
   },
   {
    "id": "GB-0322",
@@ -810,7 +810,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0323",
@@ -819,16 +819,16 @@
    "gemeente": "Westerveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Waterse Veld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Waterse Veld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0328",
    "naam": "Zeven Kolken",
    "oppervlakte_ha": 96.4,
    "gemeente": "Ede",
-   "status": "later",
-   "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: SOB-rapporten Wekeromse Zand (DANS-X29-ERPM, 282-9M5X) noemen algemeen steentijdvindplaatsen in het Wekeromse Zand, zonder ligging of vondsten. Nog uitzoeken."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was later); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: SOB-rapporten Wekeromse Zand (DANS-X29-ERPM, 282-9M5X) noemen algemeen steentijdvindplaatsen in het Wekeromse Zand, zonder ligging of vondsten. Nog uitzoeken."
   },
   {
    "id": "GB-0330",
@@ -846,7 +846,7 @@
    "gemeente": "Westerveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Lheebroekerzand: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Lheebroekerzand: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0334",
@@ -855,7 +855,7 @@
    "gemeente": "Noordenveld",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: DANS-rapporten bij Norg (8 stuks, o.a. Tonckensbosch: ijzertijd-grafheuvels) zonder steentijdvondst in of bij het vlak; geen AMK-terrein (Drenthe) of rijksmonument binnen 100 m; web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: DANS-rapporten bij Norg (8 stuks, o.a. Tonckensbosch: ijzertijd-grafheuvels) zonder steentijdvondst in of bij het vlak; geen AMK-terrein (Drenthe) of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0342",
@@ -864,7 +864,7 @@
    "gemeente": "De Wolden",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Echtenerveld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Echtenerveld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0360",
@@ -873,7 +873,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 4 meldingen (was doorzocht-niets); Orvelterzand: DANS en web gaven niets."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 4 meldingen (was doorzocht-niets); Orvelterzand: DANS en web gaven niets."
   },
   {
    "id": "GB-0362",
@@ -882,7 +882,7 @@
    "gemeente": "Bergen (L)",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Bergerheide (Bergen, Limburg)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in de Bergerheide (Bergen, Limburg)."
   },
   {
    "id": "GB-0373",
@@ -891,7 +891,7 @@
    "gemeente": "Aa en Hunze",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Gasterse Duinen: rijksmonumenten 45015 (D10), 45014, 45032."
+   "notitie": "AMK landelijk 2026-12-13: 7 AMK-terreinen toegevoegd. Gasterse Duinen: rijksmonumenten 45015 (D10), 45014, 45032."
   },
   {
    "id": "GB-0416",
@@ -900,7 +900,7 @@
    "gemeente": "De Wolden",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0428",
@@ -909,7 +909,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0432",
@@ -918,7 +918,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); Kraloërheide: DANS en web gaven niets."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); Kraloërheide: DANS en web gaven niets."
   },
   {
    "id": "GB-0435",
@@ -927,7 +927,7 @@
    "gemeente": "Aa en Hunze",
    "status": "later",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: RAAP-notitie 132 (DANS-283-H3ZR, 2002) noemt twee steentijdvindplaatsen (ARCHIS-waarnemingen 214742 en 214748) bij Grolloo-Schoonlo West; coordinaten niet in het rapport. Nog uitzoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: RAAP-notitie 132 (DANS-283-H3ZR, 2002) noemt twee steentijdvindplaatsen (ARCHIS-waarnemingen 214742 en 214748) bij Grolloo-Schoonlo West; coordinaten niet in het rapport. Nog uitzoeken."
   },
   {
    "id": "GB-0439",
@@ -936,7 +936,7 @@
    "gemeente": "Aa en Hunze",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in het Schoonloërveld."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS en web: niets over steentijd in het Schoonloërveld."
   },
   {
    "id": "GB-0447",
@@ -945,7 +945,7 @@
    "gemeente": "Noordenveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Noorderduinen: rijksmonument 467460 (D1)."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Noorderduinen: rijksmonument 467460 (D1)."
   },
   {
    "id": "GB-0451",
@@ -954,7 +954,7 @@
    "gemeente": "Apeldoorn",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0459",
@@ -963,7 +963,7 @@
    "gemeente": "Aa en Hunze",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0464",
@@ -972,7 +972,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Zwiggelterveld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Zwiggelterveld: DANS (naam in de metadata, geen rapport) en webzoekopdracht: niets (ronde 6)."
   },
   {
    "id": "GB-0465",
@@ -999,7 +999,7 @@
    "gemeente": "Ommen",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was doorzocht-niets); DANS en web: niets over steentijd in de Junnerkoeland (alleen een grafveld uit de Bronstijd en/of IJzertijd, rijksmonument 45806)."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was doorzocht-niets); DANS en web: niets over steentijd in de Junnerkoeland (alleen een grafveld uit de Bronstijd en/of IJzertijd, rijksmonument 45806)."
   },
   {
    "id": "GB-0477",
@@ -1008,7 +1008,7 @@
    "gemeente": "Aa en Hunze",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "De Strubben-Kniphorstbosch: NAR 7 (Jager 1988), rijksmonument 522161."
+   "notitie": "AMK landelijk 2026-12-13: 29 AMK-terreinen toegevoegd. De Strubben-Kniphorstbosch: NAR 7 (Jager 1988), rijksmonument 522161."
   },
   {
    "id": "GB-0478",
@@ -1017,7 +1017,7 @@
    "gemeente": "Barneveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0485",
@@ -1035,7 +1035,7 @@
    "gemeente": "Noordenveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0505",
@@ -1053,7 +1053,7 @@
    "gemeente": "Ommen",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0526",
@@ -1071,7 +1071,7 @@
    "gemeente": "Cranendonck",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0528",
@@ -1098,7 +1098,7 @@
    "gemeente": "Coevorden",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 3 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0550",
@@ -1107,7 +1107,7 @@
    "gemeente": "Hellendoorn",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: DANS-rapporten bij Nijverdal (Erve Broekmate 2013) zonder aanwijzingen; geen AMK-terrein (Overijssel) of rijksmonument binnen 100 m; web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: DANS-rapporten bij Nijverdal (Erve Broekmate 2013) zonder aanwijzingen; geen AMK-terrein (Overijssel) of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0556",
@@ -1125,7 +1125,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0586",
@@ -1143,7 +1143,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); DANS (twee Grontmij-rapporten Brunstingerveld, Beilen): alleen natuurlijke vuursteen, geen archeologische indicatoren. Web: niets."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was doorzocht-niets); DANS (twee Grontmij-rapporten Brunstingerveld, Beilen): alleen natuurlijke vuursteen, geen archeologische indicatoren. Web: niets."
   },
   {
    "id": "GB-0599",
@@ -1161,7 +1161,7 @@
    "gemeente": "Coevorden",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0606",
@@ -1170,7 +1170,7 @@
    "gemeente": "Tynaarlo",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Mooi Zeegse: ARCHIS-vondstmelding 1080066 (RAAP 5083, bijlage 3), vuursteen Paleolithicum-Neolithicum, ca. 26 m buiten het vlak."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. Mooi Zeegse: ARCHIS-vondstmelding 1080066 (RAAP 5083, bijlage 3), vuursteen Paleolithicum-Neolithicum, ca. 26 m buiten het vlak."
   },
   {
    "id": "GB-0635",
@@ -1179,16 +1179,16 @@
    "gemeente": "Midden-Drenthe",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (Grontmij GAR 1259 en 843, ecopassage Ter Horsterzand-De Moraine): binnen 500 m geen waarnemingen. Web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (Grontmij GAR 1259 en 843, ecopassage Ter Horsterzand-De Moraine): binnen 500 m geen waarnemingen. Web: niets."
   },
   {
    "id": "GB-0636",
    "naam": "Dwingeloosche Heide",
    "oppervlakte_ha": 35.5,
    "gemeente": "Westerveld",
-   "status": "doorzocht-niets",
-   "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (RAAP-notitie 1297, Dwingeloosche Heide/Benderse Heide): geen indicatoren in de plangebieden. Web: niets."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was doorzocht-niets); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); DANS (RAAP-notitie 1297, Dwingeloosche Heide/Benderse Heide): geen indicatoren in de plangebieden. Web: niets."
   },
   {
    "id": "GB-0658",
@@ -1197,7 +1197,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0659",
@@ -1206,7 +1206,7 @@
    "gemeente": "Weert",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 4 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0685",
@@ -1215,7 +1215,7 @@
    "gemeente": "Aa en Hunze",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0687",
@@ -1224,7 +1224,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Holtingerzand: Voerman 1937, Stapert 2005 (Havelte Groep)."
+   "notitie": "AMK landelijk 2026-12-13: 4 AMK-terreinen toegevoegd. Holtingerzand: Voerman 1937, Stapert 2005 (Havelte Groep)."
   },
   {
    "id": "GB-0699",
@@ -1233,7 +1233,7 @@
    "gemeente": "Westerveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was later); Uffelterveen: bureauonderzoek Havelterberg (Steekproef 2024-12/14) noemt laat-paleolithische vondsten in het Uffelterveen (naar Jager 2013, nog niet ingezien); rijksmonument 508040 (hunebedden D53/D54, Neolithicum) ca. 380 m. Werkbestand in /root/gisdata/steentijd/werk-fase3/_later."
+   "notitie": "AMK landelijk 2026-12-13: 7 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was later); Uffelterveen: bureauonderzoek Havelterberg (Steekproef 2024-12/14) noemt laat-paleolithische vondsten in het Uffelterveen (naar Jager 2013, nog niet ingezien); rijksmonument 508040 (hunebedden D53/D54, Neolithicum) ca. 380 m. Werkbestand in /root/gisdata/steentijd/werk-fase3/_later."
   },
   {
    "id": "GB-0701",
@@ -1242,16 +1242,16 @@
    "gemeente": "Aa en Hunze",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Voorste Veen: hunebed D10 (rijksmonument 45015) ca. 20 m buiten het gebied."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Voorste Veen: hunebed D10 (rijksmonument 45015) ca. 20 m buiten het gebied."
   },
   {
    "id": "GB-0718",
    "naam": "Cyriasische Veld",
    "oppervlakte_ha": 28.4,
    "gemeente": "Harderwijk",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was open); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0723",
@@ -1278,7 +1278,7 @@
    "gemeente": "Groningen",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0742",
@@ -1305,7 +1305,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0750",
@@ -1314,7 +1314,7 @@
    "gemeente": "Emmen",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0753",
@@ -1323,7 +1323,7 @@
    "gemeente": "Coevorden",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0761",
@@ -1341,7 +1341,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0778",
@@ -1368,7 +1368,7 @@
    "gemeente": "Hellendoorn",
    "status": "later",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: Nijverdal, Holterweg 88 (Transect 1291, DANS-ZBJ-WNAG) noemt vondstmelding 2699101100 (Neolithicum) op ca. 100 m van dat plangebied; ligging t.o.v. het vlak onbekend (geen coordinaat in het rapport). Nog uitzoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: Nijverdal, Holterweg 88 (Transect 1291, DANS-ZBJ-WNAG) noemt vondstmelding 2699101100 (Neolithicum) op ca. 100 m van dat plangebied; ligging t.o.v. het vlak onbekend (geen coordinaat in het rapport). Nog uitzoeken."
   },
   {
    "id": "GB-0827",
@@ -1377,7 +1377,7 @@
    "gemeente": "Noordenveld",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0838",
@@ -1386,7 +1386,7 @@
    "gemeente": "Aa en Hunze",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0839",
@@ -1395,7 +1395,7 @@
    "gemeente": "Ommen",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam, geen DANS-rapport met coordinaten in of bij het vlak, geen provinciale AMK-terrein of rijksmonument binnen 100 m; web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam, geen DANS-rapport met coordinaten in of bij het vlak, geen provinciale AMK-terrein of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0840",
@@ -1404,7 +1404,7 @@
    "gemeente": "Hoogeveen",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam, geen DANS-rapport met coordinaten bij het vlak; geen AMK-terrein (Drenthe) of rijksmonument binnen 100 m; web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam, geen DANS-rapport met coordinaten bij het vlak; geen AMK-terrein (Drenthe) of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0842",
@@ -1413,7 +1413,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0851",
@@ -1449,7 +1449,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0910",
@@ -1458,7 +1458,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 4 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 4 meldingen (was open); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0913",
@@ -1467,7 +1467,7 @@
    "gemeente": "Steenwijkerland",
    "status": "doorzocht-niets",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam; DANS-rapporten bij Paasloo/Oldemarkt (2007, 2016) zonder vondst bij het vlak; geen AMK-terrein of rijksmonument binnen 100 m; web: niets."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ronde 8: geen DANS-vermelding bij de naam; DANS-rapporten bij Paasloo/Oldemarkt (2007, 2016) zonder vondst bij het vlak; geen AMK-terrein of rijksmonument binnen 100 m; web: niets."
   },
   {
    "id": "GB-0929",
@@ -1476,7 +1476,7 @@
    "gemeente": "Noordenveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0933",
@@ -1503,7 +1503,7 @@
    "gemeente": "Heeze-Leende",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1000",
@@ -1512,7 +1512,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Zandslagen: RAAP 4966 (Mantingerzand) heeft hier geen vondstmelding in of vlak bij het gebied; verder zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Zandslagen: RAAP 4966 (Mantingerzand) heeft hier geen vondstmelding in of vlak bij het gebied; verder zoeken."
   },
   {
    "id": "GB-1018",
@@ -1521,7 +1521,7 @@
    "gemeente": "Apeldoorn",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1027",
@@ -1530,7 +1530,7 @@
    "gemeente": "Hilversum",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Uilenbergjes: rijksmonument 45545 (4 grafheuvels, Neolithicum en/of Bronstijd) overlapt het gebied; 45546 op ca. 200 m."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. Uilenbergjes: rijksmonument 45545 (4 grafheuvels, Neolithicum en/of Bronstijd) overlapt het gebied; 45546 op ca. 200 m."
   },
   {
    "id": "GB-1114",
@@ -1539,7 +1539,7 @@
    "gemeente": "Westerveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1134",
@@ -1548,7 +1548,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1140",
@@ -1557,7 +1557,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1148",
@@ -1566,7 +1566,7 @@
    "gemeente": "Noordenveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1183",
@@ -1575,7 +1575,7 @@
    "gemeente": "Westerveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1252",
@@ -1584,7 +1584,7 @@
    "gemeente": "Ede",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1254",
@@ -1593,7 +1593,7 @@
    "gemeente": "De Wolden",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1258",
@@ -1611,7 +1611,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1269",
@@ -1620,7 +1620,7 @@
    "gemeente": "Westerveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1280",
@@ -1629,7 +1629,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1286",
@@ -1638,7 +1638,7 @@
    "gemeente": "Westerveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1289",
@@ -1647,7 +1647,7 @@
    "gemeente": "Laren",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1302",
@@ -1656,7 +1656,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1311",
@@ -1674,7 +1674,7 @@
    "gemeente": "Noordenveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-1426",
@@ -1683,7 +1683,7 @@
    "gemeente": "Apeldoorn",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); 0 steentijdvermeldingen bij de naam in DANS-rapporten."
   },
   {
    "id": "GB-0232",
@@ -1710,7 +1710,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-0579",
@@ -1737,7 +1737,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-0704",
@@ -1764,7 +1764,7 @@
    "gemeente": "Coevorden",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was open); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was open); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-0790",
@@ -1773,7 +1773,7 @@
    "gemeente": "Coevorden",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-0800",
@@ -1807,9 +1807,9 @@
    "naam": "Stuifzand ten zuidoosten van Pesse",
    "oppervlakte_ha": 11.9,
    "gemeente": "Hoogeveen",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was open); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1052",
@@ -1836,16 +1836,16 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1132",
    "naam": "Stuifzand tussen Eursinge en Pesse",
    "oppervlakte_ha": 9.4,
    "gemeente": "De Wolden",
-   "status": "open",
-   "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen met steentijdperiode (was open); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1218",
@@ -1854,7 +1854,7 @@
    "gemeente": "Hoogeveen",
    "status": "later",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Stuifzand bij Stuifzand: RAAP 4966 bijlage 3 meldt vuursteen (transversale spits, schrabber, spits, trapezium; Mesolithicum-Neolithicum, melding 3024104100) ca. 245 m buiten het gebied; nog uitwerken als de ligging dichterbij blijkt."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Stuifzand bij Stuifzand: RAAP 4966 bijlage 3 meldt vuursteen (transversale spits, schrabber, spits, trapezium; Mesolithicum-Neolithicum, melding 3024104100) ca. 245 m buiten het gebied; nog uitwerken als de ligging dichterbij blijkt."
   },
   {
    "id": "GB-1237",
@@ -1863,7 +1863,7 @@
    "gemeente": "Assen",
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "Stuifzand bij Taarlo: ARCHIS-vondstmelding 1068716 (RAAP 5083, bijlage 3) in het vlak, houtskool en vuursteen Paleolithicum-Neolithicum; hunebed D15 (rijksmonument 421080) op ca. 200 m."
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. Stuifzand bij Taarlo: ARCHIS-vondstmelding 1068716 (RAAP 5083, bijlage 3) in het vlak, houtskool en vuursteen Paleolithicum-Neolithicum; hunebed D15 (rijksmonument 421080) op ca. 200 m."
   },
   {
    "id": "GB-1239",
@@ -1872,7 +1872,7 @@
    "gemeente": "Westerveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1246",
@@ -1881,7 +1881,7 @@
    "gemeente": "Someren",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1255",
@@ -1890,7 +1890,7 @@
    "gemeente": "Westerveld",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1283",
@@ -1908,7 +1908,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1320",
@@ -1917,7 +1917,7 @@
    "gemeente": "Hoogeveen",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1361",
@@ -1926,7 +1926,7 @@
    "gemeente": "Ommen",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   },
   {
    "id": "GB-1397",
@@ -1935,7 +1935,7 @@
    "gemeente": "Midden-Drenthe",
    "status": "open",
    "datum": null,
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); Naam afgeleid van een plaats: eerst een eigen toponiem zoeken."
   }
  ]
 }

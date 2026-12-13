@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.20.1)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.21.0)
+
+**Nieuw in 1.21.0:** landelijke AMK 2014 (RCE, CC BY 4.0, statisch) gesneden met de actieve stuifzanden en de gebieden met zichtbaar zand: 233 steentijdterreinen als vindplaats (middelpunt, nauwkeurigheid naar grootte) in 88 gebieden, 10 gebieden nieuw uitgewerkt (7 actieve stuifzanden), 78 aangevuld; wachtrij actief stuifzand nog 47 open, 37 doorzocht-niets, 3 later. Tikzones van vindplaatsen en ARCHIS-punten 44 px (dichtstbijzijnde wint). Kaart start op Detect-niveau (zoom 8, Utrecht). Zie CHANGELOG.md.
 
 **Nieuw in 1.20.1:** vindplaatsen en ARCHIS-punten zijn ronde stippen in plaats van ruitjes (zelfde kleur, grootte en rand); gebiedsspelden blijven groter met dikke witte rand.
 

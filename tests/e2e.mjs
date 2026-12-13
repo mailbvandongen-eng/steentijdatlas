@@ -130,6 +130,23 @@ for (const [naam, profiel] of PROFIELEN) {
       }
     }
   }
+  // 1.21.0: startweergave zoals Detect (centrum [5.1214, 52.0907], zoom 8); een deeplink gaat voor
+  {
+    await pg.goto(BASIS + 'index.html');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    await pg.waitForTimeout(500);
+    ok(await pg.getAttribute('#kaartvlak', 'data-zoom') === '8' && await pg.getAttribute('#kaartvlak', 'data-centrum') === '52.0907,5.1214', `1.21.0: start op zoom 8, centrum Utrecht (${await pg.getAttribute('#kaartvlak', 'data-zoom')}; ${await pg.getAttribute('#kaartvlak', 'data-centrum')})`);
+    await pg.goto(BASIS + 'index.html#kaart-GB-0100');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    await pg.waitForTimeout(2000);
+    ok(Number(await pg.getAttribute('#kaartvlak', 'data-zoom')) > 9, `1.21.0: een deeplink wint van de startweergave (zoom ${await pg.getAttribute('#kaartvlak', 'data-zoom')})`);
+    await pg.goto(BASIS + 'index.html');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    await pg.locator('#heel-nl').evaluate(e => e.click()); await pg.waitForTimeout(1200);
+    ok(Number(await pg.getAttribute('#kaartvlak', 'data-zoom')) < 8, `1.21.0: de knop Heel Nederland blijft werken (zoom ${await pg.getAttribute('#kaartvlak', 'data-zoom')})`);
+    await pg.goto(BASIS + 'index.html');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+  }
   ok(await pg.getAttribute('#kaartvlak', 'data-labels') === 'uit', 'uitgezoomd: geen namen op de kaart');
   const zoomKnop = await pg.locator('.leaflet-control-zoom-in').evaluate(e => e.getBoundingClientRect().height);
   ok(zoomKnop >= 44, `kaartknoppen minstens 44 px (${zoomKnop})`);
@@ -180,10 +197,12 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.locator('#kaartvlak .speld').nth(1).evaluate(e => e.closest('.leaflet-marker-icon').click()); // spelden kunnen elkaar raken
     await pg.waitForSelector('#kaartje:not([hidden])');
     ok(await pg.locator('#kaartvlak .speld.actief').count() === 1, 'ander gebied gekozen: één speld gemarkeerd');
-    const leeg = await pg.evaluate(() => { for (let y = 200; y < 500; y += 20) for (let x = 20; x < 120; x += 20) { const e = document.elementFromPoint(x, y); if (e?.tagName === 'CANVAS' || e?.classList.contains('leaflet-container')) return [x, y]; } return [60, 300]; });
-    await pg.mouse.click(...leeg);
-    await pg.waitForTimeout(250);
-    ok(!(await pg.locator('#kaartje').isVisible()), 'tik op de kaart sluit het kaartje');
+    await pg.waitForTimeout(900); // de kaart schuift na een keuze nog even mee; pas daarna lege punten zoeken
+    // punten op de kaart zelf (canvas of kaartvlak); ligt er toch een gebied onder (bij sterk inzoomen vult een vlak het beeld), dan kiest die tik dat gebied en proberen we het volgende punt
+    const leeg = await pg.evaluate(() => { const r = []; for (let y = 200; y < 560; y += 10) for (let x = 20; x < 340; x += 10) { const e = document.elementFromPoint(x, y); if (e?.tagName === 'CANVAS' || e?.classList.contains('leaflet-container')) r.push([x, y]); } return r; });
+    let dicht = false;
+    for (let k = 0; k < Math.min(leeg.length, 30) && !dicht; k++) { await pg.mouse.click(...leeg[Math.floor(k * leeg.length / Math.min(leeg.length, 30))]); await pg.waitForTimeout(300); dicht = !(await pg.locator('#kaartje').isVisible()); }
+    ok(dicht, 'tik op de kaart sluit het kaartje');
 
     // tabbalk wisselt schermen
     await pg.click('.tabbalk a[data-tab="gebieden"]');
@@ -311,6 +330,23 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.locator('.vp-ico').nth(2).evaluate(e => e.click());
     await pg.waitForTimeout(300);
     ok(/^#kaart-VP-/.test(await pg.evaluate(() => location.hash)), 'tik op een vindplaats op de kaart kiest die vindplaats');
+    // 1.21.0: onzichtbare tikzone van minstens 44 px (de stip blijft klein); bij overlappende zones wint het dichtstbijzijnde punt
+    {
+      await naarHash('kaart-GB-0477'); await pg.waitForTimeout(3000);
+      const kvb = await pg.locator('#kaartvlak').boundingBox();
+      const ico = await pg.evaluate(() => [...document.querySelectorAll('.vp-ico')].map(e => { const r = e.getBoundingClientRect(), s = e.querySelector('.vp-sym').getBoundingClientRect(); return { id: e.querySelector('.vp-sym').dataset.vp, x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height, sw: s.width }; }));
+      ok(ico.length > 20 && ico.every(i => i.w >= 44 && i.h >= 44) && ico.every(i => i.sw <= 14), `1.21.0: vindplaats-tikzone ${ico[0]?.w} x ${ico[0]?.h} px, stip ${ico[0]?.sw} px`);
+      const binnen = i => i.x > kvb.x + 90 && i.x < kvb.x + kvb.width - 90 && i.y > kvb.y + 130 && i.y < kvb.y + kvb.height - 170;
+      let paar = null;
+      for (const a of ico.filter(binnen)) { for (const b of ico.filter(binnen)) { const d = Math.hypot(a.x - b.x, a.y - b.y); if (a.id !== b.id && d > 8 && d < 30) { paar = [a, b]; break; } } if (paar) break; }
+      ok(!!paar, '1.21.0: er zijn twee vindplaatsen waarvan de tikzones over elkaar liggen');
+      if (paar) for (const [x, y] of [[paar[0], paar[1]], [paar[1], paar[0]]]) {
+        await pg.mouse.click(x.x, x.y); await pg.waitForTimeout(400);
+        const h = await pg.evaluate(() => location.hash);
+        ok(h.startsWith('#kaart-' + x.id), `1.21.0: tik op ${x.id} kiest ${x.id}, ook als de zone van ${y.id} eroverheen ligt (${h})`);
+        await naarHash('kaart-GB-0477'); await pg.waitForTimeout(1500);
+      }
+    }
     // knop "Op de kaart" bij een vindplaats op de gebiedspagina
     await pg.goto(BASIS + 'index.html#gebied-GB-0002');
     await pg.waitForSelector('#vp-VP-0014 .opkaart-vp');
@@ -413,6 +449,17 @@ for (const [naam, profiel] of PROFIELEN) {
     if (isTel) {
       const kk = await pg.locator('#kaartje').boundingBox();
       ok(kk && kk.y + kk.height <= pg.viewportSize().height + 2, '1.20.0: kaartje past op het scherm');
+    }
+    // 1.21.0: tikzone 44 px: ook een tik op 21 px van het punt telt (de stip zelf blijft klein)
+    {
+      await naarHash('kaart-GB-0100'); await pg.waitForTimeout(1500);
+      const [qx, qy] = (await kv('archis-voorbeeld')).split(',').map(Number);
+      let geraakt = false;
+      for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) {
+        await pg.mouse.click(kb.x + qx + dx, kb.y + qy + dy); await pg.waitForTimeout(500);
+        if (await opKaartje()) { geraakt = true; break; }
+      }
+      ok(geraakt, '1.21.0: tik op ca. 21 px van een ARCHIS-punt kiest dat punt (tikzone 44 px)');
     }
     // filter periode: minder punten
     await naarHash('filters'); await pg.waitForSelector('#flt'); await pg.click('[data-per="meso"]');

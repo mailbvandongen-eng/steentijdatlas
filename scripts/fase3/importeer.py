@@ -9,7 +9,7 @@ import json, os, re, sys
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(REPO, 'data')
 WERK = os.path.join(REPO, 'werk', 'fase3')
-VANDAAG = '2026-12-12'  # datum van de laatste ronde (alleen voor nieuwe logregels)
+VANDAAG = '2026-12-13'  # datum van de laatste ronde (alleen voor nieuwe logregels)
 MARKER = 'fase3'
 
 # Nieuwe gebieden uit het onderzoek -> naam van het automatisch afgeleide stuifzandgebied (TOP10NL)

@@ -1778,5 +1778,19 @@
   "licentieUrl": "https://creativecommons.org/licenses/by/4.0/deed.nl",
   "bronvermelding": "Kadaster, BRT TOP10NL (PDOK), CC BY 4.0",
   "opmerking": "Licentie volgens de PDOK-landingspagina van de API. Collectie bijgewerkt 4 november 2026, opgehaald 12-12-2026. Per object loopt de bronactualiteit uiteen (2002–2025)."
+ },
+ {
+  "id": "B-162",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Archeologische Monumenten Kaart (AMK 2014): archeologische terreinen",
+  "jaar": 2014,
+  "uitgave": "RCE, open WFS data.geo.cultureelerfgoed.nl (laag Archeologische_Monumentenkaart_2014), opgehaald 13-12-2026",
+  "url": "https://data.overheid.nl/dataset/80257-archeologische-monumenten-kaart--2014-",
+  "licentie": "CC BY 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by/4.0/deed.nl",
+  "bronvermelding": "Rijksdienst voor het Cultureel Erfgoed, Archeologische Monumenten Kaart (AMK 2014), CC BY 4.0",
+  "opmerking": "Statisch bestand: de RCE houdt de AMK sinds 2014 niet meer bij (stand 18-7-2014). Per terrein staan monumentnummer, toponiem, kwaliteitswaarde, soort en periode en een omschrijving; de begrenzing is een vlak (RD). De atlas toont het middelpunt van het terrein. De pagina in de verwijzing is het monumentnummer (AMK-<nummer>)."
  }
 ]

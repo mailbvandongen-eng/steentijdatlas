@@ -7,7 +7,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importeer as I
 
-MARKER = 'aanvulling-1.19.3'   # per ronde; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
+MARKER = 'aanvulling-1.21.0'   # per ronde; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
 
 
 def main():
@@ -46,15 +46,19 @@ def main():
         if d.get('verwijder_open_vragen_met'):
             p['open_vragen'] = [v for v in p.get('open_vragen', []) if not v.startswith(d['verwijder_open_vragen_met'])]
         if d.get('samenvatting_toevoegen'):   # eerdere zin over het aantal ARCHIS-1-waarnemingen (1.17.0) vervangen door de nieuwe, met totaal
-            sam = re.sub(r'\s*In de open ARCHIS-1-database \(stand 2002\) staan .*?latere meldingen staan niet in deze bron\.', '', p.get('samenvatting') or '')
-            sam = re.sub(r'\s*In de open ARCHIS-databases \(versie 1 uit 2002 en versie 2, 2002–2015\) staan .*?staan niet in deze bronnen\.', '', sam).strip()
+            sam = p.get('samenvatting') or ''
+            if not d.get('samenvatting_behoud'):   # AMK-ronde (1.21.0): de zin over ARCHIS blijft staan
+                sam = re.sub(r'\s*In de open ARCHIS-1-database \(stand 2002\) staan .*?latere meldingen staan niet in deze bron\.', '', sam)
+                sam = re.sub(r'\s*In de open ARCHIS-databases \(versie 1 uit 2002 en versie 2, 2002–2015\) staan .*?staan niet in deze bronnen\.', '', sam).strip()
             p['samenvatting'] = (sam + ' ' + d['samenvatting_toevoegen']).strip()
         vp_map = {}
         for v in d.get('vindplaatsen', []):
             vp_nr += 1; vid = f'VP-{vp_nr:04d}'; vp_map[v['tmp_id']] = vid
-            la, lo = I.rd2wgs(*v['coordinaat_rd'])
-            geom = {'type': 'Point', 'coordinates': [round(lo, 5), round(la, 5)]}
             L = v['ligging']
+            if v.get('coordinaat_rd') and L['nauwkeurigheid'] != 'alleen gebied':
+                la, lo = I.rd2wgs(*v['coordinaat_rd'])
+                geom = {'type': 'Point', 'coordinates': [round(lo, 5), round(la, 5)]}
+            else: geom = None   # 'alleen gebied' (bijvoorbeeld een groot AMK-terrein): geen punt
             lig = {'tekst': L['tekst'], 'nauwkeurigheid': L['nauwkeurigheid'], 'bronnen': ref(L['bronnen'])}
             if L.get('citaat') and lig['bronnen']: lig['bronnen'][0]['citaat'] = L['citaat']
             vps['features'].append({'type': 'Feature', 'geometry': geom, 'properties': {

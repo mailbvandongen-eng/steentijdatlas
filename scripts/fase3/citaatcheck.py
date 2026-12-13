@@ -103,6 +103,22 @@ def rij_in_tekst(delen, nt):
     return False
 
 
+AMK_URL = 'https://data.overheid.nl/dataset/80257-archeologische-monumenten-kaart--2014-'
+AMKCACHE = {}
+
+
+def amk_norm(pagina):
+    """Genormaliseerde tekst (soort en periode, omschrijving, toponiem, waarde) van een AMK-terrein 'AMK-<monumentnummer>' uit de ongewijzigde WFS-download (amk_landelijk.py haal)."""
+    m = re.match(r'AMK-(\d+)$', str(pagina or ''))
+    if not m: return None
+    if not AMKCACHE:
+        pad = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'werk', 'dans', 'amk2014.json')
+        for ft in json.load(open(pad))['features']:
+            p = ft['properties']
+            AMKCACHE[str(p['monumentnummer'])] = norm(' '.join(str(p.get(k) or '') for k in ('txt_label', 'omschrijving', 'toponiem', 'kwaliteitswaarde')))
+    return AMKCACHE.get(m.group(1))
+
+
 def hoofd():
     uit = {}
     overgeslagen = []
@@ -133,6 +149,12 @@ def hoofd():
                 for r in x.get('bronnen', []):
                     br = b.get(r['id'])
                     if not br or not br.get('url'): continue
+                    if br['url'] == AMK_URL:   # AMK 2014: alleen de tekst van het genoemde terrein
+                        if layout: continue
+                        nt = amk_norm(r.get('pagina'))
+                        if nt is None: gevonden = gevonden or 'onbereikbaar'; continue
+                        if delen and all(norm(p)[:60] in nt for p in delen): gevonden = 'ok'; break
+                        gevonden = 'NIET GEVONDEN'; continue
                     if (br['url'], layout) not in NORMCACHE:
                         if layout and not (br['url'].startswith('https://doi.org/') or NORMCACHE.get((br['url'], False)) is not None): NORMCACHE[(br['url'], True)] = None
                         else:

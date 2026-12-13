@@ -1,6 +1,6 @@
 {
  "toelichting": "Wachtrij zichtbaar zand (Bob, 12-12-2026): niet-actieve gebieden met minstens 0.5 ha open zand volgens TOP10NL. Statussen: uitgewerkt, open. Gebieden zonder ARCHIS-melding (steentijd) kunnen later met de DANS-RD-zoekroute (scripts/fase3/dans_vak.py) worden bekeken. Opnieuw aanmaken: python3 -I scripts/fase2/zandzichtbaar.py wachtrij.",
- "bijgewerkt": "2026-12-12",
+ "bijgewerkt": "2026-12-13",
  "gebieden": [
   {
    "id": "GB-0126",
@@ -11,7 +11,7 @@
    "steentijdmeldingen": 21,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 4 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was open); "
   },
   {
    "id": "GB-0122",
@@ -22,7 +22,7 @@
    "steentijdmeldingen": 15,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 7 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 7 meldingen (was open); "
   },
   {
    "id": "GB-0173",
@@ -33,7 +33,7 @@
    "steentijdmeldingen": 12,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was open); "
   },
   {
    "id": "GB-0231",
@@ -66,7 +66,7 @@
    "steentijdmeldingen": 9,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 6 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 6 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 6 meldingen (was open); "
   },
   {
    "id": "GB-0816",
@@ -77,7 +77,7 @@
    "steentijdmeldingen": 9,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 4 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 4 meldingen (was open); "
   },
   {
    "id": "GB-0308",
@@ -88,7 +88,7 @@
    "steentijdmeldingen": 9,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 8 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 8 meldingen (was open); "
   },
   {
    "id": "GB-0286",
@@ -99,7 +99,7 @@
    "steentijdmeldingen": 7,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 6 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 2 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 6 meldingen (was open); "
   },
   {
    "id": "GB-0109",
@@ -110,7 +110,7 @@
    "steentijdmeldingen": 6,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); "
   },
   {
    "id": "GB-0127",
@@ -121,7 +121,7 @@
    "steentijdmeldingen": 6,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 5 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 3 AMK-terreinen toegevoegd. meldingenbestand 2026-12-12: 5 meldingen (was open); "
   },
   {
    "id": "GB-0318",
@@ -198,7 +198,7 @@
    "steentijdmeldingen": 4,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was open); "
   },
   {
    "id": "GB-0412",
@@ -231,7 +231,7 @@
    "steentijdmeldingen": 4,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was open); "
   },
   {
    "id": "GB-0128",
@@ -264,7 +264,7 @@
    "steentijdmeldingen": 3,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was open); "
   },
   {
    "id": "GB-0728",
@@ -275,7 +275,7 @@
    "steentijdmeldingen": 3,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was open); "
   },
   {
    "id": "GB-0116",
@@ -286,7 +286,7 @@
    "steentijdmeldingen": 3,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was open); "
   },
   {
    "id": "GB-0159",
@@ -297,7 +297,7 @@
    "steentijdmeldingen": 3,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 3 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 3 meldingen (was open); "
   },
   {
    "id": "GB-0194",
@@ -319,7 +319,7 @@
    "steentijdmeldingen": 2,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 1 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 1 meldingen (was open); "
   },
   {
    "id": "GB-0370",
@@ -374,7 +374,7 @@
    "steentijdmeldingen": 2,
    "status": "uitgewerkt",
    "datum": "2026-12-12",
-   "notitie": "meldingenbestand 2026-12-12: 2 meldingen (was open); "
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein toegevoegd. meldingenbestand 2026-12-12: 2 meldingen (was open); "
   },
   {
    "id": "GB-0588",
@@ -505,7 +505,7 @@
    "ha_zichtbaar_zand": 1.0,
    "steentijdmeldingen": 1,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; "
   },
   {
    "id": "GB-0403",
@@ -515,7 +515,7 @@
    "ha_zichtbaar_zand": 0.97,
    "steentijdmeldingen": 1,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; "
   },
   {
    "id": "GB-0229",
@@ -525,7 +525,7 @@
    "ha_zichtbaar_zand": 0.88,
    "steentijdmeldingen": 1,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: 1 melding binnen 100 m van het vlak (ARCHIS 1 en 2), alleen sporen of nummers die al in de atlas staan; geen nieuwe steentijdvondsten om uit te werken; "
   },
   {
    "id": "GB-1523",
@@ -557,7 +557,7 @@
    "ha_zichtbaar_zand": 11.79,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1462",
@@ -567,7 +567,7 @@
    "ha_zichtbaar_zand": 5.08,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1447",
@@ -577,7 +577,7 @@
    "ha_zichtbaar_zand": 4.87,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0211",
@@ -587,7 +587,7 @@
    "ha_zichtbaar_zand": 3.95,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0236",
@@ -596,8 +596,9 @@
    "gemeente": "Soest",
    "ha_zichtbaar_zand": 3.95,
    "steentijdmeldingen": 0,
-   "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "status": "uitgewerkt",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was open); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ",
+   "datum": "2026-12-13"
   },
   {
    "id": "GB-0324",
@@ -607,7 +608,7 @@
    "ha_zichtbaar_zand": 3.07,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0630",
@@ -617,7 +618,7 @@
    "ha_zichtbaar_zand": 2.02,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1449",
@@ -627,7 +628,7 @@
    "ha_zichtbaar_zand": 2.01,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0669",
@@ -637,7 +638,7 @@
    "ha_zichtbaar_zand": 1.86,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1147",
@@ -647,7 +648,7 @@
    "ha_zichtbaar_zand": 1.55,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1492",
@@ -657,7 +658,7 @@
    "ha_zichtbaar_zand": 1.45,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0966",
@@ -667,7 +668,7 @@
    "ha_zichtbaar_zand": 1.44,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0714",
@@ -676,8 +677,9 @@
    "gemeente": "Laren",
    "ha_zichtbaar_zand": 1.38,
    "steentijdmeldingen": 0,
-   "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "status": "uitgewerkt",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was open); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ",
+   "datum": "2026-12-13"
   },
   {
    "id": "GB-0625",
@@ -687,7 +689,7 @@
    "ha_zichtbaar_zand": 1.35,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1463",
@@ -697,7 +699,7 @@
    "ha_zichtbaar_zand": 1.29,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1112",
@@ -707,7 +709,7 @@
    "ha_zichtbaar_zand": 1.26,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0227",
@@ -717,7 +719,7 @@
    "ha_zichtbaar_zand": 1.19,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0468",
@@ -727,7 +729,7 @@
    "ha_zichtbaar_zand": 1.1,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0172",
@@ -737,7 +739,7 @@
    "ha_zichtbaar_zand": 1.06,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1075",
@@ -747,7 +749,7 @@
    "ha_zichtbaar_zand": 1.03,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0300",
@@ -757,7 +759,7 @@
    "ha_zichtbaar_zand": 1.02,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0350",
@@ -767,7 +769,7 @@
    "ha_zichtbaar_zand": 0.98,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0392",
@@ -777,7 +779,7 @@
    "ha_zichtbaar_zand": 0.97,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0557",
@@ -787,7 +789,7 @@
    "ha_zichtbaar_zand": 0.96,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1483",
@@ -797,7 +799,7 @@
    "ha_zichtbaar_zand": 0.95,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0187",
@@ -807,7 +809,7 @@
    "ha_zichtbaar_zand": 0.93,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0166",
@@ -817,7 +819,7 @@
    "ha_zichtbaar_zand": 0.91,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0570",
@@ -827,7 +829,7 @@
    "ha_zichtbaar_zand": 0.88,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0860",
@@ -837,7 +839,7 @@
    "ha_zichtbaar_zand": 0.85,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0365",
@@ -847,7 +849,7 @@
    "ha_zichtbaar_zand": 0.77,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0519",
@@ -857,7 +859,7 @@
    "ha_zichtbaar_zand": 0.77,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1385",
@@ -867,7 +869,7 @@
    "ha_zichtbaar_zand": 0.74,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-1142",
@@ -877,7 +879,7 @@
    "ha_zichtbaar_zand": 0.68,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0203",
@@ -887,7 +889,7 @@
    "ha_zichtbaar_zand": 0.63,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0267",
@@ -896,8 +898,9 @@
    "gemeente": "Leusden",
    "ha_zichtbaar_zand": 0.61,
    "steentijdmeldingen": 0,
-   "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "status": "uitgewerkt",
+   "notitie": "AMK landelijk 2026-12-13: 1 AMK-terrein met steentijdperiode (was open); meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); ",
+   "datum": "2026-12-13"
   },
   {
    "id": "GB-0410",
@@ -907,7 +910,7 @@
    "ha_zichtbaar_zand": 0.51,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   },
   {
    "id": "GB-0506",
@@ -917,7 +920,7 @@
    "ha_zichtbaar_zand": 0.5,
    "steentijdmeldingen": 0,
    "status": "open",
-   "notitie": "meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
+   "notitie": "AMK landelijk 2026-12-13: geen steentijd-AMK-terrein binnen 100 m van het vlak; meldingenbestand 2026-12-12: geen steentijdmelding binnen 100 m van het vlak (ARCHIS 1 en 2 en rapportbijlagen); "
   }
  ]
 }

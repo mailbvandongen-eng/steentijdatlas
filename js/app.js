@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.20.1';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.21.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -129,6 +129,8 @@ function zetBronvermelding(open) {
   document.getElementById('bronknop')?.setAttribute('aria-expanded', String(open));
 }
 
+// Startweergave (Bob 13-12-2026): hetzelfde niveau als Detect (src/hooks/useMap.ts: centrum [5.1214, 52.0907] lon/lat, zoom 8). De knop 'Heel Nederland' blijft zoomNaarNederland().
+const START_CENTRUM = [52.0907, 5.1214], START_ZOOM = 8;
 function maakKaart() {
   kaart = L.map('kaartvlak', { zoomSnap: 0.5, minZoom: 5.5, maxZoom: 18, zoomControl: false, attributionControl: true,
     maxBounds: [[49.8, 1.5], [54.6, 8.6]], preferCanvas: false });
@@ -171,9 +173,11 @@ function maakKaart() {
   } });
   new Bron({ position: 'bottomleft' }).addTo(kaart);
   kaart.on('click movestart', () => zetBronvermelding(false));
-  zoomNaarNederland(false);
+  kaart.setView(START_CENTRUM, START_ZOOM, { animate: false });   // 1.21.0: dezelfde start als Detect (Utrecht, zoom 8); een deeplink gaat erboven
   zetLabels();
   kaart.on('moveend resize', plaatsLabels);
+  const meldStand = () => { const kv = document.getElementById('kaartvlak'), c = kaart.getCenter(); kv.dataset.zoom = kaart.getZoom(); kv.dataset.centrum = c.lat.toFixed(4) + ',' + c.lng.toFixed(4); }; // voor de tests
+  kaart.on('moveend', meldStand); meldStand();
 
   provLaag = L.geoJSON(D.ruw.provincies, { interactive: false, style: { color: '#8b928d', weight: .8, opacity: .45, fill: false } }).addTo(kaart);
   zetBasislaag(F.basis);
@@ -407,7 +411,7 @@ function hergroepeer() {
     weer = false;
     for (let i = 0; i < groepen.length; i++) for (let j = groepen.length - 1; j > i; j--) {
       const a = groepen[i], b = groepen[j];
-      if (Math.hypot(a.x - b.x, a.y - b.y) < GROEP_AFSTAND) {
+      if (Math.hypot(a.x - b.x, a.y - b.y) < GROEP_AFSTAND || (Math.abs(a.x - b.x) < GROEP_AFSTAND - 6 && Math.abs(a.y - b.y) < GROEP_AFSTAND - 6)) { // ook als alleen de hoeken van de vakken elkaar raken (1.21.0)
         const na = a.leden.length, nb = b.leden.length;
         a.x = (a.x * na + b.x * nb) / (na + nb); a.y = (a.y * na + b.y * nb) / (na + nb);
         a.leden.push(...b.leden); groepen.splice(j, 1); weer = true;
@@ -457,10 +461,22 @@ function vpZichtbaar(vp) {
   if (F.vondsttype && !vs.some(v => v.vondsttype === F.vondsttype)) return false;
   return true;
 }
+// Tikzone van een vindplaats (1.21.0): onzichtbaar 44 x 44 px (stip zelf 9 px). Liggen zones over elkaar, dan wint het punt het dichtst bij de tik.
+const TIKZONE = 44;
+let vpGetekend = [];
+function dichtstePunt(e, eigen) {
+  const oe = e.originalEvent;
+  if (!oe || (!oe.clientX && !oe.clientY)) return eigen;                  // geen echte aanraking (bijvoorbeeld een scripttik): het aangetikte punt zelf
+  const klik = kaart.mouseEventToContainerPoint(oe), afst = q => { const c = kaart.latLngToContainerPoint([q.lat, q.lon]); return (c.x - klik.x) ** 2 + (c.y - klik.y) ** 2; };
+  let best = eigen, bd = afst(eigen);
+  if (bd > (TIKZONE / 2) ** 2) return eigen;
+  for (const q of vpGetekend) { const d = afst(q); if (d < bd) { bd = d; best = q; } }
+  return best;
+}
 let vpGeselecteerd = null, vpDeel = null; // vpDeel: welk punt van een MultiPoint-vindplaats is aangetikt (0-gebaseerd); null = geen enkel (alle punten even licht)
 function tekenVindplaatsen() {
   if (!vpLaag) return;
-  vpLaag.clearLayers();
+  vpLaag.clearLayers(); vpGetekend = [];
   const kv = document.getElementById('kaartvlak');
   if (!F.vindplaatsen) { kaart.removeLayer(vpLaag); kv.dataset.vindplaatsen = 0; return; }
   const dichtbij = kaart.getZoom() >= VP_ZOOM;
@@ -475,10 +491,11 @@ function tekenVindplaatsen() {
       // één cirkel: alleen de nauwkeurigheid van het aangetikte punt, lichte vulling met dunne rand
       if (r && actief) L.circle([lat, lon], { radius: r, interactive: false, className: 'vp-cirkel', color: 'currentColor', weight: 1, opacity: .75, fillOpacity: .12 }).addTo(vpLaag);
       const label = p.ligging.labels?.[i];
-      L.marker([lat, lon], { icon: L.divIcon({ className: 'vp-ico', iconSize: [30, 30], iconAnchor: [15, 15], html: `<span class="vp-sym st-${st}${actief ? ' actief' : ''}${mee ? ' mee' : ''}"></span>` }),
+      const q = { lat, lon, id: p.id, deel: vpPunten(vp).length > 1 ? i : null }; vpGetekend.push(q);
+      L.marker([lat, lon], { icon: L.divIcon({ className: 'vp-ico', iconSize: [TIKZONE, TIKZONE], iconAnchor: [TIKZONE / 2, TIKZONE / 2], html: `<span class="vp-sym st-${st}${actief ? ' actief' : ''}${mee ? ' mee' : ''}" data-vp="${esc(p.id)}"></span>` }),
         title: p.naam + (label ? ` (${label})` : ''), alt: p.naam, zIndexOffset: actief ? 900 : mee ? 700 : 600, riseOnHover: true })
         .bindTooltip(esc(p.naam) + (label ? ` · ${esc(label)}` : ''), { direction: 'top', offset: [0, -8], className: 'lbl' })
-        .on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); kiesVindplaats(p.id, vpPunten(vp).length > 1 ? i : null); })
+        .on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); const k = dichtstePunt(e, q); kiesVindplaats(k.id, k.deel); })
         .addTo(vpLaag);
       n++;
     });
@@ -569,7 +586,7 @@ async function zetArchis(aan) {
   }
   kv.dataset.archis = 'laden';
   try {
-    archisModule ??= await import('./archis.js?v=1.20.1');
+    archisModule ??= await import('./archis.js?v=1.21.0');
     archisData ??= await archisModule.laadArchis('data/archis-steentijd.json');
     if (!archisAan) { archisData = null; return; }            // inmiddels weer uitgezet
     archisLaag = archisModule.maakArchisLaag(L, archisData, {
