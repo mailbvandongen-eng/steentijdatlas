@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.22.0',
+    date: '2026-12-13',
+    title: 'Verhalen uit opgravingsrapporten',
+    notes: [
+      'Gebieden met alleen ARCHIS- en monumentgegevens kregen een verhaal uit DANS-rapporten van archeologen. Dit keer vier stuifzanden: Stroesche Zand, Uffelterveen, Weerter- en Budelerbergen en Loozerheide.',
+      'Stroesche Zand: bij de Wolweg vond BAAC in 2021 haardkuilen uit het Mesolithicum, een paalkuil uit het Midden-Neolithicum en klokbekeraardewerk, onder het stuifzand. Uffelterveen: vuursteen en een bekapte steen uit een opgraving van 2024.',
+      'Bij Quin en Het Zand (Aa en Hunze) stond in DANS niets nieuws.',
+    ],
+  },
+  {
     version: '1.21.0',
     date: '2026-12-13',
     title: 'Monumentenkaart erbij, rustige start',

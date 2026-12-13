@@ -7,7 +7,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importeer as I
 
-MARKER = 'aanvulling-1.21.0'   # per ronde; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
+MARKER = 'aanvulling-1.22.0'   # per ronde; 1.21.0: 'aanvulling-1.21.0'; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
 
 
 def main():
@@ -51,6 +51,16 @@ def main():
                 sam = re.sub(r'\s*In de open ARCHIS-1-database \(stand 2002\) staan .*?latere meldingen staan niet in deze bron\.', '', sam)
                 sam = re.sub(r'\s*In de open ARCHIS-databases \(versie 1 uit 2002 en versie 2, 2002–2015\) staan .*?staan niet in deze bronnen\.', '', sam).strip()
             p['samenvatting'] = (sam + ' ' + d['samenvatting_toevoegen']).strip()
+        if d.get('samenvatting_na_eerste_zin'):   # DANS-verdieping (1.22.0): het verhaal komt direct na de eerste zin, de ARCHIS/AMK-zinnen blijven staan
+            sam = p.get('samenvatting') or ''
+            eerste, _, rest = sam.partition('. ')
+            p['samenvatting'] = (eerste + '. ' + d['samenvatting_na_eerste_zin'] + (' ' + rest if rest else '')).strip()
+        for x in d.get('tijdlijn', []):
+            nt = {'t': x['t'], 'label': x['label'], 'soort': x['soort'], 'tekst': x['tekst'], 'bronnen': ref(x['bronnen'])}
+            if x.get('onzeker'): nt['onzeker'] = True
+            if nt['bronnen'] and (nt['label'], nt['tekst']) not in {(y['label'], y['tekst']) for y in p.get('tijdlijn', [])}: p.setdefault('tijdlijn', []).append(nt)
+        for v in d.get('open_vragen_toevoegen', []):
+            if v not in p.setdefault('open_vragen', []): p['open_vragen'].append(v)
         vp_map = {}
         for v in d.get('vindplaatsen', []):
             vp_nr += 1; vid = f'VP-{vp_nr:04d}'; vp_map[v['tmp_id']] = vid

@@ -41786,6 +41786,62 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7166,
+     52.19986
+    ]
+   },
+   "properties": {
+    "id": "VP-1378",
+    "gebied_id": "GB-0110",
+    "naam": "Stroe-Wolweg, opgraving 2021 (Majoor Mulderkazerne)",
+    "context": "in-situ",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Het onderzoeksgebied bestaat uit twee terreindelen van elk ca. 5000 m2; het punt is de vondstlocatie uit de Archis-melding. De mesolithische haardkuilen lagen deels geïsoleerd in het opgegraven deel.",
+    "ligging": {
+     "tekst": "Vondstlocatie van de opgraving Stroe-Wolweg volgens de Archis-melding (RD-coördinaat). Het onderzoeksgebied bestaat uit twee terreindelen met ca. 400 m ertussen; daarom ca. 500 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-164",
+       "pagina": "1",
+       "citaat": "X coördinaat 177519 Y coördinaat 468023"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "VP-1379",
+    "gebied_id": "GB-0699",
+    "naam": "Studentenkampweg 3 bij Uffelte, vondsten opgraving 2024 (in AMK-terrein 8605)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "alleen gebied",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "De vondsten lagen in stuifzand, waarschijnlijk niet op hun oorspronkelijke plek (secundaire context).",
+    "ligging": {
+     "tekst": "Zuidwestzijde van het plangebied Studentenkampweg 3, aan het Uffelterveen en deels in AMK-terrein 8605. Het rapport geeft in de tekst geen coördinaat; de vondstlocaties staan op een kaartfiguur zonder RD-raster.",
+     "nauwkeurigheid": "alleen gebied",
+     "bronnen": [
+      {
+       "id": "B-167",
+       "pagina": "23",
+       "citaat": "Het vondstmateriaal is op een relatief beperkte onderlinge afstand gevonden aan de zuidwestzijde van het plangebied"
+      }
+     ]
+    }
+   }
   }
  ]
 }

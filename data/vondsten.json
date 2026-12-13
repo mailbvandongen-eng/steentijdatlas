@@ -53079,5 +53079,156 @@
   "omschrijving": "2 stukken (type onbekend) van vuursteen, Mesolithicum.",
   "onzekerheid": "Gegevens uit de ARCHIS-2-database (Rijksdienst voor het Cultureel Erfgoed, 2002–2015); de vondsten zelf zijn niet opnieuw bekeken en de datering is die van de melding. Periode volgens de melding: Mesolithicum. De bron geeft geen nauwkeurigheid van het punt; hier is ca. 100 m aangehouden. Het punt ligt ca. 95 m buiten het vlak (begrenzing uit landelijke kaarten).",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2642",
+  "vindplaats_id": "VP-1378",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 397,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-163",
+    "pagina": "113"
+   },
+   {
+    "id": "B-163",
+    "pagina": "114"
+   }
+  ],
+  "omschrijving": "397 stukken vuursteen (samen ca. 169 g), vooral afslagen, klingen en afval; ook brokken, potlids en versplinterde stukken.",
+  "onzekerheid": "Niet aan één periode toe te wijzen: de plek is meermaals gebruikt (palimpsest).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2643",
+  "vindplaats_id": "VP-1378",
+  "domein": "archeologie",
+  "vondsttype": "schrabber",
+  "aantal": 6,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-163",
+    "pagina": "114"
+   }
+  ],
+  "omschrijving": "Zes schrabbers, meestal gemaakt van een afslag, met retouche aan het uiteinde en soms de lange zijden.",
+  "onzekerheid": "Periode onzeker (palimpsest).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2644",
+  "vindplaats_id": "VP-1378",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 4,
+  "determinatie": "gedetermineerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-163",
+    "pagina": "114"
+   }
+  ],
+  "omschrijving": "Vier kernen van vuursteen.",
+  "onzekerheid": "Periode onzeker (palimpsest).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2645",
+  "vindplaats_id": "VP-1378",
+  "domein": "archeologie",
+  "vondsttype": "aardewerk",
+  "aantal": null,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": "kb",
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-163",
+    "pagina": "10"
+   }
+  ],
+  "omschrijving": "Scherven van ongeveer drie tot vier klokbekers en één à twee potbekers, vooral uit twee concentraties ten noorden en zuiden van de vermeende huisplattegrond.",
+  "onzekerheid": "Het rapport twijfelt wel aan de klokbekerhuizen, niet aan het aardewerk.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2646",
+  "vindplaats_id": "VP-1379",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 1,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-167",
+    "pagina": "21"
+   }
+  ],
+  "omschrijving": "Afslagkern van vuursteen (37,28 g) met vier grote negatieven en sporen van kernpreparatie, met glanspatina.",
+  "onzekerheid": "Niet nader te dateren dan steentijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2647",
+  "vindplaats_id": "VP-1379",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 1,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-167",
+    "pagina": "21"
+   }
+  ],
+  "omschrijving": "Brokje vuursteen (4,23 g) met enkele breukvlakken door menselijke bewerking, met lichte glanspatina.",
+  "onzekerheid": "Niet nader te dateren dan steentijd.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2648",
+  "vindplaats_id": "VP-1379",
+  "domein": "archeologie",
+  "vondsttype": "steen-alg",
+  "aantal": 1,
+  "determinatie": "ongedateerd",
+  "periode": "onb",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-167",
+    "pagina": "22"
+   }
+  ],
+  "omschrijving": "Bekapte kwartsiet (247 g) met vijf en mogelijk zes negatieven; mogelijk gebruikt als klopsteen of aambeeld.",
+  "onzekerheid": "Gebruik als klopsteen of aambeeld is een vermoeden van het rapport.",
+  "registratie": "voorbeeld"
  }
 ]

@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.21.0)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.22.0)
+
+**Nieuw in 1.22.0:** DANS-verdiepingsronde D1 (`docs/wachtrij-dans-verdieping.json`, 93 actieve stuifzanden met alleen ARCHIS/AMK-bronnen; na D1 nog 87 open): verhalen uit rapporten voor Stroesche Zand (BAAC Stroe-Wolweg 2021: Mesolithicum, Midden-Neolithicum A, klokbeker), Uffelterveen (RAAP 2024: vuursteen in stuifzand), Weerter- en Budelerbergen (Mildner 1996 via Hissel e.a. 2012, tweedehands) en Loozerheide (bureauonderzoek 2013); Quin en Het Zand (Aa en Hunze) doorzocht zonder nieuwe steentijdvondsten. Laadtijd mediaan 3,11 s. Niet getest: echt op Bobs iPhone.
 
 **Nieuw in 1.21.0:** landelijke AMK 2014 (RCE, CC BY 4.0, statisch) gesneden met de actieve stuifzanden en de gebieden met zichtbaar zand: 233 steentijdterreinen als vindplaats (middelpunt, nauwkeurigheid naar grootte) in 88 gebieden, 10 gebieden nieuw uitgewerkt (7 actieve stuifzanden), 78 aangevuld; wachtrij actief stuifzand nog 47 open, 37 doorzocht-niets, 3 later. Tikzones van vindplaatsen en ARCHIS-punten 44 px (dichtstbijzijnde wint). Kaart start op Detect-niveau (zoom 8, Utrecht). Zie CHANGELOG.md.
 
