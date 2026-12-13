@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.25.1',
+    date: '2026-12-13',
+    title: 'Atlas start weer op de iPhone',
+    notes: [
+      'Sinds vanavond bleef de atlas op de iPhone hangen op "Atlas laden…". Een cache-server van GitHub gaf een paar bestanden leeg door, en de atlas bewaarde die lege bestanden. Dat is opgelost.',
+      'De atlas bewaart voortaan nooit meer een leeg bestand. Komt er toch iets leegs binnen, dan gebruikt hij de laatste goede kopie.',
+    ],
+  },
+  {
     version: '1.25.0',
     date: '2026-12-13',
     title: 'Slimmer zoeken in rapporten',

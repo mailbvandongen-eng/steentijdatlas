@@ -19,12 +19,24 @@ const SCHIL = ['./', 'css/atlas.css' + v, 'js/app.js' + v, 'js/data.js' + v, 'js
 const DATA = ['data/classificatie.json', 'data/bronnen.json', 'data/gebieden-kern.geojson', 'data/gebieden-vlakken.json', 'data/gebieden-details.json',
   'data/vindplaatsen.geojson', 'data/vondsten.json', 'data/lagen.json', 'data/provincies.geojson', 'data/wijzigingen.json', 'data/afbeeldingen.json', 'data/archis-steentijd.json'];
 
+// 1.25.1: een cache-server gaf een paar bestanden leeg door (200, 0 bytes) en die werden bewaard; de atlas startte daarna niet meer.
+// Een antwoord telt alleen als het ok is én inhoud heeft.
+async function goed(r) {
+  if (!r || !r.ok) return false;
+  try { return (await r.clone().blob()).size > 0; } catch { return false; }
+}
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(SCHIL);
+    // schil: alles moet heel binnenkomen, anders blijft de vorige versie gewoon werken
+    await Promise.all(SCHIL.map(async u => {
+      const r = await fetch(u, { cache: 'reload' });
+      if (!(await goed(r))) throw new Error('leeg of mislukt: ' + u);
+      await c.put(u, r);
+    }));
     // gegevens los: één mislukt bestand mag de installatie niet tegenhouden
-    await Promise.allSettled(DATA.map(async u => { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await c.put(u, r); }));
+    await Promise.allSettled(DATA.map(async u => { const r = await fetch(u, { cache: 'no-cache' }); if (await goed(r)) await c.put(u, r); }));
     await self.skipWaiting();
   })());
 });
@@ -60,21 +72,20 @@ self.addEventListener('fetch', e => {
 
 async function netwerkEerst(req, sleutel) {
   const c = await caches.open(CACHE);
-  try {
-    const r = await fetch(req);
-    if (r.ok) c.put(sleutel, r.clone());
-    return r;
-  } catch (fout) {
-    const k = await c.match(sleutel) || await caches.match(sleutel, { ignoreSearch: true });
-    if (k) return k;
-    throw fout;
-  }
+  let r = null;
+  try { r = await fetch(req); } catch (fout) { r = null; }
+  if (await goed(r)) { await c.put(sleutel, r.clone()); return r; }
+  // geen netwerk, of een leeg antwoord: de laatste goede kopie
+  const k = await c.match(sleutel) || await caches.match(sleutel, { ignoreSearch: true });
+  if (k) return k;
+  if (r) return r;
+  throw new Error('niet bereikbaar: ' + sleutel);
 }
 
 async function cacheEerst(req) {
   const k = await caches.match(req);
-  if (k) return k;
+  if (k && (await goed(k))) return k;
   const r = await fetch(req);
-  if (r.ok) (await caches.open(CACHE)).put(req, r.clone());
+  if (await goed(r)) await (await caches.open(CACHE)).put(req, r.clone());
   return r;
 }
