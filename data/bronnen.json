@@ -467,7 +467,10 @@
   "jaar": 2025,
   "uitgave": "Basisregistratie Ondergrond, via PDOK (download bro-geomorfologischekaart.zip)",
   "url": "https://service.pdok.nl/tno/bro-geomorfologische-kaart/atom/index.xml",
-  "opmerking": "Gebruikte landvormen: L54 (landduinen met bijbehorende vlakten en laagten, uit stuifzand) en M54 (stuifzandvlakte). B58 (landduin) is weggelaten: volgens de legenda is dat meestal een duin uit het Laat-Pleistoceen, geen stuifzand."
+  "opmerking": "Licentie en versie volgens de PDOK-downloadservice (rights: CC0 1.0; bijgewerkt 28-10-2025) en de tabel geomorphological_map in het bestand. Stuifzand (1.1.0): landvormen L54 (landduinen met bijbehorende vlakten en laagten, uit stuifzand) en M54 (stuifzandvlakte); B58 (landduin) is weggelaten: volgens de legenda is dat meestal een duin uit het Laat-Pleistoceen, geen stuifzand. Vondstrijke zandgebieden (1.26.0): dekzandrug, dekzandkop, dekzandwelving, geulranddekzandrug, gordeldekzandrug (B52-B56), complexen van (gordel)dekzandwelvingen (L51, L52), dekzandplateau (F51), gordeldekzandglooiing (H51), smeltwaterheuvel en -rug (B15, B16), stuwwal en stuwwalglooiing (B11, H11) en de relatief hooggelegen delen van dekzandvlaktes (M51, M53); zie docs/FASE4.md.",
+  "licentie": "CC0 1.0",
+  "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.nl",
+  "bronvermelding": "Wageningen Environmental Research, BRO Geomorfologische Kaart (GMM) 1:50.000, versie V2025-01 (geometrie-identificatie GEOM50000-V2025-1, versie januari 2024), via PDOK, CC0 1.0"
  },
  {
   "id": "B-046",
@@ -1984,5 +1987,17 @@
   "doi": "10.17026/DANS-XFN-QTQ8",
   "url": "https://archaeology.datastations.nl/api/access/datafile/1172396",
   "opmerking": "Bureauonderzoek voor kabels langs de Wedderbergenweg en Molenweg; het middelpunt (RD 268423/567809) ligt volgens het rapport in het vlak van de atlas. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-179",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Moonen, B.J.",
+  "titel": "Toekomstige parkeermogelijkheid Landgoed de Hamert, gemeente Bergen; archeologisch vooronderzoek: een bureau- en inventariserend veldonderzoek (RAAP-notitie 1706)",
+  "jaar": 2006,
+  "uitgave": "RAAP Archeologisch Adviesbureau, notitie 1706, Amsterdam",
+  "doi": "10.17026/DANS-Z5J-9ZJ6",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2280062",
+  "opmerking": "Plangebied ca. 73 m van het vlak. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
  }
 ]

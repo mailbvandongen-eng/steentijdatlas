@@ -23,9 +23,15 @@ Gedaan in 1.1.0: Hulshorsterzand, Kootwijkerzand, Loonse en Drunense Duinen, Wek
 
 Per gebied: ARCHIS-onderzoeksmeldingen en -waarnemingen, DANS-rapporten, provinciale verwachtingskaarten, publicaties (Paleo-aktueel, Grondboor & Hamer, Westerheem, Archeologie in Nederland), AWN-afdelingen en PAN. Eerst de bekende stuifzanden: Kootwijkerzand, Loonse en Drunense Duinen, Hulshorsterzand, Aekingerzand, Drouwenerzand, Wekeromse Zand.
 
-## Fase 4: Landelijke uitbreiding
+## Fase 4: Landelijke uitbreiding (zie docs/FASE4.md)
 
 Vondstrijke akkers en dekzandruggen (categorie 4), rivierterrassen, beekdalen en duinen, zand- en grindwinningen (categorie 5), en systematisch Doggerland: suppletielocaties van Rijkswaterstaat koppelen aan herkomstgebieden van het zand.
+
+1. **Stap 1, gedaan in 1.26.0:** vondstrijke zandgebieden (dekzandruggen e.d., stuwwallen) uit GMK + ARCHIS + AMK: 327 gebieden in categorie 4.
+2. **Stap 2:** rivierduinen en donken (GMK B57 en omgeving), zelfde methode met eigen drempel.
+3. **Stap 3:** Doggerland en suppleties (suppletielocaties van Rijkswaterstaat koppelen aan herkomstgebieden van het zand).
+4. **Stap 4:** pingoruïnes en beekdalranden (GMK N21, R42 en randen van beekdalen).
+
 
 ## Fase 5: Verdieping
 

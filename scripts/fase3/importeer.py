@@ -144,7 +144,8 @@ def main():
             f = opid[gid]
         p = f['properties']
         # bestaand fase 2-gebied met eigen gegevens uit het onderzoek (ronde 12-12-2026)
-        uit_onderzoek = gid in NIEUW_NAAR_TOP10 or ('nieuw_gebied' in d and p.get('registratie') == 'afgeleid')
+        vondstrijk = p.get('import') == 'fase4-vondstrijk'   # fase 4: cat4-gebied dat al registratie 'voorbeeld' heeft; de markering blijft staan
+        uit_onderzoek = gid in NIEUW_NAAR_TOP10 or ('nieuw_gebied' in d and (p.get('registratie') == 'afgeleid' or vondstrijk))
         if MARKER in p.get('verdieping', []):
             print('al verwerkt:', p['id'], p['naam']); continue
         handmatige_correcties(gid, d)
@@ -187,7 +188,7 @@ def main():
             for k in ('naam', 'provincie', 'gemeente', 'regio', 'toestand', 'toegankelijkheid', 'samenvatting'):
                 if n.get(k): p[k] = n[k]
             p['registratie'] = 'voorbeeld'
-            p.pop('import', None)
+            if not vondstrijk: p.pop('import', None)
         else:
             p['samenvatting'] = SAMENVATTING[gid]
 

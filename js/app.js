@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.25.2';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.26.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -183,6 +183,7 @@ function maakKaart() {
   kaart.on('moveend resize', plaatsLabels);
   const meldStand = () => { const kv = document.getElementById('kaartvlak'), c = kaart.getCenter(); kv.dataset.zoom = kaart.getZoom(); kv.dataset.centrum = c.lat.toFixed(4) + ',' + c.lng.toFixed(4); }; // voor de tests
   kaart.on('moveend', meldStand); meldStand();
+  kaart.on('moveend', () => { if (vpGrens && !vpGrens.contains(kaart.getBounds())) tekenVindplaatsen(); }); // 1.26.0: buiten het getekende stuk geschoven: punten voor het nieuwe beeld
 
   provLaag = L.geoJSON(D.ruw.provincies, { interactive: false, style: { color: '#8b928d', weight: .8, opacity: .45, fill: false } }).addTo(kaart);
   zetBasislaag(F.basis);
@@ -453,7 +454,7 @@ function zoomInOpGroep(leden) {
 const VP_ZOOM = 11;
 const STRAAL = { 'ca. 100 m': 100, 'ca. 500 m': 500, 'ca. 1 km': 1000 };
 const opKaart = vp => !!(vp?.geometry && !vp.properties.gevoelig && vp.properties.ligging && vp.properties.ligging.nauwkeurigheid !== 'alleen gebied' && vp.properties.ligging.bronnen?.length);
-const vpVondsten = vp => D.ruw.vondsten.filter(v => v.vindplaats_id === vp.properties.id);
+const vpVondsten = vp => D.vondstenPerVindplaats.get(vp.properties.id) || []; // 1.26.0: via de index (een filter over alle vondsten per vindplaats werd bij ~4.900 vindplaatsen te traag)
 const vpPunten = vp => { const g = vp.geometry; return g.type === 'Point' ? [g.coordinates] : g.coordinates; };
 function vpStatus(vp) { const st = vpVondsten(vp).map(v => v.status); return ['A', 'B', 'C', 'O'].find(x => st.includes(x)) || hoofdstatus(D.gebied.get(vp.properties.gebied_id).properties); }
 // filters (periode, bewijs, vondsttype) gelden ook voor de punten
@@ -468,7 +469,8 @@ function vpZichtbaar(vp) {
 }
 // Tikzone van een vindplaats (1.21.0): onzichtbaar 44 x 44 px (stip zelf 9 px). Liggen zones over elkaar, dan wint het punt het dichtst bij de tik.
 const TIKZONE = 44;
-let vpGetekend = [];
+let vpGetekend = [], vpGrens = null;
+const VP_MARGE = .75; // 1.26.0: marge rond het beeld waarbinnen vindplaatsen getekend staan
 function dichtstePunt(e, eigen) {
   const oe = e.originalEvent;
   if (!oe || (!oe.clientX && !oe.clientY)) return eigen;                  // geen echte aanraking (bijvoorbeeld een scripttik): het aangetikte punt zelf
@@ -485,11 +487,14 @@ function tekenVindplaatsen() {
   const kv = document.getElementById('kaartvlak');
   if (!F.vindplaatsen) { kaart.removeLayer(vpLaag); kv.dataset.vindplaatsen = 0; return; }
   const dichtbij = kaart.getZoom() >= VP_ZOOM;
+  // 1.26.0: bij ~4.900 vindplaatsen alleen de punten in en vlak om het beeld tekenen (anders ~5.000 knooppunten in de pagina); bij schuiven wordt opnieuw getekend
+  vpGrens = dichtbij ? kaart.getBounds().pad(VP_MARGE) : null;
   let n = 0;
   for (const vp of D.ruw.vindplaatsen.features) {
     if (!opKaart(vp) || !vpZichtbaar(vp)) continue;
     const p = vp.properties;
     if (!dichtbij && p.gebied_id !== geselecteerd && p.id !== vpGeselecteerd) continue;
+    if (dichtbij && p.id !== vpGeselecteerd && !vpPunten(vp).some(([lon, lat]) => vpGrens.contains([lat, lon]))) continue;
     const r = STRAAL[p.ligging.nauwkeurigheid], st = vpStatus(vp), gekozen = p.id === vpGeselecteerd;
     vpPunten(vp).forEach(([lon, lat], i) => {
       const actief = gekozen && (vpDeel === null ? vpPunten(vp).length === 1 : i === vpDeel), mee = gekozen && !actief;
@@ -601,7 +606,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.25.2');
+    const modBelofte = archisModule || import('./archis.js?v=1.26.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;

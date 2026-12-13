@@ -49,6 +49,28 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
 }
 
 {
+  // 1.26.0: vondstrijke zandgebieden (categorie 4, fase 4 stap 1)
+  const c4 = gebieden.filter(f => f.properties.import === 'fase4-vondstrijk');
+  const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const bronGmk = bronnen.find(b => b.titel.startsWith('BRO Geomorfologische Kaart van Nederland 1:50.000'));
+  const perGeb = new Map(); for (const f of vp) perGeb.set(f.properties.gebied_id, (perGeb.get(f.properties.gebied_id) || 0) + 1);
+  ok(c4.length >= 300 && c4.every(f => f.properties.categorie === 'cat4' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.26.0: ${c4.length} vondstrijke zandgebieden (cat4) met een vlak, registratie voorbeeld`);
+  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + 3, '1.26.0: categorie 4 telt de nieuwe gebieden plus de drie oude puntgebieden (Den Hout e.a.)');
+  ok(bronGmk && bronGmk.licentie === 'CC0 1.0' && /V2025-01/.test(bronGmk.titel), '1.26.0: GMK-bron met versie V2025-01 en licentie CC0 1.0');
+  ok(c4.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.26.0: elk cat4-gebied noemt de geomorfologische kaart als bron (ligging en landvorm)');
+  ok(c4.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.26.0: elk cat4-gebied heeft minstens twee uitgewerkte vindplaatsen (meldingen of AMK-terreinen)');
+  const namen = c4.map(f => f.properties.naam);
+  ok(!namen.some(n => / \d+$/.test(n) || /\((.+)\)$/.test(n) && n.match(/bij (.+?) \((.+)\)$/)?.[1] === n.match(/\((.+)\)$/)[1]), '1.26.0: geen volgnummers of "bij X (X)" in de namen van cat4');
+  const vpTeksten = vp.filter(f => perGeb.has(f.properties.gebied_id)).map(f => [f.properties.naam, f.properties.opmerking, f.properties.ligging?.tekst].join(' | '));
+  ok(!vpTeksten.some(t => /vinder|melder|opdrachtgever/i.test(t)), '1.26.0: geen namen van vinders of melders in de vindplaatsen (naam, opmerking, ligging)');
+  // Gertenkamp (bronnen verschillen over ARCHIS 28462): beide bronnen genoteerd, status O
+  const gk = gebieden.find(f => f.properties.id === 'GB-0113').properties;
+  const verschil = gk.beweringen.find(b => /28462/.test(b.tekst) && /Hallstatt/.test(b.tekst) && /Grafheuvel/i.test(b.tekst));
+  ok(verschil && verschil.status === 'O' && verschil.bronnen.length === 2 && /geen fout in de atlas/.test(verschil.onzekerheid), '1.26.0: Gertenkamp: ARCHIS 28462 (grafheuvel, klokbeker) en RAAP 1706 (Hallstatt-C-urnenveld) beide genoteerd, status O');
+  ok(/RAAP-notitie 1706/.test(vp.find(f => f.properties.id === 'VP-0129').properties.opmerking), '1.26.0: de vindplaats bij ARCHIS 28462 verwijst naar het verschil met RAAP 1706');
+}
+
+{
   // 1.20.0: gegevensbestand van de ARCHIS-laag
   const A = JSON.parse(await readFile(join(ROOT, 'data/archis-steentijd.json')));
   const ids = new Set(gebieden.map(f => +f.properties.id.slice(3)));
@@ -96,6 +118,8 @@ for (const [naam, profiel] of PROFIELEN) {
   const metSpeld = uitgewerkt.filter(f => f.geometry).length;
   {
     // 1.19.2: spelden die elkaar raken zijn één groep met een getal; niets gaat verloren, niets ligt over elkaar
+    await pg.waitForFunction(() => document.querySelector('#kaartvlak')?.dataset.vlakken === 'geladen', null, { timeout: 15000 }); // 1.26.0: de vondstrijke zandgebieden (cat4) krijgen hun speld pas als hun vlak binnen is
+    await pg.waitForTimeout(400);
     const los = await pg.locator('#kaartvlak .speld').count();
     const groepTotaal = await pg.evaluate(() => [...document.querySelectorAll('#kaartvlak .kgroep')].reduce((s, e) => s + Number(e.textContent), 0));
     ok(await pg.getAttribute('#kaartvlak', 'data-spelden') == metSpeld && los + groepTotaal === metSpeld, `1.19.2: ${los} losse spelden + ${groepTotaal} in groepen = ${metSpeld}`);
@@ -1097,6 +1121,39 @@ console.log('\n— Bronnen: kapotte link (iPhone 13)');
   await pg.goto(BASIS + 'index.html#bronnen');
   await pg.waitForSelector('#blijst .bron');
   ok(await pg.locator('#blijst .badge.link-kapot').count() === 1, 'bronnenlijst toont het kenmerk één keer');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// 1.26.0: cat4 in de browser: filter op categorie, gebied opent met GMK-bron en meldingen
+console.log('\n— Vondstrijke zandgebieden (iPhone 13)');
+{
+  const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const c4 = gebieden.filter(f => f.properties.import === 'fase4-vondstrijk');
+  const meld = new Map(); for (const f of vp) if (/ARCHIS-[12]-waarneming/.test(f.properties.naam)) meld.set(f.properties.gebied_id, (meld.get(f.properties.gebied_id) || 0) + 1);
+  const kies = c4.map(f => f.properties.id).filter(i => meld.get(i) >= 3 && gebieden.find(g => g.properties.id === i).properties.beweringen.some(b => b.status === 'A')).sort()[0];
+  const doel = gebieden.find(f => f.properties.id === kies).properties;
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  await pg.goto(BASIS + 'index.html#gebied-' + kies);
+  await pg.waitForSelector('#paneel-inhoud h1');
+  ok(await pg.locator('#paneel-inhoud h1').textContent().then(t => t.includes(doel.naam)), `cat4-gebied ${kies} opent met zijn naam`);
+  await pg.waitForFunction(() => document.querySelector('#kaartvlak')?.dataset.details === 'geladen', null, { timeout: 15000 });
+  await pg.waitForTimeout(500);
+  ok(await pg.waitForFunction(() => document.querySelector('#kaartvlak').dataset.selectie === 'vlak', null, { timeout: 8000 }).then(() => true, () => false), 'cat4-gebied toont zijn begrenzing uit de geomorfologische kaart');
+  const tekst = await pg.locator('#paneel-inhoud').textContent();
+  ok(/geomorfologische kaart/.test(tekst) && /BRO Geomorfologische Kaart/.test(tekst + await pg.locator('#paneel-inhoud a.bref').evaluateAll(a => a.map(x => x.title).join(' '))), 'cat4-gebied noemt de geomorfologische kaart (bron GMK) bij de landvorm');
+  ok(await pg.locator('.vp, .vindplaats, [data-vp]').count() + (tekst.match(/ARCHIS-[12]-waarneming/g) || []).length >= 3, 'cat4-gebied toont zijn ARCHIS-meldingen als vindplaatsen');
+  // filter op categorie 4
+  await pg.goto(BASIS + 'index.html#filters');
+  await pg.waitForSelector('#flt');
+  const voor = Number((/Toon (\d[\d.]*) gebieden/.exec(await pg.locator('#klaar').textContent()) || [])[1]?.replace('.', ''));
+  await pg.click('[data-cat="cat4"]');
+  const na = Number((/Toon (\d[\d.]*) gebieden/.exec(await pg.locator('#klaar').textContent()) || [])[1]?.replace('.', ''));
+  const metLoc = gebieden.filter(f => f.properties.categorie === 'cat4' && (f.geometry || f.bbox)).length;
+  ok(voor - na === metLoc && metLoc >= 300, `filter: categorie 4 uitzetten verbergt ${metLoc} gebieden (${voor} naar ${na})`);
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }

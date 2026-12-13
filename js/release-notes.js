@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.26.0',
+    date: '2026-12-13',
+    title: 'Vondstrijke zandgebieden',
+    notes: [
+      'De kaart toont nu 327 nieuwe zandgebieden waar opvallend veel steentijdmeldingen liggen: dekzandruggen, dekzandwelvingen en stuwwallen in Gelderland, Drenthe, Noord-Brabant, Limburg, Overijssel, Utrecht, Noord-Holland, Fryslân en Groningen.',
+      'Elk gebied is gekozen met open gegevens: de geomorfologische kaart (landvormen) en de ARCHIS-meldingen en AMK-terreinen. Per gebied staan de meldingen als vindplaatsen, met hun bron.',
+      'Bij Gertenkamp zeggen twee bronnen iets anders over ARCHIS-waarneming 28462: een grafheuvel uit het Laat-Neolithicum, of een urnenveld uit de 7e eeuw voor Christus. Beide staan er nu bij.',
+    ],
+  },
+  {
     version: '1.25.2',
     date: '2026-12-13',
     title: 'Nieuw icoon: de vuistbijl uit Doggerland',

@@ -72,7 +72,7 @@ def vlakken():
     uit = {}
     for f in g:
         p = f['properties']; i = p['id']
-        groep = 'actief' if p.get('categorie') == 'cat1' else 'zand' if i in wz else None
+        groep = 'actief' if p.get('categorie') == 'cat1' else 'zand' if i in wz else 'vondstrijk' if p.get('import') == 'fase4-vondstrijk' else None   # vondstrijk: fase 4 (1.26.0)
         if not groep or not f.get('geometry'): continue
         uitgew = 'fase3' in (p.get('verdieping') or [])
         st = (wa.get(i) if groep == 'actief' else wz.get(i) or {}).get('status') if (wa.get(i) if groep == 'actief' else wz.get(i)) else None
@@ -104,7 +104,7 @@ def snijd():
         if w: w.writeheader(); w.writerows(rij)
     json.dump([{'monumentnummer': ft['properties']['monumentnummer'], 'label': lab, 'omschrijving': om} for ft, lab, om in terr], open(os.path.join(UIT, 'steentijd-terreinen.json'), 'w'), ensure_ascii=False)
     print('AMK-terreinen:', len(json.load(open(BESTAND))['features']), '; steentijd:', len(terr), '(label:', sum(1 for _, l, _ in terr if l), ', alleen omschrijving:', sum(1 for _, l, _ in terr if not l), ')')
-    for grp in ('actief', 'zand'):
+    for grp in ('actief', 'zand', 'vondstrijk'):
         r = [x for x in rij if x['groep'] == grp]
         print(grp, ': treffers', len(r), '; gebieden', len({x['gebied_id'] for x in r}), '; terreinen', len({x['monumentnummer'] for x in r}), '; binnen vlak', sum(1 for x in r if x['afstand_m'] == 0))
     return rij

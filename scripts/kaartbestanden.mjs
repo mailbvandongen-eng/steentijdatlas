@@ -32,7 +32,7 @@ export function splits(geo) {
   for (const f0 of geo.features) {
     const f = metDetails(f0, details);
     const g = f.geometry;
-    if (f.properties.registratie === 'afgeleid' && g && g.type !== 'Point') {
+    if ((f.properties.registratie === 'afgeleid' || f0.properties.import === 'fase4-vondstrijk') && g && g.type !== 'Point') {   // sinds 1.26.0 ook de vondstrijke zandgebieden (categorie 4): hun vlakken komen na het eerste beeld
       vlakken[f.properties.id] = g;
       kern.push({ ...f, geometry: null, bbox: omhullende(g) });
     } else kern.push(f);
