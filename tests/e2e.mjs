@@ -61,6 +61,8 @@ for (const [naam, profiel] of PROFIELEN) {
   const getekend = async () => Number(await pg.getAttribute('#kaartvlak', 'data-getekend'));
   const scherm = () => pg.getAttribute('.werk', 'data-scherm');
   const actieveTab = () => pg.evaluate(() => [...document.querySelectorAll(getComputedStyle(document.querySelector('.tabbalk')).display !== 'none' ? '.tabbalk a' : '.tabs a')].filter(a => a.getAttribute('aria-current') === 'page').map(a => a.dataset.tab).join(','));
+  // 1.19.2: heel Nederland toont groepen; tik zo nodig op groepen tot er losse spelden zijn
+  const losseSpelden = async (min = 2) => { for (let i = 0; i < 8 && await pg.locator('#kaartvlak .speld').count() < min; i++) { await pg.locator('#kaartvlak .kgroep-ico').first().evaluate(e => e.click()); await pg.waitForTimeout(900); } };
   const naarHash = async h => { await pg.evaluate(x => { location.hash = x; }, h); await pg.waitForTimeout(150); };
 
   await pg.goto(BASIS + 'index.html');
@@ -72,7 +74,42 @@ for (const [naam, profiel] of PROFIELEN) {
   await pg.waitForTimeout(400);
   ok(await pg.locator('#melding').isVisible(), 'melding bij onbereikbare achtergrondkaart');
   const metSpeld = uitgewerkt.filter(f => f.geometry).length;
-  ok(await pg.locator('#kaartvlak .speld').count() === metSpeld, `kaart toont ${metSpeld} spelden voor uitgewerkte gebieden`);
+  {
+    // 1.19.2: spelden die elkaar raken zijn één groep met een getal; niets gaat verloren, niets ligt over elkaar
+    const los = await pg.locator('#kaartvlak .speld').count();
+    const groepTotaal = await pg.evaluate(() => [...document.querySelectorAll('#kaartvlak .kgroep')].reduce((s, e) => s + Number(e.textContent), 0));
+    ok(await pg.getAttribute('#kaartvlak', 'data-spelden') == metSpeld && los + groepTotaal === metSpeld, `1.19.2: ${los} losse spelden + ${groepTotaal} in groepen = ${metSpeld}`);
+    const doosjes = await pg.evaluate(() => [...document.querySelectorAll('#kaartvlak .speld, #kaartvlak .kgroep')].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom, e.className]; }));
+    let over = 0; for (let i = 0; i < doosjes.length; i++) for (let j = i + 1; j < doosjes.length; j++) { const a = doosjes[i], b = doosjes[j]; if (a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]) over++; }
+    ok(over === 0, `1.19.2: uitgezoomd liggen ${doosjes.length} spelden en groepen niet over elkaar (${over} overlappingen)`);
+    if (await pg.locator('#kaartvlak .kgroep').count() > 0) {
+      const g = pg.locator('#kaartvlak .kgroep-ico').first();
+      const bx = await g.boundingBox();
+      ok(bx.width >= 44 && bx.height >= 44, '1.19.2: groepsspeld is minstens 44 px');
+      const n0 = await pg.locator('#kaartvlak .speld').count();
+      await g.evaluate(e => e.click());
+      await pg.waitForTimeout(1200);
+      ok(await pg.locator('#kaartvlak .speld').count() !== n0 || await pg.locator('#kaartvlak .kgroep').count() > 0, '1.19.2: tik op een groep zoomt in');
+      await pg.goto(BASIS + 'index.html');
+      await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    }
+    if (isTel) {
+      // een gebied dat in een groep zit: kiezen (deeplink) haalt het uit de groep; het blijft los staan
+      const uitG = uitgewerkt.filter(f => f.geometry && f.properties.locatie?.gevoelig !== true);
+      const zichtbaarNamen = await pg.evaluate(() => [...document.querySelectorAll('#kaartvlak .speld-ico')].map(e => e.title));
+      const kandidaat = uitG.find(f => !zichtbaarNamen.includes(f.properties.naam));
+      ok(!!kandidaat, '1.19.2: er is een gebied dat in een groep zit');
+      if (kandidaat) {
+        await pg.evaluate(h => { location.hash = h; }, 'kaart-' + kandidaat.properties.id);
+        await pg.waitForTimeout(1500);
+        ok(await pg.locator('#kaartvlak .speld.actief').count() === 1, '1.19.2: gekozen gebied staat los en is gemarkeerd');
+        ok(await pg.locator('.kaartje').count() > 0 || await pg.locator('[class*=kaartje]').count() > 0, '1.19.2: deeplink toont het kaartje');
+        await pg.evaluate(() => { location.hash = 'kaart'; }); await pg.waitForTimeout(300);
+        await pg.goto(BASIS + 'index.html');
+        await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+      }
+    }
+  }
   ok(await pg.getAttribute('#kaartvlak', 'data-labels') === 'uit', 'uitgezoomd: geen namen op de kaart');
   const zoomKnop = await pg.locator('.leaflet-control-zoom-in').evaluate(e => e.getBoundingClientRect().height);
   ok(zoomKnop >= 44, `kaartknoppen minstens 44 px (${zoomKnop})`);
@@ -99,6 +136,7 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await pg.locator('#zoekbalk').isVisible() && await pg.locator('#kaartfilter').isVisible(), 'zoekbalk en filterknop op de kaart');
 
     // tik op speld -> vast kaartje -> gebiedspagina -> terug -> kaartje weer
+    await losseSpelden();
     await pg.locator('#kaartvlak .speld').first().evaluate(e => e.closest('.leaflet-marker-icon').click()); // spelden kunnen elkaar raken
     await pg.waitForSelector('#kaartje:not([hidden])');
     ok(true, 'tik op speld toont het kaartje');
@@ -118,6 +156,7 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.click('#kaartje-sluit');
     await pg.waitForTimeout(200);
     ok(!(await pg.locator('#kaartje').isVisible()) && await pg.evaluate(() => location.hash) === '#kaart', 'kruisje sluit het kaartje');
+    await losseSpelden();
     await pg.locator('#kaartvlak .speld').nth(1).evaluate(e => e.closest('.leaflet-marker-icon').click()); // spelden kunnen elkaar raken
     await pg.waitForSelector('#kaartje:not([hidden])');
     ok(await pg.locator('#kaartvlak .speld.actief').count() === 1, 'ander gebied gekozen: één speld gemarkeerd');
@@ -189,6 +228,7 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.click('.paginakop .terugknop');
     await pg.waitForSelector('#lijstpagina');
     ok(true, 'terugknop gaat naar het startpaneel');
+    await losseSpelden();
     await pg.locator('#kaartvlak .speld').first().evaluate(e => e.closest('.leaflet-marker-icon').click()); // spelden kunnen elkaar raken
     await pg.waitForSelector('#paneel-inhoud .paginakop');
     ok(/^#gebied-/.test(await pg.evaluate(() => location.hash)), 'desktop: speld opent de gebiedspagina in het paneel');
@@ -465,7 +505,7 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg3.goto(BASIS + 'index.html');
     await pg3.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
     ok(await pg3.getAttribute('#kaartvlak', 'data-bijlagen') === null, '1.19.1: spelden zichtbaar vóórdat vindplaatsen en vondsten geladen zijn');
-    ok(await pg3.locator('#kaartvlak .speld').count() > 0, '1.19.1: uitgewerkte gebieden staan als speld op de kaart zonder de vindplaatsen');
+    ok(Number(await pg3.getAttribute('#kaartvlak', 'data-spelden')) > 0, '1.19.1: uitgewerkte gebieden staan als speld op de kaart zonder de vindplaatsen');
     await pg3.waitForFunction(() => document.querySelector('#kaartvlak').dataset.bijlagen === 'geladen', null, { timeout: 15000 });
     ok(await pg3.evaluate(() => document.querySelector('#kaartvlak').dataset.getekend) == metLocatie, '1.19.1: na het laden van de bijlagen staan nog alle gebieden op de kaart');
     await pg3.close();
@@ -539,6 +579,7 @@ for (const [naam, profiel] of PROFIELEN) {
   // naam van een speld vlak bij de rechterrand: niet achter de kaartknoppen
   const vak = await pg.locator('#kaartvlak').evaluate(e => e.getBoundingClientRect().width);
   // pak de speld die het dichtst bij het midden staat en sleep de kaart tot hij onder de kaartknoppen rechts staat
+  for (let i = 0; i < 8 && await pg.locator('#kaartvlak .speld').count() < 3; i++) { await pg.locator('#kaartvlak .kgroep-ico').first().evaluate(e => e.click()); await pg.waitForTimeout(900); }
   const speldX = await pg.evaluate(() => { const W = document.querySelector('#kaartvlak').getBoundingClientRect(); const m = [W.width / 2, W.height / 2]; return [...document.querySelectorAll('#kaartvlak .speld-ico')].map(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }).sort((a, b) => Math.hypot(a[0] - m[0], a[1] - m[1]) - Math.hypot(b[0] - m[0], b[1] - m[1]))[0][0]; });
   const y0 = 420, doelX = (await pg.locator('.leaflet-top.leaflet-right').evaluate(e => e.getBoundingClientRect().left)) + 2;
   await pg.mouse.move(150, y0); await pg.mouse.down(); await pg.mouse.move(170, y0, { steps: 3 }); await pg.mouse.move(150 + (doelX - speldX), y0, { steps: 10 }); await pg.mouse.up();
@@ -649,7 +690,7 @@ for (const [naam, profiel] of PROFIELEN) {
   await pg.reload();
   const offlineOk = await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 15000 }).then(() => true, () => false);
   ok(offlineOk, 'zonder internet: de atlas opent met alle gebieden (na het eerste bezoek)');
-  ok(offlineOk && await pg.locator('#kaartvlak .speld').count() > 0, 'zonder internet: spelden op de kaart');
+  ok(offlineOk && Number(await pg.getAttribute('#kaartvlak', 'data-spelden')) > 0, 'zonder internet: spelden op de kaart');
   await pg.evaluate(() => { location.hash = 'gebied-GB-0002'; });
   ok(await pg.waitForSelector('h1:has-text("Kootwijkerzand")', { timeout: 5000 }).then(() => true, () => false), 'zonder internet: gebiedspagina opent');
   ok(await pg.waitForFunction(() => { const i = document.querySelector('.foto-hoofd img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 8000 }).then(() => true, () => false), 'zonder internet: foto komt uit de cache');

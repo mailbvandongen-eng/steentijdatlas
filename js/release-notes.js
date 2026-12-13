@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.19.2',
+    date: '2026-12-13',
+    title: 'Rustige kaart met groepen',
+    notes: [
+      'Ver uitgezoomd liggen de gebieden niet meer over elkaar. Gebieden die dicht bij elkaar liggen staan nu in één groep met een getal.',
+      'Tik op een groep om in te zoomen. Zijn de gebieden ver genoeg uit elkaar, dan zie je ze weer los, met kleur en naam.',
+      'Een gebied dat je kiest staat altijd los.',
+    ],
+  },
+  {
     version: '1.19.1',
     date: '2026-12-13',
     title: 'Sneller starten en standaard licht',

@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.19.1';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.19.2';
 
 {
 const $ = s => document.querySelector(s);
@@ -24,6 +24,7 @@ const ICO = {
 };
 
 let D;               // geïndexeerde data
+let speldLijst = [], groepLaag;
 let kaart, basislaag, provLaag, gebiedLaag, vpLaag, vlakLaag, ankerLaag, tekenaar;
 const VLAK_ZOOM = 11; // vanaf dit zoomniveau de echte begrenzing, daaronder een stip
 const themaLagen = new Map();
@@ -180,13 +181,14 @@ function maakKaart() {
 
   tekenaar = L.canvas({ padding: 0.4, tolerance: 6 }); // canvas: vlot met >1000 gebieden; tolerance = ruimer tikdoel
   gebiedLaag = L.layerGroup().addTo(kaart);
+  groepLaag = L.layerGroup().addTo(kaart);
   vlakLaag = L.layerGroup();
   ankerLaag = L.layerGroup();
   vpLaag = L.layerGroup();
   tekenGebieden();
   let vorigeZoom = kaart.getZoom();
   kaart.on('zoomend', () => {
-    werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); wisselVlakken(); zetLabels(); tekenVindplaatsen();
+    werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); hergroepeer(); wisselVlakken(); zetLabels(); tekenVindplaatsen();
     const z = kaart.getZoom(), grens = x => (x < 8 ? 0 : x < 9.5 ? 1 : 2);
     if (grens(z) !== grens(vorigeZoom)) for (const [id, lagen] of markers) { const f = D.gebied.get(id); if (f.geometry?.type !== 'Point' && !f.properties.locatie?.gevoelig) lagen.forEach(l => { if (!(l instanceof L.GeoJSON) && l.setStyle) l.setStyle(ankerStijl(f, id === geselecteerd)); }); }
     vorigeZoom = z;
@@ -345,11 +347,11 @@ function speld(f, latlng) {
   const p = f.properties, st = hoofdstatus(p);
   const icon = L.divIcon({ className: 'speld-ico', iconSize: [26, 26], iconAnchor: [13, 13],
     html: `<span class="speld st-${st}${geselecteerd === p.id ? ' actief' : ''}" style="--c:${kleur(f)}"></span><span class="speld-naam">${esc(p.naam.replace(/\s*\(.*\)$/, ''))}</span>` });
-  return L.marker(latlng, { icon, title: p.naam, alt: p.naam, riseOnHover: true, zIndexOffset: 400 });
+  return L.marker(latlng, { icon, title: p.naam, alt: p.naam, riseOnHover: true, zIndexOffset: 400, speldId: p.id });
 }
 
 function tekenGebieden() {
-  gebiedLaag.clearLayers(); vlakLaag.clearLayers(); ankerLaag.clearLayers(); markers.clear(); vpLaag.clearLayers();
+  gebiedLaag.clearLayers(); groepLaag.clearLayers(); speldLijst = []; vlakLaag.clearLayers(); ankerLaag.clearLayers(); markers.clear(); vpLaag.clearLayers();
   if (!bijlagenKlaar && filterVraagtVondsten()) { // periode- en vondsttypefilter hebben de vondsten nodig: even wachten in plaats van eerst te veel of te weinig te tonen
     document.getElementById('kaartvlak').dataset.getekend = 0; zetFilterTellers(); return;
   }
@@ -377,15 +379,62 @@ function tekenGebieden() {
       if (!(laag instanceof L.Marker)) laag.bindTooltip(esc(p.naam), { direction: 'top', offset: [0, -6], className: 'lbl' });
       laag.on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); kiesOpKaart(p.id); });
       laag.on('keypress', e => { if (e.originalEvent.key === 'Enter') kiesOpKaart(p.id); });
-      laag.addTo(doel);
+      if (laag instanceof L.Marker && laag.options.speldId) speldLijst.push(laag); else laag.addTo(doel); // spelden worden in hergroepeer() geplaatst
     }
     markers.set(p.id, lagen.map(x => x[1]));
   }
   document.getElementById('kaartvlak').dataset.getekend = markers.size; // voor de tests: aantal getekende gebieden
   requestAnimationFrame(plaatsLabels);
+  hergroepeer();
   zetFilterTellers();
   wisselVlakken();
   tekenVindplaatsen();
+}
+
+// ---------- groepen (1.19.2) ----------
+// Spelden die elkaar op het scherm raken worden één groepsspeld met een getal. Tik = inzoomen tot ze uit elkaar liggen.
+// Een geselecteerd gebied staat altijd los. Vanaf GROEP_MAX_ZOOM nooit groepen.
+const GROEP_AFSTAND = 46, GROEP_MAX_ZOOM = 13;
+function hergroepeer() {
+  if (!kaart || !groepLaag) return;
+  const z = kaart.getZoom();
+  groepLaag.clearLayers();
+  const vast = [], vrij = [];
+  for (const m of speldLijst) (m.options.speldId === geselecteerd || z >= GROEP_MAX_ZOOM ? vast : vrij).push(m);
+  let groepen = vrij.map(m => { const pt = kaart.project(m.getLatLng(), z); return { x: pt.x, y: pt.y, leden: [m] }; });
+  for (let weer = true; weer;) { // samenvoegen tot geen twee groepen elkaar meer raken
+    weer = false;
+    for (let i = 0; i < groepen.length; i++) for (let j = groepen.length - 1; j > i; j--) {
+      const a = groepen[i], b = groepen[j];
+      if (Math.hypot(a.x - b.x, a.y - b.y) < GROEP_AFSTAND) {
+        const na = a.leden.length, nb = b.leden.length;
+        a.x = (a.x * na + b.x * nb) / (na + nb); a.y = (a.y * na + b.y * nb) / (na + nb);
+        a.leden.push(...b.leden); groepen.splice(j, 1); weer = true;
+      }
+    }
+  }
+  const zichtbaarNu = new Set(vast);
+  for (const g of groepen) {
+    if (g.leden.length === 1) { zichtbaarNu.add(g.leden[0]); continue; }
+    const ll = kaart.unproject(L.point(g.x, g.y), z), n = g.leden.length, leden = g.leden;
+    const mk = L.marker(ll, { icon: L.divIcon({ className: 'kgroep-ico', iconSize: [44, 44], iconAnchor: [22, 22], html: `<span class="kgroep">${n}</span>` }),
+      title: `${n} gebieden: tik om in te zoomen`, alt: `${n} gebieden: tik om in te zoomen`, zIndexOffset: 900, keyboard: true });
+    mk.on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); zoomInOpGroep(leden); });
+    mk.on('keypress', e => { if (e.originalEvent.key === 'Enter') zoomInOpGroep(leden); });
+    mk.addTo(groepLaag);
+  }
+  for (const m of speldLijst) {
+    const aan = zichtbaarNu.has(m), erop = gebiedLaag.hasLayer(m);
+    if (aan && !erop) gebiedLaag.addLayer(m); else if (!aan && erop) gebiedLaag.removeLayer(m);
+  }
+  document.getElementById('kaartvlak').dataset.spelden = speldLijst.length; // voor de tests: alle uitgewerkte gebieden, ook in groepen
+  requestAnimationFrame(plaatsLabels);
+}
+function zoomInOpGroep(leden) {
+  const b = L.latLngBounds(leden.map(m => m.getLatLng())), z = kaart.getZoom();
+  let doel = Math.min(kaart.getBoundsZoom(b.pad(0.15), false, L.point(70, 70)), 17);
+  if (doel <= z) doel = z + 1;
+  kaart.flyTo(b.getCenter(), doel, { duration: .5 });
 }
 
 // ---------- vindplaatsen (1.7.0) ----------
@@ -851,6 +900,7 @@ function selecteer(id) {
     selectieVlak = L.geoJSON(sf, { interactive: false, style: () => ({ ...vlakStijl(sf, true), renderer: undefined }) }).addTo(kaart);
   }
   document.getElementById('kaartvlak').dataset.selectie = selectieVlak ? 'vlak' : '';
+  hergroepeer();
   tekenVindplaatsen();
   for (const k of [oud, id]) {
     const f = k && D.gebied.get(k);

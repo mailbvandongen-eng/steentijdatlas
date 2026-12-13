@@ -1,5 +1,12 @@
 # Changelog Steentijdatlas
 
+## 1.19.2 — 13 december 2026: rustige overzichtskaart met groepen
+- **Probleem:** met ~190 uitgewerkte gebieden lagen de spelden ver uitgezoomd (Drenthe, Veluwe, Brabant) over elkaar tot onleesbare trossen.
+- **Groepsspelden (eigen code, geen nieuwe bibliotheek; `hergroepeer()` in js/app.js):** spelden die elkaar op het scherm raken (middelpunten < 46 px) worden één neutrale ronde speld met het aantal (donker op licht, licht op donker; vak 44 px). Samenvoegen herhaalt tot geen twee groepen elkaar meer raken. Tik (of Enter) zoomt in tot de leden uit elkaar liggen (`flyTo`, minstens één zoomniveau dieper). Opnieuw groeperen na elke zoom, filterwijziging en selectie. Vanaf zoom 13 geen groepen meer. Een geselecteerd gebied (deeplink, tik, Op de kaart) staat altijd los. Vlakken, stippen, vindplaats-ruitjes en de gevoelige cirkels zijn niet veranderd. `data-spelden` op #kaartvlak = totaal aantal uitgewerkte gebieden (voor tests).
+- **Laadtijd** (zelfde meting, tot spelden of groepen zichtbaar zijn; 5 runs): voor 3,13 s, na **3,01 s** (minder spelden in het DOM).
+- **Tests (tests/e2e.mjs, 4 profielen):** losse + gegroepeerde spelden = alle 191; op heel Nederland geen overlappende spelden/groepen; groep ≥ 44 px en tik zoomt in; een gebied dat in een groep zit staat na deeplink los en gemarkeerd. Bestaande tests tikken nu eerst groepen open tot er losse spelden zijn.
+- Schermafbeeldingen iPhone 13 (licht, echte Esri-tegels): heel Nederland 6 groepen (88, 49, 41, 6, 5, 2), ingezoomd Drenthe losse spelden met namen.
+
 ## 1.19.1 — 13 december 2026: sneller starten, standaard licht, tien citaten nagelopen
 - **Laadtijd** (iPhone 13, 4G-emulatie 1,6 Mbit/s, 150 ms, processor 4x trager, gzip-server, koude cache, tot de spelden zichtbaar zijn; mediaan van 3, `/tmp/sta/laad2.mjs`): **voor 4,08 s, na 3,14 s** (doel was 3,6 s). Geen gegevens of scherpte ingeleverd.
   - De eerste kaart laadt nu alleen `classificatie`, `gebieden-kern`, `provincies` en `lagen`. `vindplaatsen.geojson`, `vondsten.json`, `bronnen.json`, `wijzigingen.json` en `afbeeldingen.json` (samen ca. 125 KB gzip) zijn uit de preloads in index.html gehaald en laden pas na het eerste scherm (`laadBijlagen` in js/data.js, `bijlagenLaden` in js/app.js); daarna volgen de begrenzingen en de details.

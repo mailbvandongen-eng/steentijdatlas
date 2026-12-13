@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.19.1)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.19.2)
+
+**Nieuw in 1.19.2:** de overzichtskaart is weer rustig: spelden die elkaar raken zijn één groep met een getal (eigen code, `hergroepeer()`); tik = inzoomen; geselecteerd gebied altijd los. Laadtijd 3,01 s (was 3,13 s). Niet getest: echt op Bobs iPhone.
 
 **Nieuw in 1.19.1:** laadtijd terug op 3,14 s (was 4,08 s; meting zoals bij 1.17.0): vindplaatsen, vondsten, bronnen, wijzigingen en foto's laden pas na het eerste scherm. Standaard licht met een knop voor donker (bewaard in localStorage). De tien citaten uit de eerste rondes zijn nagelopen: alle teruggevonden (bronnencache hersteld, drie citaten in werk/ letterlijker gemaakt); citaatcheck 0 niet gevonden. Ongetest: weergave op een echte iPhone.
 

@@ -428,3 +428,8 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .kaartvlak[data-basis-id^=esri] img.leaflet-tile{mix-blend-mode:normal}
 .kaartvlak[data-basis-id=esri-licht]{background:#d0cfd4}
 .kaartvlak[data-basis-id=esri-licht-donker]{background:#222327}
+
+/* 1.19.2 groepsspeld: neutraal, met aantal; vak 44 px (tikdoel), cirkel 38 px */
+.kgroep-ico{background:none;border:0}
+.kgroep{position:absolute;inset:3px;display:grid;place-items:center;border-radius:50%;background:var(--ld1);color:var(--ld0);font:700 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border:3px solid var(--ld0);box-shadow:0 1px 5px rgb(0 0 0 / .4),0 0 0 1px rgb(0 0 0 / .2);cursor:pointer}
+.leaflet-marker-icon.kgroep-ico:focus-visible .kgroep{outline:3px solid var(--ld5);outline-offset:2px}
