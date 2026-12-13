@@ -1,5 +1,10 @@
 # Changelog Steentijdatlas
 
+## 1.25.2 — 13 december 2026: nieuw icoon (vuistbijl uit Doggerland)
+- **Wat:** nieuw favicon en beginscherm-iconen: een vuurstenen vuistbijl op een zandkleurige achtergrond (#d6a64a). Bob koos uit een top 5 van iconische steentijdvondsten (kano van Pesse, vuistbijl van Rhenen, Krijn, benen harpoen, trechterbeker) voor "de vuistbijl van Doggerland van het RMO": de vuistbijl op de omslag en de campagne van de tentoonstelling *Doggerland. Verdwenen wereld in de Noordzee* (RMO 2021).
+- **Hoe:** eigen vectortekening, geen foto. De omtrek is afgeleid van de omslagfoto (Sidestone open access, foto Robbert Jan Looman/RMO; geen vrije licentie, daarom alleen de vorm overgenomen). Holle afslagen met glimmende ribbels, roestvlek bij de punt zoals op het origineel. Ontwerp in `scripts/icoon/vuistbijl.py` (schrijft `favicon.svg`); `scripts/iconen.mjs` maakt de PNG's nu rechtstreeks uit `favicon.svg`. Zandkleur in plaats van het app-groen: de zwarte steen viel weg op groen.
+- **Getest:** iconen bekeken op 16, 32, 60, 180, 192 en 512 px (ook maskable), op lichte en donkere achtergrond; `npm test`.
+
 ## 1.25.1 — 13 december 2026: atlas start weer op de iPhone
 - **Probleem (Bob):** de atlas bleef op de iPhone hangen op "Atlas laden…", zonder kaart en zonder foutmelding. Oorzaak: een cache-server van GitHub (Fastly, Rotterdam) gaf sinds de publicatie van 19:54 `index.html`, `js/app.js` en `js/data.js` leeg door (200, 0 bytes, ETag `…-0`); via bobvindt.nl hield Cloudflare die lege kopie daarna nog uren vast. De service worker bewaarde de lege bestanden, waarna `app.js` leeg was en er niets startte. Rechtstreeks via github.io (ander knooppunt) ging het wel goed.
 - **Reparatie:** versie 1.25.1 (nieuwe `?v=`-adressen, buiten de kapotte cache) en `sw.js` bewaart alleen antwoorden die ok zijn én inhoud hebben (`goed()`); de installatie mislukt bij een lege schil (de vorige versie blijft dan werken); bij een leeg netwerkantwoord gebruikt de pagina de laatste goede kopie. Daarnaast vraagt de router van bobvindt.nl de app voortaan zonder Cloudflare-cache op (zie /root/apps/bobvindt).

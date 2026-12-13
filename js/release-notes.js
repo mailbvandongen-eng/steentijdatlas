@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.25.2',
+    date: '2026-12-13',
+    title: 'Nieuw icoon: de vuistbijl uit Doggerland',
+    notes: [
+      'Het icoon van de app is nu een vuurstenen vuistbijl op zand, getekend naar de vuistbijl uit de Noordzee op de omslag van het Doggerland-boek van het Rijksmuseum van Oudheden.',
+      'Staat de atlas al op je beginscherm? Dan zie je het nieuwe icoon pas als je de app er opnieuw op zet.',
+    ],
+  },
+  {
     version: '1.25.1',
     date: '2026-12-13',
     title: 'Atlas start weer op de iPhone',
