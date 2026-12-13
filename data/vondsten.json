@@ -53230,5 +53230,72 @@
   "omschrijving": "Bekapte kwartsiet (247 g) met vijf en mogelijk zes negatieven; mogelijk gebruikt als klopsteen of aambeeld.",
   "onzekerheid": "Gebruik als klopsteen of aambeeld is een vermoeden van het rapport.",
   "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2649",
+  "vindplaats_id": "VP-1380",
+  "domein": "archeologie",
+  "vondsttype": "vuursteen-alg",
+  "aantal": 25,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-174",
+    "pagina": "6"
+   },
+   {
+    "id": "B-173",
+    "pagina": "45"
+   }
+  ],
+  "omschrijving": "Vuursteencluster met 25 verzamelde stukken bij de tweede oppervlaktekartering (afslagen, microklingen, kernen, potlids en afval); vooral Midden/Laat-Mesolithicum. Het rapport werkt het uit tot de clusters VP-1.1, VP-1.2 en VP-1.3.",
+  "onzekerheid": "De telling van de Archis-melding (25, plus vier stukken van de eerste kartering) wijkt af van de clustertelling in het rapport (22 + 6 + 2, waarbij VP-1.1 deels in deelgebied 5 ligt).",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2650",
+  "vindplaats_id": "VP-1380",
+  "domein": "archeologie",
+  "vondsttype": "kern",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "meso",
+  "cultuur": null,
+  "status": "A",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-173",
+    "pagina": "55"
+   }
+  ],
+  "omschrijving": "Microklingkern met één frontaal reductieplatform (vondstlocatie VP-1.3), samen met een brokstuk.",
+  "onzekerheid": "Datering op de microklingnegatieven.",
+  "registratie": "voorbeeld"
+ },
+ {
+  "id": "V-2651",
+  "vindplaats_id": "VP-1380",
+  "domein": "archeologie",
+  "vondsttype": "kling",
+  "aantal": 1,
+  "determinatie": "gedetermineerd",
+  "periode": "neo",
+  "cultuur": null,
+  "status": "B",
+  "betrouwbaarheid": "hoog",
+  "bronnen": [
+   {
+    "id": "B-173",
+    "pagina": "59"
+   }
+  ],
+  "omschrijving": "Geretoucheerde kling (neolithisch, vnr. 43), 2,5 cm breed, samen met één grote afslag.",
+  "onzekerheid": "Datering op vorm en grondstof (Rijckholt-vuursteen).",
+  "registratie": "voorbeeld"
  }
 ]

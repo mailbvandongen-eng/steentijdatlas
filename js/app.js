@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.22.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.23.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -58,7 +58,7 @@ async function start() {
     matchMedia('(max-width:800px)').addEventListener('change', () => { route(true); setTimeout(() => kaart.invalidateSize(), 50); });
     route();
     // 1.19.1: de spelden staan er nu al; vindplaatsen, vondsten, bronnen en foto's komen daarna, en dan de begrenzingen en details
-    bijlagenLaden().finally(() => { vlakkenLaden(); detailsLaden(); });
+    bijlagenLaden().finally(() => { Promise.allSettled([vlakkenLaden(), detailsLaden()]).then(archisStart); });
   } catch (e) {
     werk.dataset.scherm = 'pagina';
     inhoud.innerHTML = `<div class="kader waarsch"><b>De atlas kon niet laden.</b><br>${esc(e.message)}<br><small>Open de site via een webserver (zie README), niet als los bestand.</small></div>`;
@@ -572,11 +572,20 @@ function toonVpKaartje(id, deel = null) {
 }
 
 // ---------- ARCHIS steentijd, heel Nederland (1.20.0) ----------
-// Aparte kaartlaag, standaard uit. Bestand en code komen pas bij het aanzetten binnen (data/archis-steentijd.json, js/archis.js); uitzetten geeft het geheugen vrij.
+// Aparte kaartlaag. Sinds 1.23.0 standaard aan, maar pas NA het eerste beeld (spelden, vlakken en details zijn dan binnen): archisStart() laadt code en gegevens
+// (data/archis-steentijd.json, js/archis.js) op de achtergrond. Een bewuste keuze in Kaartlagen staat in F.archis (true/false) en gaat voor; wie nooit koos (undefined) krijgt aan.
+// Uitzetten geeft het geheugen vrij.
+const archisGewenst = () => F.archis !== false;
+function archisStart() {
+  if (!archisGewenst() || archisAan) return;
+  const start = () => { if (archisGewenst() && !archisAan) zetArchis(true, false); };
+  (window.requestIdleCallback || (f => setTimeout(f, 200)))(start, { timeout: 2000 });
+}
 let archisLaag = null, archisData = null, archisModule = null, archisAan = false, archisPopup = null;
 const ARCHIS_BRON = { A1: ['ARCHIS 1 (stand 2002, Brandt & Wiemer)', 'CC BY-SA 4.0', 'https://doi.org/10.17026/DANS-ZAT-AZ7M'], A2: ['ARCHIS 2 (RCE, 2002–2015)', 'CC0 1.0', 'https://doi.org/10.17026/DANS-Z59-VTS9'] };
-async function zetArchis(aan) {
+async function zetArchis(aan, bewust = true) {
   archisAan = aan;
+  if (bewust) { F.archis = aan; bewaar(); } // alleen een keuze van de gebruiker wordt onthouden
   const kv = document.getElementById('kaartvlak');
   if (!aan) {
     if (archisLaag) kaart.removeLayer(archisLaag);
@@ -586,7 +595,7 @@ async function zetArchis(aan) {
   }
   kv.dataset.archis = 'laden';
   try {
-    archisModule ??= await import('./archis.js?v=1.22.0');
+    archisModule ??= await import('./archis.js?v=1.23.0');
     archisData ??= await archisModule.laadArchis('data/archis-steentijd.json');
     if (!archisAan) { archisData = null; return; }            // inmiddels weer uitgezet
     archisLaag = archisModule.maakArchisLaag(L, archisData, {
@@ -595,8 +604,7 @@ async function zetArchis(aan) {
     archisLaag.addTo(kaart); window.__archisWeak = new WeakRef(archisData); tekenLegenda(); // __archisWeak: voor de geheugentest
   } catch (e) {
     archisAan = false; archisData = null; kv.dataset.archis = 0;
-    toonMelding('archis', 'De laag ARCHIS steentijd laadt nu niet. Probeer het later opnieuw.');
-    const k = document.getElementById('archis'); if (k) k.checked = false;
+    if (bewust) { toonMelding('archis', 'De laag ARCHIS steentijd laadt nu niet. Probeer het later opnieuw.'); const k = document.getElementById('archis'); if (k) k.checked = false; }
   }
 }
 function archisKaartjeHtml(i) {
@@ -1004,8 +1012,8 @@ function toonLagen() {
       <fieldset><legend>Vindplaatsen</legend>
       <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen met ligging uit de bron</label></fieldset>
       <fieldset><legend>ARCHIS steentijd (heel Nederland)</legend>
-      <label><input type="checkbox" id="archis" ${archisAan ? 'checked' : ''}> Alle ARCHIS-meldingen met steentijdvondsten</label>
-      <p class="laag-uitleg">Meldingen uit ARCHIS 1 (2002) en ARCHIS 2 (2002–2015) met een steentijdvondst, ook buiten de gebieden van de atlas. Het gaat om meldingen, niet om gecontroleerde vondsten. Meldingen na 2015 ontbreken. Het bestand (ca. 0,3 MB) komt pas binnen als je dit aanzet.</p></fieldset>
+      <label><input type="checkbox" id="archis" ${archisGewenst() ? 'checked' : ''}> Alle ARCHIS-meldingen met steentijdvondsten</label>
+      <p class="laag-uitleg">Meldingen uit ARCHIS 1 (2002) en ARCHIS 2 (2002–2015) met een steentijdvondst, ook buiten de gebieden van de atlas. Het gaat om meldingen, niet om gecontroleerde vondsten. Meldingen na 2015 ontbreken. De laag staat standaard aan en komt na het eerste beeld op de achtergrond binnen (ca. 0,3 MB). Zet je haar uit, dan onthoudt de atlas dat.</p></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value, true));

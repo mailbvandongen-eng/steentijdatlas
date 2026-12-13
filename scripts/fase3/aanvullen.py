@@ -7,7 +7,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importeer as I
 
-MARKER = 'aanvulling-1.22.0'   # per ronde; 1.21.0: 'aanvulling-1.21.0'; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
+MARKER = 'aanvulling-1.23.0'   # per ronde; 1.22.0: 'aanvulling-1.22.0'; 1.21.0: 'aanvulling-1.21.0'; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
 
 
 def main():

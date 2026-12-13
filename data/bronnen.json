@@ -1864,5 +1864,89 @@
   "doi": "10.17026/AR/MBKVRA",
   "url": "https://archaeology.datastations.nl/api/access/datafile/5470770",
   "opmerking": "Open pdf in DANS Data Station Archeologie (dataset Plangebied Studentenkampweg 3 nabij Uffelte). Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-169",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Prickel, J.D. & Ellenkamp, G.R.",
+  "titel": "Plangebied hydrologische herstelmaatregelen Nieuwe Heide te Best, gemeente Best. Archeologisch vooronderzoek: een bureauonderzoek",
+  "jaar": 2023,
+  "uitgave": "RAAP-rapport 6806, versie 24-08-2023, RAAP Archeologisch Adviesbureau B.V., Weesp",
+  "doi": "10.17026/AR/LNRRA9",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2832535",
+  "opmerking": "Bureauonderzoek met een veldinspectie van zeven boringen; drie deelgebieden (Hartven-Lisseven, noordelijk en zuidelijk ven). Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-170",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "BAAC bv",
+  "titel": "Gemeente Best, controle AVK-verstoringen. Inventariserend veldonderzoek (verkennende fase)",
+  "jaar": 2010,
+  "uitgave": "BAAC-rapport V-10.0185, augustus 2010, BAAC, 's-Hertogenbosch",
+  "doi": "10.17026/DANS-XPU-2NH6",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/2292947",
+  "opmerking": "Per locatie drie boringen om te zien of de bodem verstoord is; geen vondstonderzoek. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-171",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Oude Rengerink, J.A.M.",
+  "titel": "A50 Eindhoven-Oss. Waarderend archeologisch onderzoek vindplaats 1",
+  "jaar": 1998,
+  "uitgave": "RAAP briefverslag 1998-1714/MW, RAAP Archeologisch Adviesbureau, Amsterdam",
+  "doi": "10.17026/DANS-X25-SZ8F",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/1102508",
+  "opmerking": "Verwijst naar RAAP-rapport 283 (Oude Rengerink 1997) voor de vindplaatsgegevens. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-172",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Hogervorst, M. & Van den Berghe, K.J.",
+  "titel": "Ecoducten N302 en N344 te Nieuw Milligen, gemeente Apeldoorn. Bureauonderzoek en Inventariserend Veldonderzoek, karterend booronderzoek",
+  "jaar": 2018,
+  "uitgave": "Synthegra rapport S170107, Synthegra B.V., Leusden",
+  "doi": "10.17026/DANS-27M-NZGK",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/809166",
+  "opmerking": "Plangebied N302 ligt volgens de RD-coördinaten in het rapport (181650–181900, 468950–469050) deels in het gebied van de atlas. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-173",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "De Boo van Uijen, E.M. (met een bijdrage van P.S. Kubistal)",
+  "titel": "Plangebied Oude Strijper Aa te Strijp, Soerendonk en Gastel. Inventariserend veldonderzoek (verkennende, karterende en waarderende fase)",
+  "jaar": 2023,
+  "uitgave": "BAAC-rapport A-20.0274, versie 1.2, BAAC, 's-Hertogenbosch",
+  "doi": "10.17026/DANS-ZXW-J7XZ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/3592058",
+  "opmerking": "Het rapport meldt dat het niet bekend is of het door de bevoegde overheid is goedgekeurd. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-174",
+  "type": "archis-melding",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed (Archis), melding door BAAC",
+  "titel": "Archis-meldingen Oude Strijper Aa (zaken 4888387100 t/m 4888427100), onderzoek V-20.0264 / A-20.0274",
+  "jaar": 2023,
+  "uitgave": "Afdruk van de Archis-meldingen, bijlage bij het rapport",
+  "doi": "10.17026/DANS-ZXW-J7XZ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/3592094",
+  "opmerking": "Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-175",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "middel",
+  "auteurs": "Bergman, W.A. & Van Putten, M.J.",
+  "titel": "Plangebied de Oude Strijper Aa te Gastel. Archeologisch bureauonderzoek",
+  "jaar": 2018,
+  "uitgave": "BAAC-rapport V-18.0134, BAAC, 's-Hertogenbosch",
+  "doi": "10.17026/DANS-Z7H-CVVQ",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/679078",
+  "opmerking": "Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
  }
 ]

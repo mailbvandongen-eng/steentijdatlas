@@ -407,22 +407,22 @@ for (const [naam, profiel] of PROFIELEN) {
   }
 
 
-  // 1.20.0: kaartlaag ARCHIS steentijd (heel Nederland): standaard uit, bestand pas bij aanzetten
+  // 1.20.0 / 1.23.0: kaartlaag ARCHIS steentijd (heel Nederland): sinds 1.23.0 standaard aan, maar pas na het eerste beeld; uitzetten wordt onthouden
   {
     const archisAanvragen = () => pg.evaluate(() => performance.getEntriesByType('resource').filter(r => /archis/.test(r.name)).length);
     const kv = n => pg.getAttribute('#kaartvlak', 'data-' + n);
     await pg.goto(BASIS + 'index.html');
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
-    await pg.waitForTimeout(800);
-    ok(await archisAanvragen() === 0 && await pg.locator('.archis-canvas').count() === 0, '1.20.0: laag ARCHIS staat standaard uit: 0 aanvragen, geen canvas');
+    ok(await archisAanvragen() === 0 && await pg.locator('.archis-canvas').count() === 0, '1.23.0: bij het eerste beeld (spelden getekend) is de ARCHIS-laag nog niet geladen: 0 aanvragen, geen canvas');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 20000 });
+    ok(await pg.locator('.archis-canvas').count() > 0, '1.23.0: daarna staat de ARCHIS-laag vanzelf aan (standaard aan, op de achtergrond geladen)');
     const cdp = (isTel && naam === 'iPhone 13') ? await ctx.newCDPSession(pg) : null;
     const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Runtime.getHeapUsage')).usedSize; };
     await naarHash('lagen'); await pg.waitForSelector('#archis');
-    ok(!(await pg.locator('#archis').isChecked()) && /ARCHIS 1 .*ARCHIS 2|ARCHIS 1 \(2002\)/.test(await pg.locator('#lagenpagina').textContent()), '1.20.0: Kaartlagen toont de laag, uit, met uitleg over de bronnen');
-    await pg.check('#archis');
+    ok((await pg.locator('#archis').isChecked()) && /ARCHIS 1 .*ARCHIS 2|ARCHIS 1 \(2002\)/.test(await pg.locator('#lagenpagina').textContent()), '1.23.0: Kaartlagen toont de laag, aan, met uitleg over de bronnen');
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 15000 });
     await naarHash('kaart'); await pg.waitForTimeout(500);
-    ok(await archisAanvragen() === 2, `1.20.0: aanzetten haalt alleen code en gegevens op (${await archisAanvragen()} aanvragen)`);
+    ok(await archisAanvragen() === 2, `1.23.0: de laag haalt alleen code en gegevens op (${await archisAanvragen()} aanvragen)`);
     ok(await kv('archis-modus') === 'groepen' && Number(await kv('archis')) > 10 && Number(await kv('archis')) < 400, `1.20.0: heel Nederland: ${await kv('archis')} groepen met teller, geen losse punten`);
     // tik op een groep: de kaart zoomt in
     const [gx, gy] = (await kv('archis-voorbeeld')).split(',').map(Number);
@@ -474,6 +474,13 @@ for (const [naam, profiel] of PROFIELEN) {
     if (cdp) { // gegevens zijn echt losgelaten: na een GC bestaat het object niet meer (ArrayBuffers tellen niet mee in de JS-heap, daarom een WeakRef)
       let weg = false; for (let i = 0; i < 4 && !weg; i++) { await heap(); weg = await pg.evaluate(() => window.__archisWeak.deref() === undefined); await pg.waitForTimeout(200); }
       ok(weg, '1.20.0: geheugen komt vrij bij uitzetten (gegevens na uitzetten door de GC opgeruimd)'); }
+    // 1.23.0: een bewuste keuze (uitgezet) wordt onthouden: na herladen blijft de laag uit en komen er geen aanvragen
+    ok(await pg.evaluate(() => JSON.parse(localStorage.getItem('steentijdatlas.filters.v1') || '{}').archis === false), '1.23.0: uitzetten wordt bewaard (F.archis = false)');
+    await pg.goto(BASIS + 'index.html'); await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    await pg.waitForFunction(() => document.querySelector('#kaartvlak')?.dataset.details === 'geladen', null, { timeout: 15000 }); await pg.waitForTimeout(2500);
+    ok(await archisAanvragen() === 0 && await pg.locator('.archis-canvas').count() === 0, '1.23.0: na herladen blijft de uitgezette ARCHIS-laag uit (0 aanvragen)');
+    await naarHash('lagen'); await pg.waitForSelector('#archis');
+    ok(!(await pg.locator('#archis').isChecked()), '1.23.0: Kaartlagen toont de laag uit na een bewuste keuze');
     await naarHash('gebieden'); // de volgende test verwacht Gebieden als vorig scherm
   }
 

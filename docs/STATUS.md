@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.22.0)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.23.0)
+
+**Nieuw in 1.23.0:** DANS-verdiepingsronde D2 (na D2 nog 81 open): Stuifzand bij Gastel (BAAC A-20.0274 Oude Strijper Aa: mesolithische vuursteenclusters in deelgebied 4, ca. 70-90 m van het vlak), Nieuwe Heide (RAAP 2023: oude landduinen met podzol; Houtens 1998 verstoord) en Nieuw Milligsche Zand (Synthegra 2018: dik stuifzand, geen indicatoren); De Riegels, Hijkerveld en Aalden doorzocht zonder nieuwe steentijdvondsten. De laag ARCHIS steentijd staat nu standaard aan (na het eerste beeld geladen; uitzetten wordt onthouden). Niet getest: echt op Bobs iPhone.
 
 **Nieuw in 1.22.0:** DANS-verdiepingsronde D1 (`docs/wachtrij-dans-verdieping.json`, 93 actieve stuifzanden met alleen ARCHIS/AMK-bronnen; na D1 nog 87 open): verhalen uit rapporten voor Stroesche Zand (BAAC Stroe-Wolweg 2021: Mesolithicum, Midden-Neolithicum A, klokbeker), Uffelterveen (RAAP 2024: vuursteen in stuifzand), Weerter- en Budelerbergen (Mildner 1996 via Hissel e.a. 2012, tweedehands) en Loozerheide (bureauonderzoek 2013); Quin en Het Zand (Aa en Hunze) doorzocht zonder nieuwe steentijdvondsten. Laadtijd mediaan 3,11 s. Niet getest: echt op Bobs iPhone.
 

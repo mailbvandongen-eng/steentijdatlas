@@ -2,6 +2,17 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.23.0',
+    date: '2026-12-13',
+    title: 'Meer verhalen uit opgravingsrapporten',
+    notes: [
+      'Drie stuifzanden kregen een verhaal uit DANS-rapporten: Stuifzand bij Gastel, Nieuwe Heide en Nieuw Milligsche Zand.',
+      'Bij Gastel vond BAAC in 2020 en 2021 vlak bij het zand een plek van jagers uit het Midden-Mesolithicum, met vuursteen en kwartsiet uit België. Bij de Nieuwe Heide zijn de duinen volgens boringen oud, geen jong stuifzand. Bij Nieuw Milligen ligt het stuifzand minstens 2 m dik.',
+      'Bij De Riegels, Hijkerveld en het stuifzand ten noordwesten van Aalden stond in DANS niets nieuws.',
+      'De laag ARCHIS steentijd staat nu standaard aan. Ze komt na het eerste beeld op de achtergrond binnen. Zet je haar uit, dan blijft ze uit.',
+    ],
+  },
+  {
     version: '1.22.0',
     date: '2026-12-13',
     title: 'Verhalen uit opgravingsrapporten',

@@ -1,5 +1,5 @@
 {
- "toelichting": "DANS-verdiepingswachtrij (Bob 13-12-2026): actieve stuifzanden (cat1) die alleen ARCHIS/AMK-bronnen hebben. Per gebied: DANS doorzoeken op ligging (dans_vak.py) en op naam/plaats, rapporten lezen, aanvullen.py. Volgorde: aantal vindplaatsen (ARCHIS + AMK), daarna oppervlakte. Maken: scripts/fase3/dans_verdieping_lijst.py. Ronde D1 (1.22.0, 13-12-2026): de bovenste zes. Volgende rondes: bovenste open gebieden. Status: open, uitgewerkt, doorzocht-niets.",
+ "toelichting": "DANS-verdiepingswachtrij (Bob 13-12-2026): actieve stuifzanden (cat1) die alleen ARCHIS/AMK-bronnen hebben. Per gebied: DANS doorzoeken op ligging (dans_vak.py) en op naam/plaats, rapporten lezen, aanvullen.py. Volgorde: aantal vindplaatsen (ARCHIS + AMK), daarna oppervlakte. Maken: scripts/fase3/dans_verdieping_lijst.py. Ronde D1 (1.22.0, 13-12-2026): de bovenste zes. Ronde D2 (1.23.0, 13-12-2026): de volgende zes. Volgende rondes: bovenste open gebieden. Status: open, uitgewerkt, doorzocht-niets.",
  "bijgewerkt": "2026-12-13",
  "gebieden": [
   {
@@ -68,9 +68,9 @@
    "gemeente": "Coevorden",
    "oppervlakte_ha": 46.5,
    "vindplaatsen": 13,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: de rapporten bij Meppen (De Steekproef 2005 Nooitgedacht/De Palms, ca. 290-400 m van het vlak, geen vondsten; Transect 1398 Mepperdennen bureauonderzoek; Nijmaten 1; Mepperstraat 20; Mepperdennenweg) geven geen steentijdvondsten in of bij dit vlak."
   },
   {
    "id": "GB-0105",
@@ -78,9 +78,9 @@
    "gemeente": "Son en Breugel",
    "oppervlakte_ha": 722.8,
    "vindplaatsen": 12,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "DANS ronde D2 (1.23.0): RAAP 6806 (2023, Hartven-Lisseven: oude landduinen met podzol), BAAC V-10.0185 (2010, intacte landduinen Langven/Nieuwe Heide), RAAP briefverslag 1998-1714 (waardering Houtens, verstoord). Geen nieuwe vindplaats."
   },
   {
    "id": "GB-0285",
@@ -88,9 +88,9 @@
    "gemeente": "Midden-Drenthe",
    "oppervlakte_ha": 114.6,
    "vindplaatsen": 11,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: geen dataset met punt in het vak +250 m; op naam alleen De Steekproef 2001 (bezoekerscentrum Hijkerveld) en 2005 (dienstwoning schaapherder, ca. 370 m): geen prehistorische sporen, alleen natuurlijk vuursteen."
   },
   {
    "id": "GB-0766",
@@ -98,9 +98,9 @@
    "gemeente": "Coevorden",
    "oppervlakte_ha": 25.5,
    "vindplaatsen": 10,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: Antea 2022 fietspad Gelpenberg (ca. 120 m; geen steentijdvondsten, noemt alleen ARCHIS/AMK van het golfterrein), Grontmij 2008 Gelpenberg, Synthegra/Aelderholt 2004 en golfterrein Aalden 2012: geen indicatoren."
   },
   {
    "id": "GB-0232",
@@ -108,9 +108,9 @@
    "gemeente": "Heeze-Leende",
    "oppervlakte_ha": 142.7,
    "vindplaatsen": 9,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "DANS ronde D2 (1.23.0): BAAC A-20.0274 Oude Strijper Aa (2023): mesolithische vuursteenclusters in deelgebied 4 (ca. 70-90 m van het vlak) plus twee neolithische stukken; BAAC V-18.0134 bureauonderzoek (duinen ten westen van deelgebied 4)."
   },
   {
    "id": "GB-0115",
@@ -118,9 +118,9 @@
    "gemeente": "Apeldoorn",
    "oppervlakte_ha": 494.8,
    "vindplaatsen": 8,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "DANS ronde D2 (1.23.0): Synthegra S170107 (2018, ecoduct N302: dik stuifzand, geen indicatoren). Andere rapporten (Achterste Steenberg, Asselseweg 35 Kootwijk) zonder steentijdvondsten."
   },
   {
    "id": "GB-0129",
