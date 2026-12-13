@@ -128,9 +128,9 @@
    "gemeente": "Venray",
    "oppervlakte_ha": 336.5,
    "vindplaatsen": 8,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "uitgewerkt",
+   "datum": "2026-12-13",
+   "notitie": "DANS ronde D3 (1.24.0): Synthegra 2006-100 (Spurkterdijk, westrand Boschhuizer Bergen, ca. 70 m van het vlak): dun stuifzand (20-55 cm), geen indicatoren. Geen steentijdvondsten; De Nijverheid (157 m) en Keizersveld (366 m) buiten 100 m."
   },
   {
    "id": "GB-0222",
@@ -138,9 +138,9 @@
    "gemeente": "Midden-Drenthe",
    "oppervlakte_ha": 154.8,
    "vindplaatsen": 8,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: Hooghalen Asserweg (2006, ca. 97 m): zes boringen, bodem sterk verstoord, geen indicatoren. De ARCHIS-meldingen uit de omgeving die het rapport noemt zijn niet als nieuwe vindplaats opgenomen (402825 staat al in de atlas). Overige rapporten bij Hooghalen op 315 m of meer."
   },
   {
    "id": "GB-0131",
@@ -148,9 +148,9 @@
    "gemeente": "Elburg",
    "oppervlakte_ha": 335.6,
    "vindplaatsen": 7,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: Bureau voor Archeologie 808 (Kuijlmansweg 2, ca. 79 m, dekzandvlakte met enkeerdgrond) en ArGeoBoor 1312 (Badweg 11) en BvA 1043 (Berkenweg 7), beide ca. 102-104 m: geen archeologische indicatoren; Berkenweg 9-13 (14 m) is niet openbaar. De mesolithische meldingen bij De Zoom (AMK 3405) staan al in de atlas."
   },
   {
    "id": "GB-0360",
@@ -158,9 +158,9 @@
    "gemeente": "Midden-Drenthe",
    "oppervlakte_ha": 84.1,
    "vindplaatsen": 7,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: Synthegra S150107 Orvelterveld 3 (2016, ca. 118 m): bodem verstoord, geen indicatoren; AMK-terrein 9584 (Orvelterzand, Laat-Paleolithicum) noemt het rapport alleen als bekend. Andere rapporten op 1 km of meer."
   },
   {
    "id": "GB-0910",
@@ -168,9 +168,9 @@
    "gemeente": "Midden-Drenthe",
    "oppervlakte_ha": 17.5,
    "vindplaatsen": 6,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: geen dataset met punt binnen 1,5 km van het vlak; op naam (Hijken, Hijkerzand, Hijkerveld) alleen rapporten op 1,5 km of meer."
   },
   {
    "id": "GB-0125",
@@ -178,9 +178,9 @@
    "gemeente": "Ede",
    "oppervlakte_ha": 362.0,
    "vindplaatsen": 5,
-   "status": "open",
-   "datum": null,
-   "notitie": null
+   "status": "doorzocht-niets",
+   "datum": "2026-12-13",
+   "notitie": "DANS doorzocht 2026-12-13, niets aanvullends: RAAP 2539 Tracé N310 Papendal-Otterlo (2012, ca. 25 m van het vlak): bureau- en booronderzoek zonder steentijdvondsten of indicatoren (noemt ARCHIS-meldingen binnen 1 km); Natuurbegraafplaats Heidepol (365 m)."
   },
   {
    "id": "GB-0183",

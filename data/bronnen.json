@@ -1948,5 +1948,17 @@
   "doi": "10.17026/DANS-Z7H-CVVQ",
   "url": "https://archaeology.datastations.nl/api/access/datafile/679078",
   "opmerking": "Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-176",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Hensen, G. (auteur); Van der Kuijl, E.E.A. (eindredactie)",
+  "titel": "Karterend inventariserend veldonderzoek Spurkterdijk te Venray. Definitief rapport",
+  "jaar": 2006,
+  "uitgave": "Synthegra Archeologie Rapport 176100 (Synthegra 2006-100), Synthegra Archeologie bv, Weert",
+  "doi": "10.17026/DANS-2BB-9VFE",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/986168",
+  "opmerking": "Plangebied van ca. 1,5 ha aan de westrand van de Boschhuizer Bergen; volgens de DANS-metadata ca. 70 m van het vlak van de atlas. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
  }
 ]

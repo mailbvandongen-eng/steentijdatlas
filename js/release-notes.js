@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.24.0',
+    date: '2026-12-13',
+    title: 'ARCHIS-laag eerder zichtbaar',
+    notes: [
+      'De laag ARCHIS steentijd staat nu veel sneller op de kaart: op een trage 4G-verbinding na ongeveer 5,6 seconden, eerst was dat ruim 11. De gebiedsspelden komen net zo snel als eerst.',
+      'Bij de Boschhuizerbergen bleek uit boringen in 2006 dat het stuifzand aan de westrand maar 20 tot 55 cm dik is, zonder sporen van mensen.',
+      'Bij vijf andere stuifzanden (Grote Zand, Doornspijksche Heide, Orvelterzand, Zuid Hijkerzand en Planken Wambuis) stond in DANS niets nieuws over de steentijd.',
+    ],
+  },
+  {
     version: '1.23.0',
     date: '2026-12-13',
     title: 'Meer verhalen uit opgravingsrapporten',

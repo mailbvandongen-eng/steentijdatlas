@@ -5,9 +5,10 @@
 const PUNTEN_ZOOM = 10, CEL = 60, PAD = 0.25;
 const MATERIAAL = ['Vuursteen', 'Steen (geen vuursteen)', 'Aardewerk', 'Overig (bijvoorbeeld bot of hout)'];
 
-export async function laadArchis(url) {
-  const r = await fetch(url, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(`Kon ${url} niet laden (${r.status})`);
+// bron: de url, of een al gestarte fetch (1.24.0: app.js haalt de gegevens op terwijl de code nog laadt)
+export async function laadArchis(bron) {
+  const r = await (typeof bron === 'string' ? fetch(bron, { cache: 'no-cache' }) : bron);
+  if (!r.ok) throw new Error(`Kon ${r.url} niet laden (${r.status})`);
   const d = await r.json();
   const n = d.n, lat = new Float64Array(n), lon = new Float64Array(n), nr = new Int32Array(n);
   let a = 0, b = 0, c = 0;

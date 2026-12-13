@@ -411,10 +411,13 @@ for (const [naam, profiel] of PROFIELEN) {
   {
     const archisAanvragen = () => pg.evaluate(() => performance.getEntriesByType('resource').filter(r => /archis/.test(r.name)).length);
     const kv = n => pg.getAttribute('#kaartvlak', 'data-' + n);
+    await pg.addInitScript(() => { const mo = new MutationObserver(() => { if (document.querySelector('#kaartvlak .speld, #kaartvlak .kgroep')) { window.__eersteSpeld = performance.now(); mo.disconnect(); } }); mo.observe(document, { childList: true, subtree: true }); });
     await pg.goto(BASIS + 'index.html');
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
-    ok(await archisAanvragen() === 0 && await pg.locator('.archis-canvas').count() === 0, '1.23.0: bij het eerste beeld (spelden getekend) is de ARCHIS-laag nog niet geladen: 0 aanvragen, geen canvas');
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 20000 });
+    const tijden = await pg.evaluate(() => ({ speld: window.__eersteSpeld, aanvraag: Math.min(...performance.getEntriesByType('resource').filter(r => /archis-steentijd/.test(r.name)).map(r => r.startTime)) }));
+    ok(tijden.speld > 0 && tijden.aanvraag >= tijden.speld - 1, `1.24.0: de ARCHIS-laag wordt niet vóór de spelden opgehaald (spelden ${Math.round(tijden.speld)} ms, aanvraag ${Math.round(tijden.aanvraag)} ms)`);
+    ok(tijden.aanvraag - tijden.speld < 1000, `1.24.0: en wel direct daarna (${Math.round(tijden.aanvraag - tijden.speld)} ms later)`);
     ok(await pg.locator('.archis-canvas').count() > 0, '1.23.0: daarna staat de ARCHIS-laag vanzelf aan (standaard aan, op de achtergrond geladen)');
     const cdp = (isTel && naam === 'iPhone 13') ? await ctx.newCDPSession(pg) : null;
     const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Runtime.getHeapUsage')).usedSize; };

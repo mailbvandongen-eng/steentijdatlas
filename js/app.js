@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.23.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.24.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -57,8 +57,13 @@ async function start() {
     window.addEventListener('hashchange', route);
     matchMedia('(max-width:800px)').addEventListener('change', () => { route(true); setTimeout(() => kaart.invalidateSize(), 50); });
     route();
+    // 1.24.0: de ARCHIS-laag komt direct na het eerste beeld. Het gegevensbestand (317 KB) wordt meteen opgehaald en krijgt de lijn voor zich;
+    // bijlagen, begrenzingen en details volgen zodra het binnen is (op 4G 1,6 Mbit/s deelden ze de lijn en duurde de laag 11,5 s).
+    archisRuw = archisGewenst() ? fetch('data/archis-steentijd.json', { cache: 'no-cache' }) : null;
+    const archisBinnen = archisRuw ? archisRuw.then(r => r.clone().blob()).catch(() => {}) : Promise.resolve();
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(archisStart, 0)));
     // 1.19.1: de spelden staan er nu al; vindplaatsen, vondsten, bronnen en foto's komen daarna, en dan de begrenzingen en details
-    bijlagenLaden().finally(() => { Promise.allSettled([vlakkenLaden(), detailsLaden()]).then(archisStart); });
+    archisBinnen.then(() => bijlagenLaden()).finally(() => { Promise.allSettled([vlakkenLaden(), detailsLaden()]); });
   } catch (e) {
     werk.dataset.scherm = 'pagina';
     inhoud.innerHTML = `<div class="kader waarsch"><b>De atlas kon niet laden.</b><br>${esc(e.message)}<br><small>Open de site via een webserver (zie README), niet als los bestand.</small></div>`;
@@ -578,10 +583,9 @@ function toonVpKaartje(id, deel = null) {
 const archisGewenst = () => F.archis !== false;
 function archisStart() {
   if (!archisGewenst() || archisAan) return;
-  const start = () => { if (archisGewenst() && !archisAan) zetArchis(true, false); };
-  (window.requestIdleCallback || (f => setTimeout(f, 200)))(start, { timeout: 2000 });
+  zetArchis(true, false);
 }
-let archisLaag = null, archisData = null, archisModule = null, archisAan = false, archisPopup = null;
+let archisRuw = null, archisLaag = null, archisData = null, archisModule = null, archisAan = false, archisPopup = null;
 const ARCHIS_BRON = { A1: ['ARCHIS 1 (stand 2002, Brandt & Wiemer)', 'CC BY-SA 4.0', 'https://doi.org/10.17026/DANS-ZAT-AZ7M'], A2: ['ARCHIS 2 (RCE, 2002–2015)', 'CC0 1.0', 'https://doi.org/10.17026/DANS-Z59-VTS9'] };
 async function zetArchis(aan, bewust = true) {
   archisAan = aan;
@@ -595,8 +599,12 @@ async function zetArchis(aan, bewust = true) {
   }
   kv.dataset.archis = 'laden';
   try {
-    archisModule ??= await import('./archis.js?v=1.23.0');
-    archisData ??= await archisModule.laadArchis('data/archis-steentijd.json');
+    // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
+    const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
+    const modBelofte = archisModule || import('./archis.js?v=1.24.0');
+    const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
+    archisModule = await modBelofte;
+    archisData = await dataBelofte;
     if (!archisAan) { archisData = null; return; }            // inmiddels weer uitgezet
     archisLaag = archisModule.maakArchisLaag(L, archisData, {
       attributie: 'Meldingen: <a href="https://doi.org/10.17026/DANS-Z59-VTS9" target="_blank" rel="noopener">ARCHIS 2 (RCE, CC0)</a>, <a href="https://doi.org/10.17026/DANS-ZAT-AZ7M" target="_blank" rel="noopener">ARCHIS 1 (CC BY-SA 4.0)</a>',

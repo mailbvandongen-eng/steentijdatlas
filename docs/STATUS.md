@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.23.0)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.24.0)
+
+**Nieuw in 1.24.0:** de ARCHIS-laag (standaard aan) is op de emulatie (4G 1,6 Mbit/s, CPU 4x) na ca. 5,6 s zichtbaar (was 11,5 s): het gegevensbestand wordt direct na het eerste beeld opgehaald en krijgt de lijn voor zich, bijlagen, begrenzingen en details volgen daarna; tijd tot spelden onveranderd (3,10 s). DANS-verdiepingsronde D3 (na D3 nog 75 open): Boschhuizerbergen (Synthegra 2006, Spurkterdijk: stuifzand 20-55 cm, geen indicatoren); Grote Zand, Doornspijksche Heide, Orvelterzand, Zuid Hijkerzand en Planken Wambuis doorzocht zonder nieuwe steentijdvondsten. Niet getest: echt op Bobs iPhone.
 
 **Nieuw in 1.23.0:** DANS-verdiepingsronde D2 (na D2 nog 81 open): Stuifzand bij Gastel (BAAC A-20.0274 Oude Strijper Aa: mesolithische vuursteenclusters in deelgebied 4, ca. 70-90 m van het vlak), Nieuwe Heide (RAAP 2023: oude landduinen met podzol; Houtens 1998 verstoord) en Nieuw Milligsche Zand (Synthegra 2018: dik stuifzand, geen indicatoren); De Riegels, Hijkerveld en Aalden doorzocht zonder nieuwe steentijdvondsten. De laag ARCHIS steentijd staat nu standaard aan (na het eerste beeld geladen; uitzetten wordt onthouden). Niet getest: echt op Bobs iPhone.
 
