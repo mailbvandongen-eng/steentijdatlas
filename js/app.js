@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.19.2';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.20.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -384,6 +384,7 @@ function tekenGebieden() {
     markers.set(p.id, lagen.map(x => x[1]));
   }
   document.getElementById('kaartvlak').dataset.getekend = markers.size; // voor de tests: aantal getekende gebieden
+  archisLaag?.herteken(); // filters (periode, vondsttype) gelden ook voor de ARCHIS-laag
   requestAnimationFrame(plaatsLabels);
   hergroepeer();
   zetFilterTellers();
@@ -456,7 +457,7 @@ function vpZichtbaar(vp) {
   if (F.vondsttype && !vs.some(v => v.vondsttype === F.vondsttype)) return false;
   return true;
 }
-let vpGeselecteerd = null;
+let vpGeselecteerd = null, vpDeel = null; // vpDeel: welk punt van een MultiPoint-vindplaats is aangetikt (0-gebaseerd); null = geen enkel (alle punten even licht)
 function tekenVindplaatsen() {
   if (!vpLaag) return;
   vpLaag.clearLayers();
@@ -468,14 +469,16 @@ function tekenVindplaatsen() {
     if (!opKaart(vp) || !vpZichtbaar(vp)) continue;
     const p = vp.properties;
     if (!dichtbij && p.gebied_id !== geselecteerd && p.id !== vpGeselecteerd) continue;
-    const r = STRAAL[p.ligging.nauwkeurigheid], st = vpStatus(vp), actief = p.id === vpGeselecteerd;
+    const r = STRAAL[p.ligging.nauwkeurigheid], st = vpStatus(vp), gekozen = p.id === vpGeselecteerd;
     vpPunten(vp).forEach(([lon, lat], i) => {
-      if (r && (actief || r >= 500)) L.circle([lat, lon], { radius: r, interactive: false, className: 'vp-cirkel' + (actief ? ' actief' : ''), color: 'currentColor', weight: actief ? 2 : 1.2, dashArray: '4 4', fillOpacity: actief ? .14 : .07 }).addTo(vpLaag);
+      const actief = gekozen && (vpDeel === null ? vpPunten(vp).length === 1 : i === vpDeel), mee = gekozen && !actief;
+      // één cirkel: alleen de nauwkeurigheid van het aangetikte punt, lichte vulling met dunne rand
+      if (r && actief) L.circle([lat, lon], { radius: r, interactive: false, className: 'vp-cirkel', color: 'currentColor', weight: 1, opacity: .75, fillOpacity: .12 }).addTo(vpLaag);
       const label = p.ligging.labels?.[i];
-      L.marker([lat, lon], { icon: L.divIcon({ className: 'vp-ico', iconSize: [30, 30], iconAnchor: [15, 15], html: `<span class="vp-sym st-${st}${actief ? ' actief' : ''}"></span>` }),
-        title: p.naam + (label ? ` (${label})` : ''), alt: p.naam, zIndexOffset: actief ? 900 : 600, riseOnHover: true })
-        .bindTooltip(esc(p.naam) + (label ? ` · ${esc(label)}` : ''), { direction: 'top', offset: [0, -10], className: 'lbl' })
-        .on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); kiesVindplaats(p.id); })
+      L.marker([lat, lon], { icon: L.divIcon({ className: 'vp-ico', iconSize: [30, 30], iconAnchor: [15, 15], html: `<span class="vp-sym st-${st}${actief ? ' actief' : ''}${mee ? ' mee' : ''}"></span>` }),
+        title: p.naam + (label ? ` (${label})` : ''), alt: p.naam, zIndexOffset: actief ? 900 : mee ? 700 : 600, riseOnHover: true })
+        .bindTooltip(esc(p.naam) + (label ? ` · ${esc(label)}` : ''), { direction: 'top', offset: [0, -8], className: 'lbl' })
+        .on('click', e => { if (e.originalEvent) L.DomEvent.stop(e.originalEvent); kiesVindplaats(p.id, vpPunten(vp).length > 1 ? i : null); })
         .addTo(vpLaag);
       n++;
     });
@@ -483,16 +486,42 @@ function tekenVindplaatsen() {
   vpLaag.addTo(kaart);
   kv.dataset.vindplaatsen = n; // voor de tests: aantal getekende punten
 }
-function kiesVindplaats(id) {
+function kiesVindplaats(id, deel = null) {
   geenVlucht = true;
-  if (huidig().startsWith('kaart-')) vervang('kaart-' + id); else location.hash = 'kaart-' + id;
+  const h = 'kaart-' + id + (deel === null ? '' : '_' + deel); // MultiPoint: _<n> = het aangetikte deelpunt
+  if (huidig().startsWith('kaart-')) vervang(h); else location.hash = h;
 }
 function vliegNaarVp(vp) {
   const pts = vpPunten(vp).map(([lon, lat]) => L.latLng(lat, lon)), m = mobiel();
-  const z = Math.max(kaart.getZoom(), STRAAL[vp.properties.ligging.nauwkeurigheid] >= 500 ? 13 : 15);
-  if (pts.length > 1) { kaart.flyToBounds(L.latLngBounds(pts), m ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 190], duration: .6, maxZoom: 15 } : { padding: [40, 40], duration: .6, maxZoom: 15 }); return; }
-  if (m) { const q = kaart.project(pts[0], z).add([0, 70]); kaart.flyTo(kaart.unproject(q, z), z, { duration: .6 }); }
-  else kaart.flyTo(pts[0], z, { duration: .6 });
+  const r = STRAAL[vp.properties.ligging.nauwkeurigheid] || 0;
+  const z = Math.max(kaart.getZoom(), r >= 500 ? 13 : 15);
+  if (pts.length > 1 && vpDeel === null) { kaart.flyToBounds(L.latLngBounds(pts), m ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 190], duration: .6, maxZoom: 15 } : { padding: [40, 40], duration: .6, maxZoom: 15 }); return; }
+  const pt = pts[vpDeel ?? 0];
+  if (m) kaart.flyTo(vliegDoel(pt, z, r), z, { duration: .6 });
+  else kaart.flyTo(pt, z, { duration: .6 });
+}
+// Telefoon: waar moet het punt (met zijn cirkel) staan zodat het niet onder het vaste kaartje, de zoekbalk of de knoppen valt?
+function vrijGebied() {
+  const c = kaart.getContainer().getBoundingClientRect(), W = c.width, H = c.height;
+  const kt = document.getElementById('kaartje');
+  const kb = kt && !kt.hidden ? kt.getBoundingClientRect() : null, zk = document.querySelector('.kaartzoek')?.getBoundingClientRect();
+  return { W, H, boven: (zk ? zk.bottom - c.top : 0) + 22, onder: kb ? kb.top - c.top - 14 : H - 14, rechts: W - 66, links: 16 };
+}
+function doelPunt(pp, z, lat, straalM) { // waar op het scherm moet het punt (met zijn cirkel) staan, gegeven waar het nu staat (pp)
+  const v = vrijGebied();
+  const rpx = straalM ? straalM / (40075016.686 * Math.cos(lat * Math.PI / 180) / (256 * 2 ** z)) : 0, rr = Math.min(rpx, 90);
+  const lo = v.boven + rr, hi = v.onder - rr;
+  const y = hi >= lo ? Math.min(Math.max(pp.y, lo), hi) : (lo + hi) / 2;
+  return L.point(Math.min(Math.max(pp.x, v.links + rr / 2), v.rechts - rr / 2), y);
+}
+function vliegDoel(pt, z, straalM) { // nieuw kaartmiddelpunt (flyTo) zodat het punt op een vrije plek staat
+  const midden = kaart.getSize().divideBy(2), doel = doelPunt(midden, z, pt.lat, straalM);
+  return kaart.unproject(kaart.project(pt, z).subtract(doel.subtract(midden)), z);
+}
+function schuifBoven(ll, straalM) { // tik: de kaart schuift mee (zonder te zoomen) tot het punt boven het kaartje staat
+  if (!mobiel()) return;
+  const z = kaart.getZoom(), pp = kaart.latLngToContainerPoint(ll), d = pp.subtract(doelPunt(pp, z, ll.lat, straalM));
+  if (Math.abs(d.x) > 2 || Math.abs(d.y) > 2) kaart.panBy(d, { animate: true, duration: .4 });
 }
 // korte beschrijving van wat er gevonden is: perioden/culturen en vondsttypen
 function vpSamenvatting(vp) {
@@ -505,8 +534,9 @@ function vpSamenvatting(vp) {
 }
 const bronLinks = lijst => (lijst || []).map(r => { const b = D.bron.get(r.id); return `<a class="bref kort" href="#bron-${esc(r.id)}" title="${esc(bronKort(b))}: ${esc(b?.titel)}">${esc(r.id)}</a>`; }).join(' ');
 
-function toonVpKaartje(id) {
+function toonVpKaartje(id, deel = null) {
   const el = $('#kaartje'), vp = D.vp.get(id);
+  if (el.dataset.archis) sluitArchisKaartje();
   const g = vp && D.gebied.get(vp.properties.gebied_id);
   werk.classList.toggle('kaartje-open', !!g); if (g) zetBronvermelding(false);
   if (!g) { el.hidden = true; el.innerHTML = ''; return; }
@@ -514,7 +544,7 @@ function toonVpKaartje(id) {
   const p = vp.properties, l = p.ligging, s = vpSamenvatting(vp), st = vpStatus(vp);
   el.classList.remove('met-foto');
   el.innerHTML = `<div class="kaartje-link vp-kaartje" style="--c:${D.categorie.get(g.properties.categorie).kleur}">
-      <span class="kaartje-kop"><b>${esc(p.naam)}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
+      <span class="kaartje-kop"><b>${esc(p.naam)}${deel !== null && l.labels?.[deel] ? ` <span class="vp-deel">${esc(l.labels[deel])}</span>` : ''}</b><span class="badge st-${st}" title="${esc(D.status.get(st)?.naam)}">${st}</span></span>
       <small>${[s.per.join(', '), s.cul.join(', ')].filter(Boolean).map(esc).join(' · ') || 'Periode niet bekend'}${s.n ? ` · <b>${s.n}</b> vondst${s.n > 1 ? 'en' : ''}` : ''}</small>
       ${s.typen.length ? `<small class="vp-typen">${esc(s.typen.slice(0, 4).join(', '))}${s.typen.length > 4 ? ' …' : ''}</small>` : ''}
       <small class="vp-ligging">${ICO.pin}<span>Ligging ${esc(l.nauwkeurigheid)} · bron ${bronLinks(l.bronnen)}</span></small>
@@ -522,6 +552,69 @@ function toonVpKaartje(id) {
     <button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
   el.hidden = false;
   $('#kaartje-sluit').onclick = () => vervang('kaart');
+}
+
+// ---------- ARCHIS steentijd, heel Nederland (1.20.0) ----------
+// Aparte kaartlaag, standaard uit. Bestand en code komen pas bij het aanzetten binnen (data/archis-steentijd.json, js/archis.js); uitzetten geeft het geheugen vrij.
+let archisLaag = null, archisData = null, archisModule = null, archisAan = false, archisPopup = null;
+const ARCHIS_BRON = { A1: ['ARCHIS 1 (stand 2002, Brandt & Wiemer)', 'CC BY-SA 4.0', 'https://doi.org/10.17026/DANS-ZAT-AZ7M'], A2: ['ARCHIS 2 (RCE, 2002–2015)', 'CC0 1.0', 'https://doi.org/10.17026/DANS-Z59-VTS9'] };
+async function zetArchis(aan) {
+  archisAan = aan;
+  const kv = document.getElementById('kaartvlak');
+  if (!aan) {
+    if (archisLaag) kaart.removeLayer(archisLaag);
+    archisLaag = null; archisData = null; kv.dataset.archis = 0; kv.dataset.archisModus = '';
+    sluitArchisKaartje(); tekenLegenda();
+    return;
+  }
+  kv.dataset.archis = 'laden';
+  try {
+    archisModule ??= await import('./archis.js?v=1.20.0');
+    archisData ??= await archisModule.laadArchis('data/archis-steentijd.json');
+    if (!archisAan) { archisData = null; return; }            // inmiddels weer uitgezet
+    archisLaag = archisModule.maakArchisLaag(L, archisData, {
+      attributie: 'Meldingen: <a href="https://doi.org/10.17026/DANS-Z59-VTS9" target="_blank" rel="noopener">ARCHIS 2 (RCE, CC0)</a>, <a href="https://doi.org/10.17026/DANS-ZAT-AZ7M" target="_blank" rel="noopener">ARCHIS 1 (CC BY-SA 4.0)</a>',
+      filters: () => ({ perioden: F.perioden, vondsttype: F.vondsttype }), bij: kiesArchis });
+    archisLaag.addTo(kaart); window.__archisWeak = new WeakRef(archisData); tekenLegenda(); // __archisWeak: voor de geheugentest
+  } catch (e) {
+    archisAan = false; archisData = null; kv.dataset.archis = 0;
+    toonMelding('archis', 'De laag ARCHIS steentijd laadt nu niet. Probeer het later opnieuw.');
+    const k = document.getElementById('archis'); if (k) k.checked = false;
+  }
+}
+function archisKaartjeHtml(i) {
+  const b = archisModule.beschrijf(archisData, i, id => D.vondsttype.get(id)?.naam);
+  const bron = ARCHIS_BRON[b.bron], g = b.gebied && D.gebied.get(b.gebied);
+  const nr = String(b.nummer);
+  return `<div class="kaartje-link vp-kaartje archis-kaartje" style="--c:var(--archis)">
+      <span class="kaartje-kop"><b>ARCHIS-melding ${esc(nr)}</b><span class="badge st-O" title="Melding uit de ARCHIS-database; de vondsten zelf zijn niet opnieuw bekeken">${b.bron === 'A2' ? 'ARCHIS 2' : 'ARCHIS 1'}</span></span>
+      <small>${esc(b.perioden.slice(0, 3).join('; ') || 'Periode niet bekend')}${b.perioden.length > 3 ? ' …' : ''}</small>
+      <small class="vp-typen">${esc(b.soorten.join(' · ') || 'Soort vondst niet bekend')}</small>
+      <small class="vp-ligging">${ICO.pin}<span>Ligging ca. 100 m (aangenomen) · <a href="${bron[2]}" target="_blank" rel="noopener">${esc(bron[0])}</a>, ${bron[1]}</span></small>
+      ${g ? `<a class="kaartje-meer" href="#gebied-${esc(g.properties.id)}">${esc(g.properties.naam)} ${ICO.verder}</a>` : ''}</div>`;
+}
+function kiesArchis(i, e) {
+  if (i < 0) { sluitArchisKaartje(false); return; }
+  const ll = L.latLng(archisData.lat[i], archisData.lon[i]);
+  if (mobiel()) {
+    const el = $('#kaartje'); legendaOpen && zetLegenda(false); zetBronvermelding(false);
+    if (huidig().startsWith('kaart-')) vervang('kaart');
+    werk.classList.add('kaartje-open'); el.classList.remove('met-foto');
+    el.innerHTML = archisKaartjeHtml(i) + `<button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
+    el.hidden = false; el.dataset.archis = '1';
+    $('#kaartje-sluit').onclick = () => sluitArchisKaartje();
+    schuifBoven(ll, 100);
+  } else {
+    archisPopup?.remove();
+    archisPopup = L.popup({ className: 'archis-popup', offset: [0, -4], closeButton: true, autoPanPadding: [60, 60] }).setLatLng(ll).setContent(archisKaartjeHtml(i)).openOn(kaart);
+    archisPopup.on('remove', () => { if (archisLaag) archisLaag.kies(-1); });
+  }
+}
+function sluitArchisKaartje(herteken = true) {
+  const el = $('#kaartje');
+  if (el.dataset.archis) { delete el.dataset.archis; el.hidden = true; el.innerHTML = ''; werk.classList.remove('kaartje-open'); }
+  if (archisPopup) { const p = archisPopup; archisPopup = null; p.remove(); }
+  if (herteken && archisLaag && archisLaag.gekozen() >= 0) archisLaag.kies(-1);
 }
 
 // ---------- filters ----------
@@ -614,26 +707,31 @@ function route(alleenOpnieuw = false) {
   const vlucht = !geenVlucht; geenVlucht = false;
   if (soort !== 'kaart') toonKaartje(null);
   if (soort === 'kaart') {
-    const id = h.startsWith('kaart-') ? h.slice(6) : null;
+    const ruwId = h.startsWith('kaart-') ? h.slice(6) : null;
+    const dm = ruwId && /^(VP-\d+)_(\d+)$/.exec(ruwId);   // #kaart-VP-0012_3: het vierde punt van een MultiPoint-vindplaats
+    const id = dm ? dm[1] : ruwId;
     const vp = id && id.startsWith('VP-') ? D.vp.get(id) : null;
-    if (id && id.startsWith('VP-') && !bijlagenKlaar) vpWacht = id;
+    if (id && id.startsWith('VP-') && !bijlagenKlaar) vpWacht = ruwId;
     if (vp && opKaart(vp)) { // vindplaats: punt oplichten, kaartje (telefoon) of gebiedspagina met de vindplaats (desktop)
-      vpGeselecteerd = id;
+      const nieuwDeel = dm && +dm[2] < vpPunten(vp).length ? +dm[2] : null;
+      if (vpGeselecteerd !== id || vpDeel !== nieuwDeel) { vpGeselecteerd = id; vpDeel = nieuwDeel; tekenVindplaatsen(); }
       selecteer(vp.properties.gebied_id);
+      if (m) toonVpKaartje(id, vpDeel); else toonGebied(vp.properties.gebied_id, id);
       if (vlucht) vliegNaarVp(vp);
-      if (m) toonVpKaartje(id); else toonGebied(vp.properties.gebied_id, id);
+      else if (m) schuifBoven(L.latLng(...vpPunten(vp)[vpDeel ?? 0].slice().reverse()), STRAAL[vp.properties.ligging.nauwkeurigheid]);
       if (terugGegaan && scrollPos.has(h)) inhoud.scrollTop = scrollPos.get(h);
       return;
     }
-    if (vpGeselecteerd) { vpGeselecteerd = null; tekenVindplaatsen(); }
+    if (vpGeselecteerd) { vpGeselecteerd = null; vpDeel = null; tekenVindplaatsen(); }
     const f = id && D.gebied.get(id);
     selecteer(f ? id : null);
-    if (f && vlucht) vliegNaar(f);
     if (m) toonKaartje(f ? id : null);
+    if (f && vlucht) vliegNaar(f);
+    else if (m && f) schuifBoven(gebiedPunt(f), 0);
     else if (f) toonGebied(id);
     else if (inhoud.dataset.pagina !== 'start' || alleenOpnieuw === true) toonLijst('start');
   } else {
-    if (vpGeselecteerd) vpGeselecteerd = null;
+    if (vpGeselecteerd) { vpGeselecteerd = null; vpDeel = null; }
     if (soort !== 'gebied') selecteer(null);
     if (soort === 'gebied') toonGebied(h.slice(7));
     else if (soort === 'gebieden') toonLijst('lijst');
@@ -664,6 +762,13 @@ function paginakop(rechts = '', titel = '') {
     ${titel ? `<b class="kop-titel">${esc(titel)}</b>` : ''}<span class="kop-rechts">${rechts}</span></div>`;
 }
 
+function gebiedPunt(f) { // een punt om het gebied bij te laten staan: de speld of het midden van het vlak
+  const g = f.geometry;
+  if (g?.type === 'Point') return L.latLng(g.coordinates[1], g.coordinates[0]);
+  if (g) return L.geoJSON(g).getBounds().getCenter();
+  if (f.bbox) return L.latLngBounds([[f.bbox[1], f.bbox[0]], [f.bbox[3], f.bbox[2]]]).getCenter();
+  return f.properties.punt ? L.latLng(f.properties.punt[1], f.properties.punt[0]) : kaart.getCenter();
+}
 function vliegNaar(f) {
   if (f && !f.geometry && f.bbox) { const [w, s, o, n] = f.bbox; kaart.flyToBounds([[s, w], [n, o]], mobiel() ? { paddingTopLeft: [24, 80], paddingBottomRight: [64, 140], duration: .6 } : { padding: [30, 30], duration: .6 }); return; }
   if (!f?.geometry) return;
@@ -673,10 +778,7 @@ function vliegNaar(f) {
   if (g.type === 'Point') {
     const z = f.properties.locatie?.gevoelig ? 11 : 12;
     const ll = L.latLng(g.coordinates[1], g.coordinates[0]);
-    if (m) { // gebied iets boven het midden, want onderin staat het kaartje
-      const p = kaart.project(ll, z).add([0, 50]);
-      kaart.flyTo(kaart.unproject(p, z), z, { duration: .6 });
-    } else kaart.flyTo(ll, z, { duration: .6 });
+    if (m) kaart.flyTo(vliegDoel(ll, z, 0), z, { duration: .6 }); // onderin staat het kaartje else kaart.flyTo(ll, z, { duration: .6 });
   } else kaart.flyToBounds(L.geoJSON(g).getBounds(), opties);
 }
 
@@ -711,6 +813,7 @@ inhoud.addEventListener('click', e => { const k = e.target.closest('[data-foto]'
 // ---------- vast kaartje onderin (telefoon) ----------
 function toonKaartje(id) {
   const el = $('#kaartje');
+  if (el.dataset.archis) { if (id) sluitArchisKaartje(); else return; } // het ARCHIS-kaartje sluit door een tik ernaast, de sluitknop, of een ander kaartje
   const f = id && D.gebied.get(id);
   werk.classList.toggle('kaartje-open', !!f); if (f) zetBronvermelding(false);
   if (!f) { el.hidden = true; el.innerHTML = ''; return; }
@@ -883,10 +986,14 @@ function toonLagen() {
       ${D.ruw.lagen.themalagen.map(l => `<label><input type="checkbox" name="thema" value="${l.id}" ${themaLagen.has(l.id) ? 'checked' : ''}> ${esc(l.naam)} ${l.status !== 'getest' ? '<span class="st">(ongetest)</span>' : ''}</label>`).join('')}</fieldset>
       <fieldset><legend>Vindplaatsen</legend>
       <label><input type="checkbox" id="vp" ${F.vindplaatsen ? 'checked' : ''}> Vindplaatsen met ligging uit de bron</label></fieldset>
+      <fieldset><legend>ARCHIS steentijd (heel Nederland)</legend>
+      <label><input type="checkbox" id="archis" ${archisAan ? 'checked' : ''}> Alle ARCHIS-meldingen met steentijdvondsten</label>
+      <p class="laag-uitleg">Meldingen uit ARCHIS 1 (2002) en ARCHIS 2 (2002–2015) met een steentijdvondst, ook buiten de gebieden van de atlas. Het gaat om meldingen, niet om gecontroleerde vondsten. Meldingen na 2015 ontbreken. Het bestand (ca. 0,3 MB) komt pas binnen als je dit aanzet.</p></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value, true));
   inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => { zetThema(r.value, r.checked); tekenLegenda(); });
+  $('#archis').onchange = e => zetArchis(e.target.checked);
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
 }
@@ -1135,10 +1242,14 @@ function tekenLegenda() {
       <li><span class="sym gev" style="--c:var(--ink)"></span>Kwetsbaar: gegeneraliseerd</li>
       </ul>
     ${themaLagen.has('stuifzand-1900') ? `<h4>Kaartlaag</h4><ul><li><span class="sym sz1900-sym"></span>Stuifzand rond 1900</li></ul>` : ''}
+    ${archisLaag ? `<h4>ARCHIS steentijd</h4><ul>
+      <li><span class="sym archis-groep-sym"></span>Groep meldingen (met aantal)</li>
+      <li><span class="archis-punt-sym"></span>Melding (vanaf zoom 10)</li>
+      <li class="legenda-bron">ARCHIS 2 (RCE, CC0) en ARCHIS 1 (CC BY-SA 4.0); meldingen, geen gecontroleerde vondsten</li></ul>` : ''}
     ${F.vindplaatsen ? `<h4>Vindplaatsen (vanaf zoom ${VP_ZOOM})</h4><ul>
-      <li><span class="vp-sym st-A"></span>Vindplaats met vondst (A)</li>
+      <li><span class="vp-sym st-A"></span>Vindplaats met bevestigde vondst (A)</li>
       <li><span class="vp-sym st-C"></span>Andere vindplaats</li>
-      <li><span class="sym vp-cirkel-sym"></span>Ligging bij benadering</li></ul>` : ''}`;
+      <li><span class="sym vp-cirkel-sym"></span>Nauwkeurigheid van het aangetikte punt</li></ul>` : ''}`;
   $('#legenda-sluit').onclick = () => zetLegenda(false);
 }
 }

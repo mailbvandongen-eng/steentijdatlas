@@ -2,6 +2,27 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.20.0',
+    date: '2026-12-13',
+    title: 'ARCHIS-meldingen van heel Nederland',
+    notes: [
+      'Nieuwe kaartlaag: ARCHIS steentijd (heel Nederland). Je zet hem aan bij Kaartlagen. Dan zie je alle meldingen met steentijdvondsten, ook buiten de gebieden van de atlas.',
+      'Ver weg zie je groepen met een getal. Vanaf zoom 10 zie je losse punten. Tik op een punt voor periode, soort vondst, meldingnummer en bron. Ligt het punt in een gebied, dan kun je daar direct naartoe.',
+      'Het zijn meldingen, geen gecontroleerde vondsten. Meldingen na 2015 staan er niet in. De filters voor periode en vondsttype werken ook op deze laag.',
+    ],
+  },
+  {
+    version: '1.19.3',
+    date: '2026-12-13',
+    title: 'Rustiger punten en alle ARCHIS-meldingen',
+    notes: [
+      'Tik je op een punt, dan zie je nog maar één cirkel: die van dat punt. De andere punten van dezelfde vindplaats lichten zacht mee.',
+      'De punten zijn kleiner en zachter. De cirkel heeft een lichte vulling en een dunne rand.',
+      'De kaart schuift mee, zodat het punt boven het kaartje onderin staat.',
+      'Van elk gebied staan nu alle ARCHIS-meldingen binnen het vlak of 100 meter ervan. Eerst waren dat er hooguit 8 of 5.',
+    ],
+  },
+  {
     version: '1.19.2',
     date: '2026-12-13',
     title: 'Rustige kaart met groepen',

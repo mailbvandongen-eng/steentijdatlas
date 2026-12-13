@@ -1,0 +1,150 @@
+// Kaartlaag "ARCHIS steentijd (heel Nederland)" (1.20.0).
+// Alle ARCHIS-1- en ARCHIS-2-waarnemingen met een steentijdvondst en een bruikbare coördinaat, los van de gebieden (data/archis-steentijd.json,
+// gemaakt door scripts/fase3/archis_laag.py). Wordt pas geladen als de laag aangaat (dynamic import vanuit app.js) en op een eigen canvas getekend:
+// ver weg als groepen met een teller (vaste cellen van 60 px), vanaf zoom 10 als losse kleine punten. Geen namen van vinders of melders in het bestand.
+const PUNTEN_ZOOM = 10, CEL = 60, PAD = 0.25;
+const MATERIAAL = ['Vuursteen', 'Steen (geen vuursteen)', 'Aardewerk', 'Overig (bijvoorbeeld bot of hout)'];
+
+export async function laadArchis(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`Kon ${url} niet laden (${r.status})`);
+  const d = await r.json();
+  const n = d.n, lat = new Float64Array(n), lon = new Float64Array(n), nr = new Int32Array(n);
+  let a = 0, b = 0, c = 0;
+  for (let i = 0; i < n; i++) { a += d.lat[i]; b += d.lon[i]; c += d.nr[i]; lat[i] = a / 1e5; lon[i] = b / 1e5; nr[i] = c; }
+  // Mercator-eenheden (0..1): daaruit volgt de pixelpositie bij elk zoomniveau zonder per punt een Leaflet-omrekening
+  const mx = new Float64Array(n), my = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    mx[i] = (lon[i] + 180) / 360;
+    const s = Math.sin(lat[i] * Math.PI / 180);
+    my[i] = 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI);
+  }
+  return { n, lat, lon, nr, mx, my, bron: d.bron, perioden: d.perioden, typen: d.typen, periodetekst: d.periodetekst, combinaties: d.combinaties,
+    b: Uint8Array.from(d.b, ch => +ch), p: Uint8Array.from(d.p), c: Uint16Array.from(d.c), s: Uint32Array.from(d.s), g: Int32Array.from(d.g) };
+}
+
+// Beschrijving van één melding (voor het kaartje)
+export function beschrijf(D, i, typNaam) {
+  const per = D.combinaties[D.c[i]] ? D.combinaties[D.c[i]].split('|').map(k => D.periodetekst[+k]) : [];
+  const s = D.s[i], typen = D.typen.map((t, k) => (s >> (4 + k)) & 1 ? t : null).filter(t => t && t !== 'vuursteen-alg' && t !== 'steen-alg' && t !== 'aardewerk');
+  const mat = MATERIAAL.map((m, k) => (s >> k) & 1 ? m : null).filter(Boolean)
+    .map(m => m === 'Vuursteen' && typen.length ? `Vuursteen (${typen.map(t => (typNaam(t) || t).replace(/\s*\(.*\)$/, '').toLowerCase()).slice(0, 4).join(', ')}${typen.length > 4 ? ', …' : ''})` : m);
+  return { nummer: D.nr[i], bron: D.b[i] ? 'A2' : 'A1', perioden: per, soorten: mat, gebied: D.g[i] >= 0 ? 'GB-' + String(D.g[i]).padStart(4, '0') : null, lat: D.lat[i], lon: D.lon[i] };
+}
+
+export function maakArchisLaag(L, D, { bij, filters, attributie }) {
+  const Laag = L.Layer.extend({
+    options: { attribution: attributie },
+    onAdd(kaart) {
+      this._kaart = kaart; this._sel = -1; this._modus = '';
+      const c = this._canvas = L.DomUtil.create('canvas', 'archis-canvas leaflet-zoom-hide');
+      c.setAttribute('aria-hidden', 'true');
+      kaart.getPane('overlayPane').appendChild(c);
+      this._kleurPeiler = new MutationObserver(() => this.herteken());
+      this._kleurPeiler.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      kaart.on('click', this._klik, this);
+      this.herteken();
+    },
+    onRemove(kaart) {
+      this._kleurPeiler.disconnect();
+      kaart.off('click', this._klik, this);
+      L.DomUtil.remove(this._canvas); this._canvas = null; this._raster = null;
+      const kv = document.getElementById('kaartvlak'); if (kv) { kv.dataset.archis = 0; kv.dataset.archisModus = ''; }
+    },
+    getEvents() { return { moveend: this.herteken, zoomend: this.herteken, resize: this.herteken, zoomstart: () => { if (this._canvas) this._canvas.style.opacity = 0; } }; },
+    kies(i) { this._sel = i; this.herteken(); },
+    gekozen() { return this._sel; },
+    herteken() {
+      const kaart = this._kaart, c = this._canvas, t0 = performance.now();
+      if (!kaart || !c) return;
+      const grootte = kaart.getSize(), px = Math.round(grootte.x * PAD), py = Math.round(grootte.y * PAD);
+      const w = grootte.x + 2 * px, h = grootte.y + 2 * py, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.width = w + 'px'; c.style.height = h + 'px'; }
+      L.DomUtil.setPosition(c, kaart.containerPointToLayerPoint([-px, -py]));
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      const z = kaart.getZoom(), schaal = 256 * 2 ** z, min = kaart.getPixelBounds().min;
+      const ox = min.x - px, oy = min.y - py;
+      const css = getComputedStyle(document.documentElement), kleur = css.getPropertyValue('--archis').trim() || '#5b7fa6', bg = css.getPropertyValue('--bg').trim() || '#fff',
+        ink = css.getPropertyValue('--ink').trim() || '#222', accent = css.getPropertyValue('--accent').trim() || '#2f5d50';
+      const f = filters(), pm = f.perioden.reduce((m, id) => m | (1 << D.perioden.indexOf(id)), 0), tb = f.vondsttype ? D.typen.indexOf(f.vondsttype) : -2;
+      const tm = tb >= 0 ? 1 << (4 + tb) : 0;
+      const zichtbaar = this._zicht = i => (!pm || (D.p[i] & pm)) && (tb === -2 || (tm && (D.s[i] & tm)));
+      const n = D.n; let getekend = 0;
+      this._modus = z >= PUNTEN_ZOOM ? 'punten' : 'groepen';
+      this._raster = null;
+      if (z >= PUNTEN_ZOOM) {
+        const half = z >= 14 ? 4.6 : z >= 12 ? 3.8 : 3.2;
+        ctx.fillStyle = kleur; ctx.globalAlpha = .85; ctx.strokeStyle = bg; ctx.lineWidth = .8;
+        const vis = [];
+        for (let i = 0; i < n; i++) {
+          const x = D.mx[i] * schaal - ox, y = D.my[i] * schaal - oy;
+          if (x < -8 || y < -8 || x > w + 8 || y > h + 8 || !zichtbaar(i)) continue;
+          vis.push(i);
+          ctx.beginPath(); ctx.moveTo(x, y - half); ctx.lineTo(x + half, y); ctx.lineTo(x, y + half); ctx.lineTo(x - half, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.globalAlpha = 1; getekend = vis.length; this._zichtbaar = vis;
+      } else {
+        // vaste cellen in wereldpixels: bij schuiven blijven de groepen dezelfde
+        const cellen = new Map();
+        for (let i = 0; i < n; i++) {
+          const wx = D.mx[i] * schaal, wy = D.my[i] * schaal;
+          if (wx - ox < -CEL * 2 || wy - oy < -CEL * 2 || wx - ox > w + CEL * 2 || wy - oy > h + CEL * 2 || !zichtbaar(i)) continue;
+          const k = Math.floor(wx / CEL) * 100000 + Math.floor(wy / CEL), e = cellen.get(k);
+          if (e) { e.n++; e.sx += D.mx[i]; e.sy += D.my[i]; } else cellen.set(k, { n: 1, sx: D.mx[i], sy: D.my[i] });
+        }
+        this._raster = cellen;
+        ctx.font = '600 11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const e of cellen.values()) {
+          const x = e.sx / e.n * schaal - ox, y = e.sy / e.n * schaal - oy;
+          const r = e.n === 1 ? 4 : Math.min(9 + 3.6 * Math.log10(e.n), 22);
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+          ctx.globalAlpha = e.n === 1 ? .85 : .2; ctx.fillStyle = kleur; ctx.fill();
+          ctx.globalAlpha = e.n === 1 ? 1 : .75; ctx.strokeStyle = e.n === 1 ? bg : kleur; ctx.lineWidth = e.n === 1 ? .8 : 1; ctx.stroke();
+          ctx.globalAlpha = 1;
+          if (e.n > 1) { ctx.fillStyle = ink; ctx.fillText(e.n < 1000 ? String(e.n) : (e.n / 1000).toFixed(1).replace('.', ',') + 'k', x, y + .5); }
+          getekend++;
+        }
+      }
+      if (this._sel >= 0 && zichtbaar(this._sel)) { // gekozen punt: ring en de nauwkeurigheid van ca. 100 m (de bron geeft geen eigen nauwkeurigheid)
+        const x = D.mx[this._sel] * schaal - ox, y = D.my[this._sel] * schaal - oy;
+        const rm = 100 / (40075016.686 * Math.cos(D.lat[this._sel] * Math.PI / 180) / schaal);
+        ctx.beginPath(); ctx.arc(x, y, Math.max(rm, 7), 0, 2 * Math.PI); ctx.globalAlpha = .12; ctx.fillStyle = accent; ctx.fill();
+        ctx.globalAlpha = .75; ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.moveTo(x, y - 6.5); ctx.lineTo(x + 6.5, y); ctx.lineTo(x, y + 6.5); ctx.lineTo(x - 6.5, y); ctx.closePath();
+        ctx.fillStyle = kleur; ctx.fill(); ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
+      }
+      c.style.opacity = 1;
+      // voor de tests: een groep of punt (buiten de gebieden, daar vangen de vindplaatsen de tik op) dicht bij het midden van het scherm
+      this._voorbeeld = null;
+      { let bd = 1e12; const mid = grootte.divideBy(2), bekijk = (x, y) => { const cx = x - px, cy = y - py; if (cx < 50 || cy < 110 || cx > grootte.x - 80 || cy > grootte.y - 170) return; const d = (cx - mid.x) ** 2 + (cy - mid.y) ** 2; if (d < bd) { bd = d; this._voorbeeld = [Math.round(cx), Math.round(cy)]; } };
+        if (this._modus === 'punten') (this._zichtbaar || []).filter(i => D.g[i] < 0).forEach(i => bekijk(D.mx[i] * schaal - ox, D.my[i] * schaal - oy));
+        else if (this._raster) for (const e of this._raster.values()) if (e.n > 1) bekijk(e.sx / e.n * schaal - ox, e.sy / e.n * schaal - oy); }
+      const kv = document.getElementById('kaartvlak');
+      if (kv) { kv.dataset.archis = getekend; kv.dataset.archisModus = this._modus; kv.dataset.archisVoorbeeld = this._voorbeeld ? this._voorbeeld.join(',') : ''; kv.dataset.archisMs = (performance.now() - t0).toFixed(1); }
+    },
+    _klik(e) {
+      const kaart = this._kaart, z = kaart.getZoom(), schaal = 256 * 2 ** z, p = kaart.project(e.latlng, z);
+      if (this._modus === 'groepen') {
+        const k = Math.floor(p.x / CEL) * 100000 + Math.floor(p.y / CEL), cel = this._raster?.get(k);
+        if (!cel) { this._sel = -1; this.herteken(); bij(-1, e); return; }
+        if (cel.n === 1) { /* één melding: kies hem via de punten hieronder */ } else {
+          const midden = kaart.unproject([cel.sx / cel.n * schaal, cel.sy / cel.n * schaal], z);
+          kaart.flyTo(midden, Math.min(Math.max(z + 2, PUNTEN_ZOOM + .5), 14), { duration: .5 });
+          return;
+        }
+      }
+      // dichtstbijzijnde punt binnen 20 px
+      let best = -1, bd = 20 * 20; const klik = kaart.latLngToContainerPoint(e.latlng), min = kaart.getPixelBounds().min;
+      const zoek = this._modus === 'punten' ? this._zichtbaar : null;
+      const probeer = i => {
+        if (!this._zicht(i)) return;
+        const dx = D.mx[i] * schaal - min.x - klik.x, dy = D.my[i] * schaal - min.y - klik.y, d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = i; }
+      };
+      if (zoek) zoek.forEach(probeer); else for (let i = 0; i < D.n; i++) { const wx = D.mx[i] * schaal; if (Math.abs(wx - p.x) < 24 && Math.abs(D.my[i] * schaal - p.y) < 24) probeer(i); }
+      this._sel = best; this.herteken(); bij(best, e);
+    }
+  });
+  return new Laag();
+}

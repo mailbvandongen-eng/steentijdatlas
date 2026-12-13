@@ -1,8 +1,8 @@
 // Beheeromgeving van de Steentijdatlas.
 // Werkt op een lokale werkkopie in de browser. Publiceren = exporteren en de bestanden in data/ vervangen (zie docs/BEHEER.md).
-import { laadRuweData, esc, labelTabellen } from './data.js?v=1.19.2';
-import { valideer, maakProvincieZoeker } from './validatie.js?v=1.19.2';
-import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, bronNaarRij, rijNaarBron } from './csv.js?v=1.19.2';
+import { laadRuweData, esc, labelTabellen } from './data.js?v=1.20.0';
+import { valideer, maakProvincieZoeker } from './validatie.js?v=1.20.0';
+import { leesCsv, schrijfCsv, GEBIED_KOLOMMEN, gebiedNaarRij, rijNaarGebied, VONDST_KOLOMMEN, vondstNaarRij, rijNaarVondst, BRON_KOLOMMEN, bronNaarRij, rijNaarBron } from './csv.js?v=1.20.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -27,6 +27,7 @@ async function start() {
     try { lokaal = JSON.parse(localStorage.getItem(SLEUTEL) || 'null'); } catch { /* geen opslag */ }
     R = lokaal?.data ? { ...kopie(gepubliceerd), ...lokaal.data } : kopie(gepubliceerd);
     if (lokaal?.data?.gebieden) R.gebieden = herstelVlakken(lokaal.data.gebieden);
+    if (lokaal?.data) for (const k of ['vindplaatsen', 'vondsten']) R[k] = herstelVerschil(lokaal.data[k], gepubliceerd[k]);
     toonWerkkopieMelding(lokaal?.opgeslagen);
     addEventListener('hashchange', route);
     route();
@@ -48,9 +49,26 @@ function herstelVlakken(opgeslagen) {
   return { ...opgeslagen, features: opgeslagen.features.map(f => f.gelijk ? (pub.has(f.gelijk) ? kopie(pub.get(f.gelijk)) : null) : f).filter(Boolean) };
 }
 
+// 1.19.3: ook vindplaatsen en vondsten bewaren we alleen als ze afwijken van data/ (anders past de werkkopie niet meer in localStorage).
+// Opslagvorm: { verschil: true, gewijzigd: [...], verwijderd: [id, ...] }; een oudere, volledige opslag blijft leesbaar.
+const idVan = x => x.id ?? x.properties?.id;
+function maakVerschil(huidig, pub) {
+  const lijst = Array.isArray(huidig) ? huidig : huidig.features, orig = Array.isArray(pub) ? pub : pub.features;
+  const o = new Map(orig.map(x => [idVan(x), JSON.stringify(x)])), nu = new Set(lijst.map(idVan));
+  return { verschil: true, gewijzigd: lijst.filter(x => o.get(idVan(x)) !== JSON.stringify(x)), verwijderd: [...o.keys()].filter(i => !nu.has(i)) };
+}
+function herstelVerschil(opgeslagen, pub) {
+  if (!opgeslagen?.verschil) return opgeslagen;
+  const orig = Array.isArray(pub) ? pub : pub.features, nieuw = new Map(opgeslagen.gewijzigd.map(x => [idVan(x), x])), weg = new Set(opgeslagen.verwijderd);
+  const uit = orig.filter(x => !weg.has(idVan(x))).map(x => nieuw.has(idVan(x)) ? nieuw.get(idVan(x)) : kopie(x));
+  const ids = new Set(orig.map(idVan));
+  for (const x of opgeslagen.gewijzigd) if (!ids.has(idVan(x))) uit.push(x);
+  return Array.isArray(pub) ? uit : { ...pub, features: uit };
+}
+
 function bewaar(object, actie, toelichting) {
   R.wijzigingen.push({ datum: vandaag(), door: 'beheer (lokaal)', object, actie, toelichting });
-  const data = { gebieden: zonderVlakken(R.gebieden), vindplaatsen: R.vindplaatsen, vondsten: R.vondsten, bronnen: R.bronnen, wijzigingen: R.wijzigingen };
+  const data = { gebieden: zonderVlakken(R.gebieden), vindplaatsen: maakVerschil(R.vindplaatsen, gepubliceerd.vindplaatsen), vondsten: maakVerschil(R.vondsten, gepubliceerd.vondsten), bronnen: R.bronnen, wijzigingen: R.wijzigingen };
   try { localStorage.setItem(SLEUTEL, JSON.stringify({ opgeslagen: new Date().toISOString(), data })); toonWerkkopieMelding(new Date().toISOString()); }
   catch { toast('Let op: dit past niet in de lokale opslag van deze browser. Exporteer je wijzigingen direct.'); }
 }

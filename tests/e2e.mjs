@@ -38,6 +38,26 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   ok(new Set(alle).size === alle.length, '1.9.2: alle gebiedsnamen zijn uniek');
 }
 
+{
+  // 1.19.3: de zin over het aantal ARCHIS-waarnemingen klopt met de vindplaatsen (geen grens van 8 of 5 meer)
+  const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const per = new Map(); for (const f of vp) per.set(f.properties.gebied_id, (per.get(f.properties.gebied_id) || 0) + 1);
+  let n = 0, fout = [];
+  for (const g of gebieden) { const m = /staan (\d+) waarnemingen? met steentijdvondsten.*?(?:; (\d+) staa?[nt] hier uitgewerkt)?\. De vondsten zelf/.exec(g.properties.samenvatting || ''); if (!m) continue; n++; const T = +m[1], U = +(m[2] ?? m[1]); if (U > T || (U > 0 && !per.get(g.properties.id))) fout.push(g.properties.id); }
+  ok(n > 100 && fout.length === 0, `1.19.3: samenvattingen met aantal ARCHIS-waarnemingen kloppen (U ≤ T, gebieden met vindplaatsen; ${n} gebieden, fouten: ${fout.join(',') || 'geen'})`);
+  ok(vp.length >= 1100, `1.19.3: ${vp.length} vindplaatsen (zonder grens per gebied)`);
+}
+
+{
+  // 1.20.0: gegevensbestand van de ARCHIS-laag
+  const A = JSON.parse(await readFile(join(ROOT, 'data/archis-steentijd.json')));
+  const ids = new Set(gebieden.map(f => +f.properties.id.slice(3)));
+  const lens = ['lat', 'lon', 'nr', 'p', 'c', 's', 'g'].map(k => A[k].length);
+  ok(A.n >= 28000 && lens.every(l => l === A.n) && A.b.length === A.n, `1.20.0: archis-steentijd.json: ${A.n} meldingen, alle kolommen even lang`);
+  ok(A.g.every(g => g === -1 || ids.has(g)) && A.g.filter(g => g >= 0).length > 1000, '1.20.0: elk gebied waarin een melding ligt bestaat in de atlas');
+  ok(!/(naam|vinder|melder|toponiem|beschrijving)/i.test(JSON.stringify(Object.keys(A))) && A.bron.A1.licentie === 'CC BY-SA 4.0' && A.bron.A2.licentie === 'CC0 1.0', '1.20.0: geen namen in het bestand; bronnen met licentie (CC BY-SA 4.0, CC0 1.0)');
+}
+
 const PROFIELEN = [
   ['iPhone 13', devices['iPhone 13']],
   ['Pixel 7 (Android)', devices['Pixel 7']],
@@ -274,7 +294,7 @@ for (const [naam, profiel] of PROFIELEN) {
     const n = await vpAantal();
     ok(n > 10, `vindplaats gekozen: punten in beeld (${n})`);
     ok(await pg.locator('.vp-sym.actief').count() === 1, 'gekozen vindplaats is gemarkeerd');
-    ok(await pg.locator('path.vp-cirkel').count() >= 1, 'onzekere ligging (ca. 100 m) als cirkel bij de gekozen vindplaats');
+    ok(await pg.locator('path.vp-cirkel').count() === 1, 'onzekere ligging (ca. 100 m): één cirkel bij de gekozen vindplaats');
     if (isTel) {
       await pg.waitForSelector('#kaartje:not([hidden]) .vp-kaartje');
       const kt = await pg.locator('#kaartje').textContent();
@@ -298,7 +318,7 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.click('#vp-VP-0014 .opkaart-vp');
     await pg.waitForFunction(() => location.hash === '#kaart-VP-0014');
     await pg.waitForTimeout(1200);
-    ok(await vpAantal() > 0 && (await pg.locator('.vp-sym.actief').count()) === 8, 'knop "Op de kaart" zoomt naar de punten van die vindplaats (8 ARCHIS-punten)');
+    ok(await vpAantal() > 0 && (await pg.locator('.vp-sym.mee').count()) === 8 && (await pg.locator('path.vp-cirkel').count()) === 0, 'knop "Op de kaart" zoomt naar de punten van die vindplaats (8 ARCHIS-punten, nog geen cirkel)');
     // filter werkt op de punten: alleen Neolithicum -> minder punten
     const voor = await vpAantal();
     await naarHash('filters'); await pg.waitForSelector('#flt');
@@ -313,6 +333,100 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await vpAantal() === 0, 'laag Vindplaatsen uit verbergt de punten');
     await pg.check('#vp');
     ok(await vpAantal() > 0, 'laag Vindplaatsen aan toont ze weer');
+    await naarHash('gebieden'); // de volgende test verwacht Gebieden als vorig scherm
+    // 1.19.3: één cirkel, rustige symbolen, punt boven het kaartje
+    {
+      const vpAl = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+      const multi = vpAl.find(x => x.geometry?.type === 'MultiPoint' && x.geometry.coordinates.length >= 4 && x.properties.ligging?.bronnen?.length && !x.properties.gevoelig);
+      const np = multi.geometry.coordinates.length;
+      await pg.goto(BASIS + 'index.html#kaart-' + multi.properties.id);
+      await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.vindplaatsen) > 0, null, { timeout: 10000 });
+      await pg.waitForTimeout(900);
+      ok(await pg.locator('path.vp-cirkel').count() === 0 && await pg.locator('.vp-sym.mee').count() === np, `1.19.3: MultiPoint zonder gekozen deelpunt: ${np} punten, geen cirkel`);
+      await pg.locator('.vp-sym.mee').nth(1).evaluate(e => e.parentElement.click());
+      await pg.waitForTimeout(800);
+      ok(/^#kaart-VP-\d+_\d+$/.test(await pg.evaluate(() => location.hash)), '1.19.3: tik op een deelpunt kiest dat punt (adres met _n)');
+      ok(await pg.locator('path.vp-cirkel').count() === 1 && await pg.locator('.vp-sym.actief').count() === 1 && await pg.locator('.vp-sym.mee').count() === np - 1, `1.19.3: één cirkel en één gekozen punt; de andere ${np - 1} lichten zacht mee`);
+      await pg.locator('.vp-sym.mee').nth(2).evaluate(e => e.parentElement.click()); await pg.waitForTimeout(800);
+      ok(await pg.locator('path.vp-cirkel').count() === 1, '1.19.3: na een ander deelpunt nog steeds één cirkel');
+      const stijl = await pg.evaluate(() => { const g = el => { const c = getComputedStyle(el); return { w: parseFloat(c.width), b: parseFloat(c.borderTopWidth), bg: c.backgroundColor }; }; return { gewoon: g(document.querySelector('.vp-sym.mee')), actief: g(document.querySelector('.vp-sym.actief')), cirkel: (c => ({ dash: c.strokeDasharray, w: parseFloat(c.strokeWidth) }))(getComputedStyle(document.querySelector('path.vp-cirkel'))) }; });
+      ok(stijl.gewoon.w <= 10 && stijl.gewoon.b <= 1.5 && stijl.actief.w <= 13, `1.19.3: kleine zachte symbolen (${stijl.gewoon.w}px, rand ${stijl.gewoon.b}px; gekozen ${stijl.actief.w}px)`);
+      ok(stijl.cirkel.dash === 'none' && stijl.cirkel.w <= 1.2, '1.19.3: cirkel zonder gestippelde lijn en met dunne rand');
+      if (isTel) {
+        const bb = async sel => pg.locator(sel).first().boundingBox();
+        await pg.waitForSelector('#kaartje:not([hidden]) .vp-kaartje');
+        ok(/ARCHIS|\w/.test(await pg.locator('#kaartje .kaartje-kop').textContent()), '1.19.3: kaartje toont de naam van het aangetikte punt');
+        const k = await bb('#kaartje'), p = await bb('.vp-sym.actief'), c = await bb('path.vp-cirkel'), zk = await bb('.kaartzoek');
+        ok(p.y + p.height <= k.y - 4 && c.y + c.height <= k.y + 2, `1.19.3: aangetikt punt en cirkel staan boven het kaartje (punt ${Math.round(p.y + p.height)}, cirkel ${Math.round(c.y + c.height)}, kaartje ${Math.round(k.y)})`);
+        ok(p.y >= zk.y + zk.height, '1.19.3: en niet onder de zoekbalk');
+        // tik op een gebied (speld): ook die staat boven het kaartje
+        await pg.goto(BASIS + 'index.html#kaart');
+        await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0);
+        await naarHash('kaart-GB-0002'); await pg.waitForTimeout(1200);
+        const k2 = await bb('#kaartje'), sp = await bb('.speld.actief');
+        ok(!sp || sp.y + sp.height <= k2.y, '1.19.3: gekozen gebied staat boven het kaartje');
+      }
+      await pg.goto(BASIS + 'index.html'); await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0); await naarHash('gebieden');
+    }
+  }
+
+
+  // 1.20.0: kaartlaag ARCHIS steentijd (heel Nederland): standaard uit, bestand pas bij aanzetten
+  {
+    const archisAanvragen = () => pg.evaluate(() => performance.getEntriesByType('resource').filter(r => /archis/.test(r.name)).length);
+    const kv = n => pg.getAttribute('#kaartvlak', 'data-' + n);
+    await pg.goto(BASIS + 'index.html');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    await pg.waitForTimeout(800);
+    ok(await archisAanvragen() === 0 && await pg.locator('.archis-canvas').count() === 0, '1.20.0: laag ARCHIS staat standaard uit: 0 aanvragen, geen canvas');
+    const cdp = (isTel && naam === 'iPhone 13') ? await ctx.newCDPSession(pg) : null;
+    const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Runtime.getHeapUsage')).usedSize; };
+    await naarHash('lagen'); await pg.waitForSelector('#archis');
+    ok(!(await pg.locator('#archis').isChecked()) && /ARCHIS 1 .*ARCHIS 2|ARCHIS 1 \(2002\)/.test(await pg.locator('#lagenpagina').textContent()), '1.20.0: Kaartlagen toont de laag, uit, met uitleg over de bronnen');
+    await pg.check('#archis');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 15000 });
+    await naarHash('kaart'); await pg.waitForTimeout(500);
+    ok(await archisAanvragen() === 2, `1.20.0: aanzetten haalt alleen code en gegevens op (${await archisAanvragen()} aanvragen)`);
+    ok(await kv('archis-modus') === 'groepen' && Number(await kv('archis')) > 10 && Number(await kv('archis')) < 400, `1.20.0: heel Nederland: ${await kv('archis')} groepen met teller, geen losse punten`);
+    // tik op een groep: de kaart zoomt in
+    const [gx, gy] = (await kv('archis-voorbeeld')).split(',').map(Number);
+    ok(!isNaN(gx), '1.20.0: er staat een groep in beeld');
+    const wijzig = await pg.evaluate(() => document.querySelector('#kaartvlak .leaflet-tile-pane')?.style.transform);
+    const kaartBox = await pg.locator('#kaartvlak').boundingBox();
+    await pg.mouse.click(kaartBox.x + gx, kaartBox.y + gy);
+    await pg.waitForTimeout(1200);
+    ok(Number(await kv('archis')) > 0, '1.20.0: na tik op een groep opnieuw getekend');
+    // losse punten bij Harskampsche Zand: tik op een punt -> kaartje (telefoon) of venster (desktop)
+    await pg.goto(BASIS + 'index.html#kaart-GB-0100');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
+    await naarHash('lagen'); await pg.waitForSelector('#archis'); await pg.check('#archis');
+    await naarHash('kaart-GB-0100'); await pg.waitForTimeout(3000);
+    ok(await kv('archis-modus') === 'punten' && Number(await kv('archis')) > 100, `1.20.0: ingezoomd: ${await kv('archis')} losse punten`);
+    const voor = Number(await kv('archis'));
+    const [px_, py_] = (await kv('archis-voorbeeld')).split(',').map(Number);
+    const kb = await pg.locator('#kaartvlak').boundingBox();
+    const opKaartje = () => isTel ? pg.locator('#kaartje[data-archis]').count() : pg.locator('.archis-popup').count();
+    for (const [dx, dy] of [[0, 0], [9, 0], [-9, 0], [0, 9], [0, -9], [14, 14], [-14, -14]]) { await pg.mouse.click(kb.x + px_ + dx, kb.y + py_ + dy); await pg.waitForTimeout(500); if (await opKaartje()) break; } // een speld of vindplaats ernaast kan de tik opvangen
+    const kaartje = isTel ? await pg.locator('#kaartje[data-archis]').textContent().catch(() => '') : await pg.locator('.archis-popup').textContent().catch(() => '');
+    ok(/ARCHIS-melding \d+/.test(kaartje) && /ARCHIS [12]/.test(kaartje) && /CC0|CC BY-SA/.test(kaartje) && /Ligging ca\. 100 m/.test(kaartje), `1.20.0: tik op een punt: kaartje met meldingnummer, bron en licentie (${kaartje.replace(/\s+/g, ' ').slice(0, 90)})`);
+    ok(!/(vinder|melder|toponiem)/i.test(kaartje), '1.20.0: geen namen van vinders of melders in het kaartje');
+    if (isTel) {
+      const kk = await pg.locator('#kaartje').boundingBox();
+      ok(kk && kk.y + kk.height <= pg.viewportSize().height + 2, '1.20.0: kaartje past op het scherm');
+    }
+    // filter periode: minder punten
+    await naarHash('filters'); await pg.waitForSelector('#flt'); await pg.click('[data-per="meso"]');
+    await naarHash('kaart-GB-0100'); await pg.waitForTimeout(800);
+    const meso = Number(await kv('archis'));
+    ok(meso > 0 && meso < voor, `1.20.0: filter Mesolithicum geldt ook voor deze laag (${voor} → ${meso})`);
+    await naarHash('gebieden'); await pg.click('#wis');
+    // uit: alles weg en geheugen vrij
+    await naarHash('lagen'); await pg.waitForSelector('#archis'); await pg.uncheck('#archis');
+    await naarHash('kaart'); await pg.waitForTimeout(500);
+    ok(await pg.locator('.archis-canvas').count() === 0 && Number(await kv('archis')) === 0 && await pg.locator('.archis-popup').count() === 0 && await pg.locator('#kaartje[data-archis]').count() === 0, '1.20.0: laag uit: canvas, punten en kaartje weg');
+    if (cdp) { // gegevens zijn echt losgelaten: na een GC bestaat het object niet meer (ArrayBuffers tellen niet mee in de JS-heap, daarom een WeakRef)
+      let weg = false; for (let i = 0; i < 4 && !weg; i++) { await heap(); weg = await pg.evaluate(() => window.__archisWeak.deref() === undefined); await pg.waitForTimeout(200); }
+      ok(weg, '1.20.0: geheugen komt vrij bij uitzetten (gegevens na uitzetten door de GC opgeruimd)'); }
     await naarHash('gebieden'); // de volgende test verwacht Gebieden als vorig scherm
   }
 

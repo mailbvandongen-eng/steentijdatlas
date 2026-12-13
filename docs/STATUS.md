@@ -1,4 +1,8 @@
-# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.19.2)
+# Wat werkt en wat ontbreekt (stand 13 december 2026, versie 1.20.0)
+
+**Nieuw in 1.20.0:** kaartlaag ARCHIS steentijd (heel Nederland), standaard uit: 31.129 ARCHIS-1/2-meldingen (317 KB gzip, pas geladen bij aanzetten), groepen met teller onder zoom 10, losse punten erboven, kaartje met periode, soort vondst, meldingnummer, bron en licentie, link naar het gebied; filters werken mee. Laag aanzetten 2,1 s (4G, CPU 4x); laadtijd zonder laag 3,08 s. Het zijn meldingen, geen gecontroleerde vondsten; meldingen na 2015 ontbreken. Niet getest: echt op Bobs iPhone.
+
+**Nieuw in 1.19.3:** één nauwkeurigheidscirkel (alleen het aangetikte punt, bij MultiPoint het aangetikte deelpunt), kleinere zachte symbolen, kaart schuift mee boven het kaartje; geen grens meer van 8/5 ARCHIS-meldingen per gebied: 1.144 vindplaatsen (was 824) en 2.641 vondsten (was 1.872); samenvattingen kloppen met het aantal. Beheer-werkkopie bewaart alleen wat afwijkt. Niet getest: echt op Bobs iPhone.
 
 **Nieuw in 1.19.2:** de overzichtskaart is weer rustig: spelden die elkaar raken zijn één groep met een getal (eigen code, `hergroepeer()`); tik = inzoomen; geselecteerd gebied altijd los. Laadtijd 3,01 s (was 3,13 s). Niet getest: echt op Bobs iPhone.
 
