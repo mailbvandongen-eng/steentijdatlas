@@ -108,3 +108,44 @@ Bekende vindplaatsen: wel Hazendonk (AMK 786; Donk bij Hardinxveld-Giessendam me
 ### Gertenkamp (GB-0113), ARCHIS 28462
 
 ARCHIS 1 (stand 2002) heeft bij 28462 een grafheuvel (opmerking "Grafheuvel."), klokbeker-aardewerk met touwindrukversiering en een vuursteenfragment ("Kleines Feuersteinfragment (Schaber?)"), gedateerd Laat-Neolithicum B, coördinaat 209700/391600 (De Hamert). Dat staat zo in de atlas: geen fout bij ons. RAAP-notitie 1706 (Moonen 2006, p. 7) zegt dat 28462 een door Holwerda opgegraven Hallstatt-C-urnenveld uit de 7e eeuw voor Christus is en dat de coördinaten volgens de locatiebeschrijving en de figuren van Holwerda (1915) niet kloppen (het grafveld wordt ca. 700-1000 m naar het noordoosten vermoed). Dit is een verschil tussen bronnen; beide staan bij het gebied (bewering status O met beide bronnen, open vraag, opmerking bij VP-0129). Holwerda zelf is niet ingezien.
+
+## Stap 2b (1.28.0): donken, rivierduinen en stroomruggen uit de AMK-omschrijving
+
+Tweede route in `scripts/fase4/donken.py` (`amk_stukken()`, import `fase4-donken-amk`), voor de bekende vindplaatsen die niet op een GMK-rivierduinvlak (B57) liggen. Alles uit het AMK 2014 (RCE, CC BY 4.0); niets getekend.
+
+- **Regel:** een AMK-terrein met steentijd in soort en periode (zoals `lees_amk`) waarvan de **omschrijving zelf** een van deze woorden noemt: donk, donken, donkje; rivierduin en samenstellingen (rivierduintje, rivierduincomplex, rivierduinengebied, ...); stroomrug; kreekrug (komt niet voor). De naam van een milieubeschermingsgebied ("Rivierduingebied Swifterbant", "... Zuidelijk Flevoland") telt niet (`AMK_NAAM`). Het woord moet het terrein zelf beschrijven.
+- **Begrenzing:** het AMK-terrein zelf (randen vereenvoudigd tot 2 m); terreinen die elkaar raken zijn één gebied. Terreinen die een bestaand gebied raken (van welke soort ook) tellen niet: 38 terreinen lagen al in een gebied.
+- **Bewijs:** ARCHIS 1+2 binnen of op ten hoogste 100 m (zelfde selectie als stap 2) en het AMK-terrein zelf. Per gebied een bewering (`auto: amk-donken`, onderwerp geologie, status C) met het **letterlijke citaat** (de zin uit de AMK-omschrijving met het woord) in de bronverwijzing (`citaat`, `pagina: AMK-<nr>`); gecontroleerd tegen het AMK-bestand: 71 citaten, 0 niet gevonden.
+- **Soort en subtype:** noemt de omschrijving een donk, dan "Donk" (ook als er "rivierduin" staat; beide horen bij hetzelfde verschijnsel in het rivierengebied); anders rivierduin; subtype `rivierduin`. Alleen stroomrug: nieuw subtype `stroomrug` (kleur #9a8a52, kort "Stroomrug", eigen filterknop). Een stroomrug is een hogere rug van een oude rivierloop, geen duin; daarom apart gehouden en niet onder donk/rivierduin geschaard.
+- **Handmatig nagelopen en niet opgenomen** (`UITGESLOTEN` in donken.py, reden erbij): 3666 ("mogelijk"), 10471 ("donkzand"), 11202 (aan de rand van een rivierduincomplex), 11966 (rivierduin alleen vermoed), 12435 (de omschrijving zegt dat het vermeende rivierduin verspoeld zand bleek), 13377 en 13728-13731 (alleen "rivierengebied met ... rivierduinen"), 15830 (alleen het beschermingsgebied; 0,1 ha).
+- **Swifterbant S2/S51 (AMK 1696, 1697, 1699) staan er bewust niet in:** hun omschrijving zegt dat de vindplaats op een **oeverwal** ligt; "rivierduingebied" is alleen de naam van het beschermingsgebied. Wel opgenomen: 1698 (G76), 12499 (G71), 12500 en de rivierduinen bij Kamperhoek (1703, 1704).
+- **Uitkomst:** 68 gebieden, 893 ha: 25 Donk, 25 Rivierduin, 18 Stroomrug. Zuid-Holland 28, Flevoland 19, Gelderland 14, Utrecht 2, Groningen 2, Drenthe, Limburg en Noord-Brabant elk 1. 264 vindplaatsen (162 ARCHIS-meldingen, 102 AMK-terreinen), 383 vondstregels (162 status A).
+- **Beroemde vindplaatsen nu wel:** Hardinxveld De Bruin (AMK 10506) en Polderweg (10505), Brandwijk-Kerkhof (10485), Donk van Pelicaan (739), Klokbekertocht G76 en G71 (1698, 12499), Rivierduingebied Swifterbant (12500), Kijfhoek (6584), Schokland (1417). Hazendonk (786) en Swifterbant bij Kamperhoek (12510) stonden al in 1.27.0.
+- **Pijplijn:** zoals stap 2 (`donken.py bouw` bouwt beide routes; ID's blijven bij herhalen), daarna `werkbestand.py --donken`, citaatcheck, importeer, `amk_landelijk.py werkbestand --groep donken`, aanvullen (MARKER `aanvulling-1.28.0`). Let op: `amk_landelijk.al_in_atlas` slaat de `amk-donken`-beweringen over, anders telt het terrein al als "in de atlas" en komt de AMK-vindplaats er niet bij. Bij een nieuwe bouw met gewijzigde namen of teksten: eerst `data/` terugzetten en de werkbestanden `werk/fase3/GB-<id>.json` van de nieuwe gebieden wissen (anders gebruikt importeer de oude samenvatting).
+
+## Stap 3 (1.28.0): suppleties en zandwinvakken (Doggerland-zand)
+
+Twee aparte kaartlagen, standaard uit, lazy geladen (`js/kust.js`, `data/suppleties.json`, `data/zandwinvakken.json`; bouwen met `python3 -I scripts/fase4/kust.py haal|bouw`).
+
+### Bronnen
+| Bron | Gebruik | Licentie |
+|---|---|---|
+| Suppletiedatabase van Rijkswaterstaat, `nourishments.nc` (versie 0.4, stand 25-3-2026) op Deltares OPeNDAP (opendap.deltares.nl/thredds/.../rijkswaterstaat/suppleties) | 537 suppleties 1952-2025: kustvak, plaats, type, begin- en einddatum, volume, volume per meter, raaibereik; ligging van de rijksstrandpalen per raai | volgens de metadata: vrij te gebruiken voor onderzoek mits de bron (RIJKSWATERSTAAT) wordt genoemd, zonder garantie |
+| Wingebieden op de Noordzee (RWS Zee en Delta, WFS `wingebieden_noordzee`, data.overheid.nl 61432) | 132 vergunde en 2 niet-vergunde zandwingebieden (vlakken) met bestemming, uitgeput, winningsdiepte (`m__windiep`) | CC0 1.0 |
+| Bijlage 1 Geactualiseerd suppletieprogramma 2026 (RWS, Programma Kustlijnzorg, noordzeeloket.nl) | 22 geprogrammeerde suppleties (2025-2026 t/m 2027-2028) met per suppletie het **zandwinvak** | RWS-publicatie; alleen feiten overgenomen |
+| ARCHIS 1+2, AMK 2014 | steentijdmeldingen en -terreinen binnen 250 m van een suppletievak | zie boven |
+
+Geen open suppletie-dataset op data.overheid.nl of PDOK gevonden (zoek "suppleties", "suppletie", "kustlijnzorg", "strandsuppletie": 0 treffers; de Basiskustlijn en Jarkus zijn raaien, geen suppleties). De RWS-database staat open via Deltares.
+
+### Suppletielaag
+- Elk vak is een lijn door de rijksstrandpalen van het raaibereik (`stretch` in decameter vanaf de kustvakcode); jaar uit begin- en einddatum, volume en volume per meter uit de database, type (strand, vooroever, duin, geulwand, overig). De ligging is die van de palen (ca. 100 m), niet de werkelijke vorm van het zand.
+- Geplande suppleties (stippellijn): raaibereik uit het programma, op dezelfde manier omgezet.
+- **Koppeling met een winvak: alleen als de bron het zegt.** De database geeft geen herkomst; alleen het programma 2026 noemt een `Zandwinvak` per suppletie. Dus 22 geplande suppleties hebben een winvak, de 537 uitgevoerde niet (de popup zegt dat). Is de naam ook een vlak in de winvakkenlaag (18 van 22; "Q2B1-ZO" is "Q2B1 ZO", "Q13C3-N/-Z" is alleen een deel van Q13C3 en blijft tekst), dan staat de winningsdiepte erbij (alleen als het bronveld groter is dan 0). De winvakpopup noemt omgekeerd de suppleties uit het programma. Niets geraden: ook niet voor de Zandmotor of Maasvlakte 2.
+- **Steentijdbewijs:** per vak het aantal ARCHIS-meldingen met steentijdvondst (zelfde selectie als de laag ARCHIS steentijd) en de AMK-steentijdterreinen binnen 250 m (`AFSTAND` in kust.py; de palen liggen aan de duinvoet en ARCHIS-punten zijn ca. 100 m nauwkeurig). Ook "geen" wordt gezegd. Uitkomst: 50 van de 559 vakken hebben een ARCHIS-melding, 12 een AMK-terrein. Het zijn meldingen langs de kust, geen strandvondsten uit suppletiezand: de bronnen zeggen niet dat een melding uit opgespoten zand komt.
+- **Doggerland-gebieden:** vakken binnen 2 km van een bestaand Doggerland-gebied (Zandmotor GB-0009, Maasvlakte 2 GB-0010) verwijzen daarheen (30 vakken). Nieuwe Doggerland-gebieden: geen toegevoegd. In de open bronnen die de atlas gebruikt (ARCHIS, AMK, de Doggerland-bronnen in bronnen.json) is er geen nieuw, door een bron bevestigd vondstgebied op een suppletiestrand gevonden; zonder bewijs geen gebied (regel 1).
+
+### Laden
+Pas bij aanzetten (of na herladen als je haar bewust aanzette, 4 s na het eerste beeld). Bestanden: suppleties 250 KB (40 KB gzip), winvakken 37 KB (8 KB gzip). `js/kust.js` en de gegevens komen via de service worker in de cache bij eerste gebruik (netwerk-eerst/cache-eerst, lege bestanden geweigerd), niet in `SCHIL`/`DATA`. Tijd tot spelden onveranderd (3,33 s).
+
+### Beperkingen
+Database tot en met 2025; het programma 2026 plant vooruit en kan wijzigen. Winningsdiepte is het bronveld `m__windiep` (bij veel vakken leeg of 0). Een winvak in het programma zegt niet dat het zand bij een vindplaats ligt. Geen zandwinning uit de Zeeuwse en Waddenzee-geulen apart.

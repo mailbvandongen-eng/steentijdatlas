@@ -28,8 +28,8 @@ Per gebied: ARCHIS-onderzoeksmeldingen en -waarnemingen, DANS-rapporten, provinc
 Vondstrijke akkers en dekzandruggen (categorie 4), rivierterrassen, beekdalen en duinen, zand- en grindwinningen (categorie 5), en systematisch Doggerland: suppletielocaties van Rijkswaterstaat koppelen aan herkomstgebieden van het zand.
 
 1. **Stap 1, gedaan in 1.26.0:** vondstrijke zandgebieden (dekzandruggen e.d., stuwwallen) uit GMK + ARCHIS + AMK: 327 gebieden in categorie 4.
-2. **Stap 2, gedaan in 1.27.0:** rivierduinen en donken (GMK B57), 86 gebieden (cat4, subtype rivierduin); drempel 1 AMK-steentijdterrein of 2 meldingen.
-3. **Stap 3:** Doggerland en suppleties (suppletielocaties van Rijkswaterstaat koppelen aan herkomstgebieden van het zand).
+2. **Stap 2, gedaan in 1.27.0:** rivierduinen en donken (GMK B57), 86 gebieden (cat4, subtype rivierduin); drempel 1 AMK-steentijdterrein of 2 meldingen. **Stap 2b, gedaan in 1.28.0:** 68 extra gebieden uit AMK-omschrijvingen die zelf donk, rivierduin of stroomrug noemen (subtypes rivierduin en stroomrug).
+3. **Stap 3, gedaan in 1.28.0:** kaartlagen Suppleties (RWS-database 1952-2025 plus programma 2026) en Zandwinvakken Noordzee; winvak bij een suppletie alleen waar de bron het zegt. Open: een open bron met het winvak per uitgevoerde suppletie (zou de koppeling uitbreiden); nieuwe Doggerland-gebieden alleen met bewijs uit publicaties.
 4. **Stap 4:** pingoruïnes en beekdalranden (GMK N21, R42 en randen van beekdalen).
 
 

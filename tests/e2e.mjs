@@ -1260,20 +1260,20 @@ console.log('\n— Suppleties en zandwinvakken (iPhone 13)');
   ok(!await pg.isChecked('#kust-suppleties') && !await pg.isChecked('#kust-winvakken'), '1.28.0: Suppleties en Zandwinvakken staan standaard uit in Kaartlagen');
   ok(/Suppleties/.test(await pg.locator('#lagenpagina').textContent()) && /Zandwinvakken/.test(await pg.locator('#lagenpagina').textContent()), '1.28.0: Kaartlagen heeft Suppleties en Zandwinvakken');
   await pg.check('#kust-suppleties');
-  await pg.waitForFunction(() => document.querySelectorAll('path.leaflet-interactive').length >= 559, null, { timeout: 15000 });
+  await pg.waitForFunction(() => document.querySelectorAll('path.kust-s').length >= 559, null, { timeout: 15000 });
   ok(aanvragen.some(u => /suppleties\.json/.test(u)) && !aanvragen.some(u => /zandwinvakken\.json/.test(u)), '1.28.0: aanzetten haalt de suppleties op (de winvakken pas bij een tik of bij die laag)');
   await pg.click('#klaar');
   await pg.waitForSelector('#kaartvlak');
   // een gemeten suppletie: de eerste in het bestand (Walcheren, 1952)
-  await pg.locator('path.leaflet-interactive').nth(0).dispatchEvent('click');
+  await pg.locator('path.kust-s').nth(0).dispatchEvent('click');
   await pg.waitForSelector('#kaartje .kust-kaartje', { timeout: 8000 });
   let t = await pg.locator('#kaartje').textContent();
   ok(/1952/.test(t) && /775\.000 m³/.test(t) && /Walcheren/.test(t), '1.28.0: popup van een suppletie toont jaar, volume en kustvak');
   ok(/Zandwinvak: niet genoemd in de open bron/.test(t), '1.28.0: een gemeten suppletie noemt geen winvak (de database zegt dat niet)');
   ok(/ARCHIS|AMK|Geen ARCHIS-melding/.test(t) && /Rijkswaterstaat/.test(t), '1.28.0: popup noemt het steentijdbewijs (of dat er geen is) en de bron');
   // een geprogrammeerde suppletie: Texel Midden met winvak L17I
-  await pg.locator('path.leaflet-interactive').nth(537).dispatchEvent('click');
-  await pg.waitForFunction(() => /Zandwinvak/.test(document.querySelector('#kaartje')?.textContent || '') && /Gepland/.test(document.querySelector('#kaartje')?.textContent || ''), null, { timeout: 8000 });
+  await pg.locator('path.kust-s').nth(537).dispatchEvent('click');
+  await pg.waitForFunction(() => /zandwinvak/i.test(document.querySelector('#kaartje')?.textContent || '') && /Gepland/.test(document.querySelector('#kaartje')?.textContent || ''), null, { timeout: 8000 });
   t = await pg.locator('#kaartje').textContent();
   ok(/Zand uit zandwinvak L17I/.test(t) && /suppletieprogramma 2026/.test(t), '1.28.0: een geplande suppletie toont zijn winvak met de bron (suppletieprogramma 2026)');
   // legenda
@@ -1284,18 +1284,17 @@ console.log('\n— Suppleties en zandwinvakken (iPhone 13)');
   await pg.goto(BASIS + 'index.html#kaart');
   await pg.reload();
   await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
-  await pg.waitForFunction(() => document.querySelectorAll('path.leaflet-interactive').length >= 559, null, { timeout: 20000 });
+  await pg.waitForFunction(() => document.querySelectorAll('path.kust-s').length >= 559, null, { timeout: 20000 });
   ok(true, '1.28.0: de gekozen laag Suppleties komt na herladen vanzelf terug');
   // winvakken aan: popup noemt de suppleties uit het programma
   await pg.goto(BASIS + 'index.html#lagen');
   await pg.waitForSelector('#kust-winvakken');
   await pg.check('#kust-winvakken');
-  await pg.waitForFunction(() => document.querySelectorAll('path.leaflet-interactive').length > 559, null, { timeout: 15000 });
-  const n0 = 559;
+  await pg.waitForFunction(() => document.querySelectorAll('path.kust-w').length >= 134, null, { timeout: 15000 });
   const wvd = JSON.parse(await readFile(join(ROOT, 'data/zandwinvakken.json')));
   const idx = wvd.items.findIndex(w => w.s.length);
   await pg.click('#klaar');
-  await pg.locator('path.leaflet-interactive').nth(n0 + idx).dispatchEvent('click');
+  await pg.locator('path.kust-w').nth(idx).dispatchEvent('click');
   await pg.waitForSelector('#kaartje .kust-kaartje', { timeout: 8000 });
   t = await pg.locator('#kaartje').textContent();
   ok(/Zandwinvak/.test(t) && /Genoemd in het suppletieprogramma 2026 bij/.test(t) && /CC0/.test(t), '1.28.0: popup van een winvak noemt de suppleties uit het programma en de licentie');

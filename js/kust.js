@@ -63,7 +63,7 @@ export function maakSuppletieLaag(L, d, { bij }) {
     const ll = it.g.map(([x, y]) => [y, x]);
     const stijl = it.gepland ? { color: '#c2772b', weight: 4, opacity: .95, dashArray: '2 7', lineCap: 'round' } : { color: '#c2772b', weight: 5, opacity: .9, lineCap: 'round' };
     const toon = ll.length > 1 ? L.polyline(ll, { ...stijl, interactive: false }) : L.circleMarker(ll[0], { ...stijl, radius: 5, fillOpacity: .8, interactive: false });
-    const tik = ll.length > 1 ? L.polyline(ll, { color: '#000', weight: 34, opacity: 0, interactive: true }) : L.circleMarker(ll[0], { radius: 20, opacity: 0, fillOpacity: 0, interactive: true });
+    const tik = ll.length > 1 ? L.polyline(ll, { color: '#000', weight: 34, opacity: 0, interactive: true, className: 'kust-s' }) : L.circleMarker(ll[0], { radius: 20, opacity: 0, fillOpacity: 0, interactive: true, className: 'kust-s' });
     tik.on('click', e => { L.DomEvent.stopPropagation(e); bij(i, e.latlng); });
     groep.addLayer(toon); groep.addLayer(tik);
   });
@@ -73,7 +73,7 @@ export function maakSuppletieLaag(L, d, { bij }) {
 export function maakWinvakLaag(L, d, { bij }) {
   const groep = L.featureGroup([], { attribution: 'Zandwinvakken: <a href="' + d.bron.url + '" target="_blank" rel="noopener">Rijkswaterstaat (CC0)</a>' });
   d.items.forEach((w, i) => {
-    const g = L.geoJSON({ type: 'Feature', geometry: w.geo }, { style: { color: '#2f8f8a', weight: 1.5, opacity: .9, fillColor: '#2f8f8a', fillOpacity: w.st === 'Vergund' ? .16 : .06, dashArray: w.st === 'Vergund' ? null : '4 4' } });
+    const g = L.geoJSON({ type: 'Feature', geometry: w.geo }, { style: { className: 'kust-w', color: '#2f8f8a', weight: 1.5, opacity: .9, fillColor: '#2f8f8a', fillOpacity: w.st === 'Vergund' ? .16 : .06, dashArray: w.st === 'Vergund' ? null : '4 4' } });
     g.on('click', e => { L.DomEvent.stopPropagation(e); bij(i, e.latlng); });
     groep.addLayer(g);
   });

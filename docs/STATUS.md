@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.27.0)
+# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.28.0)
+
+**Nieuw in 1.28.0 (fase 4, stap 2b en 3):** 68 gebieden (donk, rivierduin, stroomrug) uit AMK-terreinen waarvan de omschrijving zelf dat zegt, met het terrein als vlak en het letterlijke citaat (o.a. Hardinxveld De Bruin, Polderweg, Brandwijk-Kerkhof, Donk van Pelicaan, Klokbekertocht G71/G76; Swifterbant S2/S51 niet: oeverwal); nieuw subtype `stroomrug`. Twee kaartlagen, standaard uit: Suppleties (537 uitgevoerde 1952-2025 uit de open RWS-database, 22 geplande uit het programma 2026, met steentijdbewijs binnen 250 m) en Zandwinvakken Noordzee (134 vlakken, CC0). Winvak bij een suppletie alleen waar het programma 2026 het noemt (22). Ongetest op een echte iPhone. Zie docs/FASE4.md.
 
 **Nieuw in 1.27.0 (fase 4, stap 2):** 86 rivierduinen en donken (categorie 4, subtype `rivierduin`) uit de geomorfologische kaart (landvorm B57, ook de met klei of veen bedekte) met minstens 1 AMK-steentijdterrein of 2 ARCHIS-meldingen binnen het vlak of op 100 m (`scripts/fase4/donken.py`, docs/FASE4.md). Gelderland 34, Zuid-Holland 23, Overijssel 14, Flevoland 8, Noord-Brabant 6, Limburg 1; 358 vindplaatsen, 600 vondstregels. Eigen kleur, legenda en filterknop. Geen open donkenkaart gevonden. Niet in de kaart: Hardinxveld De Bruin en Polderweg, Brandwijk-Kerkhof (180 m), de Swifterbant-terreinen op S2/S51. Niet getest: echt op Bobs iPhone.
 
