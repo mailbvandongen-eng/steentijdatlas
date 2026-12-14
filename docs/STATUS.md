@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.31.0)
+# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.32.0)
+
+**Nieuw in 1.32.0:** kaartlaag "Onderzocht zonder steentijdmelding" (standaard uit, lazy, in tegels): 20.801 van de 28.695 veldonderzoeken uit ARCHIS 2 (2002–2015; boring, proefsleuf, opgraving, kartering) hebben geen steentijdmelding in of op 100 m van de omtrek; lichtgrijze arcering vanaf zoom 11. Op 891 gebiedspagina's staat "Onderzoek 2002–2015: X veldonderzoeken, waarvan Y met steentijdmelding". Niet gemeld is niet hetzelfde als niet aanwezig; bureauonderzoek en meldingen na 2015 ontbreken. Niet getest: echt op Bobs iPhone. Open: de afstand van 100 m en het jaar van aanvang van de melding zijn gekozen regels.
 
 **Nieuw in 1.31.0:** archeologische rijksmonumenten (RCE-register, CC BY 4.0, stand 14-12-2026, 1.466 met begrenzing) vergeleken met de AMK 2014: kaartlaag "AMK-extra's" (standaard uit, lazy, 37 KB gzip) met 12 nieuw na 2014, 24 bescherming gewijzigd, 112 begrenzing gewijzigd en 12 vervallen (regels in docs/MELDINGEN.md; het register heeft geen waardeklasse, dus "waarde" = bescherming). Rijksmonumenten met een steentijdperiode in de omschrijving, in of ≤ 100 m van een gebied: 189 bestaande AMK-beschrijvingen aangevuld (285 vindplaatsen), 3 nieuwe vindplaatsen. Niet getest: echt op Bobs iPhone. Open: de grenzen 0,8 (begrenzing) en 20%/50% (overlap) zijn gekozen waarden.
 

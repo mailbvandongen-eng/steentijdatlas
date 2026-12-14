@@ -475,3 +475,11 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .amkx-kaartje .amkx-om{font-style:normal}
 .amkx-kaartje .kaartje-kop{flex-wrap:wrap}.amkx-kaartje .amkx-badge{white-space:normal}
 .kaartje-vast:has(.amkx-kaartje,.onz-kaartje){max-height:62vh;overflow-y:auto}
+/* 1.32.0: Onderzocht zonder steentijdmelding (grijze arcering) */
+:root{--onderzocht:#5d6672}:root[data-theme=dark]{--onderzocht:#b4bcc6}
+.onz-canvas{pointer-events:none}
+.legenda .onz-sym{display:inline-block;width:18px;height:11px;margin:0 7px 0 0;vertical-align:middle;border:1px solid color-mix(in srgb,var(--onderzocht) 45%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--onderzocht) 65%,transparent) 0 1px,transparent 1px 5px)}
+.onz-kaartje small{display:block}.onz-kaartje .onz-let{color:var(--muted)}
+.onz-kaartje .onz-badge{background:var(--soft);border:1px solid var(--onderzocht)}
+.onz-kaartje .kaartje-kop{flex-wrap:wrap}
+.onderzoek-regel{margin:10px 0 0;font-size:15px}.onderzoek-regel small{display:block;color:var(--muted);font-size:13px;margin-top:2px}

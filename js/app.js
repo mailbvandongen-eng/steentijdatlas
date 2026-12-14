@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.31.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.32.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -694,7 +694,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.31.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.32.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -757,7 +757,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.31.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.32.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -790,7 +790,8 @@ function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) z
 // Twee kaartlagen, standaard uit; code (js/amkextra.js, js/onderzocht.js) en gegevens worden pas opgehaald als je de laag aanzet
 // (of, bij een eerdere bewuste keuze, kort na het eerste beeld). Kaartje of popup hergebruikt `kiesKust`.
 const EXTRA = {
-  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.31.0'), pane: ['amkextra', 410] },
+  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.32.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
+  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.32.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
 };
 const extraLaag = {}, extraData = {}, extraMod = {};
 async function zetExtra(soort, aan, bewust = true) {
@@ -806,7 +807,7 @@ async function zetExtra(soort, aan, bewust = true) {
     extraData[soort] = d;
     if (F[soort] !== true || extraLaag[soort]) return;
     if (!kaart.getPane(E.pane[0])) kaart.createPane(E.pane[0]).style.zIndex = E.pane[1];
-    extraLaag[soort] = m.maakLaag(L, d, { pane: E.pane[0], bij: (i, ll) => kiesKust(m.kaartjeHtml(d.items[i], d), ll) });
+    extraLaag[soort] = m.maakLaag(L, d, { pane: E.pane[0], bij: (x, ll) => kiesKust(E.html(m, d, x), ll) });
     extraLaag[soort].addTo(kaart); tekenLegenda();
   } catch (e) {
     extraLaag[soort] = null; delete extraData[soort];
@@ -1234,6 +1235,9 @@ function toonLagen() {
       <fieldset><legend>Archeologische monumenten</legend>
       <label><input type="checkbox" id="extra-amkextra" ${F.amkextra === true ? 'checked' : ''}> AMK-extra's (nieuw of gewijzigd sinds 2014)</label>
       <p class="laag-uitleg">Archeologische rijksmonumenten (Rijksmonumentenregister, RCE, CC BY 4.0) die anders zijn dan op de Archeologische Monumentenkaart van 2014: nieuw, beschermd geworden, andere begrenzing of niet meer in het register. Tik op een vlak voor wat er veranderde. Staat standaard uit; 0,04 MB.</p></fieldset>
+      <fieldset><legend>Onderzoek (ARCHIS 2)</legend>
+      <label><input type="checkbox" id="extra-onderzocht" ${F.onderzocht === true ? 'checked' : ''}> Onderzocht zonder steentijdmelding</label>
+      <p class="laag-uitleg">Waar tussen 2002 en 2015 veldonderzoek is gedaan (boring, proefsleuf, opgraving of kartering) en ARCHIS 2 geen steentijdvondst meldt, als lichtgrijze arcering. Niet gemeld is niet hetzelfde als niet aanwezig. Bureauonderzoek staat er niet in. Zichtbaar vanaf zoom 11; de kaart haalt alleen de stukken op die in beeld zijn (5 tot 60 KB). Staat standaard uit.</p></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value, true));
@@ -1242,6 +1246,7 @@ function toonLagen() {
   $('#kust-suppleties').onchange = e => zetKust('suppleties', e.target.checked);
   $('#kust-winvakken').onchange = e => zetKust('winvakken', e.target.checked);
   $('#extra-amkextra').onchange = e => zetExtra('amkextra', e.target.checked);
+  $('#extra-onderzocht').onchange = e => zetExtra('onderzocht', e.target.checked);
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
 }
@@ -1334,6 +1339,7 @@ function toonGebied(id, focusVp = null) {
       <dt>Toestand</dt><dd>${esc(p.toestand || 'onbekend')}</dd>
       <dt>Toegang</dt><dd>${esc(p.toegankelijkheid || 'onbekend')}</dd>
     </dl>
+    ${p.onderzoek ? `<p class="onderzoek-regel">Onderzoek ${esc(p.onderzoek.periode.replace('-', '–'))}: ${p.onderzoek.veld} ${p.onderzoek.veld === 1 ? 'veldonderzoek' : 'veldonderzoeken'}, waarvan ${p.onderzoek.steentijd} met steentijdmelding.<small>Veldonderzoeken uit ARCHIS 2 (boring, proefsleuf, opgraving, kartering) die dit gebied raken. Niet gemeld is niet hetzelfde als niet aanwezig.</small></p>` : ''}
     ${p.locatie?.gevoelig ? '<div class="kader" style="font-size:14px">De bron noemt de exacte ligging bewust niet. De atlas toont daarom alleen een gegeneraliseerd gebied (cirkel van ca. 4 km).</div>' : ''}
 
     <h2>Perioden</h2>
@@ -1503,6 +1509,9 @@ function tekenLegenda() {
       <li class="legenda-bron">Rijkswaterstaat, Wingebieden op de Noordzee, CC0</li></ul>` : ''}
     ${extraLaag.amkextra ? `<h4>AMK-extra's</h4><ul>${[['nieuw', 'Nieuw na 2014'], ['bescherming', 'Bescherming gewijzigd'], ['begrenzing', 'Begrenzing gewijzigd'], ['vervallen', 'Vervallen']].map(([k, t]) => `<li><span class="amkx-sym amkx-${k}"></span>${t}${extraData.amkextra?.aantallen?.[k] != null ? ` (${extraData.amkextra.aantallen[k]})` : ''}</li>`).join('')}
       <li class="legenda-bron">Archeologische rijksmonumenten (RCE, CC BY 4.0) vergeleken met de AMK 2014</li></ul>` : ''}
+    ${extraLaag.onderzocht ? `<h4>Onderzocht, niets gemeld</h4><ul>
+      <li><span class="onz-sym"></span>Veldonderzoek 2002–2015 zonder steentijdmelding (vanaf zoom 11)</li>
+      <li class="legenda-bron">Niet gemeld is niet hetzelfde als niet aanwezig. ARCHIS 2 (RCE, CC0); bureauonderzoek niet getoond</li></ul>` : ''}
     ${F.vindplaatsen ? `<h4>Vindplaatsen (vanaf zoom ${VP_ZOOM})</h4><ul>
       <li><span class="vp-sym st-A"></span>Vindplaats met bevestigde vondst (A)</li>
       <li><span class="vp-sym st-C"></span>Andere vindplaats</li>

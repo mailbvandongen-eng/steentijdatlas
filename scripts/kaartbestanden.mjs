@@ -11,7 +11,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { hoofdstatus } from '../js/data.js';
 
-export const DETAIL_SLEUTELS = ['beweringen', 'tijdlijn', 'open_vragen', 'toestand', 'toegankelijkheid', 'import', 'naam_bron', 'verdieping', 'top10_naam', 'samenvatting'];
+export const DETAIL_SLEUTELS = ['beweringen', 'tijdlijn', 'open_vragen', 'toestand', 'toegankelijkheid', 'import', 'naam_bron', 'verdieping', 'top10_naam', 'samenvatting', 'onderzoek'];
 const LOCATIE_KERN = ['nauwkeurigheid', 'gevoelig'];
 
 function metDetails(f, details) {

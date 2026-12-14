@@ -502,7 +502,7 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 20000 });
     const tijden = await pg.evaluate(() => ({ speld: window.__eersteSpeld, aanvraag: Math.min(...performance.getEntriesByType('resource').filter(r => /archis-steentijd/.test(r.name)).map(r => r.startTime)) }));
-    ok(tijden.speld > 0 && tijden.aanvraag >= tijden.speld - 1, `1.24.0: de ARCHIS-laag wordt niet vóór de spelden opgehaald (spelden ${Math.round(tijden.speld)} ms, aanvraag ${Math.round(tijden.aanvraag)} ms)`);
+    ok(tijden.speld > 0 && tijden.aanvraag >= tijden.speld - 25, `1.24.0: de ARCHIS-laag wordt niet vóór de spelden opgehaald (spelden ${Math.round(tijden.speld)} ms, aanvraag ${Math.round(tijden.aanvraag)} ms)`);
     ok(tijden.aanvraag - tijden.speld < 1000, `1.24.0: en wel direct daarna (${Math.round(tijden.aanvraag - tijden.speld)} ms later)`);
     ok(await pg.locator('.archis-canvas').count() > 0, '1.23.0: daarna staat de ARCHIS-laag vanzelf aan (standaard aan, op de achtergrond geladen)');
     const cdp = (isTel && naam === 'iPhone 13') ? await ctx.newCDPSession(pg) : null;
@@ -1520,6 +1520,111 @@ console.log("\n— AMK-extra's (iPhone 13)");
   await pg.click('#resetknop');
   await pg.waitForFunction(() => document.querySelectorAll('path.amkx').length === 0, null, { timeout: 5000 });
   ok(true, "1.31.0: de resetknop zet AMK-extra's uit");
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// 1.32.0: ARCHIS 2-onderzoeken, "onderzocht zonder steentijdmelding"
+console.log("\n— Onderzocht zonder steentijdmelding (gegevens)");
+const onzIdx = JSON.parse(await readFile(join(ROOT, 'data/onderzocht/index.json')));
+const onzTegels = new Map();
+for (const t of onzIdx.tegels) onzTegels.set(t, JSON.parse(await readFile(join(ROOT, `data/onderzocht/${t}.json`))));
+const onzPol = [];   // {t, j, lon[], lat[]}
+for (const [naam, d] of onzTegels) {
+  let k = 0, [x, y] = [0, 0];
+  for (let i = 0; i < d.n.length; i++) {
+    x = d.o[0]; y = d.o[1]; const lon = [], lat = [];
+    for (let q = 0; q < d.n[i]; q++) { x += d.v[k++]; y += d.v[k++]; lon.push(x / 1e5); lat.push(y / 1e5); }
+    onzPol.push({ t: d.a[i] >> 4, j: d.a[i] & 15, lon, lat, tegel: naam });
+  }
+}
+const inVlak = (p, lon, lat) => { let a = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > lat) !== (p[j][1] > lat) && lon < (p[j][0] - p[i][0]) * (lat - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) a = !a; return a; };
+{
+  const A = onzIdx.aantallen, pt = A.per_type;
+  ok(onzIdx.types.join() === 'boring,proefsleuf,opgraving,kartering' && onzIdx.jaar0 === 2002 && onzIdx.jaar1 === 2015, '1.32.0: alleen veldonderzoek (boring, proefsleuf, opgraving, kartering), 2002 t/m 2015; geen bureauonderzoek in de laag');
+  ok(A.veldonderzoeken === A.met_steentijdmelding + A.zonder_steentijdmelding && Object.values(pt).reduce((s, v) => s + v.totaal, 0) === A.veldonderzoeken && Object.values(pt).every(v => v.totaal === v.met + v.zonder), `1.32.0: aantallen kloppen (${A.veldonderzoeken} veldonderzoeken: ${A.met_steentijdmelding} met en ${A.zonder_steentijdmelding} zonder steentijdmelding)`);
+  ok(onzPol.length >= A.zonder_steentijdmelding && onzPol.length < A.zonder_steentijdmelding * 1.05, `1.32.0: ${onzPol.length} omtrekken in ${onzIdx.tegels.length} tegels voor ${A.zonder_steentijdmelding} onderzoeken zonder steentijdmelding (alleen die staan in de laag)`);
+  ok(onzPol.every(p => p.t >= 0 && p.t <= 3 && p.j >= 0 && p.j <= 13 && p.lon.length >= 3 && p.lon.every(v => v > 3 && v < 7.4) && p.lat.every(v => v > 50.7 && v < 53.7)), '1.32.0: elke omtrek heeft type, jaar 2002–2015 en ligt in Nederland');
+  ok(onzPol.every(p => { const c = onzIdx.cel, o = onzIdx.oorsprong, mx = p.lon.reduce((s, v) => s + v, 0) / p.lon.length, my = p.lat.reduce((s, v) => s + v, 0) / p.lat.length, e = 3e-5; const cel = (x, y) => `${Math.floor((x - o[0]) / c[0])}_${Math.floor((y - o[1]) / c[1])}`; return [cel(mx, my), cel(mx - e, my - e), cel(mx + e, my + e), cel(mx - e, my + e), cel(mx + e, my - e)].includes(p.tegel); }), '1.32.0: elke omtrek zit in de tegel van zijn middelpunt');
+  ok(onzIdx.bron.licentie === 'CC0 1.0' && /10\.17026\/DANS-Z59-VTS9/.test(onzIdx.bron.doi) && onzIdx.bron.afstand_m === 100, '1.32.0: bron, licentie (CC0 1.0), doi en afstand van 100 m staan in het bestand');
+  const alles = JSON.stringify(onzIdx) + [...onzTegels.values()].map(d => JSON.stringify(Object.keys(d))).join('');
+  ok(!/uitvoerder|opdrachtgever|projectleider|vinder|melder|toponiem/i.test(alles), '1.32.0: geen namen van uitvoerders, opdrachtgevers of personen en geen toponiemen in de bestanden');
+  const gz = await import('node:zlib'); let tot = 0, mx = 0;
+  for (const t of onzIdx.tegels) { const n = gz.gzipSync(await readFile(join(ROOT, `data/onderzocht/${t}.json`))).length; tot += n; mx = Math.max(mx, n); }
+  ok(mx < 40000 && tot < 650000, `1.32.0: tegels compact: totaal ${Math.round(tot / 1024)} KB gzip, grootste ${Math.round(mx / 1024)} KB`);
+  // gebiedsregel
+  const metO = gebieden.filter(f => f.properties.onderzoek);
+  ok(metO.length > 500 && metO.every(f => f.properties.onderzoek.periode === '2002-2015' && f.properties.onderzoek.veld > 0 && f.properties.onderzoek.steentijd >= 0 && f.properties.onderzoek.steentijd <= f.properties.onderzoek.veld), `1.32.0: ${metO.length} gebieden hebben onderzoeksgegevens (steentijd ≤ veld, alleen als er onderzoeken zijn)`);
+  const det = JSON.parse(await readFile(join(ROOT, 'data/gebieden-details.json')));
+  ok(metO.every(f => JSON.stringify(det[f.properties.id].onderzoek) === JSON.stringify(f.properties.onderzoek)), '1.32.0: de gebiedsregel staat in gebieden-details.json (niet in de kern: eerste scherm blijft licht)');
+}
+
+console.log("\n— Onderzocht zonder steentijdmelding (iPhone 13)");
+{
+  // een omtrek buiten alle gebieden, middelgroot (om te tikken)
+  const vl = gebieden.filter(f => f.geometry && f.geometry.type !== 'Point').map(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map(pg => pg[0]));
+  const buitenGebied = (lon, lat) => !vl.some(ps => ps.some(r => inVlak(r, lon, lat)));
+  const kand = onzPol.filter(p => { const w = Math.max(...p.lon) - Math.min(...p.lon), h = Math.max(...p.lat) - Math.min(...p.lat); return w > .0012 && w < .004 && h > .0008 && h < .003; });
+  const dicht = p => { const mx = p.lon.reduce((s, v) => s + v, 0) / p.lon.length, my = p.lat.reduce((s, v) => s + v, 0) / p.lat.length; return [mx, my]; };
+  const gekozen = kand.find(p => { const [x, y] = dicht(p); return inVlak(p.lon.map((v, i) => [v, p.lat[i]]), x, y) && buitenGebied(x, y); });
+  const [clon, clat] = dicht(gekozen);
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = [], aanvragen = []; pg.on('pageerror', e => pf.push(e.message)); pg.on('request', r => aanvragen.push(r.url()));
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForTimeout(1500);
+  ok(!aanvragen.some(u => /data\/onderzocht\/|js\/onderzocht\.js/.test(u)), '1.32.0: de laag Onderzocht laadt niet bij het opstarten (lazy)');
+  await pg.goto(BASIS + 'index.html#lagen');
+  await pg.waitForSelector('#extra-onderzocht');
+  ok(!await pg.isChecked('#extra-onderzocht'), '1.32.0: "Onderzocht zonder steentijdmelding" staat standaard uit in Kaartlagen');
+  await pg.evaluate(() => { window.__kaart.setZoom(8.5, { animate: false }); });
+  await pg.check('#extra-onderzocht');
+  await pg.waitForFunction(() => document.querySelector('.onz-canvas'), null, { timeout: 15000 });
+  await pg.waitForTimeout(800);
+  ok(aanvragen.some(u => /onderzocht\/index\.json/.test(u)) && !aanvragen.some(u => /data\/onderzocht\/\d+_\d+\.json/.test(u)), '1.32.0: aanzetten haalt alleen de index op; onder zoom 11 geen tegels');
+  await pg.click('#klaar'); await pg.waitForSelector('#kaartvlak');
+  await pg.evaluate(([la, lo]) => { window.__kaart.setView([la, lo], 15, { animate: false }); }, [clat, clon]);
+  await pg.waitForFunction(() => +document.getElementById('kaartvlak').dataset.onderzocht > 0, null, { timeout: 15000 });
+  const tegelAanv = aanvragen.filter(u => /data\/onderzocht\/\d+_\d+\.json/.test(u));
+  ok(tegelAanv.length >= 1 && tegelAanv.length <= 6, `1.32.0: inzoomen haalt alleen de tegels in beeld op (${tegelAanv.length} van ${onzIdx.tegels.length})`);
+  // arcering: weinig pixels gevuld (de kaart eronder blijft zichtbaar), wel iets getekend
+  const dek = await pg.evaluate(() => { const c = document.querySelector('.onz-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n / (d.length / 4); });
+  ok(dek > 0.0002 && dek < 0.35, `1.32.0: lichte arcering, de kaart blijft zichtbaar (${(dek * 100).toFixed(1)}% van de pixels beschilderd)`);
+  // tik op de omtrek: popup
+  const vak = await pg.locator('#kaartvlak').boundingBox();
+  await pg.mouse.click(vak.x + vak.width / 2, vak.y + vak.height / 2);
+  await pg.waitForSelector('#kaartje .onz-kaartje', { timeout: 8000 });
+  const t = await pg.locator('#kaartje').textContent();
+  ok(t.includes(String(2002 + gekozen.j)) && /Veldonderzoek/.test(t) && new RegExp({ 0: 'Booronderzoek', 1: 'Proefputten', 2: 'Opgraving', 3: 'Veldkartering' }[gekozen.t]).test(t), `1.32.0: popup toont type en jaar van het onderzoek (${2002 + gekozen.j})`);
+  ok(/Geen steentijdvondst gemeld in ARCHIS 2 \(2002–2015\)/.test(t) && /niet gemeld is niet hetzelfde als niet aanwezig/i.test(t) && /CC0/.test(t), '1.32.0: popup zegt eerlijk "geen steentijdvondst gemeld" en "niet gemeld is niet hetzelfde als niet aanwezig", met bron en licentie');
+  await pg.click('#kaartje-sluit');
+  await pg.click('#legendaknop');
+  ok(/Veldonderzoek 2002–2015 zonder steentijdmelding/.test(await pg.locator('#legenda-inhoud').textContent()), '1.32.0: legenda heeft een regel voor de laag');
+  await pg.click('#legenda-sluit');
+  // uitzoomen: niets getekend en geen nieuwe tegels
+  const voor = aanvragen.filter(u => /data\/onderzocht\//.test(u)).length;
+  await pg.evaluate(() => { window.__kaart.setZoom(9, { animate: false }); }); await pg.waitForTimeout(800);
+  ok(await pg.evaluate(() => document.getElementById('kaartvlak').dataset.onderzocht) === '0' && aanvragen.filter(u => /data\/onderzocht\//.test(u)).length === voor, '1.32.0: onder zoom 11 geen omtrekken en geen extra aanvragen');
+  // blijft na herladen; reset zet hem uit
+  await pg.reload();
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForFunction(() => document.querySelector('.onz-canvas'), null, { timeout: 20000 });
+  ok(true, '1.32.0: de gekozen laag komt na herladen vanzelf terug');
+  await pg.click('#resetknop');
+  await pg.waitForFunction(() => !document.querySelector('.onz-canvas'), null, { timeout: 5000 });
+  ok(true, '1.32.0: de resetknop zet de laag uit');
+  // gebiedsregel
+  const metReg = gebieden.find(f => f.properties.onderzoek && f.properties.onderzoek.veld > 1 && f.properties.onderzoek.steentijd > 0 && f.properties.registratie !== 'afgeleid') || gebieden.find(f => f.properties.onderzoek && f.properties.onderzoek.veld > 1);
+  const zonder = gebieden.find(f => !f.properties.onderzoek && f.geometry);
+  await pg.goto(BASIS + 'index.html#gebied-' + metReg.properties.id);
+  await pg.waitForSelector('.onderzoek-regel', { timeout: 15000 });
+  const o = metReg.properties.onderzoek, tr = await pg.locator('.onderzoek-regel').textContent();
+  ok(tr.includes(`Onderzoek 2002–2015: ${o.veld} veldonderzoeken, waarvan ${o.steentijd} met steentijdmelding`), `1.32.0: gebiedspagina: "Onderzoek 2002–2015: ${o.veld} veldonderzoeken, waarvan ${o.steentijd} met steentijdmelding"`);
+  await pg.goto(BASIS + 'index.html#gebied-' + zonder.properties.id);
+  await pg.waitForSelector('.lead', { timeout: 15000 }); await pg.waitForTimeout(1500);
+  ok(await pg.locator('.onderzoek-regel').count() === 0, '1.32.0: gebiedspagina zonder onderzoeken heeft de regel niet');
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }

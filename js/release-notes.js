@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.32.0',
+    date: '2026-12-14',
+    title: 'Onderzocht, niets gemeld',
+    notes: [
+      'Nieuwe kaartlaag: Onderzocht zonder steentijdmelding (bij Kaartlagen, staat standaard uit). Lichtgrijze arcering laat zien waar tussen 2002 en 2015 veldonderzoek is gedaan (boring, proefsleuf, opgraving of kartering) en ARCHIS 2 geen steentijdvondst meldt: 20.801 van de 28.695 onderzoeken. Je ziet de laag vanaf zoom 11.',
+      'Let op: niet gemeld is niet hetzelfde als niet aanwezig. Een boring onderzoekt maar een klein deel van de grond, en meldingen na 2015 staan er niet in. Bureauonderzoek staat er niet in.',
+      'Op de pagina van een gebied staat nu hoeveel veldonderzoeken het gebied raken en hoeveel daarvan een steentijdmelding hebben.',
+    ],
+  },
+  {
     version: '1.31.0',
     date: '2026-12-14',
     title: "AMK-extra's: nieuwe en veranderde rijksmonumenten",
