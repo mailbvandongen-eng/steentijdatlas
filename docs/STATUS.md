@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.34.0)
+# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.35.0)
+
+**Nieuw in 1.35.0:** 50 nieuwe gebieden uit open provinciale en gemeentelijke kaarten (de 51 "nieuw" van de oogst-kaarten, opnieuw gecontroleerd tegen ARCHIS-meldingen, AMK 2014 en de atlas: 0 samenvallend): 49 Flevoland (37 BAK Almere, Lelystad, Zeewolde, Urk; Provincie Flevoland, CC0) en 1 Den Haag (vindplaats 191, NEOL-nederzetting), met omtrek, vindplaats en letterlijk kaartcitaat; 2 nieuwe bronnen (B-200, B-201). De kaarten noemen alleen periode en type, geen vondsten; ARCHIS na 2015 is niet nagegaan. Eindhoven (paleo-ecologisch) valt af.
 
 **Nieuw in 1.34.0:** literatuur uit open reeksen (oogst-reeksen: 863 vindplaatsen, 342 bronbestanden): 16 vindplaatsen met coördinaat en vermeld stelsel als punt (15 nieuwe puntgebieden, ca. 1 km of ca. 100 m; 21 records met kaartbladcoördinaat of zonder stelsel blijven beschrijving), 13 bestaande gebieden met literatuurbeweringen (naam gelijk, plaats past; twijfel niet gekoppeld; 27 beweringen met citaat en pdf-p.), 19 nieuwe bronnen. 96 citaten gecontroleerd op de pagina, 0 niet gevonden. De oogst is een ondergrens; 850 vindplaatsen staan alleen in de oogst.
 

@@ -2253,5 +2253,33 @@
   "url": "https://ugp.rug.nl/Palaeohistoria/article/download/24865/22313",
   "licentie": "Open Access",
   "opmerking": "Gevonden in de open reeksen-oogst (scripts/literatuur/bouw.py). Paginanummers zijn pdf-pagina's van dit bestand (\"pdf-p.\"); bestand: 22313. Licentie volgens de bron van de oogst: Open Access (University of Groningen Press, OJS); op de about-pagina staat \"Creative Commons\" zonder versie; DC.Rights: Copyright (c) <jaar> Palaeohistoria. De DANS-gegevens van de bundel noemen: S.W. Jager (niet vastgesteld of dat de schrijvers van dit artikel zijn)."
+ },
+ {
+  "id": "B-200",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Gemeente Den Haag",
+  "titel": "Archeologische vindplaatsen (Den Haag)",
+  "jaar": 2022,
+  "uitgave": "Gemeente Den Haag, open data (Opendatasoft), stand 6-4-2022, opgehaald 14-12-2026",
+  "url": "https://data.overheid.nl/dataset/archeologischevindplaatsen",
+  "licentie": "CC0 1.0",
+  "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.nl",
+  "bronvermelding": "Gemeente Den Haag, Archeologische vindplaatsen, CC0 1.0",
+  "opmerking": "Punten met een vindplaatsnummer, locatie en periode/aard. Paginaverwijzing DH-<id> is het objectnummer in de export."
+ },
+ {
+  "id": "B-201",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Provincie Flevoland",
+  "titel": "Archeologische Monumentenkaart Flevoland 2023 (laag ca_amk_flevoland_2023 van het Provinciaal archeologisch beleidskaart)",
+  "jaar": 2023,
+  "uitgave": "Provincie Flevoland, geo2.flevoland.nl (WFS Extern:ca_amk_flevoland_2023), opgehaald 14-12-2026",
+  "url": "https://data.overheid.nl/dataset/72775-provinciaal-archeologisch-beleidskaart",
+  "licentie": "CC0 1.0",
+  "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.nl",
+  "bronvermelding": "Provincie Flevoland, Provinciaal archeologisch beleidskaart (Archeologische Monumentenkaart Flevoland 2023), CC0 1.0",
+  "opmerking": "Open WFS van de provincie; de atlas gebruikt de omtrek en de velden van de kaart. Wat er is gevonden staat niet in de kaart. Paginaverwijzing FL-<id> is het object-ID in de WFS (ca_amk_flevoland_2023.<nr>)."
  }
 ]

@@ -8921,5 +8921,305 @@
   "door": "Claude (literatuuroogst)",
   "object": "GB-2107",
   "toelichting": "Nieuw puntgebied Schipborg: coördinaat uit de literatuur (ca. 100 m), 1 beweringen met letterlijke citaten."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2108",
+  "toelichting": "Nieuw gebied Den Haag, vindplaats 191 (Noordweg) uit Gemeente Den Haag (DH-5); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2109",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1R_9 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.102); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2110",
+  "toelichting": "Nieuw gebied Almere, vindplaats 3Z4_1 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.108); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2111",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1R_5 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.110); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2112",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1R_4 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.112); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2113",
+  "toelichting": "Nieuw gebied Almere, vindplaats 4E_10 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.119); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2114",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1R_6 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.120); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2115",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P4/6_2 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.128); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2116",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1R_18 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.129); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2117",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P5/6_5 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.131); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2118",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P5/6_2 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.133); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2119",
+  "toelichting": "Nieuw gebied Almere, vindplaats 4J4K_2 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.134); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2120",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P5/6_1 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.135); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2121",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P5/6_7 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.137); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2122",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_7 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.151); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2123",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_29 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.155); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2124",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_21 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.156); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2125",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_20 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.157); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2126",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_19 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.158); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2127",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_18 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.159); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2128",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_17 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.160); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2129",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_14 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.162); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2130",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_13 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.163); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2131",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_11 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.164); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2132",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_31 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.165); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2133",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_32 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.166); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2134",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_33 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.167); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2135",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_38 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.168); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2136",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_36 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.169); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2137",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_37 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.170); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2138",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_12 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.171); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2139",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_39 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.172); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2140",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_40 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.173); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2141",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_41 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.174); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2142",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_42 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.175); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2143",
+  "toelichting": "Nieuw gebied Almere, vindplaats 5H_43 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.176); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2144",
+  "toelichting": "Nieuw gebied Zeewolde, IVO Zeewolde, Windturbine ADW4 uitbreiding uit Provincie Flevoland (FL-ca_amk_flevoland_2023.186); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2145",
+  "toelichting": "Nieuw gebied Zeewolde, Grote Trap-vindplaats 1, Slik 2 uit Provincie Flevoland (FL-ca_amk_flevoland_2023.187); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2146",
+  "toelichting": "Nieuw gebied Lelystad, Houtribdijk Zandwinput Bulksampling uit Provincie Flevoland (FL-ca_amk_flevoland_2023.188); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2147",
+  "toelichting": "Nieuw gebied Almere, IVO 5H Tureluurweg uit Provincie Flevoland (FL-ca_amk_flevoland_2023.189); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2148",
+  "toelichting": "Nieuw gebied Zeewolde, natuurontwikkeling Noorderwold-Eemvallei uit Provincie Flevoland (FL-ca_amk_flevoland_2023.191); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2149",
+  "toelichting": "Nieuw gebied Urk, Binnendijks bedrijventerrein (deel 3 van 4) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.192); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2150",
+  "toelichting": "Nieuw gebied Urk, Plangebied Zeeheldenwijk (deel 2 van 2) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.193); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2151",
+  "toelichting": "Nieuw gebied Urk, Plangebied Zeeheldenwijk (deel 1 van 2) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.195); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2152",
+  "toelichting": "Nieuw gebied Urk, Binnendijks bedrijventerrein (deel 2 van 4) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.196); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2153",
+  "toelichting": "Nieuw gebied Urk, Binnendijks bedrijventerrein (deel 4 van 4) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.197); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2154",
+  "toelichting": "Nieuw gebied Urk, Binnendijks bedrijventerrein (deel 1 van 4) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.198); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2155",
+  "toelichting": "Nieuw gebied Lelystad, terrein ARCHIS-zaak 2389390100 uit Provincie Flevoland (FL-ca_amk_flevoland_2023.77); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2156",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P4/6_1 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.84); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
+ },
+ {
+  "datum": "2026-12-15",
+  "door": "Claude (kaartenoogst)",
+  "object": "GB-2157",
+  "toelichting": "Nieuw gebied Almere, vindplaats 1P4/6_3 (BAK Almere) uit Provincie Flevoland (FL-ca_amk_flevoland_2023.96); gecontroleerd: geen ARCHIS-melding binnen 50 m, geen AMK-2014-terrein, geen bestaand gebied of vindplaats."
  }
 ]

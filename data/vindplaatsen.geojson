@@ -188044,6 +188044,1556 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.28587,
+     52.0381
+    ]
+   },
+   "properties": {
+    "id": "VP-6227",
+    "gebied_id": "GB-2108",
+    "naam": "Den Haag, vindplaats 191 (Noordweg)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Punt uit de kaart.",
+    "ligging": {
+     "tekst": "Puntlocatie uit de kaart van de gemeente Den Haag.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-200",
+       "pagina": "DH-5",
+       "citaat": "POINT(4.285873 52.038101)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30976,
+     52.31729
+    ]
+   },
+   "properties": {
+    "id": "VP-6228",
+    "gebied_id": "GB-2109",
+    "naam": "Almere, vindplaats 1R_9 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 74 x 61 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 74 x 61 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.102",
+       "citaat": "POINT(5.309764 52.317294)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.24787,
+     52.42416
+    ]
+   },
+   "properties": {
+    "id": "VP-6229",
+    "gebied_id": "GB-2110",
+    "naam": "Almere, vindplaats 3Z4_1 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 56 x 58 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 56 x 58 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.108",
+       "citaat": "POINT(5.247869 52.424165)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30557,
+     52.31608
+    ]
+   },
+   "properties": {
+    "id": "VP-6230",
+    "gebied_id": "GB-2111",
+    "naam": "Almere, vindplaats 1R_5 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 65 x 44 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 65 x 44 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.110",
+       "citaat": "POINT(5.305574 52.316076)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30496,
+     52.31545
+    ]
+   },
+   "properties": {
+    "id": "VP-6231",
+    "gebied_id": "GB-2112",
+    "naam": "Almere, vindplaats 1R_4 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 60 x 43 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 60 x 43 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.112",
+       "citaat": "POINT(5.304965 52.315446)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.14562,
+     52.34658
+    ]
+   },
+   "properties": {
+    "id": "VP-6232",
+    "gebied_id": "GB-2113",
+    "naam": "Almere, vindplaats 4E_10 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 56 x 64 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 56 x 64 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.119",
+       "citaat": "POINT(5.145624 52.346579)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30357,
+     52.31685
+    ]
+   },
+   "properties": {
+    "id": "VP-6233",
+    "gebied_id": "GB-2114",
+    "naam": "Almere, vindplaats 1R_6 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 45 x 51 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 45 x 51 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.120",
+       "citaat": "POINT(5.303569 52.31685)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.26798,
+     52.33485
+    ]
+   },
+   "properties": {
+    "id": "VP-6234",
+    "gebied_id": "GB-2115",
+    "naam": "Almere, vindplaats 1P4/6_2 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 41 x 44 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 41 x 44 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.128",
+       "citaat": "POINT(5.26798 52.334849)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30412,
+     52.31391
+    ]
+   },
+   "properties": {
+    "id": "VP-6235",
+    "gebied_id": "GB-2116",
+    "naam": "Almere, vindplaats 1R_18 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 41 x 43 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 41 x 43 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.129",
+       "citaat": "POINT(5.304119 52.313913)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.27347,
+     52.32703
+    ]
+   },
+   "properties": {
+    "id": "VP-6236",
+    "gebied_id": "GB-2117",
+    "naam": "Almere, vindplaats 1P5/6_5 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 40 x 40 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 40 x 40 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.131",
+       "citaat": "POINT(5.27347 52.327028)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.27019,
+     52.32813
+    ]
+   },
+   "properties": {
+    "id": "VP-6237",
+    "gebied_id": "GB-2118",
+    "naam": "Almere, vindplaats 1P5/6_2 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 40 x 40 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 40 x 40 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.133",
+       "citaat": "POINT(5.270187 52.328129)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.14442,
+     52.35859
+    ]
+   },
+   "properties": {
+    "id": "VP-6238",
+    "gebied_id": "GB-2119",
+    "naam": "Almere, vindplaats 4J4K_2 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 40 x 40 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 40 x 40 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.134",
+       "citaat": "POINT(5.144418 52.35859)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.26736,
+     52.32568
+    ]
+   },
+   "properties": {
+    "id": "VP-6239",
+    "gebied_id": "GB-2120",
+    "naam": "Almere, vindplaats 1P5/6_1 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 40 x 40 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 40 x 40 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.135",
+       "citaat": "POINT(5.26736 52.325678)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.28093,
+     52.33058
+    ]
+   },
+   "properties": {
+    "id": "VP-6240",
+    "gebied_id": "GB-2121",
+    "naam": "Almere, vindplaats 1P5/6_7 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 40 x 40 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 40 x 40 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.137",
+       "citaat": "POINT(5.280927 52.330579)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31099,
+     52.33403
+    ]
+   },
+   "properties": {
+    "id": "VP-6241",
+    "gebied_id": "GB-2122",
+    "naam": "Almere, vindplaats 5H_7 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 53 x 49 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 53 x 49 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.151",
+       "citaat": "POINT(5.310991 52.33403)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.32069,
+     52.33859
+    ]
+   },
+   "properties": {
+    "id": "VP-6242",
+    "gebied_id": "GB-2123",
+    "naam": "Almere, vindplaats 5H_29 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 39 x 34 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 39 x 34 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.155",
+       "citaat": "POINT(5.32069 52.338591)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31481,
+     52.33167
+    ]
+   },
+   "properties": {
+    "id": "VP-6243",
+    "gebied_id": "GB-2124",
+    "naam": "Almere, vindplaats 5H_21 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 54 x 52 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 54 x 52 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.156",
+       "citaat": "POINT(5.314809 52.331665)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.32585,
+     52.34183
+    ]
+   },
+   "properties": {
+    "id": "VP-6244",
+    "gebied_id": "GB-2125",
+    "naam": "Almere, vindplaats 5H_20 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 41 x 43 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 41 x 43 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.157",
+       "citaat": "POINT(5.32585 52.341826)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31418,
+     52.33283
+    ]
+   },
+   "properties": {
+    "id": "VP-6245",
+    "gebied_id": "GB-2126",
+    "naam": "Almere, vindplaats 5H_19 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 69 x 81 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 69 x 81 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.158",
+       "citaat": "POINT(5.314176 52.33283)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31304,
+     52.33346
+    ]
+   },
+   "properties": {
+    "id": "VP-6246",
+    "gebied_id": "GB-2127",
+    "naam": "Almere, vindplaats 5H_18 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 76 x 101 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 76 x 101 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.159",
+       "citaat": "POINT(5.313043 52.333465)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31667,
+     52.3295
+    ]
+   },
+   "properties": {
+    "id": "VP-6247",
+    "gebied_id": "GB-2128",
+    "naam": "Almere, vindplaats 5H_17 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 45 x 44 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 45 x 44 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.160",
+       "citaat": "POINT(5.316671 52.329501)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31432,
+     52.33221
+    ]
+   },
+   "properties": {
+    "id": "VP-6248",
+    "gebied_id": "GB-2129",
+    "naam": "Almere, vindplaats 5H_14 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 88 x 103 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 88 x 103 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.162",
+       "citaat": "POINT(5.314315 52.332208)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.3241,
+     52.34131
+    ]
+   },
+   "properties": {
+    "id": "VP-6249",
+    "gebied_id": "GB-2130",
+    "naam": "Almere, vindplaats 5H_13 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 34 x 35 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 34 x 35 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.163",
+       "citaat": "POINT(5.3241 52.341313)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31564,
+     52.33133
+    ]
+   },
+   "properties": {
+    "id": "VP-6250",
+    "gebied_id": "GB-2131",
+    "naam": "Almere, vindplaats 5H_11 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 55 x 42 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 55 x 42 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.164",
+       "citaat": "POINT(5.315635 52.331327)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.3323,
+     52.33403
+    ]
+   },
+   "properties": {
+    "id": "VP-6251",
+    "gebied_id": "GB-2132",
+    "naam": "Almere, vindplaats 5H_31 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 85 x 86 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 85 x 86 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.165",
+       "citaat": "POINT(5.332302 52.334029)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.33249,
+     52.33479
+    ]
+   },
+   "properties": {
+    "id": "VP-6252",
+    "gebied_id": "GB-2133",
+    "naam": "Almere, vindplaats 5H_32 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 44 x 49 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 44 x 49 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.166",
+       "citaat": "POINT(5.332491 52.334789)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30921,
+     52.34874
+    ]
+   },
+   "properties": {
+    "id": "VP-6253",
+    "gebied_id": "GB-2134",
+    "naam": "Almere, vindplaats 5H_33 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 71 x 83 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 71 x 83 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.167",
+       "citaat": "POINT(5.309212 52.348736)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30388,
+     52.35238
+    ]
+   },
+   "properties": {
+    "id": "VP-6254",
+    "gebied_id": "GB-2135",
+    "naam": "Almere, vindplaats 5H_38 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 43 x 41 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 43 x 41 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.168",
+       "citaat": "POINT(5.303882 52.352382)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.3051,
+     52.35254
+    ]
+   },
+   "properties": {
+    "id": "VP-6255",
+    "gebied_id": "GB-2136",
+    "naam": "Almere, vindplaats 5H_36 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 87 x 74 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 87 x 74 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.169",
+       "citaat": "POINT(5.305103 52.35254)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30608,
+     52.35264
+    ]
+   },
+   "properties": {
+    "id": "VP-6256",
+    "gebied_id": "GB-2137",
+    "naam": "Almere, vindplaats 5H_37 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 53 x 59 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 53 x 59 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.170",
+       "citaat": "POINT(5.306082 52.352645)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31665,
+     52.33103
+    ]
+   },
+   "properties": {
+    "id": "VP-6257",
+    "gebied_id": "GB-2138",
+    "naam": "Almere, vindplaats 5H_12 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 100 x 98 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 100 x 98 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.171",
+       "citaat": "POINT(5.316653 52.33103)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.3035,
+     52.35507
+    ]
+   },
+   "properties": {
+    "id": "VP-6258",
+    "gebied_id": "GB-2139",
+    "naam": "Almere, vindplaats 5H_39 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 76 x 58 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 76 x 58 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.172",
+       "citaat": "POINT(5.3035 52.355073)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.30431,
+     52.35485
+    ]
+   },
+   "properties": {
+    "id": "VP-6259",
+    "gebied_id": "GB-2140",
+    "naam": "Almere, vindplaats 5H_40 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 45 x 57 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 45 x 57 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.173",
+       "citaat": "POINT(5.304306 52.354848)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.32627,
+     52.34235
+    ]
+   },
+   "properties": {
+    "id": "VP-6260",
+    "gebied_id": "GB-2141",
+    "naam": "Almere, vindplaats 5H_41 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 133 x 96 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 133 x 96 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.174",
+       "citaat": "POINT(5.326273 52.342346)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.32371,
+     52.33361
+    ]
+   },
+   "properties": {
+    "id": "VP-6261",
+    "gebied_id": "GB-2142",
+    "naam": "Almere, vindplaats 5H_42 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 53 x 58 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 53 x 58 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.175",
+       "citaat": "POINT(5.323713 52.33361)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.32343,
+     52.3331
+    ]
+   },
+   "properties": {
+    "id": "VP-6262",
+    "gebied_id": "GB-2143",
+    "naam": "Almere, vindplaats 5H_43 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 30 x 30 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 30 x 30 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.176",
+       "citaat": "POINT(5.323433 52.3331)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.35943,
+     52.38252
+    ]
+   },
+   "properties": {
+    "id": "VP-6263",
+    "gebied_id": "GB-2144",
+    "naam": "Zeewolde, IVO Zeewolde, Windturbine ADW4 uitbreiding",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 111 x 133 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 111 x 133 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.186",
+       "citaat": "POINT(5.359434 52.382518)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.40398,
+     52.34588
+    ]
+   },
+   "properties": {
+    "id": "VP-6264",
+    "gebied_id": "GB-2145",
+    "naam": "Zeewolde, Grote Trap-vindplaats 1, Slik 2",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 491 x 576 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 491 x 576 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.187",
+       "citaat": "POINT(5.403978 52.345879)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.32392,
+     52.65875
+    ]
+   },
+   "properties": {
+    "id": "VP-6265",
+    "gebied_id": "GB-2146",
+    "naam": "Lelystad, Houtribdijk Zandwinput Bulksampling",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 225 x 190 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 225 x 190 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.188",
+       "citaat": "POINT(5.323916 52.65875)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31769,
+     52.33084
+    ]
+   },
+   "properties": {
+    "id": "VP-6266",
+    "gebied_id": "GB-2147",
+    "naam": "Almere, IVO 5H Tureluurweg",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 231 x 178 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 231 x 178 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.189",
+       "citaat": "POINT(5.317687 52.330844)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.34785,
+     52.3876
+    ]
+   },
+   "properties": {
+    "id": "VP-6267",
+    "gebied_id": "GB-2148",
+    "naam": "Zeewolde, natuurontwikkeling Noorderwold-Eemvallei",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 2618 x 1536 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 2618 x 1536 m.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.191",
+       "citaat": "POINT(5.347853 52.387597)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63724,
+     52.64474
+    ]
+   },
+   "properties": {
+    "id": "VP-6268",
+    "gebied_id": "GB-2149",
+    "naam": "Urk, Binnendijks bedrijventerrein (deel 3 van 4)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 97 x 165 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 97 x 165 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.192",
+       "citaat": "POINT(5.637239 52.644743)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.64476,
+     52.65831
+    ]
+   },
+   "properties": {
+    "id": "VP-6269",
+    "gebied_id": "GB-2150",
+    "naam": "Urk, Plangebied Zeeheldenwijk (deel 2 van 2)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 104 x 98 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 104 x 98 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.193",
+       "citaat": "POINT(5.644759 52.658314)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.64653,
+     52.65316
+    ]
+   },
+   "properties": {
+    "id": "VP-6270",
+    "gebied_id": "GB-2151",
+    "naam": "Urk, Plangebied Zeeheldenwijk (deel 1 van 2)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 453 x 432 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 453 x 432 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.195",
+       "citaat": "POINT(5.646531 52.653156)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63036,
+     52.64404
+    ]
+   },
+   "properties": {
+    "id": "VP-6271",
+    "gebied_id": "GB-2152",
+    "naam": "Urk, Binnendijks bedrijventerrein (deel 2 van 4)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 120 x 139 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 120 x 139 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.196",
+       "citaat": "POINT(5.630359 52.64404)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.62812,
+     52.64293
+    ]
+   },
+   "properties": {
+    "id": "VP-6272",
+    "gebied_id": "GB-2153",
+    "naam": "Urk, Binnendijks bedrijventerrein (deel 4 van 4)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 109 x 54 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 109 x 54 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.197",
+       "citaat": "POINT(5.628121 52.642925)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63259,
+     52.64617
+    ]
+   },
+   "properties": {
+    "id": "VP-6273",
+    "gebied_id": "GB-2154",
+    "naam": "Urk, Binnendijks bedrijventerrein (deel 1 van 4)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 129 x 231 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 129 x 231 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.198",
+       "citaat": "POINT(5.63259 52.646173)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.33811,
+     52.41142
+    ]
+   },
+   "properties": {
+    "id": "VP-6274",
+    "gebied_id": "GB-2155",
+    "naam": "Lelystad, terrein ARCHIS-zaak 2389390100",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 500 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 474 x 540 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 474 x 540 m.",
+     "nauwkeurigheid": "ca. 500 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.77",
+       "citaat": "POINT(5.338114 52.411425)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.26616,
+     52.33495
+    ]
+   },
+   "properties": {
+    "id": "VP-6275",
+    "gebied_id": "GB-2156",
+    "naam": "Almere, vindplaats 1P4/6_1 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 133 x 111 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 133 x 111 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.84",
+       "citaat": "POINT(5.266158 52.334953)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.26703,
+     52.3325
+    ]
+   },
+   "properties": {
+    "id": "VP-6276",
+    "gebied_id": "GB-2157",
+    "naam": "Almere, vindplaats 1P4/6_3 (BAK Almere)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Terrein van ca. 67 x 65 m (omhullende rechthoek); het punt is het middelpunt.",
+    "ligging": {
+     "tekst": "Middelpunt van het terrein, berekend uit de begrenzing in de kaart van de provincie; het terrein meet ca. 67 x 65 m.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-201",
+       "pagina": "FL-ca_amk_flevoland_2023.96",
+       "citaat": "POINT(5.267026 52.332501)"
+      }
+     ]
+    }
+   }
   }
  ]
 }

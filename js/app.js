@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.34.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.35.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -694,7 +694,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.34.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.35.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -757,7 +757,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.34.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.35.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -790,9 +790,9 @@ function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) z
 // Twee kaartlagen, standaard uit; code (js/amkextra.js, js/onderzocht.js) en gegevens worden pas opgehaald als je de laag aanzet
 // (of, bij een eerdere bewuste keuze, kort na het eerste beeld). Kaartje of popup hergebruikt `kiesKust`.
 const EXTRA = {
-  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.34.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
-  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.34.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
-  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.34.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
+  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.35.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
+  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.35.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
+  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.35.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
 };
 const extraLaag = {}, extraData = {}, extraMod = {};
 async function zetExtra(soort, aan, bewust = true) {

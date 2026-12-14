@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.35.0',
+    date: '2026-12-15',
+    title: 'Nieuwe vindplaatsen uit kaarten van Flevoland en Den Haag',
+    notes: [
+      'De Provincie Flevoland en de gemeente Den Haag hebben open archeologiekaarten. We vergeleken 670 steentijdobjecten daaruit met ARCHIS en de Archeologische Monumentenkaart. 50 bleken nieuw voor deze atlas: 49 terreinen in Flevoland (vooral Almere) en 1 vindplaats in Den Haag. Ze staan nu als gebied op de kaart.',
+      'Bij elk gebied staat wat de kaart zegt, letterlijk uit de kaart, met de bron en de licentie (CC0). Wat er gevonden is, staat niet in die kaarten; dat zeggen we erbij.',
+      'Objecten die al in ARCHIS of in de AMK staan, hebben we niet nog eens toegevoegd.',
+    ],
+  },
+  {
     version: '1.34.0',
     date: '2026-12-15',
     title: 'Literatuur: vindplaatsen uit artikelen en rapporten',

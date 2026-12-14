@@ -83,6 +83,8 @@ Interactieve atlas en kennisbank van het Nederlandse steentijdlandschap (Midden-
 
 - **Literatuur (1.34.0):** `python3 -I scripts/literatuur/bouw.py` (oogst-reeksen: artikelen, kronieken, rapporten; regels bovenin het script en in docs/MELDINGEN.md) en `scripts/literatuur/controle.py` (elk citaat terug op de pdf-pagina, 0 niet gevonden). Coördinaat alleen met vermeld stelsel (puntgebied cat4 `import: literatuur`, ca. 1 km of ca. 100 m); beschrijving alleen bij een bestaand gebied als de naam gelijk is en de plaats past (`LINKS`, handmatig); bij twijfel niet koppelen. Bronnen: pagina's als "pdf-p. N". Nooit een citaat met een persoonsnaam; nooit een vondst of ligging afleiden.
 
+- **Provinciale en gemeentelijke kaarten (1.35.0):** `python3 -I scripts/kaarten/bouw.py` en `controle.py` (oogst-kaarten; alleen objecten met status `nieuw`, eerst zelf tegen ARCHIS, AMK 2014, gebieden en vindplaatsen gecontroleerd; 50 nieuwe gebieden cat4, `import: kaarten-*`, B-200 en B-201), daarna `onderzocht.py bouw`, `npm run kaartbestanden`, `npm run validate`. Het citaat zijn de kaartvelden letterlijk; nooit namen van initiatiefnemers of eigenaren overnemen; objecten die al in ARCHIS of AMK staan niet nogmaals toevoegen.
+
 ## Openstaande eerste taken (oud, fase 1)
 1. ~~Live site controleren en `lagen.json` bijwerken~~ (gedaan 1.1.0).
 2. Te verifiëren bronnen afwerken (lijst in docs/STATUS.md).

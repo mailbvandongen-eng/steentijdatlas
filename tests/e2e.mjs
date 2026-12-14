@@ -59,7 +59,7 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const dka = gebieden.filter(f => f.properties.import === 'fase4-donken-amk');
   const wr = gebieden.filter(f => f.properties.import === 'fase4-waterranden');
   const wrP = wr.filter(f => f.properties.subtype === 'pingoruine'), wrB = wr.filter(f => f.properties.subtype === 'beekdalrand');
-  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + wr.length + 3 + gebieden.filter(f => f.properties.import === 'literatuur').length, '1.26.0-1.29.0 (+1.34.0 literatuur): categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving), de pingoruïnes en beekdalranden en de drie oude puntgebieden (Den Hout e.a.)');
+  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + wr.length + 3 + gebieden.filter(f => ['literatuur', 'kaarten-flevoland', 'kaarten-denhaag'].includes(f.properties.import)).length, '1.26.0-1.29.0 (+1.34.0 literatuur, 1.35.0 kaarten): categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving), de pingoruïnes en beekdalranden en de drie oude puntgebieden (Den Hout e.a.)');
   ok(bronGmk && bronGmk.licentie === 'CC0 1.0' && /V2025-01/.test(bronGmk.titel), '1.26.0: GMK-bron met versie V2025-01 en licentie CC0 1.0');
   ok(c4.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.26.0: elk cat4-gebied noemt de geomorfologische kaart als bron (ligging en landvorm)');
   ok(c4.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.26.0: elk cat4-gebied heeft minstens twee uitgewerkte vindplaatsen (meldingen of AMK-terreinen)');
@@ -1777,6 +1777,50 @@ console.log('\n— Literatuur (iPhone 13)');
   const ht = await pg.locator('#paneel-inhoud').textContent();
   ok(/Veldhoven-Habraken/.test(ht) && /Letterlijk uit de bron/.test(ht) && /geen coördinaat/.test(ht), '1.34.0: Habraken: literatuurbeweringen met citaat en de zin dat de literatuur geen coördinaat geeft');
   ok(await pg.locator('a.bref[href^="#bron-B-"]').count() > 5, '1.34.0: bronverwijzingen naar het bronnenregister');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+
+// 1.35.0: provinciale en gemeentelijke kaarten (Flevoland, Den Haag)
+console.log('\n— Kaarten Flevoland en Den Haag (iPhone 13)');
+{
+  const kt = gebieden.filter(f => (f.properties.verdieping || []).includes('kaarten-1.35.0'));
+  const vpAlle = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const bronAlle = new Map(JSON.parse(await readFile(join(ROOT, 'data/bronnen.json'))).map(b => [b.id, b]));
+  const fl = kt.filter(f => f.properties.import === 'kaarten-flevoland'), dh = kt.filter(f => f.properties.import === 'kaarten-denhaag');
+  ok(kt.length === 50 && fl.length === 49 && dh.length === 1, `1.35.0: ${fl.length} nieuwe gebieden uit de Flevolandse kaart en ${dh.length} uit Den Haag`);
+  ok(kt.every(f => f.properties.categorie === 'cat4' && !f.properties.subtype && f.properties.provincie && f.properties.beweringen.length === 1 && f.properties.registratie === 'voorbeeld'), '1.35.0: alle cat4 zonder subtype, één bewering, registratie voorbeeld');
+  ok(fl.every(f => ['Polygon', 'MultiPolygon'].includes(f.geometry?.type) && Array.isArray(f.properties.punt) && f.properties.oppervlakte_ha > 0) && dh[0].geometry.type === 'Point', '1.35.0: Flevoland met de omtrek uit de kaart (punt en oppervlakte), Den Haag als punt');
+  ok(kt.every(f => /„[^”]+: [^”]+”/.test(f.properties.beweringen[0].tekst) && /^(FL|DH)-/.test(f.properties.beweringen[0].bronnen[0].pagina)), '1.35.0: elke bewering heeft de velden van de kaart letterlijk als citaat en het object-ID van de kaart');
+  ok(kt.every(f => /nieuw voor deze atlas/.test(f.properties.samenvatting) && /ARCHIS/.test(f.properties.samenvatting)), '1.35.0: samenvatting zegt dat het object nieuw is voor de atlas (geen ARCHIS-melding binnen 50 m, geen AMK 2014)');
+  const bronnen = new Set(kt.map(f => f.properties.beweringen[0].bronnen[0].id));
+  ok([...bronnen].every(id => bronAlle.get(id)?.licentie === 'CC0 1.0' && /^https:\/\//.test(bronAlle.get(id).url)) && bronnen.size === 2, '1.35.0: twee nieuwe bronnen (Provincie Flevoland, Gemeente Den Haag) met url en licentie CC0 1.0');
+  ok(!/Saaltink|Pelt\b|Huizenga|Wiesener|Fr[öo]ger|Vlam|Edens|Initiatiefnemers/.test(JSON.stringify(kt.map(f => f.properties))), '1.35.0: geen namen van initiatiefnemers of personen (toponiemen uit de kaart zijn teruggebracht tot de code)');
+  ok(new Set(gebieden.map(f => f.properties.naam)).size === gebieden.length, '1.35.0: alle gebiedsnamen zijn uniek');
+  ok(!gebieden.some(f => /43486|Eindhoven/.test(f.properties.naam) && (f.properties.verdieping || []).includes('kaarten-1.35.0')), '1.35.0: de Eindhovense onderzoeksmelding (paleo-ecologisch, geen steentijd) is niet overgenomen');
+  const vv = vpAlle.filter(f => kt.some(g => g.properties.id === f.properties.gebied_id));
+  ok(vv.length === 50 && vv.every(f => f.geometry?.type === 'Point'), '1.35.0: elk nieuw gebied heeft één vindplaats met een punt');
+  // geen overlap met bestaande gebieden: het vindplaatspunt van een nieuw gebied ligt in geen ander vlak
+  const ander = gebieden.filter(f => f.geometry && f.geometry.type !== 'Point' && !kt.includes(f)).map(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map(pg => pg[0]));
+  const raak = vv.filter(f => ander.some(ps => ps.some(r => inVlak(r, f.geometry.coordinates[0], f.geometry.coordinates[1]))));
+  ok(raak.length === 0, '1.35.0: geen nieuw gebied overlapt een bestaand gebied (vindplaatspunt in geen ander vlak)');
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  const al = fl.find(f => f.properties.naam === 'Almere, vindplaats 1R_9 (BAK Almere)');
+  await pg.goto(BASIS + 'index.html#gebied-' + al.properties.id);
+  await pg.waitForSelector('.bewering', { timeout: 15000 });
+  const t = await pg.locator('#paneel-inhoud').textContent();
+  ok(/almere_vpl: 1R_9; begin_periode: Steentijd/.test(t) && /Provincie Flevoland/.test(t) && /CC0 1\.0/.test(t) && /nieuw voor deze atlas/.test(t), '1.35.0: gebiedspagina Almere 1R_9: citaat uit de kaart, bron, licentie en "nieuw voor deze atlas"');
+  const d1 = dh[0];
+  await pg.goto(BASIS + 'index.html#gebied-' + d1.properties.id);
+  await pg.waitForSelector('.bewering', { timeout: 15000 });
+  ok(/vindplaatsnummer: 191/.test(await pg.locator('#paneel-inhoud').textContent()), '1.35.0: gebiedspagina Den Haag vindplaats 191');
+  await pg.goto(BASIS + 'index.html#kaart-' + al.properties.id);
+  await pg.waitForSelector('#kaartje', { timeout: 15000 });
+  ok(/Almere/.test(await pg.locator('#kaartje').textContent()), '1.35.0: het nieuwe gebied opent als kaartje');
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }
