@@ -30,7 +30,15 @@ Vondstrijke akkers en dekzandruggen (categorie 4), rivierterrassen, beekdalen en
 1. **Stap 1, gedaan in 1.26.0:** vondstrijke zandgebieden (dekzandruggen e.d., stuwwallen) uit GMK + ARCHIS + AMK: 327 gebieden in categorie 4.
 2. **Stap 2, gedaan in 1.27.0:** rivierduinen en donken (GMK B57), 86 gebieden (cat4, subtype rivierduin); drempel 1 AMK-steentijdterrein of 2 meldingen. **Stap 2b, gedaan in 1.28.0:** 68 extra gebieden uit AMK-omschrijvingen die zelf donk, rivierduin of stroomrug noemen (subtypes rivierduin en stroomrug).
 3. **Stap 3, gedaan in 1.28.0:** kaartlagen Suppleties (RWS-database 1952-2025 plus programma 2026) en Zandwinvakken Noordzee; winvak bij een suppletie alleen waar de bron het zegt. Open: een open bron met het winvak per uitgevoerde suppletie (zou de koppeling uitbreiden); nieuwe Doggerland-gebieden alleen met bewijs uit publicaties.
-4. **Stap 4:** pingoruïnes en beekdalranden (GMK N21, R42 en randen van beekdalen).
+4. **Stap 4, gedaan in 1.29.0:** pingoruïnes en beekdalranden: 33 gebieden rond pingoruïnes en andere ijstijdlaagten met veen (GMK N21, N11 en N22/N51 met veen; rand 150 m; ≥ 1 AMK-terrein of ≥ 2 meldingen) en 53 stroken van hoogstens 150 m aan de hoge kant van een beekdal (GMK R42, R46, M44; geknipt rond clusters; ≥ 5 meldingen op ≥ 3 plekken of de AMK-regel). Subtypes pingoruine en beekdalrand.
+
+**Fase 4 is hiermee af.** Wat er nog mogelijk is (niet gepland, elk alleen na akkoord van Bob):
+- Een onderbouwde randbreedte: de afstand van mesolithische vindplaatsen tot de oever uit gepubliceerde onderzoeken (bijv. Drenthe, Oost-Friesland) lezen en de 150 m daarmee vervangen of bevestigen.
+- Hoogte erbij (AHN): de "hoge kant" van beekdalen en de randen van pingoruïnes controleren met echte hoogtegegevens in plaats van alleen landvormen.
+- Een tweede route voor beekdalranden en vennen via AMK-omschrijvingen die zelf een beekdal, ven of oever noemen (zoals stap 2b voor donken).
+- Verdieping per gebied: DANS-rapporten lezen voor de gebieden met de meeste vondsten (zoals bij de stuifzanden), en de vindplaatsen in de nieuwe gebieden nalopen op echte ligging.
+- Open winvak per uitgevoerde suppletie (stap 3) en nieuwe Doggerland-gebieden alleen met bewijs uit publicaties.
+- ARCHIS-meldingen na 2015 en een nieuwere AMK, zodra die open komen.
 
 
 ## Fase 5: Verdieping

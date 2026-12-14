@@ -427,6 +427,22 @@
    "kort": "Stroomrug",
    "kleur": "#9a8a52",
    "omschrijving": "Stroomruggen in het rivierengebied: lange, hoger gelegen ruggen van een oude rivierloop. Een AMK-terrein met steentijdperiode noemt de plek in zijn omschrijving zelf een stroomrug."
+  },
+  {
+   "id": "pingoruine",
+   "van": "cat4",
+   "naam": "Pingoruïnes en ijstijdvennen",
+   "kort": "Pingoruïne/ven",
+   "kleur": "#3a8fb7",
+   "omschrijving": "Een rand van 150 meter rond een pingoruïne of andere laagte uit de ijstijd (doodijsgat; periglaciale laagte of uitblazingskom met veen), waar steentijdvondsten of een steentijdterrein liggen. Afgeleid uit de geomorfologische kaart en ARCHIS/AMK. De randbreedte is een gekozen waarde, geen brongegeven."
+  },
+  {
+   "id": "beekdalrand",
+   "van": "cat4",
+   "naam": "Beekdalranden",
+   "kort": "Beekdalrand",
+   "kleur": "#8a6bb0",
+   "omschrijving": "Een strook van hoogstens 150 meter aan de hoge kant van een beekdal (volgens de geomorfologische kaart), geknipt rond clusters van steentijdmeldingen of een steentijdterrein. Afgeleid uit de geomorfologische kaart en ARCHIS/AMK. De breedte is een gekozen waarde, geen brongegeven."
   }
  ]
 }

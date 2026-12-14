@@ -93,7 +93,7 @@ button,select,input{font:inherit;color:inherit}
 .kaartje-vast .sluit{align-self:flex-start;margin:4px 4px 0 0}
 
 /* legenda: compact vast blok */
-.legenda{position:absolute;z-index:850;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--schaduw);width:250px;max-width:calc(100% - 24px);font-size:13px;overflow:auto}
+.legenda{position:absolute;z-index:850;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--schaduw);width:250px;max-height:calc(100% - 60px);max-width:calc(100% - 24px);font-size:13px;overflow:auto}
 .legenda-kop{display:flex;align-items:center;justify-content:space-between;padding:0 2px 0 14px;font-size:15px;position:sticky;top:0;background:var(--bg)}
 .legenda-inhoud{padding:0 14px 12px}
 .legenda h4{margin:6px 0 4px;font-size:12px;color:var(--muted);font-weight:600}

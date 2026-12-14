@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.28.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.29.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -613,7 +613,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.28.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.29.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -676,7 +676,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.28.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.29.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'

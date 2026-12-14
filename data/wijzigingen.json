@@ -7187,5 +7187,845 @@
   "door": "Claude (bronnenonderzoek fase 3)",
   "object": "GB-2005",
   "toelichting": "Archeologische verdieping Stroomrug ca. 2 km ten zuidwesten van Goudriaan: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-14",
+  "door": "Claude (import fase 4)",
+  "object": "fase 4 stap 4",
+  "toelichting": "Pingoruïnes en beekdalranden (categorie 4, subtypes pingoruine en beekdalrand) afgeleid uit de geomorfologische kaart en ARCHIS/AMK: 86 gebieden (zie docs/FASE4.md)."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2007",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Valkenswaard: 6 beweringen, 6 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2008",
+  "toelichting": "Archeologische verdieping Rand van Klein Kraanven: 3 beweringen, 3 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2009",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Gastel: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2010",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Ittervoort: 17 beweringen, 17 vindplaatsen, 47 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2011",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Milheeze: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2013",
+  "toelichting": "Archeologische verdieping Beekdalrand Rhijdtbeek bij Baexem: 12 beweringen, 12 vindplaatsen, 31 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2014",
+  "toelichting": "Archeologische verdieping Beekdalrand ca. 1050 m ten noordwesten van Emmen: 33 beweringen, 33 vindplaatsen, 76 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2015",
+  "toelichting": "Archeologische verdieping Beekdalrand Rhijdtbeek bij Ell: 15 beweringen, 15 vindplaatsen, 22 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2016",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 1400 m ten zuidwesten van Eext: 8 beweringen, 8 vindplaatsen, 24 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2017",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Hunsel: 11 beweringen, 11 vindplaatsen, 16 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2018",
+  "toelichting": "Archeologische verdieping Beekdalrand Westerstroom bij Benneveld: 5 beweringen, 5 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2019",
+  "toelichting": "Archeologische verdieping Beekdalrand ca. 350 m ten noorden van Borger: 11 beweringen, 11 vindplaatsen, 26 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2020",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Rhenen: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2021",
+  "toelichting": "Archeologische verdieping Beekdalrand De Laak ca. 450 m ten zuidoosten van Benneveld: 16 beweringen, 16 vindplaatsen, 41 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2022",
+  "toelichting": "Archeologische verdieping Beekdalrand ca. 1550 m ten westen van Emmen: 6 beweringen, 6 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2024",
+  "toelichting": "Archeologische verdieping Beekdalrand Rhijdtbeek bij Hunsel: 12 beweringen, 12 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2025",
+  "toelichting": "Archeologische verdieping Beekdalrand Niers bij Gennep: 6 beweringen, 6 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2026",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Oosterhesselen: 4 beweringen, 4 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2027",
+  "toelichting": "Archeologische verdieping Beekdalrand Geul ca. 650 m ten oosten van Valkenburg: 4 beweringen, 4 vindplaatsen, 9 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2028",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 150 m ten noordwesten van Gieten: 2 beweringen, 2 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2029",
+  "toelichting": "Archeologische verdieping Beekdalrand Aa of Weerijs bij Rijsbergen: 3 beweringen, 3 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2030",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Reusel: 1 beweringen, 1 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2031",
+  "toelichting": "Archeologische verdieping Rand van Mottenkuil: 4 beweringen, 4 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2032",
+  "toelichting": "Archeologische verdieping Beekdalrand Keutelbeek bij Beek: 8 beweringen, 8 vindplaatsen, 23 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2033",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 500 m ten zuidwesten van Eext: 11 beweringen, 11 vindplaatsen, 35 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2034",
+  "toelichting": "Archeologische verdieping Beekdalrand Loonerdiep bij Loon: 11 beweringen, 11 vindplaatsen, 42 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2035",
+  "toelichting": "Archeologische verdieping Pingoruïnes bij Eext: 1 beweringen, 1 vindplaatsen, 1 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2036",
+  "toelichting": "Archeologische verdieping Beekdalrand Roer bij Melick: 4 beweringen, 4 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2037",
+  "toelichting": "Archeologische verdieping Rand van Slokkertsveen: 4 beweringen, 4 vindplaatsen, 13 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2039",
+  "toelichting": "Archeologische verdieping Beekdalrand Schraveltsche Beek bij Ven-Zelderheide: 5 beweringen, 5 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2040",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Rolde: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2041",
+  "toelichting": "Archeologische verdieping Beekdalrand Zeegserloopje bij Tynaarlo: 2 beweringen, 2 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2042",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Haelen: 7 beweringen, 7 vindplaatsen, 13 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2043",
+  "toelichting": "Archeologische verdieping Beekdalrand Swalm ca. 1250 m ten oosten van Swalmen: 14 beweringen, 14 vindplaatsen, 62 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2044",
+  "toelichting": "Archeologische verdieping Beekdalrand De Laak ca. 1250 m ten noordoosten van Benneveld: 6 beweringen, 6 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2046",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 150 m ten zuiden van Assen: 5 beweringen, 5 vindplaatsen, 20 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2047",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Kelpen-Oler: 4 beweringen, 4 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2048",
+  "toelichting": "Archeologische verdieping Beekdalrand Geleenbeek bij Geleen: 5 beweringen, 5 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2049",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Dalen: 6 beweringen, 6 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2050",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 1800 m ten zuiden van Gieten: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2051",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Eext: 18 beweringen, 18 vindplaatsen, 39 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2052",
+  "toelichting": "Archeologische verdieping Pingoruïne bij Langelo: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2053",
+  "toelichting": "Archeologische verdieping Beekdalrand Oostervoortsche Diep bij Norg: 9 beweringen, 9 vindplaatsen, 33 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2054",
+  "toelichting": "Archeologische verdieping Pingoruïne bij Zeijen: 3 beweringen, 3 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2056",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 200 m ten westen van Assen: 6 beweringen, 6 vindplaatsen, 25 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2057",
+  "toelichting": "Archeologische verdieping Rand van Valthermeer: 12 beweringen, 12 vindplaatsen, 43 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2058",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 650 m ten oosten van Gees: 2 beweringen, 2 vindplaatsen, 2 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2059",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Sint Anthonis: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2060",
+  "toelichting": "Archeologische verdieping Pingoruïne bij Zuidlaren: 3 beweringen, 3 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2061",
+  "toelichting": "Archeologische verdieping Pingoruïne bij Drouwen: 2 beweringen, 2 vindplaatsen, 10 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2062",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Hooghalen: 7 beweringen, 7 vindplaatsen, 32 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2063",
+  "toelichting": "Archeologische verdieping Beekdalrand Geleenbeek bij Sittard: 8 beweringen, 8 vindplaatsen, 21 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2064",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 500 m ten noordwesten van Gees: 3 beweringen, 3 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2065",
+  "toelichting": "Archeologische verdieping Rand van Uddelermeer: 13 beweringen, 13 vindplaatsen, 30 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2066",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Bronneger: 11 beweringen, 11 vindplaatsen, 22 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2067",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Bronnegerveen: 6 beweringen, 6 vindplaatsen, 21 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2068",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Wierden: 5 beweringen, 5 vindplaatsen, 8 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2069",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Posterholt: 14 beweringen, 14 vindplaatsen, 65 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2070",
+  "toelichting": "Archeologische verdieping Beekdalrand Molenbeek ca. 400 m ten noorden van Renkum: 5 beweringen, 5 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2071",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 150 m ten zuidoosten van Klijndijk: 9 beweringen, 9 vindplaatsen, 27 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2072",
+  "toelichting": "Archeologische verdieping Beekdalrand Vlootbeek bij Posterholt: 23 beweringen, 23 vindplaatsen, 109 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2073",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Smilde: 5 beweringen, 5 vindplaatsen, 12 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2074",
+  "toelichting": "Archeologische verdieping Beekdalrand Leubeek bij Neer: 7 beweringen, 7 vindplaatsen, 13 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2075",
+  "toelichting": "Archeologische verdieping Beekdalrand Swalm ca. 350 m ten oosten van Swalmen: 6 beweringen, 6 vindplaatsen, 33 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2076",
+  "toelichting": "Archeologische verdieping Beekdalrand Kleine Run bij Stieltjeskanaal: 2 beweringen, 2 vindplaatsen, 7 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2078",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Renkum: 2 beweringen, 2 vindplaatsen, 4 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2079",
+  "toelichting": "Archeologische verdieping Beekdalrand Molenbeek ca. 1050 m ten noorden van Renkum: 2 beweringen, 2 vindplaatsen, 3 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2080",
+  "toelichting": "Archeologische verdieping Beekdalrand Gastersche Diep bij Gasteren: 14 beweringen, 14 vindplaatsen, 56 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2081",
+  "toelichting": "Archeologische verdieping Beekdalrand ca. 50 m ten noordoosten van Borger: 5 beweringen, 5 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2082",
+  "toelichting": "Archeologische verdieping Beekdalrand Geul in Valkenburg: 2 beweringen, 2 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2083",
+  "toelichting": "Archeologische verdieping Beekdalrand Amerdiep bij Vredenheim: 5 beweringen, 5 vindplaatsen, 21 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2084",
+  "toelichting": "Archeologische verdieping Beekdalrand ca. 500 m ten zuiden van Baexem: 4 beweringen, 4 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2085",
+  "toelichting": "Archeologische verdieping Beekdalrand Groote Beerze bij Hapert: 5 beweringen, 5 vindplaatsen, 6 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2086",
+  "toelichting": "Archeologische verdieping Beekdalrand Oudemolensche Diep bij Oudemolen: 2 beweringen, 2 vindplaatsen, 9 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2087",
+  "toelichting": "Archeologische verdieping Beekdalrand ca. 300 m ten noordoosten van Baexem: 5 beweringen, 5 vindplaatsen, 14 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2088",
+  "toelichting": "Archeologische verdieping Beekdalrand bij Neer: 14 beweringen, 14 vindplaatsen, 52 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2090",
+  "toelichting": "Archeologische verdieping Beekdalrand Heelsumsche Beek bij Wolfheze: 3 beweringen, 3 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2091",
+  "toelichting": "Archeologische verdieping Beekdalrand Stiphoutsche Loop bij Helmond: 6 beweringen, 6 vindplaatsen, 11 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2092",
+  "toelichting": "Archeologische verdieping Rand van Patersmoer: 2 beweringen, 2 vindplaatsen, 5 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2008",
+  "toelichting": "Aanvulling Rand van Klein Kraanven: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2009",
+  "toelichting": "Aanvulling Uitblazingskom bij Gastel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2010",
+  "toelichting": "Aanvulling Beekdalrand bij Ittervoort: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2014",
+  "toelichting": "Aanvulling Beekdalrand ca. 1050 m ten noordwesten van Emmen: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2016",
+  "toelichting": "Aanvulling Pingoruïne ca. 1400 m ten zuidwesten van Eext: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2018",
+  "toelichting": "Aanvulling Beekdalrand Westerstroom bij Benneveld: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2019",
+  "toelichting": "Aanvulling Beekdalrand ca. 350 m ten noorden van Borger: 6 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2021",
+  "toelichting": "Aanvulling Beekdalrand De Laak ca. 450 m ten zuidoosten van Benneveld: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2022",
+  "toelichting": "Aanvulling Beekdalrand ca. 1550 m ten westen van Emmen: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2026",
+  "toelichting": "Aanvulling Beekdalrand bij Oosterhesselen: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2027",
+  "toelichting": "Aanvulling Beekdalrand Geul ca. 650 m ten oosten van Valkenburg: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2028",
+  "toelichting": "Aanvulling Pingoruïne ca. 150 m ten noordwesten van Gieten: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2029",
+  "toelichting": "Aanvulling Beekdalrand Aa of Weerijs bij Rijsbergen: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2030",
+  "toelichting": "Aanvulling Uitblazingskom bij Reusel: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2031",
+  "toelichting": "Aanvulling Rand van Mottenkuil: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2032",
+  "toelichting": "Aanvulling Beekdalrand Keutelbeek bij Beek: 5 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2033",
+  "toelichting": "Aanvulling Pingoruïne ca. 500 m ten zuidwesten van Eext: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2034",
+  "toelichting": "Aanvulling Beekdalrand Loonerdiep bij Loon: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2035",
+  "toelichting": "Aanvulling Pingoruïnes bij Eext: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2036",
+  "toelichting": "Aanvulling Beekdalrand Roer bij Melick: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2040",
+  "toelichting": "Aanvulling Beekdalrand bij Rolde: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2041",
+  "toelichting": "Aanvulling Beekdalrand Zeegserloopje bij Tynaarlo: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2043",
+  "toelichting": "Aanvulling Beekdalrand Swalm ca. 1250 m ten oosten van Swalmen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2044",
+  "toelichting": "Aanvulling Beekdalrand De Laak ca. 1250 m ten noordoosten van Benneveld: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2047",
+  "toelichting": "Aanvulling Beekdalrand bij Kelpen-Oler: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2048",
+  "toelichting": "Aanvulling Beekdalrand Geleenbeek bij Geleen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2049",
+  "toelichting": "Aanvulling Beekdalrand bij Dalen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2051",
+  "toelichting": "Aanvulling Beekdalrand bij Eext: 6 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2053",
+  "toelichting": "Aanvulling Beekdalrand Oostervoortsche Diep bij Norg: 5 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2054",
+  "toelichting": "Aanvulling Pingoruïne bij Zeijen: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2057",
+  "toelichting": "Aanvulling Rand van Valthermeer: 4 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2058",
+  "toelichting": "Aanvulling Pingoruïne ca. 650 m ten oosten van Gees: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2061",
+  "toelichting": "Aanvulling Pingoruïne bij Drouwen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2062",
+  "toelichting": "Aanvulling Beekdalrand bij Hooghalen: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2065",
+  "toelichting": "Aanvulling Rand van Uddelermeer: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2066",
+  "toelichting": "Aanvulling Beekdalrand bij Bronneger: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2067",
+  "toelichting": "Aanvulling Beekdalrand bij Bronnegerveen: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2068",
+  "toelichting": "Aanvulling Beekdalrand bij Wierden: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2069",
+  "toelichting": "Aanvulling Beekdalrand bij Posterholt: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2070",
+  "toelichting": "Aanvulling Beekdalrand Molenbeek ca. 400 m ten noorden van Renkum: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2071",
+  "toelichting": "Aanvulling Pingoruïne ca. 150 m ten zuidoosten van Klijndijk: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2075",
+  "toelichting": "Aanvulling Beekdalrand Swalm ca. 350 m ten oosten van Swalmen: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2076",
+  "toelichting": "Aanvulling Beekdalrand Kleine Run bij Stieltjeskanaal: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2078",
+  "toelichting": "Aanvulling Beekdalrand bij Renkum: 5 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2079",
+  "toelichting": "Aanvulling Beekdalrand Molenbeek ca. 1050 m ten noorden van Renkum: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2080",
+  "toelichting": "Aanvulling Beekdalrand Gastersche Diep bij Gasteren: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2081",
+  "toelichting": "Aanvulling Beekdalrand ca. 50 m ten noordoosten van Borger: 2 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2082",
+  "toelichting": "Aanvulling Beekdalrand Geul in Valkenburg: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2084",
+  "toelichting": "Aanvulling Beekdalrand ca. 500 m ten zuiden van Baexem: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2086",
+  "toelichting": "Aanvulling Beekdalrand Oudemolensche Diep bij Oudemolen: 3 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2088",
+  "toelichting": "Aanvulling Beekdalrand bij Neer: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2090",
+  "toelichting": "Aanvulling Beekdalrand Heelsumsche Beek bij Wolfheze: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2091",
+  "toelichting": "Aanvulling Beekdalrand Stiphoutsche Loop bij Helmond: 1 vindplaats, 0 vondsten uit een extra bron; citaten gecontroleerd tegen de bron."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2012",
+  "toelichting": "Archeologische verdieping Uitblazingskom bij Heeze: 6 beweringen, 6 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2023",
+  "toelichting": "Archeologische verdieping Pingoruïnes bij Yde: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2038",
+  "toelichting": "Archeologische verdieping Rand van Veldakkersveentje: 1 beweringen, 1 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2045",
+  "toelichting": "Archeologische verdieping Rand van Holtveen: 2 beweringen, 2 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2055",
+  "toelichting": "Archeologische verdieping Pingoruïne bij Dwingeloo: 5 beweringen, 5 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2077",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 300 m ten noordoosten van Klijndijk: 4 beweringen, 4 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
+ },
+ {
+  "datum": "2026-12-13",
+  "door": "Claude (bronnenonderzoek fase 3)",
+  "object": "GB-2089",
+  "toelichting": "Archeologische verdieping Pingoruïne ca. 350 m ten zuiden van Gieten: 2 beweringen, 2 vindplaatsen, 0 vondsten; citaten gecontroleerd tegen de bronnen."
  }
 ]

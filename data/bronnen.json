@@ -467,7 +467,7 @@
   "jaar": 2025,
   "uitgave": "Basisregistratie Ondergrond, via PDOK (download bro-geomorfologischekaart.zip)",
   "url": "https://service.pdok.nl/tno/bro-geomorfologische-kaart/atom/index.xml",
-  "opmerking": "Licentie en versie volgens de PDOK-downloadservice (rights: CC0 1.0; bijgewerkt 28-10-2025) en de tabel geomorphological_map in het bestand. Stuifzand (1.1.0): landvormen L54 (landduinen met bijbehorende vlakten en laagten, uit stuifzand) en M54 (stuifzandvlakte); B58 (landduin) is weggelaten: volgens de legenda is dat meestal een duin uit het Laat-Pleistoceen, geen stuifzand. Vondstrijke zandgebieden (1.26.0): dekzandrug, dekzandkop, dekzandwelving, geulranddekzandrug, gordeldekzandrug (B52-B56), complexen van (gordel)dekzandwelvingen (L51, L52), dekzandplateau (F51), gordeldekzandglooiing (H51), smeltwaterheuvel en -rug (B15, B16), stuwwal en stuwwalglooiing (B11, H11) en de relatief hooggelegen delen van dekzandvlaktes (M51, M53); zie docs/FASE4.md. Rivierduinen en donken (1.27.0): landvorm B57 Rivierduin, dus ook de met klei of veen bedekte rivierduinen (dekking yov: al dan niet bedekt met overstromingsmateriaal en/of veen); een aparte landvorm donk bestaat in de kaart niet; zie docs/FASE4.md.",
+  "opmerking": "Licentie en versie volgens de PDOK-downloadservice (rights: CC0 1.0; bijgewerkt 28-10-2025) en de tabel geomorphological_map in het bestand. Stuifzand (1.1.0): landvormen L54 (landduinen met bijbehorende vlakten en laagten, uit stuifzand) en M54 (stuifzandvlakte); B58 (landduin) is weggelaten: volgens de legenda is dat meestal een duin uit het Laat-Pleistoceen, geen stuifzand. Vondstrijke zandgebieden (1.26.0): dekzandrug, dekzandkop, dekzandwelving, geulranddekzandrug, gordeldekzandrug (B52-B56), complexen van (gordel)dekzandwelvingen (L51, L52), dekzandplateau (F51), gordeldekzandglooiing (H51), smeltwaterheuvel en -rug (B15, B16), stuwwal en stuwwalglooiing (B11, H11) en de relatief hooggelegen delen van dekzandvlaktes (M51, M53); zie docs/FASE4.md. Rivierduinen en donken (1.27.0): landvorm B57 Rivierduin, dus ook de met klei of veen bedekte rivierduinen (dekking yov: al dan niet bedekt met overstromingsmateriaal en/of veen); een aparte landvorm donk bestaat in de kaart niet; zie docs/FASE4.md. Pingoruïnes en beekdalranden (1.29.0): landvormen N21 Pingoruïne, N11 Doodijsgat, N22 Periglaciale laagte en N51 Uitblazingskom (de laatste twee alleen met toevoeging v of w: bedekt of opgevuld met veen) en voor het beekdal R42 Beekdalbodem, R46 Beekdalbodem met meanderruggen en -geulen en M44 Beekoverstromingsvlakte; zie docs/FASE4.md.",
   "licentie": "CC0 1.0",
   "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.nl",
   "bronvermelding": "Wageningen Environmental Research, BRO Geomorfologische Kaart (GMM) 1:50.000, versie V2025-01 (geometrie-identificatie GEOM50000-V2025-1, versie januari 2024), via PDOK, CC0 1.0"
@@ -491,7 +491,7 @@
   "jaar": 2026,
   "uitgave": "PDOK OGC API Features",
   "url": "https://api.pdok.nl/brt/top10nl/ogc/v1",
-  "opmerking": "Gebruikt voor de namen van de stuifzandgebieden."
+  "opmerking": "Gebruikt voor de namen van de stuifzandgebieden. Sinds 1.29.0 ook de benoemde waterdelen (collecties waterdeel_vlak en waterdeel_lijn) voor de namen van vennen en beken bij de pingoruïnes en beekdalranden."
  },
  {
   "id": "B-048",

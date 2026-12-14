@@ -57,7 +57,9 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   ok(c4.length >= 300 && c4.every(f => f.properties.categorie === 'cat4' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.26.0: ${c4.length} vondstrijke zandgebieden (cat4) met een vlak, registratie voorbeeld`);
   const dk = gebieden.filter(f => f.properties.import === 'fase4-donken');
   const dka = gebieden.filter(f => f.properties.import === 'fase4-donken-amk');
-  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + 3, '1.26.0/1.27.0/1.28.0: categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving) en de drie oude puntgebieden (Den Hout e.a.)');
+  const wr = gebieden.filter(f => f.properties.import === 'fase4-waterranden');
+  const wrP = wr.filter(f => f.properties.subtype === 'pingoruine'), wrB = wr.filter(f => f.properties.subtype === 'beekdalrand');
+  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + wr.length + 3, '1.26.0-1.29.0: categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving), de pingoruïnes en beekdalranden en de drie oude puntgebieden (Den Hout e.a.)');
   ok(bronGmk && bronGmk.licentie === 'CC0 1.0' && /V2025-01/.test(bronGmk.titel), '1.26.0: GMK-bron met versie V2025-01 en licentie CC0 1.0');
   ok(c4.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.26.0: elk cat4-gebied noemt de geomorfologische kaart als bron (ligging en landvorm)');
   ok(c4.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.26.0: elk cat4-gebied heeft minstens twee uitgewerkte vindplaatsen (meldingen of AMK-terreinen)');
@@ -69,7 +71,7 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const sub = (JSON.parse(await readFile(join(ROOT, 'data/classificatie.json'))).subtypes || []).find(x => x.id === 'rivierduin');
   ok(sub && sub.van === 'cat4' && sub.kleur && sub.kort, '1.27.0: subtype rivierduin hoort bij cat4 met eigen kleur en korte naam');
   ok(dk.length === 86 && dk.every(f => f.properties.categorie === 'cat4' && f.properties.subtype === 'rivierduin' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.27.0: ${dk.length} rivierduinen en donken (cat4, subtype) met een vlak, registratie voorbeeld`);
-  ok(gebieden.filter(f => f.properties.subtype).length === dk.length + dka.length, '1.27.0/1.28.0: alleen de rivierduinen, donken en stroomruggen hebben een subtype');
+  ok(gebieden.filter(f => f.properties.subtype).length === dk.length + dka.length + wr.length, '1.27.0-1.29.0: alleen de rivierduinen, donken, stroomruggen, pingoruïnes en beekdalranden hebben een subtype');
   ok(dk.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && /rivierduin/.test(b.tekst) && b.bronnen.some(r => r.id === bronGmk.id))), '1.27.0: elk rivierduin of elke donk noemt de geomorfologische kaart (B57) als bron');
   ok(dk.every(f => (perGeb.get(f.properties.id) || 0) >= 1), '1.27.0: elk rivierduin of elke donk heeft minstens een uitgewerkte vindplaats (melding of AMK-terrein)');
   // 1.28.0 deel A: gebieden uit AMK-terreinen waarvan de omschrijving zelf een donk, rivierduin of stroomrug noemt
@@ -91,6 +93,38 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const dkVp = vp.filter(f => dk.some(g => g.properties.id === f.properties.gebied_id)).map(f => [f.properties.naam, f.properties.opmerking, f.properties.ligging?.tekst].join(' | '));
   ok(dkVp.length > 100 && !dkVp.some(t => /vinder|melder|opdrachtgever/i.test(t)), `1.27.0: ${dkVp.length} vindplaatsen in rivierduinen en donken, zonder namen van vinders of melders`);
   ok(dk.some(f => f.properties.beweringen.some(b => /AMK-terrein 786 /.test(b.tekst))), '1.27.0: Hazendonk (AMK 786) ligt in een donk');
+  // 1.29.0: pingoruïnes en beekdalranden (cat4, subtypes pingoruine en beekdalrand)
+  const subsW = JSON.parse(await readFile(join(ROOT, 'data/classificatie.json'))).subtypes;
+  const sP = subsW.find(x => x.id === 'pingoruine'), sB = subsW.find(x => x.id === 'beekdalrand');
+  ok(sP && sB && sP.van === 'cat4' && sB.van === 'cat4' && sP.kleur && sB.kleur && new Set(subsW.map(x => x.kleur)).size === subsW.length, '1.29.0: subtypes pingoruine en beekdalrand horen bij cat4, elk met een eigen kleur');
+  ok(wrP.length === 33 && wrB.length === 53, `1.29.0: ${wrP.length} pingoruïnes (verwacht 33) en ${wrB.length} beekdalranden (verwacht 53)`);
+  ok(wr.every(f => f.properties.categorie === 'cat4' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type) && f.properties.locatie.bronnen.some(r => r.id === bronGmk.id)
+    && f.properties.beweringen.some(b => b.auto === 'gmk-waterranden' && b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.29.0: elk waterrand-gebied heeft een vlak, de GMK als bron voor ligging en landvorm, registratie voorbeeld');
+  ok(wr.every(f => (perGeb.get(f.properties.id) || 0) >= 1 && f.properties.perioden.length >= 1), '1.29.0: elk waterrand-gebied heeft minstens een uitgewerkte vindplaats en een periode');
+  ok(wrP.every(f => (perGeb.get(f.properties.id) || 0) >= 2 || f.properties.beweringen.some(b => /AMK-terrein \d+/.test(b.tekst))), '1.29.0: elke pingoruïne heeft steentijdbewijs: minstens 2 meldingen of een AMK-terrein');
+  ok(wrB.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.29.0: elke beekdalrand heeft minstens twee uitgewerkte vindplaatsen');
+  ok(!wr.some(f => / \d+$/.test(f.properties.naam)) && new Set(gebieden.map(f => f.properties.naam)).size === gebieden.length, '1.29.0: namen zonder volgnummer, alle namen in de atlas uniek');
+  ok(wr.every(f => !/stuifzand/i.test(f.properties.open_vragen.join(' ')) && !/vinder|melder|opdrachtgever/i.test(JSON.stringify(f.properties.beweringen) + f.properties.samenvatting)), '1.29.0: waterrand-gebieden noemen geen stuifzand in de open vragen en geen namen van vinders of melders');
+  // geen overlap met bestaande gebieden (cat1-4, ook subtypes): vlakken delen hooguit een rand
+  {
+    const vl = JSON.parse(await readFile(join(ROOT, 'data/gebieden-vlakken.json')));
+    const ring = g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0]);
+    const bb = g => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const r of ring(g)) for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; };
+    const inPoly = (pt, g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(p => { const r = p[0]; let bin = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (((r[i][1] > pt[1]) !== (r[j][1] > pt[1])) && (pt[0] < (r[j][0] - r[i][0]) * (pt[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0])) bin = !bin; return bin && !p.slice(1).some(h => { let hb = false; for (let i = 0, j = h.length - 1; i < h.length; j = i++) if (((h[i][1] > pt[1]) !== (h[j][1] > pt[1])) && (pt[0] < (h[j][0] - h[i][0]) * (pt[1] - h[i][1]) / (h[j][1] - h[i][1]) + h[i][0])) hb = !hb; return hb; }); });
+    const ander = gebieden.filter(f => f.properties.import !== 'fase4-waterranden' && vl[f.properties.id]).map(f => ({ id: f.properties.id, g: vl[f.properties.id], b: bb(vl[f.properties.id]) }));
+    const raak = [];
+    for (const f of wr) {
+      const g = vl[f.properties.id]; const [a, b, c, d] = bb(g);
+      for (const o of ander) {
+        if (o.b[0] > c || o.b[2] < a || o.b[1] > d || o.b[3] < b) continue;
+        // hoekpunten van het ene gebied strikt in het andere (de gebieden zijn van elkaar afgetrokken, dus geen enkel hoekpunt hoort ver binnen het andere)
+        const pts = ring(g).flat(); const n = pts.filter(p => inPoly(p, o.g) && !ring(o.g).flat().some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-4)).length;
+        const m = ring(o.g).flat().filter(p => inPoly(p, g) && !pts.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-4)).length;
+        if (n + m > 0) raak.push(f.properties.id + '/' + o.id);
+      }
+    }
+    ok(raak.length === 0, `1.29.0: geen waterrand-gebied overlapt een bestaand gebied (cat1-4)${raak.length ? ': ' + raak.slice(0, 6).join(', ') : ''}`);
+  }
   // Gertenkamp (bronnen verschillen over ARCHIS 28462): beide bronnen genoteerd, status O
   const gk = gebieden.find(f => f.properties.id === 'GB-0113').properties;
   const verschil = gk.beweringen.find(b => /28462/.test(b.tekst) && /Hallstatt/.test(b.tekst) && /Grafheuvel/i.test(b.tekst));
@@ -335,7 +369,7 @@ for (const [naam, profiel] of PROFIELEN) {
   const naFilter = await getekend();
   const dogger = gebieden.filter(f => f.geometry && f.properties.categorie === 'dogger').length;
   ok(naFilter === metLocatie - dogger, `categorie Doggerland uitzetten verbergt ${dogger} gebieden`);
-  ok(/Toon 1\.\d{3} gebieden/.test(await pg.locator('#klaar').textContent()), 'knop toont het aantal gebieden');
+  ok(/Toon \d\.\d{3} gebieden/.test(await pg.locator('#klaar').textContent()), 'knop toont het aantal gebieden');
   if (isTel) {
     const klein2 = await pg.evaluate(() => [...document.querySelectorAll('#flt button, #flt select, #flt a.knop')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 40).length);
     ok(klein2 === 0, 'filterpagina: alle knoppen minstens 40 px');
@@ -1224,6 +1258,46 @@ console.log('\n— Rivierduinen en donken (iPhone 13)');
   await pg.waitForSelector('#legendaknop');
   await pg.click('#legendaknop');
   ok(/Rivierduin\/donk/.test(await pg.locator('#legenda-inhoud').textContent()), 'legenda heeft een regel Rivierduin/donk');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// 1.29.0: pingoruïnes en beekdalranden in de browser: een pingoruïne opent met GMK-bron en meldingen, filterknoppen, legenda
+console.log('\n— Pingoruïnes en beekdalranden (iPhone 13)');
+{
+  const wr = gebieden.filter(f => f.properties.import === 'fase4-waterranden');
+  const nP = wr.filter(f => f.properties.subtype === 'pingoruine').length, nB = wr.filter(f => f.properties.subtype === 'beekdalrand').length;
+  const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const meld = new Map(); for (const f of vp) if (/ARCHIS-[12]-waarneming/.test(f.properties.naam)) meld.set(f.properties.gebied_id, (meld.get(f.properties.gebied_id) || 0) + 1);
+  const kies = wr.filter(f => f.properties.subtype === 'pingoruine').map(f => f.properties.id).filter(i => meld.get(i) >= 3).sort()[0];
+  const doel = gebieden.find(f => f.properties.id === kies).properties;
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  await pg.goto(BASIS + 'index.html#gebied-' + kies);
+  await pg.waitForSelector('#paneel-inhoud h1');
+  ok(await pg.locator('#paneel-inhoud h1').textContent().then(t => t.includes(doel.naam)), `pingoruïne ${kies} opent met zijn naam`);
+  await pg.waitForFunction(() => document.querySelector('#kaartvlak')?.dataset.details === 'geladen', null, { timeout: 15000 });
+  const tekst = await pg.locator('#paneel-inhoud').textContent();
+  ok(/BRO Geomorfologische Kaart/.test(tekst + await pg.locator('#paneel-inhoud a.bref').evaluateAll(a => a.map(x => x.title).join(' '))) && /laagte/i.test(tekst), 'pingoruïne noemt de geomorfologische kaart (bron GMK) bij de landvorm');
+  ok((tekst.match(/ARCHIS-[12]-waarneming/g) || []).length >= 3, 'pingoruïne toont zijn ARCHIS-meldingen als vindplaatsen');
+  await pg.goto(BASIS + 'index.html#filters');
+  await pg.waitForSelector('#flt');
+  const tel = async () => Number((/Toon (\d[\d.]*) gebieden/.exec(await pg.locator('#klaar').textContent()) || [])[1]?.replace('.', ''));
+  const voor = await tel();
+  for (const [id, n, kort] of [['pingoruine', nP, 'Pingoruïne/ven'], ['beekdalrand', nB, 'Beekdalrand']]) {
+    ok(await pg.locator(`[data-sub="${id}"]`).count() === 1 && await pg.getAttribute(`[data-sub="${id}"]`, 'aria-pressed') === 'true', `filters: knop ${kort} staat standaard aan`);
+    await pg.click(`[data-sub="${id}"]`);
+    ok(voor - await tel() === n && await pg.getAttribute(`[data-sub="${id}"]`, 'aria-pressed') === 'false', `filter: ${kort} uitzetten verbergt ${n} gebieden`);
+    await pg.click(`[data-sub="${id}"]`);
+    ok(await tel() === voor, `filter: ${kort} weer aanzetten geeft alle gebieden terug`);
+  }
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForSelector('#legendaknop');
+  await pg.click('#legendaknop');
+  const leg = await pg.locator('#legenda-inhoud').textContent();
+  ok(/Pingoruïne\/ven/.test(leg) && /Beekdalrand/.test(leg), 'legenda heeft regels Pingoruïne/ven en Beekdalrand');
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }

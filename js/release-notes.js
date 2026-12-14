@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.29.0',
+    date: '2026-12-14',
+    title: 'Pingoruïnes en beekdalranden',
+    notes: [
+      'Er staan 86 gebieden bij aan de rand van water uit de ijstijd en van beken: 33 rond pingoruïnes en andere laagten met veen (vooral Drenthe) en 53 stroken langs de rand van een beekdal (Limburg, Drenthe en meer). Het idee erachter: jagers zaten graag aan de rand van open water.',
+      'Een gebied staat er alleen als er steentijdvondsten gemeld zijn of een steentijdterrein ligt. Pingoruïne/ven en Beekdalrand hebben elk een eigen kleur en een eigen knop bij de filters.',
+      'De breedte van de rand (150 meter) is een keuze, geen gegeven uit een bron. Dat staat erbij.',
+    ],
+  },
+  {
     version: '1.28.0',
     date: '2026-12-14',
     title: 'Meer donken, en zand uit de Noordzee',
