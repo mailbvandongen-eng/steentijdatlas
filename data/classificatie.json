@@ -418,7 +418,15 @@
    "naam": "Rivierduinen en donken",
    "kort": "Rivierduin/donk",
    "kleur": "#5f8f78",
-   "omschrijving": "Rivierduinen uit de laatste ijstijd in het rivierengebied, ook die onder een laag klei of veen liggen (donken), met steentijdvondsten of een steentijdterrein. Afgeleid uit de geomorfologische kaart en ARCHIS/AMK."
+   "omschrijving": "Rivierduinen uit de laatste ijstijd in het rivierengebied, ook die onder een laag klei of veen liggen (donken), met steentijdvondsten of een steentijdterrein. Afgeleid uit de geomorfologische kaart en ARCHIS/AMK, en uit AMK-terreinen waarvan de omschrijving zelf een donk of rivierduin noemt."
+  },
+  {
+   "id": "stroomrug",
+   "van": "cat4",
+   "naam": "Stroomruggen",
+   "kort": "Stroomrug",
+   "kleur": "#9a8a52",
+   "omschrijving": "Stroomruggen in het rivierengebied: lange, hoger gelegen ruggen van een oude rivierloop. Een AMK-terrein met steentijdperiode noemt de plek in zijn omschrijving zelf een stroomrug."
   }
  ]
 }

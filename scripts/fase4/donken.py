@@ -25,8 +25,22 @@ from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
 
 IMPORT = 'fase4-donken'
+IMPORT_AMK = 'fase4-donken-amk'   # 1.28.0: tweede route, AMK-terreinen waarvan de omschrijving zelf donk, rivierduin of stroomrug noemt
 WERK = V.WERK
 P = dict(min_meld=2, amk_min=1, rand=100.0, vereenvoudig=8.0, min_ha=0.5, max_ha=800.0, buffer=250.0)
+# --- 1.28.0, tweede route: de AMK-omschrijving noemt zelf een donk, rivierduin, stroomrug of kreekrug
+AMK_TERM = re.compile(r'\b(donk(?:en|je|jes|encomplex|helling)?|rivierduin(?:en|tje|tjes|encomplex|complex|engebied|gebied)?|stroomrug(?:gen)?|kreekrug(?:gen)?)\b', re.I)
+AMK_NAAM = re.compile(r'rivierduin(?:en)?gebied\s+(?:swifterbant|zuidelijk\s+flevoland)|rivierduidgebied\s+swifterbant', re.I)   # naam van een milieubeschermingsgebied, geen beschrijving van het terrein
+# handmatig nagelopen (omschrijving gelezen); niet opgenomen omdat de omschrijving het terrein zelf niet op een donk, rivierduin of stroomrug plaatst
+UITGESLOTEN = {
+    3666: 'omschrijving zegt "mogelijk"; geen vaststelling',
+    10471: '"donkzand" (aangeboord ten zuiden van het slot), niet de plek zelf',
+    11202: 'ligt "aan de rand van" een rivierduincomplex, niet erop',
+    11966: 'rivierduin alleen als vermoeden in de ondergrond',
+    12435: 'omschrijving zegt dat het vermeende rivierduin verspoeld zand bleek',
+    13377: 'noemt alleen het gebied ("rivierengebied met dekzandruggen en rivierduinen")', 13728: 'idem', 13729: 'idem', 13730: 'idem', 13731: 'idem',
+    15830: 'noemt alleen het beschermingsgebied; terrein van 0,1 ha',
+}
 BEDEKT = {'yov', 'ov', 'v', 'w', 'k', 'kv', 'kd', 'ykd', 'yms', 'ms'}   # dekking met klei, veen of overstromingsmateriaal
 
 
@@ -96,6 +110,64 @@ def bereken(p):
     return stukken, gmk, meta, stat, geb
 
 
+def zin_met_term(tekst):
+    """(letterlijk citaat, term) uit de AMK-omschrijving: de zin met de term; is die langer dan 300 tekens, dan een aaneengesloten stuk rond de term"""
+    t = re.sub(r'\s+', ' ', tekst or '')
+    schoon = AMK_NAAM.sub(lambda m: ' ' * len(m.group(0)), t)
+    ms = list(AMK_TERM.finditer(schoon))
+    if not ms: return None, None
+    # voorkeur: donk, dan rivierduin, dan stroomrug/kreekrug (de eerste vermelding van die soort)
+    m = next((x for pre in ('donk', 'rivierduin', 'stroom', 'kreek') for x in ms if x.group(0).lower().startswith(pre)), ms[0])
+    grens = [0] + [x.end() for x in re.finditer(r'(?<!\bv)(?<!\bca)(?<!\bnr)[.!?]\s+(?=[A-ZÀ-Ý„"(])', t)] + [len(t)]
+    zinnen = list(zip(grens[:-1], grens[1:]))
+    b, e = next((a, z) for a, z in zinnen if a <= m.start() < z or z > m.start())
+    zin = t[b:e].strip()
+    if len(zin) > 300:
+        b2 = max(b, t.rfind(' ', 0, max(m.start() - 120, 0)) + 1 if m.start() > 120 else b); e2 = min(e, t.find(' ', min(m.end() + 120, e)) if t.find(' ', min(m.end() + 120, e)) > 0 else e)
+        zin = t[b2:e2].strip()
+    return zin, m.group(0).lower()
+
+
+def amk_stukken(p, buiten, pts, bestaand):
+    """Tweede route (1.28.0): AMK-steentijdterreinen (soort en periode steentijd) waarvan de omschrijving zelf een donk, rivierduin of stroomrug/kreekrug noemt.
+    Begrenzing = het AMK-terrein (AMK 2014, CC BY 4.0). Terreinen die een bestaand gebied raken tellen niet (niet dubbel); aansluitende terreinen worden een gebied."""
+    import amk_landelijk as A
+    mboom = STRtree(pts)
+    bboom = STRtree(bestaand)
+    kand = []; stat = collections.Counter()
+    for ft, lab, om in A.steentijd_terreinen():
+        if not lab: continue
+        q = ft['properties']; nr = q['monumentnummer']
+        zin, term = zin_met_term(q['omschrijving'])
+        if not zin: continue
+        if nr in UITGESLOTEN: stat['uitgesloten'] += 1; continue
+        g = shape(ft['geometry']).buffer(0)
+        if len(bboom.query(g, predicate='intersects')): stat['al_in_gebied'] += 1; continue
+        kand.append({'nr': nr, 'geom': g, 'waarde': q['kwaliteitswaarde'], 'zin': zin, 'term': term, 'toponiem': q['toponiem'], 'label': q['txt_label']})
+    # aansluitende terreinen samen
+    ouder = list(range(len(kand)))
+    def zoek(a):
+        while ouder[a] != a: ouder[a] = ouder[ouder[a]]; a = ouder[a]
+        return a
+    kb = STRtree([k['geom'] for k in kand])
+    for i, k in enumerate(kand):
+        for j in kb.query(k['geom'].buffer(1), predicate='intersects'):
+            if int(j) != i: ouder[zoek(i)] = zoek(int(j))
+    comp = collections.defaultdict(list)
+    for i in range(len(kand)): comp[zoek(i)].append(kand[i])
+    stukken = []
+    for leden in comp.values():
+        geom = unary_union([k['geom'] for k in leden])
+        zone = geom.buffer(p['rand'])
+        pb = [int(i) for i in mboom.query(zone, predicate='contains')]
+        vorm = 'Donk' if any(k['term'].startswith('donk') for k in leden) else 'Rivierduin' if any(k['term'].startswith('rivierduin') for k in leden) else 'Stroomrug'
+        stukken.append({'geom': geom, 'meld': [buiten[i] for i in pb], 'n': len(pb), 'loc': len({(buiten[i]['x'], buiten[i]['y']) for i in pb}), 'amk': leden, 'amk_hoog': [],
+                        'landvorm': collections.Counter(), 'bedekt_ha': 0.0, 'bouwland_ha': 0.0, 'dekking': collections.Counter(), 'ha': V.ha(geom), 'groot_stuk': False,
+                        'amk_vorm': vorm, 'subtype': 'stroomrug' if vorm == 'Stroomrug' else 'rivierduin', 'import': IMPORT_AMK})
+    stat['gebieden'] = len(stukken)
+    return stukken, stat
+
+
 def haalt(s, p):
     if len(s['amk']) >= p['amk_min']: return 'amk'
     if s['n'] >= p['min_meld']: return 'meldingen'
@@ -117,7 +189,47 @@ V.LANDVORMEN['B57'] = ('Rivierduin', 'rivierduin')
 
 
 def naamstuk(s):
+    if s.get('amk_vorm'): return s['amk_vorm']
     return 'Donk' if s['bedekt_ha'] >= .5 * s['ha'] else 'Rivierduin'
+
+
+def vervang(bs, auto, nieuw):
+    """vervang de beweringen met dit 'auto'-merk op hun plaats (volgorde blijft gelijk bij herhalen)"""
+    i = next((k for k, b in enumerate(bs) if b.get('auto') == auto), len(bs))
+    return [b for b in bs[:i] if b.get('auto') != auto] + nieuw + [b for b in bs[i:] if b.get('auto') != auto]
+
+
+UITLEG = {'Donk': "Een donk is een rivierduin dat onder een laag klei of veen is verdwenen: een zandige hoogte in het natte rivierengebied.",
+          'Rivierduin': "Een rivierduin is een duin van zand dat de wind heeft opgeblazen, in het rivierengebied.",
+          'Stroomrug': "Een stroomrug is een lange, hoger gelegen rug in het rivierengebied, gevormd door de afzettingen van een oude rivierloop."}
+
+
+def nieuw_amk(s, oud, nieuw, wgs, p, bronnen, top10):
+    """Gebied uit AMK-terreinen (tweede route): begrenzing = het terrein, bewering met het letterlijke citaat uit de AMK-omschrijving"""
+    amk = next(b for b in bronnen if b['titel'].startswith('Archeologische Monumenten Kaart (AMK 2014)'))
+    vorm = s['amk_vorm']; gem, prov = s['gem']
+    nrs = sorted(k['nr'] for k in s['amk'])
+    bew = []
+    for k in sorted(s['amk'], key=lambda k: k['nr']):
+        verw = 'Rivierduin' if k['term'].startswith('rivierduin') else 'Donk' if k['term'].startswith('donk') else 'Stroomrug'
+        bew.append({'onderwerp': 'geologie', 'status': 'C', 'betrouwbaarheid': 'middel', 'bronnen': [{'id': amk['id'], 'pagina': f"AMK-{k['nr']}", 'citaat': k['zin']}], 'auto': 'amk-donken',
+                    'tekst': f"De omschrijving van AMK-terrein {k['nr']} (RCE, stand 2014) noemt de plek zelf met het woord ‘{k['term']}’: „{k['zin']}”",
+                    'onzekerheid': 'Alleen de AMK-omschrijving zegt dit; er is geen aparte kaart of boring bij gevonden. De AMK 2014 is een statisch bestand.'})
+    sam = (f"{vorm} volgens de omschrijving van " + (f"het terrein met monumentnummer {nrs[0]}" if len(nrs) == 1 else 'de terreinen met monumentnummer ' + ', '.join(map(str, nrs))) + f" in de Archeologische Monumentenkaart (RCE, stand 2014), {'in ' + gem if gem else 'zonder gemeente'}, ongeveer {V.fmt(s['ha'])} hectare. "
+           + UITLEG[vorm] + " De begrenzing is die van het AMK-terrein; de geomorfologische kaart toont hier geen rivierduin. "
+           "Het gebied is afgeleid: in het AMK ligt hier een steentijdterrein.")
+    props = {'id': s['id'], 'naam': s['naam'], 'categorie': 'cat4', 'subtype': s['subtype'], 'provincie': prov, 'gemeente': gem, 'regio': None, 'registratie': 'voorbeeld', 'import': IMPORT_AMK,
+             'punt': [round(c, 5) for c in transform(V.NAAR_WGS, s['rp']).coords[0]], 'oppervlakte_ha': round(s['ha'], 1),
+             'locatie': {'nauwkeurigheid': 'begrenzing van het AMK-terrein (Archeologische Monumenten Kaart 2014, RCE), randen vereenvoudigd tot ca. 2 m', 'bronnen': [{'id': amk['id']}], 'gevoelig': False},
+             'naam_bron': [{'id': top10['id']}], 'toestand': 'Onbekend.', 'toegankelijkheid': 'Onbekend.', 'samenvatting': sam,
+             'beweringen': bew, 'perioden': [], 'tijdlijn': [], 'open_vragen': [], 'afbeeldingen': []}
+    if s['id'] in oud:
+        q = oud[s['id']]['properties']; oud[s['id']]['geometry'] = V.rond(wgs)
+        for k in ('punt', 'oppervlakte_ha', 'locatie', 'provincie', 'gemeente', 'subtype'): q[k] = props[k]
+        q['beweringen'] = vervang(q['beweringen'], 'amk-donken', bew)
+        if 'fase3' not in q.get('verdieping', []): q['samenvatting'] = sam
+    else:
+        nieuw.append({'type': 'Feature', 'geometry': V.rond(wgs), 'properties': props})
 
 
 def schrijf(stukken, meta, p, route):
@@ -127,19 +239,19 @@ def schrijf(stukken, meta, p, route):
     if 'Rivierduinen en donken (1.27.0)' not in gmk['opmerking']:
         gmk['opmerking'] += ' Rivierduinen en donken (1.27.0): landvorm B57 Rivierduin, dus ook de met klei of veen bedekte rivierduinen (dekking yov: al dan niet bedekt met overstromingsmateriaal en/of veen); een aparte landvorm donk bestaat in de kaart niet; zie docs/FASE4.md.'
     top10 = next(b for b in bronnen if b['titel'].startswith('Basisregistratie Topografie: TOP10NL (geografische gebieden en plaatsen)'))
-    oud = {f['properties']['id']: f for f in geb['features'] if f['properties'].get('import') == IMPORT}
+    oud = {f['properties']['id']: f for f in geb['features'] if f['properties'].get('import') in (IMPORT, IMPORT_AMK)}
     oud_rd = {i: transform(V.NAAR_RD, shape(f['geometry'])) for i, f in oud.items() if f['geometry']}
     hoogste = max(int(f['properties']['id'][3:]) for f in geb['features']); gebruikt = set()
     for s in sorted(stukken, key=lambda x: -x['ha']):
         beste, ov = None, 0
         for i, og in oud_rd.items():
-            if i in gebruikt: continue
+            if i in gebruikt or (oud[i]['properties'].get('import') == IMPORT_AMK) != (s.get('import') == IMPORT_AMK): continue
             o = og.intersection(s['geom']).area if og.intersects(s['geom']) else 0
             if o > ov: beste, ov = i, o
         if beste and ov > .3 * s['geom'].area: s['id'] = beste; gebruikt.add(beste)
         else: hoogste += 1; s['id'] = f'GB-{hoogste:04d}'
     vast = {s['id']: oud[s['id']]['properties']['naam'] for s in stukken if s['id'] in oud}
-    andere = [f['properties']['naam'] for f in geb['features'] if f['properties'].get('import') != IMPORT]
+    andere = [f['properties']['naam'] for f in geb['features'] if f['properties'].get('import') not in (IMPORT, IMPORT_AMK)]
     nieuwe = [s for s in stukken if s['id'] not in vast]
     # namen: Donk/Rivierduin als landvormnaam (voor "bij <plaats>" en de onderscheiding); TOP10NL-naam gaat voor
     for s in stukken: s['lvnaam'] = naamstuk(s)
@@ -166,7 +278,9 @@ def schrijf(stukken, meta, p, route):
     if dubbel: sys.exit('nog dubbele namen: %s' % dubbel)
     nieuw = []
     for s in sorted(stukken, key=lambda x: x['id']):
-        wgs = transform(V.NAAR_WGS, s['geom'].simplify(p['vereenvoudig'], preserve_topology=True))
+        wgs = transform(V.NAAR_WGS, s['geom'].simplify(2.0 if s.get('import') == IMPORT_AMK else p['vereenvoudig'], preserve_topology=True))
+        if s.get('import') == IMPORT_AMK:
+            nieuw_amk(s, oud, nieuw, wgs, p, bronnen, top10); continue
         bed = s['bedekt_ha']
         cov = [f'{V.fmt(o)} ha {oms}' for oms, o in s['dekking'].most_common()]
         bew = [{'onderwerp': 'geologie', 'status': 'C', 'betrouwbaarheid': 'hoog', 'bronnen': [{'id': gmk['id']}], 'auto': 'gmk-donken',
@@ -189,11 +303,11 @@ def schrijf(stukken, meta, p, route):
         if s['id'] in oud:
             q = oud[s['id']]['properties']; oud[s['id']]['geometry'] = V.rond(wgs)
             for k in ('punt', 'oppervlakte_ha', 'locatie', 'provincie', 'gemeente', 'subtype'): q[k] = props[k]
-            q['beweringen'] = [b for b in q['beweringen'] if b.get('auto') != 'gmk-donken'] + bew
+            q['beweringen'] = vervang(q['beweringen'], 'gmk-donken', bew)
             if 'fase3' not in q.get('verdieping', []): q['samenvatting'] = sam
         else:
             nieuw.append({'type': 'Feature', 'geometry': V.rond(wgs), 'properties': props})
-    ver = sorted(i for i in oud if i not in {s['id'] for s in stukken})
+    ver = sorted(i for i in oud if i not in {s['id'] for s in stukken} and oud[i]['properties'].get('import') == IMPORT)
     if ver: print('LET OP: bestaande donk-gebieden die de drempel nu niet meer halen (blijven staan):', ver, file=sys.stderr)
     geb['features'] += nieuw; geb['features'].sort(key=lambda f: f['properties']['id'])
     I.bewaar('gebieden.geojson', geb); I.bewaar('bronnen.json', bronnen)
@@ -202,7 +316,7 @@ def schrijf(stukken, meta, p, route):
     with open(os.path.join(WERK, 'treffers-donken.csv'), 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=kol); w.writeheader()
         for s in sorted(stukken, key=lambda x: x['id']):
-            rd_g = s['geom'].simplify(p['vereenvoudig'], preserve_topology=True)   # zoals opgeslagen: afstand tot het getekende vlak
+            rd_g = s['geom'].simplify(2.0 if s.get('import') == IMPORT_AMK else p['vereenvoudig'], preserve_topology=True)   # zoals opgeslagen: afstand tot het getekende vlak
             for m in sorted(s['meld'], key=lambda x: x['nr']):
                 r = m['rij']; af = 0 if rd_g.covers(Point(m['x'], m['y'])) else max(1, round(rd_g.distance(Point(m['x'], m['y']))))
                 w.writerow({'gebied_id': s['id'], 'gebied': s['naam'], 'categorie': 'cat4', 'wachtrijstatus': '', 'meldingnummer': r['meldingnummer'], 'rd_x': r['rd_x'], 'rd_y': r['rd_y'],
@@ -213,6 +327,11 @@ def schrijf(stukken, meta, p, route):
     if not any(w.get('object') == 'fase 4 stap 2' for w in log):
         log.append({'datum': '2026-12-14', 'door': 'Claude (import fase 4)', 'object': 'fase 4 stap 2',
                     'toelichting': f"Rivierduinen en donken (categorie 4, subtype rivierduin) afgeleid uit de geomorfologische kaart (B57) en ARCHIS/AMK: {len(stukken)} gebieden (zie docs/FASE4.md)."})
+        I.bewaar('wijzigingen.json', log)
+    if not any(w.get('object') == 'fase 4 stap 2b' for w in log):
+        extra = [s for s in stukken if s.get('import') == IMPORT_AMK]
+        log.append({'datum': '2026-12-14', 'door': 'Claude (import fase 4)', 'object': 'fase 4 stap 2b',
+                    'toelichting': f"Donken, rivierduinen en stroomruggen uit de omschrijving van AMK-terreinen (categorie 4): {len(extra)} extra gebieden met het AMK-terrein als begrenzing (zie docs/FASE4.md)."})
         I.bewaar('wijzigingen.json', log)
     return res
 
@@ -230,9 +349,17 @@ def main():
     print('gekozen:', len(gek), '; via AMK:', sum(1 for s in gek if route[id(s)] == 'amk'), '; via meldingen:', sum(1 for s in gek if route[id(s)] == 'meldingen'),
           '; meldingen erin:', sum(s['n'] for s in gek), '; AMK erin:', len({t['nr'] for s in gek for t in s['amk']}), '; ha:', round(sum(s['ha'] for s in gek)),
           '; max ha:', round(max((s['ha'] for s in gek), default=0)), '; mediaan:', sorted(s['ha'] for s in gek)[len(gek) // 2] if gek else None)
+    # tweede route (1.28.0): AMK-omschrijving noemt zelf donk, rivierduin of stroomrug
+    mel = V.lees_meldingen(); _, stu = V.lees_stuifzand(); stu_rand = stu.buffer(100)
+    buiten = [m for m in mel if not stu_rand.contains(Point(m['x'], m['y']))]
+    pts = [Point(m['x'], m['y']) for m in buiten]
+    bestaand = [transform(V.NAAR_RD, shape(f['geometry'])).buffer(0) for f in geb['features'] if f.get('geometry') and f['properties'].get('import') != IMPORT_AMK]
+    ast, astat = amk_stukken(p, buiten, pts, bestaand)
+    for s in ast: route[id(s)] = 'amk-omschrijving'
+    print('tweede route (AMK-omschrijving):', dict(astat), '; subtype stroomrug:', sum(1 for s in ast if s['subtype'] == 'stroomrug'), '; meldingen erbij:', sum(s['n'] for s in ast),
+          '; ha:', round(sum(s['ha'] for s in ast)), '; Donk/Rivierduin/Stroomrug:', collections.Counter(s['amk_vorm'] for s in ast))
     if a.stap == 'bouw':
-        geef = V.geef_namen
-        print(len(schrijf(gek, meta, p, route)), 'gebieden geschreven')
+        print(len(schrijf(gek + ast, meta, p, route)), 'gebieden geschreven')
 
 
 if __name__ == '__main__': main()

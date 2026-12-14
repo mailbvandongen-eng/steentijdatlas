@@ -32,7 +32,7 @@ export function splits(geo) {
   for (const f0 of geo.features) {
     const f = metDetails(f0, details);
     const g = f.geometry;
-    if ((f.properties.registratie === 'afgeleid' || ['fase4-vondstrijk', 'fase4-donken'].includes(f0.properties.import)) && g && g.type !== 'Point') {   // sinds 1.26.0 ook de vondstrijke zandgebieden (categorie 4): hun vlakken komen na het eerste beeld
+    if ((f.properties.registratie === 'afgeleid' || ['fase4-vondstrijk', 'fase4-donken', 'fase4-donken-amk'].includes(f0.properties.import)) && g && g.type !== 'Point') {   // sinds 1.26.0 ook de vondstrijke zandgebieden (categorie 4): hun vlakken komen na het eerste beeld
       vlakken[f.properties.id] = g;
       kern.push({ ...f, geometry: null, bbox: omhullende(g) });
     } else kern.push(f);

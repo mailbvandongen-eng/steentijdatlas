@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.28.0',
+    date: '2026-12-14',
+    title: 'Meer donken, en zand uit de Noordzee',
+    notes: [
+      'Er staan 68 gebieden bij waar het AMK-terrein zelf een donk, rivierduin of stroomrug noemt, onder andere bij Hardinxveld-Giessendam, Brandwijk en Schokland. Stroomrug heeft een eigen knop bij de filters.',
+      'Nieuwe kaartlagen, standaard uit: Suppleties (waar zand is opgespoten, met jaar en volume) en Zandwinvakken op de Noordzee. Je vindt ze bij Kaartlagen.',
+      'Bij een suppletie staat alleen een winvak als de bron het noemt. Dat geldt voor 22 geplande suppleties.',
+    ],
+  },
+  {
     version: '1.27.0',
     date: '2026-12-14',
     title: 'Rivierduinen en donken',

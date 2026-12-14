@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.27.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.28.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -63,6 +63,7 @@ async function start() {
     archisRuw = archisGewenst() ? fetch('data/archis-steentijd.json', { cache: 'no-cache' }) : null;
     const archisBinnen = archisRuw ? archisRuw.then(r => r.clone().blob()).catch(() => {}) : Promise.resolve();
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(archisStart, 0)));
+    if (F.suppleties === true || F.winvakken === true) setTimeout(kustHerstel, 4000);   // alleen wie de laag bewust aanzette; ruim na het eerste beeld
     // 1.19.1: de spelden staan er nu al; vindplaatsen, vondsten, bronnen en foto's komen daarna, en dan de begrenzingen en details
     archisBinnen.then(() => bijlagenLaden()).finally(() => { Promise.allSettled([vlakkenLaden(), detailsLaden()]); });
   } catch (e) {
@@ -612,7 +613,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.27.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.28.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -660,6 +661,49 @@ function sluitArchisKaartje(herteken = true) {
   if (archisPopup) { const p = archisPopup; archisPopup = null; p.remove(); }
   if (herteken && archisLaag && archisLaag.gekozen() >= 0) archisLaag.kies(-1);
 }
+
+// ---------- Suppleties en zandwinvakken Noordzee (1.28.0) ----------
+// Twee aparte kaartlagen, standaard uit. Code (js/kust.js) en gegevens worden pas opgehaald als je een laag aanzet (of, bij een eerdere bewuste keuze,
+// kort na het eerste beeld). Een winvak bij een suppletie staat alleen in het kaartje als de bron het zegt.
+let kustModule = null; const kustLaag = {}, kustCache = {};
+const KUST = { suppleties: ['data/suppleties.json', 'Suppleties'], winvakken: ['data/zandwinvakken.json', 'Zandwinvakken'] };
+const kustData = soort => kustCache[soort] ||= fetch(KUST[soort][0], { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete kustCache[soort]; throw e; });
+async function zetKust(soort, aan, bewust = true) {
+  if (bewust) { F[soort] = aan; bewaar(); }
+  if (!aan) {
+    if (kustLaag[soort]) kaart.removeLayer(kustLaag[soort]);
+    kustLaag[soort] = null; sluitArchisKaartje(); tekenLegenda();
+    return;
+  }
+  try {
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.28.0'), kustData(soort)]);   // code en gegevens tegelijk
+    kustModule = m;
+    if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
+    const bij = soort === 'suppleties'
+      ? async (i, ll) => { const wv = await kustData('winvakken').then(x => x.items).catch(() => []); kiesKust(m.suppletieHtml(d.items[i], d, wv, id => D.gebied.get(id)?.properties.naam), ll); }
+      : async (i, ll) => { const sp = await kustData('suppleties').then(x => x.items).catch(() => []); kiesKust(m.winvakHtml(d.items[i], d, sp), ll); };
+    kustLaag[soort] = (soort === 'suppleties' ? m.maakSuppletieLaag : m.maakWinvakLaag)(L, d, { bij });
+    kustLaag[soort].addTo(kaart); tekenLegenda();
+  } catch (e) {
+    kustLaag[soort] = null;
+    if (bewust) { F[soort] = false; bewaar(); toonMelding(soort, `De laag ${KUST[soort][1]} laadt nu niet. Probeer het later opnieuw.`); const k = document.getElementById('kust-' + soort); if (k) k.checked = false; }
+  }
+}
+function kiesKust(html, ll) {
+  if (mobiel()) {
+    const el = $('#kaartje'); legendaOpen && zetLegenda(false); zetBronvermelding(false);
+    if (huidig().startsWith('kaart-')) vervang('kaart');
+    werk.classList.add('kaartje-open'); el.classList.remove('met-foto');
+    el.innerHTML = html + `<button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
+    el.hidden = false; el.dataset.archis = '1';
+    $('#kaartje-sluit').onclick = () => sluitArchisKaartje();
+    schuifBoven(ll, 100);
+  } else {
+    archisPopup?.remove();
+    archisPopup = L.popup({ className: 'archis-popup', offset: [0, -4], closeButton: true, autoPanPadding: [60, 60], maxWidth: 340 }).setLatLng(ll).setContent(html).openOn(kaart);
+  }
+}
+function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) zetKust(s, true, false); }
 
 // ---------- filters ----------
 function zichtbaar(f, negeer = '') {
@@ -1038,11 +1082,18 @@ function toonLagen() {
       <fieldset><legend>ARCHIS steentijd (heel Nederland)</legend>
       <label><input type="checkbox" id="archis" ${archisGewenst() ? 'checked' : ''}> Alle ARCHIS-meldingen met steentijdvondsten</label>
       <p class="laag-uitleg">Meldingen uit ARCHIS 1 (2002) en ARCHIS 2 (2002–2015) met een steentijdvondst, ook buiten de gebieden van de atlas. Het gaat om meldingen, niet om gecontroleerde vondsten. Meldingen na 2015 ontbreken. De laag staat standaard aan en komt na het eerste beeld op de achtergrond binnen (ca. 0,3 MB). Zet je haar uit, dan onthoudt de atlas dat.</p></fieldset>
+      <fieldset><legend>Kust en Noordzee</legend>
+      <label><input type="checkbox" id="kust-suppleties" ${F.suppleties === true ? 'checked' : ''}> Suppleties (zand op strand en vooroever)</label>
+      <p class="laag-uitleg">Waar Rijkswaterstaat zand heeft opgespoten, met jaar en volume (1952–2025), plus 22 geplande suppleties. Het zand komt uit de Noordzee. Per kustvak staat erbij of er steentijdmeldingen (ARCHIS) of terreinen (AMK) binnen 250 m liggen. Het zandwinvak staat er alleen bij als de bron het noemt (suppletieprogramma 2026). Staat standaard uit; 0,04 MB.</p>
+      <label><input type="checkbox" id="kust-winvakken" ${F.winvakken === true ? 'checked' : ''}> Zandwinvakken op de Noordzee</label>
+      <p class="laag-uitleg">De vakken waar zand uit de Noordzee gewonnen mag worden (Rijkswaterstaat, CC0). Standaard uit.</p></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value, true));
   inhoud.querySelectorAll('input[name=thema]').forEach(r => r.onchange = () => { zetThema(r.value, r.checked); tekenLegenda(); });
   $('#archis').onchange = e => zetArchis(e.target.checked);
+  $('#kust-suppleties').onchange = e => zetKust('suppleties', e.target.checked);
+  $('#kust-winvakken').onchange = e => zetKust('winvakken', e.target.checked);
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
 }
@@ -1295,6 +1346,13 @@ function tekenLegenda() {
       <li><span class="sym archis-groep-sym"></span>Groep meldingen (met aantal)</li>
       <li><span class="archis-punt-sym"></span>Melding (vanaf zoom 10)</li>
       <li class="legenda-bron">ARCHIS 2 (RCE, CC0) en ARCHIS 1 (CC BY-SA 4.0); meldingen, geen gecontroleerde vondsten</li></ul>` : ''}
+    ${kustLaag.suppleties ? `<h4>Suppleties</h4><ul>
+      <li><span class="suppletie-sym"></span>Suppletie (kustvak, 1952–2025)</li>
+      <li><span class="suppletie-gepland-sym"></span>Geplande suppletie (programma 2026)</li>
+      <li class="legenda-bron">Rijkswaterstaat, suppletiedatabase; ligging naar de rijksstrandpalen</li></ul>` : ''}
+    ${kustLaag.winvakken ? `<h4>Zandwinvakken Noordzee</h4><ul>
+      <li><span class="winvak-sym"></span>Zandwinvak (gestippeld: niet vergund)</li>
+      <li class="legenda-bron">Rijkswaterstaat, Wingebieden op de Noordzee, CC0</li></ul>` : ''}
     ${F.vindplaatsen ? `<h4>Vindplaatsen (vanaf zoom ${VP_ZOOM})</h4><ul>
       <li><span class="vp-sym st-A"></span>Vindplaats met bevestigde vondst (A)</li>
       <li><span class="vp-sym st-C"></span>Andere vindplaats</li>

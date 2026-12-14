@@ -144,7 +144,7 @@ def main():
             f = opid[gid]
         p = f['properties']
         # bestaand fase 2-gebied met eigen gegevens uit het onderzoek (ronde 12-12-2026)
-        vondstrijk = p.get('import') in ('fase4-vondstrijk', 'fase4-donken')   # fase 4: cat4-gebied dat al registratie 'voorbeeld' heeft; de markering blijft staan
+        vondstrijk = p.get('import') in ('fase4-vondstrijk', 'fase4-donken', 'fase4-donken-amk')   # fase 4: cat4-gebied dat al registratie 'voorbeeld' heeft; de markering blijft staan
         uit_onderzoek = gid in NIEUW_NAAR_TOP10 or ('nieuw_gebied' in d and (p.get('registratie') == 'afgeleid' or vondstrijk))
         if MARKER in p.get('verdieping', []):
             print('al verwerkt:', p['id'], p['naam']); continue

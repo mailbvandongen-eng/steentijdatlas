@@ -56,7 +56,8 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const perGeb = new Map(); for (const f of vp) perGeb.set(f.properties.gebied_id, (perGeb.get(f.properties.gebied_id) || 0) + 1);
   ok(c4.length >= 300 && c4.every(f => f.properties.categorie === 'cat4' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.26.0: ${c4.length} vondstrijke zandgebieden (cat4) met een vlak, registratie voorbeeld`);
   const dk = gebieden.filter(f => f.properties.import === 'fase4-donken');
-  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + 3, '1.26.0/1.27.0: categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken en de drie oude puntgebieden (Den Hout e.a.)');
+  const dka = gebieden.filter(f => f.properties.import === 'fase4-donken-amk');
+  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + 3, '1.26.0/1.27.0/1.28.0: categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving) en de drie oude puntgebieden (Den Hout e.a.)');
   ok(bronGmk && bronGmk.licentie === 'CC0 1.0' && /V2025-01/.test(bronGmk.titel), '1.26.0: GMK-bron met versie V2025-01 en licentie CC0 1.0');
   ok(c4.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.26.0: elk cat4-gebied noemt de geomorfologische kaart als bron (ligging en landvorm)');
   ok(c4.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.26.0: elk cat4-gebied heeft minstens twee uitgewerkte vindplaatsen (meldingen of AMK-terreinen)');
@@ -68,9 +69,22 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const sub = (JSON.parse(await readFile(join(ROOT, 'data/classificatie.json'))).subtypes || []).find(x => x.id === 'rivierduin');
   ok(sub && sub.van === 'cat4' && sub.kleur && sub.kort, '1.27.0: subtype rivierduin hoort bij cat4 met eigen kleur en korte naam');
   ok(dk.length === 86 && dk.every(f => f.properties.categorie === 'cat4' && f.properties.subtype === 'rivierduin' && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.27.0: ${dk.length} rivierduinen en donken (cat4, subtype) met een vlak, registratie voorbeeld`);
-  ok(gebieden.filter(f => f.properties.subtype).length === dk.length, '1.27.0: alleen de rivierduinen en donken hebben een subtype');
+  ok(gebieden.filter(f => f.properties.subtype).length === dk.length + dka.length, '1.27.0/1.28.0: alleen de rivierduinen, donken en stroomruggen hebben een subtype');
   ok(dk.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && /rivierduin/.test(b.tekst) && b.bronnen.some(r => r.id === bronGmk.id))), '1.27.0: elk rivierduin of elke donk noemt de geomorfologische kaart (B57) als bron');
   ok(dk.every(f => (perGeb.get(f.properties.id) || 0) >= 1), '1.27.0: elk rivierduin of elke donk heeft minstens een uitgewerkte vindplaats (melding of AMK-terrein)');
+  // 1.28.0 deel A: gebieden uit AMK-terreinen waarvan de omschrijving zelf een donk, rivierduin of stroomrug noemt
+  const subS = (JSON.parse(await readFile(join(ROOT, 'data/classificatie.json'))).subtypes || []).find(x => x.id === 'stroomrug');
+  ok(subS && subS.van === 'cat4' && subS.kleur && subS.kort && subS.kleur !== sub.kleur, '1.28.0: subtype stroomrug hoort bij cat4 met een eigen kleur');
+  ok(dka.length >= 60 && dka.every(f => f.properties.categorie === 'cat4' && ['rivierduin', 'stroomrug'].includes(f.properties.subtype) && f.properties.registratie === 'voorbeeld' && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)), `1.28.0: ${dka.length} gebieden uit AMK-omschrijvingen (cat4, subtype rivierduin of stroomrug) met het AMK-terrein als vlak`);
+  const amkBron = bronnen.find(b => b.titel.startsWith('Archeologische Monumenten Kaart (AMK 2014)'));
+  ok(dka.every(f => f.properties.locatie.bronnen.some(r => r.id === amkBron.id) && f.properties.beweringen.some(b => b.auto === 'amk-donken' && b.bronnen.some(r => r.id === amkBron.id && /^AMK-\d+$/.test(r.pagina) && r.citaat && b.tekst.includes(r.citaat)))), '1.28.0: elk AMK-gebied noemt het AMK-terrein met een letterlijk citaat uit de omschrijving (donk, rivierduin of stroomrug)');
+  ok(dka.every(f => f.properties.beweringen.filter(b => b.auto === 'amk-donken').every(b => /\b(donk(en|je|jes)?|rivierduin\w*|stroomrug\w*|kreekrug\w*)\b/i.test(b.bronnen[0].citaat))), '1.28.0: elk citaat bevat zelf het woord donk, rivierduin of stroomrug');
+  ok(dka.every(f => (perGeb.get(f.properties.id) || 0) >= 1 && f.properties.perioden.length >= 1), '1.28.0: elk AMK-gebied heeft minstens een vindplaats (het AMK-terrein) en een periode');
+  const inGebied = nr => gebieden.some(f => ['fase4-donken', 'fase4-donken-amk'].includes(f.properties.import) && JSON.stringify(f.properties.beweringen).includes('AMK-terrein ' + nr + ' ')) || vp.some(v => dk.concat(dka).some(g => g.properties.id === v.properties.gebied_id) && v.properties.naam.includes('AMK-terrein ' + nr + ' '));
+  for (const [nr, naam] of [[10506, 'Hardinxveld De Bruin'], [10505, 'Polderweg'], [10485, 'Brandwijk-Kerkhof'], [739, 'Donk van Pelicaan'], [1698, 'Klokbekertocht G76 (Swifterbant)'], [12499, 'Klokbekertocht G71 (Swifterbant)'], [12500, 'Rivierduinengebied Swifterbant'], [786, 'Hazendonk']]) ok(inGebied(nr), `1.28.0: ${naam} (AMK ${nr}) ligt nu in een donk- of rivierduingebied`);
+  for (const nr of [1696, 1697, 1699]) ok(!dka.some(f => JSON.stringify(f.properties.beweringen).includes('AMK-terrein ' + nr + ' (RCE')), `1.28.0: Swifterbant AMK ${nr} (oeverwal; "rivierduingebied" is alleen de naam van het beschermingsgebied) is niet als rivierduin opgenomen`);
+  ok(dka.every(f => !/vinder|melder|opdrachtgever/i.test(JSON.stringify(f.properties.beweringen) + f.properties.samenvatting)), '1.28.0: geen namen van vinders of melders in de AMK-gebieden');
+  ok(!gebieden.some(f => f.properties.import === 'fase4-donken-amk' && gebieden.some(g => g !== f && g.properties.import !== 'fase4-donken-amk' && g.geometry && f.geometry && JSON.stringify(g.geometry) === JSON.stringify(f.geometry))), '1.28.0: geen AMK-gebied is een kopie van een bestaand gebied');
   const dkNamen = dk.map(f => f.properties.naam);
   ok(!dkNamen.some(n => / \d+$/.test(n)) && new Set(gebieden.map(f => f.properties.naam)).size === gebieden.length, '1.27.0: namen van rivierduinen en donken zonder volgnummer, alle namen in de atlas uniek');
   ok(dk.every(f => !/stuifzand/i.test(f.properties.open_vragen.join(' '))), '1.27.0: open vragen van rivierduinen en donken noemen geen stuifzand');
@@ -1176,6 +1190,7 @@ console.log('\n— Vondstrijke zandgebieden (iPhone 13)');
 console.log('\n— Rivierduinen en donken (iPhone 13)');
 {
   const dk = gebieden.filter(f => f.properties.import === 'fase4-donken');
+  const dkSub = gebieden.filter(f => f.properties.subtype === 'rivierduin').length, srSub = gebieden.filter(f => f.properties.subtype === 'stroomrug').length;
   const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
   const meld = new Map(); for (const f of vp) if (/ARCHIS-[12]-waarneming/.test(f.properties.naam)) meld.set(f.properties.gebied_id, (meld.get(f.properties.gebied_id) || 0) + 1);
   const kies = dk.map(f => f.properties.id).filter(i => meld.get(i) >= 3).sort()[0];
@@ -1197,13 +1212,93 @@ console.log('\n— Rivierduinen en donken (iPhone 13)');
   const voor = await tel();
   ok(await pg.locator('[data-sub="rivierduin"]').count() === 1 && await pg.getAttribute('[data-sub="rivierduin"]', 'aria-pressed') === 'true', 'filters: knop Rivierduin/donk staat standaard aan');
   await pg.click('[data-sub="rivierduin"]');
-  ok(voor - await tel() === dk.length && await pg.getAttribute('[data-sub="rivierduin"]', 'aria-pressed') === 'false', `filter: Rivierduin/donk uitzetten verbergt ${dk.length} gebieden en laat de andere cat4-gebieden staan`);
+  ok(voor - await tel() === dkSub && await pg.getAttribute('[data-sub="rivierduin"]', 'aria-pressed') === 'false', `filter: Rivierduin/donk uitzetten verbergt ${dkSub} gebieden en laat de andere cat4-gebieden staan`);
   await pg.click('[data-sub="rivierduin"]');
   ok(await tel() === voor, 'filter: Rivierduin/donk weer aanzetten geeft alle gebieden terug');
+  ok(await pg.locator('[data-sub="stroomrug"]').count() === 1 && await pg.getAttribute('[data-sub="stroomrug"]', 'aria-pressed') === 'true', 'filters: knop Stroomrug staat standaard aan');
+  await pg.click('[data-sub="stroomrug"]');
+  ok(voor - await tel() === srSub && srSub >= 10, `filter: Stroomrug uitzetten verbergt ${srSub} gebieden`);
+  await pg.click('[data-sub="stroomrug"]');
+  ok(await tel() === voor, 'filter: Stroomrug weer aanzetten geeft alle gebieden terug');
   await pg.goto(BASIS + 'index.html#kaart');
   await pg.waitForSelector('#legendaknop');
   await pg.click('#legendaknop');
   ok(/Rivierduin\/donk/.test(await pg.locator('#legenda-inhoud').textContent()), 'legenda heeft een regel Rivierduin/donk');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// 1.28.0 deel B: suppleties en zandwinvakken (gegevens)
+console.log('\n— Suppleties en zandwinvakken (gegevens)');
+{
+  const sp = JSON.parse(await readFile(join(ROOT, 'data/suppleties.json'))), wv = JSON.parse(await readFile(join(ROOT, 'data/zandwinvakken.json')));
+  const db = sp.items.filter(i => !i.gepland), gp = sp.items.filter(i => i.gepland);
+  ok(db.length === 537 && sp.n_db === 537 && gp.length === 22, `1.28.0: ${db.length} suppleties uit de Rijkswaterstaat-database en ${gp.length} geprogrammeerde suppleties`);
+  ok(db.every(i => i.d[0] && i.d[0] <= i.d[1] && i.v > 0 && i.g.length >= 1 && i.g.every(([x, y]) => x > 3 && x < 7.3 && y > 51 && y < 53.7) && !i.w), '1.28.0: elke suppletie heeft datum, volume en ligging langs de kust; de database noemt geen winvak, dus ook wij niet');
+  ok(gp.every(i => i.w?.length && i.w.every(w => w.n) && /^\d{4}-\d{4}$/.test(i.gepland)), '1.28.0: een winvak staat alleen bij de 22 geprogrammeerde suppleties (bron: suppletieprogramma 2026)');
+  const norm = n => n.replace(/[\s\-_]+/g, '').toUpperCase();
+  ok(gp.every(i => i.w.every(w => w.i == null || norm(wv.items[w.i].n) === norm(w.n))), '1.28.0: elke koppeling met een winvak-vlak heeft dezelfde naam als in het programma');
+  ok(wv.items.length >= 130 && wv.items.every(w => w.n && w.geo && ['Polygon', 'MultiPolygon'].includes(w.geo.type)) && /CC0/.test(wv.bron.licentie), `1.28.0: ${wv.items.length} zandwinvakken met vlak, licentie CC0`);
+  ok(/Rijkswaterstaat/i.test(sp.bron.licentie) && sp.bron.url.startsWith('https://') && sp.bron.programma.url.startsWith('https://'), '1.28.0: bronnen en licentie van de suppleties staan in het bestand');
+  ok(sp.items.some(i => i.dg?.includes('GB-0009')) && sp.items.some(i => i.dg?.includes('GB-0010')), '1.28.0: suppleties bij de Zandmotor en Maasvlakte 2 verwijzen naar hun Doggerland-gebied');
+  ok(sp.items.every(i => i.m.every(n => /^A[12]-\d+$/.test(n))) && sp.items.some(i => i.m.length), '1.28.0: ARCHIS-nummers bij de suppleties (steentijdbewijs binnen 250 m)');
+  ok(!/vinder|melder|opdrachtgever/i.test(JSON.stringify(sp) + JSON.stringify(wv)), '1.28.0: geen namen van vinders of melders in de kustbestanden');
+}
+
+console.log('\n— Suppleties en zandwinvakken (iPhone 13)');
+{
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = [], aanvragen = []; pg.on('pageerror', e => pf.push(e.message)); pg.on('request', r => aanvragen.push(r.url()));
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForTimeout(1500);
+  ok(!aanvragen.some(u => /suppleties\.json|zandwinvakken\.json|js\/kust\.js/.test(u)), '1.28.0: de kustlagen laden niet bij het opstarten (standaard uit)');
+  await pg.goto(BASIS + 'index.html#lagen');
+  await pg.waitForSelector('#kust-suppleties');
+  ok(!await pg.isChecked('#kust-suppleties') && !await pg.isChecked('#kust-winvakken'), '1.28.0: Suppleties en Zandwinvakken staan standaard uit in Kaartlagen');
+  ok(/Suppleties/.test(await pg.locator('#lagenpagina').textContent()) && /Zandwinvakken/.test(await pg.locator('#lagenpagina').textContent()), '1.28.0: Kaartlagen heeft Suppleties en Zandwinvakken');
+  await pg.check('#kust-suppleties');
+  await pg.waitForFunction(() => document.querySelectorAll('path.leaflet-interactive').length >= 559, null, { timeout: 15000 });
+  ok(aanvragen.some(u => /suppleties\.json/.test(u)) && !aanvragen.some(u => /zandwinvakken\.json/.test(u)), '1.28.0: aanzetten haalt de suppleties op (de winvakken pas bij een tik of bij die laag)');
+  await pg.click('#klaar');
+  await pg.waitForSelector('#kaartvlak');
+  // een gemeten suppletie: de eerste in het bestand (Walcheren, 1952)
+  await pg.locator('path.leaflet-interactive').nth(0).dispatchEvent('click');
+  await pg.waitForSelector('#kaartje .kust-kaartje', { timeout: 8000 });
+  let t = await pg.locator('#kaartje').textContent();
+  ok(/1952/.test(t) && /775\.000 m³/.test(t) && /Walcheren/.test(t), '1.28.0: popup van een suppletie toont jaar, volume en kustvak');
+  ok(/Zandwinvak: niet genoemd in de open bron/.test(t), '1.28.0: een gemeten suppletie noemt geen winvak (de database zegt dat niet)');
+  ok(/ARCHIS|AMK|Geen ARCHIS-melding/.test(t) && /Rijkswaterstaat/.test(t), '1.28.0: popup noemt het steentijdbewijs (of dat er geen is) en de bron');
+  // een geprogrammeerde suppletie: Texel Midden met winvak L17I
+  await pg.locator('path.leaflet-interactive').nth(537).dispatchEvent('click');
+  await pg.waitForFunction(() => /Zandwinvak/.test(document.querySelector('#kaartje')?.textContent || '') && /Gepland/.test(document.querySelector('#kaartje')?.textContent || ''), null, { timeout: 8000 });
+  t = await pg.locator('#kaartje').textContent();
+  ok(/Zand uit zandwinvak L17I/.test(t) && /suppletieprogramma 2026/.test(t), '1.28.0: een geplande suppletie toont zijn winvak met de bron (suppletieprogramma 2026)');
+  // legenda
+  await pg.click('#kaartje-sluit');
+  await pg.click('#legendaknop');
+  ok(/Suppleties/.test(await pg.locator('#legenda-inhoud').textContent()), '1.28.0: de legenda heeft een regel voor suppleties als de laag aan staat');
+  // de keuze blijft na herladen en de laag komt pas na het eerste beeld
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.reload();
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForFunction(() => document.querySelectorAll('path.leaflet-interactive').length >= 559, null, { timeout: 20000 });
+  ok(true, '1.28.0: de gekozen laag Suppleties komt na herladen vanzelf terug');
+  // winvakken aan: popup noemt de suppleties uit het programma
+  await pg.goto(BASIS + 'index.html#lagen');
+  await pg.waitForSelector('#kust-winvakken');
+  await pg.check('#kust-winvakken');
+  await pg.waitForFunction(() => document.querySelectorAll('path.leaflet-interactive').length > 559, null, { timeout: 15000 });
+  const n0 = 559;
+  const wvd = JSON.parse(await readFile(join(ROOT, 'data/zandwinvakken.json')));
+  const idx = wvd.items.findIndex(w => w.s.length);
+  await pg.click('#klaar');
+  await pg.locator('path.leaflet-interactive').nth(n0 + idx).dispatchEvent('click');
+  await pg.waitForSelector('#kaartje .kust-kaartje', { timeout: 8000 });
+  t = await pg.locator('#kaartje').textContent();
+  ok(/Zandwinvak/.test(t) && /Genoemd in het suppletieprogramma 2026 bij/.test(t) && /CC0/.test(t), '1.28.0: popup van een winvak noemt de suppleties uit het programma en de licentie');
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }

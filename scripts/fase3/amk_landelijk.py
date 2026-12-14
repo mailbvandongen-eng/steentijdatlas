@@ -72,7 +72,7 @@ def vlakken():
     uit = {}
     for f in g:
         p = f['properties']; i = p['id']
-        groep = 'actief' if p.get('categorie') == 'cat1' else 'zand' if i in wz else 'vondstrijk' if p.get('import') == 'fase4-vondstrijk' else 'donken' if p.get('import') == 'fase4-donken' else None   # vondstrijk: fase 4 (1.26.0)
+        groep = 'actief' if p.get('categorie') == 'cat1' else 'zand' if i in wz else 'vondstrijk' if p.get('import') == 'fase4-vondstrijk' else 'donken' if p.get('import') in ('fase4-donken', 'fase4-donken-amk') else None   # vondstrijk: fase 4 (1.26.0)
         if not groep or not f.get('geometry'): continue
         uitgew = 'fase3' in (p.get('verdieping') or [])
         st = (wa.get(i) if groep == 'actief' else wz.get(i) or {}).get('status') if (wa.get(i) if groep == 'actief' else wz.get(i)) else None
@@ -166,7 +166,8 @@ def al_in_atlas(gid):
     """AMK-nummers die al in de atlas staan bij dit gebied (gebiedstekst, vindplaatsen en vondsten)"""
     geb = {f['properties']['id']: f['properties'] for f in json.load(open(os.path.join(REPO, 'data', 'gebieden.geojson'), encoding='utf-8'))['features']}
     vp = [f for f in json.load(open(os.path.join(REPO, 'data', 'vindplaatsen.geojson'), encoding='utf-8'))['features'] if f['properties']['gebied_id'] == gid]
-    txt = json.dumps([geb[gid], vp], ensure_ascii=False)
+    g_ = dict(geb[gid]); g_['beweringen'] = [b for b in g_.get('beweringen', []) if b.get('auto') != 'amk-donken']   # 1.28.0: de geologiebewering van een AMK-donk noemt het terrein al, maar is geen vindplaats
+    txt = json.dumps([g_, vp], ensure_ascii=False)
     nums = set()
     for m in re.finditer(r'AMK(?:-terrein(?:en)?|-monument(?:en)?)?[ :]*((?:\d{1,5}(?:\s*(?:,|en|/|&)\s*)?)+)', txt):
         nums |= set(re.findall(r'\d{1,5}', m.group(1)))

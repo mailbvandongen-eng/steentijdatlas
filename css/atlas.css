@@ -446,3 +446,10 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .archis-popup .leaflet-popup-content{margin:10px 14px;min-width:230px}
 .archis-popup .kaartje-link{padding:6px 0 6px 12px}
 .archis-popup .kaartje-link::before{width:4px}
+/* 1.28.0: suppleties en zandwinvakken */
+:root{--suppletie:#c2772b;--winvak:#2f8f8a}:root[data-theme=dark]{--suppletie:#e0a15c;--winvak:#5fc0b8}
+.legenda .suppletie-sym{display:inline-block;width:18px;height:0;margin:0 5px 3px 0;border-top:4px solid var(--suppletie);border-radius:2px;vertical-align:middle}
+.legenda .suppletie-gepland-sym{display:inline-block;width:18px;height:0;margin:0 5px 3px 0;border-top:4px dotted var(--suppletie);vertical-align:middle}
+.legenda .winvak-sym{display:inline-block;width:14px;height:10px;margin:0 7px 0 2px;border:1.5px solid var(--winvak);background:color-mix(in srgb,var(--winvak) 18%,transparent);vertical-align:middle}
+.kust-kaartje small{display:block}
+.kust-kaartje .bronkort{opacity:.8}
