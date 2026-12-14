@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.32.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.33.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -65,7 +65,7 @@ async function start() {
     const archisBinnen = archisRuw ? archisRuw.then(r => r.clone().blob()).catch(() => {}) : Promise.resolve();
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(archisStart, 0)));
     if (F.suppleties === true || F.winvakken === true) setTimeout(kustHerstel, 4000);   // alleen wie de laag bewust aanzette; ruim na het eerste beeld
-    if (F.amkextra === true || F.onderzocht === true) setTimeout(extraHerstel, 4500);
+    if (F.amkextra === true || F.onderzocht === true || F.musea === true) setTimeout(extraHerstel, 4500);
     // 1.19.1: de spelden staan er nu al; vindplaatsen, vondsten, bronnen en foto's komen daarna, en dan de begrenzingen en details
     archisBinnen.then(() => bijlagenLaden()).finally(() => { Promise.allSettled([vlakkenLaden(), detailsLaden()]); });
   } catch (e) {
@@ -694,7 +694,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.32.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.33.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -757,7 +757,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.32.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.33.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -790,8 +790,9 @@ function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) z
 // Twee kaartlagen, standaard uit; code (js/amkextra.js, js/onderzocht.js) en gegevens worden pas opgehaald als je de laag aanzet
 // (of, bij een eerdere bewuste keuze, kort na het eerste beeld). Kaartje of popup hergebruikt `kiesKust`.
 const EXTRA = {
-  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.32.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
-  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.32.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
+  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.33.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
+  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.33.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
+  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.33.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
 };
 const extraLaag = {}, extraData = {}, extraMod = {};
 async function zetExtra(soort, aan, bewust = true) {
@@ -909,6 +910,7 @@ function kiesOpKaart(id) {
 function soortVan(h) {
   if (h === 'kaart' || h.startsWith('kaart-')) return 'kaart';
   if (h.startsWith('gebied-')) return 'gebied';
+  if (h.startsWith('museum-')) return 'museum';
   if (h === 'bronnen' || h.startsWith('bron-')) return 'bronnen';
   if (['gebieden', 'over', 'filters', 'lagen', 'zoeken'].includes(h)) return h;
   return 'kaart';
@@ -935,7 +937,7 @@ function route(alleenOpnieuw = false) {
 
   const m = mobiel();
   werk.dataset.scherm = soort === 'kaart' && m ? 'kaart' : 'pagina';
-  werk.classList.toggle('breed', ['gebied', 'bronnen', 'over'].includes(soort));
+  werk.classList.toggle('breed', ['gebied', 'bronnen', 'over', 'museum'].includes(soort));
   if (!m) kaart.invalidateSize({ pan: false }); // paneelbreedte kan net veranderd zijn; vóór het vliegen bijwerken
 
   const vlucht = !geenVlucht; geenVlucht = false;
@@ -970,6 +972,7 @@ function route(alleenOpnieuw = false) {
     if (soort === 'gebied') toonGebied(h.slice(7));
     else if (soort === 'gebieden') toonLijst('lijst');
     else if (soort === 'zoeken') toonLijst('zoek');
+    else if (soort === 'museum') toonMuseum(+h.slice(7));
     else if (soort === 'bronnen') toonBronnen(h.startsWith('bron-') ? h.slice(5) : null);
     else if (soort === 'over') toonOver();
     else if (soort === 'filters') toonFilters();
@@ -1235,6 +1238,9 @@ function toonLagen() {
       <fieldset><legend>Archeologische monumenten</legend>
       <label><input type="checkbox" id="extra-amkextra" ${F.amkextra === true ? 'checked' : ''}> AMK-extra's (nieuw of gewijzigd sinds 2014)</label>
       <p class="laag-uitleg">Archeologische rijksmonumenten (Rijksmonumentenregister, RCE, CC BY 4.0) die anders zijn dan op de Archeologische Monumentenkaart van 2014: nieuw, beschermd geworden, andere begrenzing of niet meer in het register. Tik op een vlak voor wat er veranderde. Staat standaard uit; 0,04 MB.</p></fieldset>
+      <fieldset><legend>Museumvondsten</legend>
+      <label><input type="checkbox" id="extra-musea" ${F.musea === true ? 'checked' : ''}> Steentijdvoorwerpen in museumcollecties</label>
+      <p class="laag-uitleg">Voorwerpen uit Nederlandse museumcollecties (Rijksmuseum van Oudheden, Museon, Valkhof Museum e.a., via Europeana, metadata CC0), per plaats. De ligging is alleen de plaats- of gemeentenaam uit het museumrecord: de punt is het middelpunt van de woonplaats (gevuld) of de gemeente (open), niet de vindplek. Tik op een punt voor de lijst met foto's. Staat standaard uit.</p></fieldset>
       <fieldset><legend>Onderzoek (ARCHIS 2)</legend>
       <label><input type="checkbox" id="extra-onderzocht" ${F.onderzocht === true ? 'checked' : ''}> Onderzocht zonder steentijdmelding</label>
       <p class="laag-uitleg">Waar tussen 2002 en 2015 veldonderzoek is gedaan (boring, proefsleuf, opgraving of kartering) en ARCHIS 2 geen steentijdvondst meldt, als lichtgrijze arcering. Niet gemeld is niet hetzelfde als niet aanwezig. Bureauonderzoek staat er niet in. Zichtbaar vanaf zoom 11; de kaart haalt alleen de stukken op die in beeld zijn (5 tot 60 KB). Staat standaard uit.</p></fieldset>
@@ -1246,6 +1252,7 @@ function toonLagen() {
   $('#kust-suppleties').onchange = e => zetKust('suppleties', e.target.checked);
   $('#kust-winvakken').onchange = e => zetKust('winvakken', e.target.checked);
   $('#extra-amkextra').onchange = e => zetExtra('amkextra', e.target.checked);
+  $('#extra-musea').onchange = e => zetExtra('musea', e.target.checked);
   $('#extra-onderzocht').onchange = e => zetExtra('onderzocht', e.target.checked);
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
@@ -1357,6 +1364,7 @@ function toonGebied(id, focusVp = null) {
     <h3>Archeologisch</h3>${vtab(arch, true)}
     <h3>Paleontologisch</h3>${vtab(pal, false)}
 
+    <div id="museumblok" data-gebied="${esc(id)}"></div>
     ${(p.open_vragen || []).length ? `<h2>Open onderzoeksvragen</h2><ul>${p.open_vragen.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
     ${ontbreekt.length ? `<p class="ontbreekt"><b>Nog niet beschreven:</b> ${ontbreekt.map(esc).join(', ')}.</p>` : ''}
 
@@ -1365,6 +1373,35 @@ function toonGebied(id, focusVp = null) {
   `, 'gebied');
   inhoud.querySelectorAll('[data-naar]').forEach(b => b.onclick = () => document.getElementById(b.dataset.naar)?.scrollIntoView({ block: 'start' })); // direct: soepel scrollen over duizenden pixels duurt te lang
   if (focusVp) document.getElementById('vp-' + focusVp)?.scrollIntoView({ block: 'center' });
+  museumBlok(id);
+}
+// 1.33.0: museumvondsten uit de omgeving: klein bestand (8 KB) pas als de gebiedspagina open is; niets bij een fout of zonder verbinding
+let museaKlein = null;
+async function museumBlok(id) {
+  try {
+    museaKlein ||= fetch('data/musea-gebieden.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const k = await museaKlein, lijst = k.gebieden[id];
+    const el = document.querySelector('#museumblok');
+    if (!lijst || !el || el.dataset.gebied !== id) return;
+    const m = await (extraMod.musea ||= EXTRA.musea.mod());
+    if (document.querySelector('#museumblok')?.dataset.gebied === id) el.innerHTML = m.gebiedBlok(k, lijst);
+  } catch { museaKlein = null; }
+}
+// 1.33.0: lijst met voorwerpen van één plaats (#museum-<groep>)
+async function toonMuseum(i) {
+  zetInhoud(`${paginakop()}<p class="leeg">Museumvondsten laden …</p>`, 'museum');
+  try {
+    const [m, d] = await Promise.all([extraMod.musea ||= EXTRA.musea.mod(), extraData.musea ||= fetch(EXTRA.musea.url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })]);
+    extraData.musea = d;
+    if (huidig() !== 'museum-' + i) return;
+    if (!d.groepen[i]) return zetInhoud(`${paginakop()}<p class="leeg">Deze plaats staat niet bij de museumvondsten.</p>`, 'museum');
+    let tot = m.PER_PAGINA;
+    const teken = () => {
+      zetInhoud(`${paginakop()}${m.paginaHtml(d, i, tot)}`, 'museum');
+      const meer = $('#mus-meer'); if (meer) meer.onclick = () => { const y = inhoud.scrollTop; tot += 60; teken(); inhoud.scrollTop = y; };
+    };
+    teken();
+  } catch { delete extraData.musea; zetInhoud(`${paginakop()}<p class="leeg">De museumvondsten laden nu niet. Probeer het later opnieuw.</p>`, 'museum'); }
 }
 // ---------- bronnenregister ----------
 function bronHtml(b, metGebruik = true) {
@@ -1509,6 +1546,10 @@ function tekenLegenda() {
       <li class="legenda-bron">Rijkswaterstaat, Wingebieden op de Noordzee, CC0</li></ul>` : ''}
     ${extraLaag.amkextra ? `<h4>AMK-extra's</h4><ul>${[['nieuw', 'Nieuw na 2014'], ['bescherming', 'Bescherming gewijzigd'], ['begrenzing', 'Begrenzing gewijzigd'], ['vervallen', 'Vervallen']].map(([k, t]) => `<li><span class="amkx-sym amkx-${k}"></span>${t}${extraData.amkextra?.aantallen?.[k] != null ? ` (${extraData.amkextra.aantallen[k]})` : ''}</li>`).join('')}
       <li class="legenda-bron">Archeologische rijksmonumenten (RCE, CC BY 4.0) vergeleken met de AMK 2014</li></ul>` : ''}
+    ${extraLaag.musea ? `<h4>Museumvondsten</h4><ul>
+      <li><span class="mus-sym"></span>Voorwerpen per woonplaats (± woonplaats)</li>
+      <li><span class="mus-sym open"></span>Voorwerpen per gemeente (± gemeente)</li>
+      <li class="legenda-bron">Middelpunt van de plaats, niet de vindplek. Europeana / Collectie Nederland, metadata CC0</li></ul>` : ''}
     ${extraLaag.onderzocht ? `<h4>Onderzocht, niets gemeld</h4><ul>
       <li><span class="onz-sym"></span>Veldonderzoek 2002–2015 zonder steentijdmelding (vanaf zoom 11)</li>
       <li class="legenda-bron">Niet gemeld is niet hetzelfde als niet aanwezig. ARCHIS 2 (RCE, CC0); bureauonderzoek niet getoond</li></ul>` : ''}

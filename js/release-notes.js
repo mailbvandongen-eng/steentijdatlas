@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.33.0',
+    date: '2026-12-15',
+    title: 'Museumvondsten',
+    notes: [
+      'Nieuwe kaartlaag: Museumvondsten (bij Kaartlagen, staat standaard uit). Je ziet 4.060 steentijdvoorwerpen uit museumcollecties, per plaats: bijlen, klingen, pijlpunten en andere vuurstenen werktuigen, onder meer van het Rijksmuseum van Oudheden.',
+      'Let op: een museum noemt alleen de plaats waar iets gevonden is, niet de precieze plek. De punt staat daarom op het midden van de woonplaats (gevuld) of van de gemeente (open ring). Tik op een punt en kies "Bekijk de voorwerpen" voor de lijst met foto, periode, museum en een link naar het object.',
+      'Op de pagina van een gebied staat nu een blok "Museumvondsten uit de omgeving" als een plaats met museumvoorwerpen binnen 1 km ligt. Het zegt niet dat die voorwerpen uit dat gebied komen.',
+    ],
+  },
+  {
     version: '1.32.0',
     date: '2026-12-14',
     title: 'Onderzocht, niets gemeld',

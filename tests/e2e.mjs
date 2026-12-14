@@ -1629,6 +1629,107 @@ console.log("\n— Onderzocht zonder steentijdmelding (iPhone 13)");
   await ctx.close();
 }
 
+
+// 1.33.0: museumvondsten (Europeana / Collectie Nederland)
+console.log('\n— Museumvondsten (iPhone 13)');
+const gz = await import('node:zlib');
+const musText = await readFile(join(ROOT, 'data/musea.json'), 'utf8');
+const musea = JSON.parse(musText);
+const museaKlein = JSON.parse(await readFile(join(ROOT, 'data/musea-gebieden.json'), 'utf8'));
+{
+  const alle = musea.groepen.flatMap(g => g.o);
+  ok(musea.groepen.length > 150 && alle.length === musea.telling['op de kaart'], `1.33.0: ${musea.groepen.length} groepen met samen ${alle.length} voorwerpen (telling klopt)`);
+  ok(musea.groepen.every(g => g.x > 3 && g.x < 7.3 && g.y > 50.7 && g.y < 53.6 && ['p', 'g'].includes(g.k)), '1.33.0: alle groepen liggen in Nederland, als woonplaats (p) of gemeente (g)');
+  ok(musea.telling['zonder coordinaat'] > 0 && musea.telling['op de kaart'] + musea.telling['zonder coordinaat'] === musea.telling.totaal, `1.33.0: voorwerpen zonder coördinaat staan niet op de kaart maar worden wel geteld (${musea.telling['zonder coordinaat']})`);
+  const toegestaan = new Set(['CC BY 4.0', 'CC BY-SA 4.0', 'Public Domain Mark', 'CC0']);
+  ok(musea.licenties.every(l => toegestaan.has(l.n)) && alle.every(o => (o[6] === '') === (o[7] === -1) && (o[6] === '' || /^[0-9a-f]{32}$/.test(o[6]))), '1.33.0: foto alleen met licentie CC0, PDM, CC BY of CC BY-SA (en een md5 voor de miniatuur)');
+  ok(alle.filter(o => o[6]).length > 3000 && alle.some(o => !o[6]), `1.33.0: ${alle.filter(o => o[6]).length} voorwerpen met foto, ${alle.filter(o => !o[6]).length} zonder`);
+  ok(!/Meuldijk|Collectie (?!Nederland)[A-Z]|schenk|\berve\b|Hannie|Kuipers|Danelaar|Stegeman|vinder|verzamel/i.test(musText), '1.33.0: geen namen van personen, vinders of schenkers in de gegevens');
+  ok(gz.gzipSync(musText).length < 200 * 1024, `1.33.0: musea.json klein genoeg (${Math.round(gz.gzipSync(musText).length / 1024)} KB gzip); geen foto's in de repo`);
+  const gk = Object.entries(museaKlein.gebieden);
+  ok(gk.length > 50 && gk.every(([, l]) => l.every(([i, d]) => musea.groepen[i].k === 'p' && d >= 0 && d <= 1000)), `1.33.0: ${gk.length} gebieden hebben museumvondsten uit de omgeving (alleen woonplaatsen, ≤ 1 km)`);
+}
+{
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = [], aanvragen = []; pg.on('pageerror', e => pf.push(e.message)); pg.on('request', r => aanvragen.push(r.url()));
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForTimeout(1500);
+  ok(!aanvragen.some(u => /data\/musea|js\/musea\.js/.test(u)), '1.33.0: de laag Museumvondsten laadt niet bij het opstarten (lazy)');
+  await pg.goto(BASIS + 'index.html#lagen');
+  await pg.waitForSelector('#extra-musea');
+  ok(!await pg.isChecked('#extra-musea'), '1.33.0: Museumvondsten staat standaard uit in Kaartlagen');
+  await pg.check('#extra-musea');
+  await pg.waitForFunction(n => document.querySelectorAll('path.mus-punt').length >= n, musea.groepen.length, { timeout: 15000 });
+  ok(aanvragen.some(u => /data\/musea\.json/.test(u)), '1.33.0: aanzetten haalt musea.json op');
+  await pg.click('#klaar'); await pg.waitForSelector('#kaartvlak');
+  // een groep met veel voorwerpen en foto's: kaartje, dan de pagina met de lijst
+  const i = musea.groepen.findIndex(g => g.k === 'p' && g.o.length > 100 && g.o.filter(o => o[6]).length > 100), g = musea.groepen[i];
+  await pg.locator('path.mus-tik').nth(i).dispatchEvent('click');
+  await pg.waitForSelector('#kaartje .mus-kaartje', { timeout: 8000 });
+  const kt = await pg.locator('#kaartje').textContent();
+  ok(kt.includes(g.n) && kt.includes('± woonplaats') && kt.includes(`${g.o.length.toLocaleString('nl-NL')} voorwerpen`) && /niet de vindplek/.test(kt) && /CC0/.test(kt), `1.33.0: kaartje ${g.n}: naam, ± woonplaats, aantal, "niet de vindplek", licentie`);
+  await pg.click('#kaartje .kaartje-meer');
+  await pg.waitForSelector('.mus-item', { timeout: 8000 });
+  ok(await pg.locator('.mus-item').count() === 40 && await pg.locator('#mus-meer').count() === 1, '1.33.0: pagina toont eerst 40 voorwerpen met "Toon meer"');
+  const eerste = await pg.locator('.mus-item').first().textContent();
+  ok(/Periode volgens het museum/.test(eerste) && /inventarisnummer/.test(eerste) && /Foto: Rijksmuseum van Oudheden/.test(eerste) && /CC BY 4\.0/.test(eerste) && /maker niet vermeld/.test(eerste), '1.33.0: voorwerp: titel, periode, museum, inventarisnummer, foto-bronvermelding met licentie');
+  const bron = await pg.locator('.mus-item a.mus-link').first().getAttribute('href');
+  ok(/^https:\/\//.test(bron) && g.o.some(o => o[5] === bron), '1.33.0: voorwerp linkt naar het object bij het museum');
+  ok(aanvragen.some(u => /^https:\/\/api\.europeana\.eu\/thumbnail\/v3\/200\/[0-9a-f]{32}$/.test(u)), "1.33.0: foto wordt gehotlinkt naar de Europeana-miniatuur, niet uit de repo");
+  for (let k = 0; k < 40; k += 4) { await pg.evaluate(k => { document.querySelectorAll('.mus-item')[k].scrollIntoView(); }, k); await pg.waitForTimeout(120); }   // foto's laden lui: eerst alles in beeld laten komen
+  await pg.waitForFunction(() => document.querySelectorAll('.mus-item img').length === 0, null, { timeout: 8000 }).catch(() => {});
+  ok(await pg.locator('.mus-item img').count() === 0 && await pg.locator('.mus-lijst .mus-foto.leeg').count() === 40, '1.33.0: zonder verbinding verdwijnt de foto en blijft een nette lege plek (geen scriptfout)');
+  await pg.click('#mus-meer'); await pg.waitForTimeout(300);
+  ok(await pg.locator('.mus-item').count() === 100, '1.33.0: "Toon meer" voegt 60 voorwerpen toe');
+  // een groep zonder foto's (Museon): tekst over de ontbrekende foto
+  const gz0 = musea.groepen.findIndex(x => x.o.some(o => !o[6]) && x.o.length < 40);
+  await pg.goto(BASIS + 'index.html#museum-' + gz0);
+  await pg.waitForSelector('.mus-item', { timeout: 8000 });
+  ok(/Geen foto/.test(await pg.locator('.mus-lijst').textContent()), '1.33.0: voorwerp zonder vrije foto zegt "Geen foto"');
+  // gemeente-groep: ± gemeente en open ring
+  const ig = musea.groepen.findIndex(x => x.k === 'g');
+  await pg.goto(BASIS + 'index.html#museum-' + ig);
+  await pg.waitForSelector('.mus-item', { timeout: 8000 });
+  ok(/± gemeente/.test(await pg.locator('.lead').textContent()), '1.33.0: gemeente-groep heet "± gemeente"');
+  await pg.goto(BASIS + 'index.html#museum-9999');
+  await pg.waitForFunction(() => /staat niet bij de museumvondsten/.test(document.querySelector('#paneel-inhoud').textContent), null, { timeout: 8000 });
+  ok(/staat niet bij de museumvondsten/.test(await pg.locator('#paneel-inhoud').textContent()), '1.33.0: onbekend museumadres geeft een nette melding');
+  // legenda
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForFunction(n => document.querySelectorAll('path.mus-punt').length >= n, musea.groepen.length, { timeout: 15000 });
+  if (await pg.locator('#kaartje-sluit').isVisible()) await pg.click('#kaartje-sluit');
+  await pg.click('#legendaknop');
+  ok(/Voorwerpen per woonplaats/.test(await pg.locator('#legenda-inhoud').textContent()), '1.33.0: legenda heeft een regel voor de laag');
+  await pg.click('#legenda-sluit');
+  // gebiedsblok
+  const [gid, lijst] = Object.entries(museaKlein.gebieden)[0];
+  await pg.goto(BASIS + 'index.html#gebied-' + gid);
+  await pg.waitForSelector('#museumblok h2', { timeout: 15000 });
+  const bt = await pg.locator('#museumblok').textContent();
+  ok(/Museumvondsten uit de omgeving/.test(bt) && /precieze vindplek is onbekend/.test(bt) && /hoogstens 1 km/.test(bt) && bt.includes(musea.groepen[lijst[0][0]].n), `1.33.0: gebiedspagina ${gid}: blok "Museumvondsten uit de omgeving" met de onbekende vindplek vermeld`);
+  await pg.locator('#museumblok a').first().click();
+  await pg.waitForSelector('.mus-item', { timeout: 8000 });
+  ok(true, '1.33.0: het blok linkt naar de lijst met voorwerpen');
+  const zonderId = gebieden.find(f => f.geometry && !museaKlein.gebieden[f.properties.id] && f.properties.registratie !== 'afgeleid').properties.id;
+  await pg.goto(BASIS + 'index.html#gebied-' + zonderId);
+  await pg.waitForSelector('.lead', { timeout: 15000 }); await pg.waitForTimeout(1200);
+  ok(await pg.locator('#museumblok h2').count() === 0, '1.33.0: gebiedspagina zonder museumvondsten in de buurt heeft het blok niet');
+  // blijft na herladen; reset zet uit
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.reload();
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForFunction(n => document.querySelectorAll('path.mus-punt').length >= n, musea.groepen.length, { timeout: 20000 });
+  ok(true, '1.33.0: de gekozen laag komt na herladen vanzelf terug');
+  await pg.click('#resetknop');
+  await pg.waitForFunction(() => document.querySelectorAll('path.mus-punt').length === 0, null, { timeout: 5000 });
+  ok(true, '1.33.0: de resetknop zet de laag uit');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // beheeromgeving
 console.log('\n— Beheeromgeving (desktop)');
 {

@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.32.0)
+# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.33.0)
+
+**Nieuw in 1.33.0:** kaartlaag "Museumvondsten" (standaard uit, lazy): 4.060 steentijdvoorwerpen uit museumcollecties (Europeana / Collectie Nederland, metadata CC0; Rijksmuseum van Oudheden 3.782, Museon 213, Valkhof 33, Pakhuis 25, Noord-Holland 7) in 208 groepen per woonplaats (2.535) of gemeente (1.525); 558 zonder coördinaat worden alleen geteld. Tik geeft kaartje en een pagina `#museum-<groep>` met de lijst (periode, museum, inventarisnummer, Europeana-miniatuur met licentie, link naar het object). 144 gebieden hebben een blok "Museumvondsten uit de omgeving" (woonplaats ≤ 1 km, vindplek onbekend). Geen foto's in de repo. Niet getest: echt op Bobs iPhone; de Europeana-miniatuurdienst is een externe afhankelijkheid (zonder foto blijft een lege plek).
 
 **Nieuw in 1.32.0:** kaartlaag "Onderzocht zonder steentijdmelding" (standaard uit, lazy, in tegels): 20.801 van de 28.695 veldonderzoeken uit ARCHIS 2 (2002–2015; boring, proefsleuf, opgraving, kartering) hebben geen steentijdmelding in of op 100 m van de omtrek; lichtgrijze arcering vanaf zoom 11. Op 891 gebiedspagina's staat "Onderzoek 2002–2015: X veldonderzoeken, waarvan Y met steentijdmelding". Niet gemeld is niet hetzelfde als niet aanwezig; bureauonderzoek en meldingen na 2015 ontbreken. Niet getest: echt op Bobs iPhone. Open: de afstand van 100 m en het jaar van aanvang van de melding zijn gekozen regels.
 
