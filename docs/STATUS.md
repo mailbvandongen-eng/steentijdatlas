@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.33.0)
+# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.34.0)
+
+**Nieuw in 1.34.0:** literatuur uit open reeksen (oogst-reeksen: 863 vindplaatsen, 342 bronbestanden): 16 vindplaatsen met coördinaat en vermeld stelsel als punt (15 nieuwe puntgebieden, ca. 1 km of ca. 100 m; 21 records met kaartbladcoördinaat of zonder stelsel blijven beschrijving), 13 bestaande gebieden met literatuurbeweringen (naam gelijk, plaats past; twijfel niet gekoppeld; 27 beweringen met citaat en pdf-p.), 19 nieuwe bronnen. 96 citaten gecontroleerd op de pagina, 0 niet gevonden. De oogst is een ondergrens; 850 vindplaatsen staan alleen in de oogst.
 
 **Nieuw in 1.33.0:** kaartlaag "Museumvondsten" (standaard uit, lazy): 4.060 steentijdvoorwerpen uit museumcollecties (Europeana / Collectie Nederland, metadata CC0; Rijksmuseum van Oudheden 3.782, Museon 213, Valkhof 33, Pakhuis 25, Noord-Holland 7) in 208 groepen per woonplaats (2.535) of gemeente (1.525); 558 zonder coördinaat worden alleen geteld. Tik geeft kaartje en een pagina `#museum-<groep>` met de lijst (periode, museum, inventarisnummer, Europeana-miniatuur met licentie, link naar het object). 144 gebieden hebben een blok "Museumvondsten uit de omgeving" (woonplaats ≤ 1 km, vindplek onbekend). Geen foto's in de repo. Niet getest: echt op Bobs iPhone; de Europeana-miniatuurdienst is een externe afhankelijkheid (zonder foto blijft een lege plek).
 

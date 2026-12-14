@@ -187478,6 +187478,572 @@
      ]
     }
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.82109,
+     51.8572
+    ]
+   },
+   "properties": {
+    "id": "VP-6211",
+    "gebied_id": "GB-2093",
+    "naam": "Hazendonk",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 116/430 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 4",
+       "citaat": "three TRB pots were recognised by their tiefstich decoration in the Vlaardingen Ib settlement on the Hazendonk (116/430;"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.94365,
+     52.67562
+    ]
+   },
+   "properties": {
+    "id": "VP-6212",
+    "gebied_id": "GB-2094",
+    "naam": "Zandwerven",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 125/521 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 4",
+       "citaat": "That the northernmost settlement. Zandwerven (125/521), was discovered first (1928) is only understandablc in the context of the history of Dutch"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.95782,
+     52.73858
+    ]
+   },
+   "properties": {
+    "id": "VP-6213",
+    "gebied_id": "GB-2095",
+    "naam": "Aartswoud",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km: eerste getal Aartswoud, tweede Kolhorn (volgorde in citaat).",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 126/528 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 32",
+       "citaat": "The absence of Vlaardingcn pottery in the Corded Ware settlement sites of Aartswoud and Kolhorn (126/ 528 and 122/534;"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.89799,
+     52.79227
+    ]
+   },
+   "properties": {
+    "id": "VP-6214",
+    "gebied_id": "GB-2096",
+    "naam": "Kolhorn",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km: eerste getal Aartswoud, tweede Kolhorn (volgorde in citaat).",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 122/534 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 32",
+       "citaat": "The absence of Vlaardingcn pottery in the Corded Ware settlement sites of Aartswoud and Kolhorn (126/ 528 and 122/534;"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.31202,
+     51.89859
+    ]
+   },
+   "properties": {
+    "id": "VP-6215",
+    "gebied_id": "GB-2097",
+    "naam": "Vlaardingen",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 81/435 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 6",
+       "citaat": "One unpublished Vlaardingen pot from Vlaardingen (81/435) with a zigzag line below the rim in a very negligent stab and drag tcchnique"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.43802,
+     52.12439
+    ]
+   },
+   "properties": {
+    "id": "VP-6216",
+    "gebied_id": "GB-2098",
+    "naam": "Voorschoten",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 90/460 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 4",
+       "citaat": "at Voorschoten (90/460;"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78198,
+     52.18148
+    ]
+   },
+   "properties": {
+    "id": "VP-6217",
+    "gebied_id": "GB-0002",
+    "naam": "Kootwijk (literatuur, coördinaat in km)",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coördinaat uit de literatuur (1 km); ligt ca. 36 m van het vlak van het gebied. De bron noemt Kootwijkerzand elders in dezelfde reeks.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 182/466 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 4",
+       "citaat": "At both Kootwijk (182/466) and Neede (237/461) a quartz tcmpcrcd Vlaardingen pot was buried intact in isolation"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77132,
+     52.63988
+    ]
+   },
+   "properties": {
+    "id": "VP-6218",
+    "gebied_id": "GB-2099",
+    "naam": "Schokland-P14",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 181/517 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 31",
+       "citaat": "Quartz tempered Vlaardingen sherds were recognised among those from Schokland-P14, a Pleistocene outcrop in the wetlands immediately southwest of the most important stream of the Noordoostpolder (181/ 517"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.58483,
+     52.13112
+    ]
+   },
+   "properties": {
+    "id": "VP-6219",
+    "gebied_id": "GB-2100",
+    "naam": "Neede",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 237/461 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 4",
+       "citaat": "At both Kootwijk (182/466) and Neede (237/461) a quartz tcmpcrcd Vlaardingen pot was buried intact in isolation"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.94257,
+     53.33115
+    ]
+   },
+   "properties": {
+    "id": "VP-6220",
+    "gebied_id": "GB-2101",
+    "naam": "Bornwird",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 192/594 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "sites which afterwards became covered by peat and sometimes subsequently by clay, but which lay originally at the wcll drained brink of the sandy Drente Plateau (Bornwird (192/594) and Steenendam (189/588) in Friesland"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.89691,
+     53.27744
+    ]
+   },
+   "properties": {
+    "id": "VP-6221",
+    "gebied_id": "GB-2102",
+    "naam": "Steenendam",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 189/588 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "sites which afterwards became covered by peat and sometimes subsequently by clay, but which lay originally at the wcll drained brink of the sandy Drente Plateau (Bornwird (192/594) and Steenendam (189/588) in Friesland"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.04764,
+     53.33062
+    ]
+   },
+   "properties": {
+    "id": "VP-6222",
+    "gebied_id": "GB-2103",
+    "naam": "Oostrum",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 199/594 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "(e) sites on isolated sandy outcrops which formed part of the large sandy districts at the time (Oostrum (199/594) in Friesland)"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.00242,
+     52.36885
+    ]
+   },
+   "properties": {
+    "id": "VP-6223",
+    "gebied_id": "GB-2104",
+    "naam": "Denekamp",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 265/488 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 26",
+       "citaat": "A few known \"peripheral\" G settlements and flat graves like Bornwird, Stccnendam, Oostrum, and Denekamp (265/488) and Schokland (181/517, cf. Postscript)"
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.96201,
+     53.29516
+    ]
+   },
+   "properties": {
+    "id": "VP-6224",
+    "gebied_id": "GB-2105",
+    "naam": "Heveskesklooster",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 1 km",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 260/591 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 1 km",
+     "bronnen": [
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 31",
+       "citaat": "Shortly bcfore 14 July 1982 the BAI discovered a hunebed below the intact peat and clay layers upon which the terp of Heveskesklooster (260/ 591), near Delfzijl was resting."
+      },
+      {
+       "id": "B-197",
+       "pagina": "pdf-p. 12",
+       "citaat": "The coordinates of the national grid (in kilometrcs) are given"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.67217,
+     52.04428
+    ]
+   },
+   "properties": {
+    "id": "VP-6225",
+    "gebied_id": "GB-2106",
+    "naam": "Ede",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": null,
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 174.55/450.70 (km), Nederlandse coördinatenstelsel; omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-198",
+       "pagina": "pdf-p. 3",
+       "citaat": "Binnen het Nederlandse coördinatenstelsel heeft de vondstlocatie de waarden 174.55/450.70 (met een precisie tot op 25 m)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.66181,
+     53.07971
+    ]
+   },
+   "properties": {
+    "id": "VP-6226",
+    "gebied_id": "GB-2107",
+    "naam": "Schipborg",
+    "context": "onbekend",
+    "locatie_nauwkeurigheid": "ca. 100 m",
+    "gevoelig": false,
+    "registratie": "voorbeeld",
+    "opmerking": "Bron schrijft 'nat grave' (vlakgraf); geen nederzettingssporen gevonden.",
+    "ligging": {
+     "tekst": "Coördinaat uit de bron: 240.41/566.63 (km), Dutch National Grid; omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
+     "nauwkeurigheid": "ca. 100 m",
+     "bronnen": [
+      {
+       "id": "B-199",
+       "pagina": "pdf-p. 18",
+       "citaat": "Schipborg, TRB nat grave cemetery. Dutch National Grid reference: 240.4 1 /566.63, 1 : 25.000 map, sheet 1 2E Zuid­laren."
+      }
+     ]
+    }
+   }
   }
  ]
 }

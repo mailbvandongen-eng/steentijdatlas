@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.34.0',
+    date: '2026-12-15',
+    title: 'Literatuur: vindplaatsen uit artikelen en rapporten',
+    notes: [
+      'We hebben vrij te lezen artikelen, kronieken en rapporten doorzocht op steentijdvindplaatsen. 15 vindplaatsen waarvan de bron zelf een coördinaat noemt, staan nu als punt op de kaart, bijvoorbeeld Hazendonk, Zandwerven, Schokland-P14 en Ede. De meeste coördinaten zijn op een kilometer nauwkeurig; dat staat erbij.',
+      'Bij 13 bestaande gebieden staat nu wat de literatuur erover zegt, met het letterlijke citaat en de pdf-pagina, bijvoorbeeld bij Habraken, Keuperheide en Holtingerzand. We koppelen alleen als de naam gelijk is en de plaats klopt. Bij twijfel koppelen we niet.',
+      'Plaatsen die een bron alleen beschrijft, of alleen als kaartblad-getal noemt, staan niet als punt op de kaart.',
+    ],
+  },
+  {
     version: '1.33.0',
     date: '2026-12-15',
     title: 'Museumvondsten',

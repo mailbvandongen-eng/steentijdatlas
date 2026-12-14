@@ -59,7 +59,7 @@ const ok = (cond, tekst) => { console.log(`${cond ? '✓' : '✗'} ${tekst}`); i
   const dka = gebieden.filter(f => f.properties.import === 'fase4-donken-amk');
   const wr = gebieden.filter(f => f.properties.import === 'fase4-waterranden');
   const wrP = wr.filter(f => f.properties.subtype === 'pingoruine'), wrB = wr.filter(f => f.properties.subtype === 'beekdalrand');
-  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + wr.length + 3, '1.26.0-1.29.0: categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving), de pingoruïnes en beekdalranden en de drie oude puntgebieden (Den Hout e.a.)');
+  ok(gebieden.filter(f => f.properties.categorie === 'cat4').length === c4.length + dk.length + dka.length + wr.length + 3 + gebieden.filter(f => f.properties.import === 'literatuur').length, '1.26.0-1.29.0 (+1.34.0 literatuur): categorie 4 telt de vondstrijke zandgebieden, de rivierduinen en donken (GMK en AMK-omschrijving), de pingoruïnes en beekdalranden en de drie oude puntgebieden (Den Hout e.a.)');
   ok(bronGmk && bronGmk.licentie === 'CC0 1.0' && /V2025-01/.test(bronGmk.titel), '1.26.0: GMK-bron met versie V2025-01 en licentie CC0 1.0');
   ok(c4.every(f => f.properties.locatie.bronnen.some(r => r.id === bronGmk.id) && f.properties.beweringen.some(b => b.onderwerp === 'geologie' && b.bronnen.some(r => r.id === bronGmk.id))), '1.26.0: elk cat4-gebied noemt de geomorfologische kaart als bron (ligging en landvorm)');
   ok(c4.every(f => (perGeb.get(f.properties.id) || 0) >= 2), '1.26.0: elk cat4-gebied heeft minstens twee uitgewerkte vindplaatsen (meldingen of AMK-terreinen)');
@@ -1726,6 +1726,57 @@ const museaKlein = JSON.parse(await readFile(join(ROOT, 'data/musea-gebieden.jso
   await pg.click('#resetknop');
   await pg.waitForFunction(() => document.querySelectorAll('path.mus-punt').length === 0, null, { timeout: 5000 });
   ok(true, '1.33.0: de resetknop zet de laag uit');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+
+// 1.34.0: literatuur uit open reeksen
+console.log('\n— Literatuur (iPhone 13)');
+{
+  const lit = gebieden.filter(f => f.properties.import === 'literatuur');
+  const verrijkt = gebieden.filter(f => (f.properties.verdieping || []).includes('literatuur-1.34.0') && f.properties.import !== 'literatuur');
+  const vpAlle = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const bronAlle = JSON.parse(await readFile(join(ROOT, 'data/bronnen.json')));
+  const bronOp = new Map(bronAlle.map(b => [b.id, b]));
+  ok(lit.length === 15 && lit.every(f => f.properties.categorie === 'cat4' && f.geometry?.type === 'Point'), `1.34.0: ${lit.length} nieuwe puntgebieden uit de literatuur (cat4, punt)`);
+  ok(verrijkt.length === 13, `1.34.0: ${verrijkt.length} bestaande gebieden hebben literatuurbeweringen (naam gelijk, plaats past; twijfel niet gekoppeld)`);
+  const litBew = f => (f.properties.beweringen || []).filter(b => (b.bronnen || []).some(r => String(r.pagina || '').startsWith('pdf-p.')));
+  const alleBew = [...lit, ...verrijkt].flatMap(litBew);
+  ok(alleBew.length > 40 && alleBew.every(b => /„[^”]{12,}”/.test(b.tekst) && ['A', 'O'].includes(b.status) && b.onzekerheid), `1.34.0: ${alleBew.length} literatuurbeweringen, allemaal met letterlijk citaat tussen „ ” en een onzekerheidsregel`);
+  ok(alleBew.every(b => b.bronnen.every(r => bronOp.get(r.id)?.url && /^https:\/\//.test(bronOp.get(r.id).url) && (+r.id.slice(2) < 181 || bronOp.get(r.id).licentie))), '1.34.0: elke literatuurbron heeft een https-url; de nieuwe bronnen (B-181 en hoger) ook een licentie; de pagina staat als "pdf-p."');
+  const nieuweVp = vpAlle.filter(f => lit.some(g => g.properties.id === f.properties.gebied_id));
+  ok(nieuweVp.length === 15 && nieuweVp.every(f => f.geometry?.type === 'Point' && ['ca. 1 km', 'ca. 100 m'].includes(f.properties.ligging.nauwkeurigheid) && f.properties.ligging.bronnen.every(r => r.citaat && /^pdf-p\. \d+$/.test(r.pagina))), '1.34.0: coördinaat-vindplaatsen: punt, nauwkeurigheid zoals de bron (hele km = ca. 1 km), citaat en pdf-pagina');
+  const apl = nieuweVp.filter(f => f.properties.ligging.bronnen.length === 2);
+  ok(apl.length === 13 && apl.every(f => /national grid/.test(f.properties.ligging.bronnen[1].citaat)), '1.34.0: bij elke kilometercoördinaat staat het stelsel (national grid) als tweede citaat');
+  ok(nieuweVp.every(f => { const [x, y] = f.geometry.coordinates; return x > 3.3 && x < 7.2 && y > 50.7 && y < 53.6; }), '1.34.0: alle coördinaten liggen in Nederland');
+  const tekst = JSON.stringify([...lit, ...verrijkt].flatMap(litBew));
+  ok(!/\b[A-Z]\. ?(?:[a-z]+ )*[A-Z][a-z]{2,}|vinder|amateur|verzamelaar|schenk|Groenman|Herr /.test(tekst.replace(/„[^”]*”/g, m => m)), '1.34.0: geen persoonsnamen of vinders in de literatuurtekst');
+  const zonderCoord = ['Hazendonk', 'Zandwerven'].every(n => lit.some(f => f.properties.naam === n));
+  ok(zonderCoord, '1.34.0: Hazendonk en Zandwerven staan er met coördinaat');
+  const niet = ['Koningsbosch', 'Klinkhei', 'Rosveld', 'Kelmond-Beekerveld', 'Oldeboorn', 'Siegerswoude II'];
+  ok(!lit.some(f => niet.some(n => f.properties.naam.includes(n))), '1.34.0: kaartbladcoördinaten zonder vermeld stelsel (Koningsbosch, Klinkhei, Rosveld, Kelmond, Boornedal, Siegerswoude) zijn geen punt geworden');
+  const strand = verrijkt.flatMap(f => litBew(f)).filter(b => /vergelijk|strand/i.test(b.tekst));
+  ok(strand.length === 0, '1.34.0: geen vergelijkings- of strandplaatsen als literatuurbewering');
+  // browser: nieuw puntgebied en bestaand gebied
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  const hz = lit.find(f => f.properties.naam === 'Hazendonk'), hzVp = nieuweVp.find(f => f.properties.gebied_id === hz.properties.id);
+  await pg.goto(BASIS + 'index.html#gebied-' + hz.properties.id);
+  await pg.waitForSelector('.bewering', { timeout: 15000 });
+  const gt = await pg.locator('#paneel-inhoud').textContent();
+  ok(/Letterlijk uit de bron \(pdf-p\. 4\): „three TRB pots/.test(gt) && /pdf-p\. 4/.test(gt) && /Analecta Praehistorica Leidensia/.test(gt) && /geen begrenzing/.test(gt), '1.34.0: gebiedspagina Hazendonk: bewering met letterlijk citaat, pdf-pagina, bron en "geen begrenzing"');
+  await pg.goto(BASIS + 'index.html#kaart-' + hzVp.properties.id);
+  await pg.waitForSelector('#kaartje', { timeout: 15000 }); await pg.waitForTimeout(1200);
+  ok(/ca\. 1 km/.test(await pg.locator('#kaartje').textContent()) || /Hazendonk/.test(await pg.locator('#kaartje').textContent()), '1.34.0: vindplaats Hazendonk opent als kaartje');
+  const hab = verrijkt.find(f => f.properties.naam === 'Habraken');
+  await pg.goto(BASIS + 'index.html#gebied-' + hab.properties.id);
+  await pg.waitForSelector('.bewering', { timeout: 15000 });
+  const ht = await pg.locator('#paneel-inhoud').textContent();
+  ok(/Veldhoven-Habraken/.test(ht) && /Letterlijk uit de bron/.test(ht) && /geen coördinaat/.test(ht), '1.34.0: Habraken: literatuurbeweringen met citaat en de zin dat de literatuur geen coördinaat geeft');
+  ok(await pg.locator('a.bref[href^="#bron-B-"]').count() > 5, '1.34.0: bronverwijzingen naar het bronnenregister');
   ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
   await ctx.close();
 }
