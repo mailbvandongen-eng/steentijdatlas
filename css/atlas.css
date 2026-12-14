@@ -281,6 +281,7 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .speld-naam{display:none;position:absolute;left:29px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg);pointer-events:none}
 .kaartvlak[data-labels=aan] .speld-naam{display:block}
 .leaflet-marker-icon.speld-ico:hover .speld-naam,.leaflet-marker-icon.speld-ico:focus .speld-naam{display:block}
+.kaartvlak[data-labels=aan] .speld-ico.naam-uit:not(:hover):not(:focus) .speld-naam{display:none}
 
 .kaartjes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media (min-width:520px) and (max-width:800px){.kaartjes{grid-template-columns:1fr 1fr}}
@@ -329,6 +330,7 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 
 /* 1.4.0: namen binnen beeld, rustiger gebiedspagina, teller op kaartlagen */
 .speld-ico.naam-links .speld-naam{left:auto;right:29px}
+.speld-naam.kort{overflow:hidden;text-overflow:ellipsis}
 .werk.kaartje-open .leaflet-control-scale{visibility:hidden}
 .feiten .ligging{display:block;color:var(--muted);line-height:1.4}
 .feiten .refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}

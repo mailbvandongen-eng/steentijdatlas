@@ -526,6 +526,8 @@ for (const [naam, profiel] of PROFIELEN) {
     await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 10000 });
     await naarHash('lagen'); await pg.waitForSelector('#archis'); await pg.check('#archis');
     await naarHash('kaart-GB-0100'); await pg.waitForTimeout(3000);
+    const naarPunten = async () => { await pg.evaluate(() => { const k = window.__kaart; k.setZoom(Math.max(k.getZoom(), 12), { animate: false }); }); await pg.waitForTimeout(1500); }; // 1.29.1: losse punten vanaf zoom 12
+    await naarPunten();
     ok(await kv('archis-modus') === 'punten' && Number(await kv('archis')) > 100, `1.20.0: ingezoomd: ${await kv('archis')} losse punten`);
     const voor = Number(await kv('archis'));
     const [px_, py_] = (await kv('archis-voorbeeld')).split(',').map(Number);
@@ -541,7 +543,7 @@ for (const [naam, profiel] of PROFIELEN) {
     }
     // 1.21.0: tikzone 44 px: ook een tik op 21 px van het punt telt (de stip zelf blijft klein)
     {
-      await naarHash('kaart-GB-0100'); await pg.waitForTimeout(1500);
+      await naarHash('kaart-GB-0100'); await pg.waitForTimeout(1500); await naarPunten();
       const [qx, qy] = (await kv('archis-voorbeeld')).split(',').map(Number);
       let geraakt = false;
       for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) {
@@ -552,7 +554,7 @@ for (const [naam, profiel] of PROFIELEN) {
     }
     // filter periode: minder punten
     await naarHash('filters'); await pg.waitForSelector('#flt'); await pg.click('[data-per="meso"]');
-    await naarHash('kaart-GB-0100'); await pg.waitForTimeout(800);
+    await naarHash('kaart-GB-0100'); await pg.waitForTimeout(800); await naarPunten();
     const meso = Number(await kv('archis'));
     ok(meso > 0 && meso < voor, `1.20.0: filter Mesolithicum geldt ook voor deze laag (${voor} → ${meso})`);
     await naarHash('gebieden'); await pg.click('#wis');
@@ -570,6 +572,48 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await archisAanvragen() === 0 && await pg.locator('.archis-canvas').count() === 0, '1.23.0: na herladen blijft de uitgezette ARCHIS-laag uit (0 aanvragen)');
     await naarHash('lagen'); await pg.waitForSelector('#archis');
     ok(!(await pg.locator('#archis').isChecked()), '1.23.0: Kaartlagen toont de laag uit na een bewuste keuze');
+    await naarHash('gebieden'); // de volgende test verwacht Gebieden als vorig scherm
+  }
+
+  // 1.29.1: rustige, leesbare kaart: geen overlappende namen, niets buiten beeld, ARCHIS niet dubbel binnen een uitgewerkt gebied
+  if (naam === 'iPhone 13') {
+    await pg.goto(BASIS + 'index.html#lagen'); await pg.waitForSelector('#archis'); if (!(await pg.locator('#archis').isChecked())) await pg.check('#archis'); // de vorige test zette de laag uit
+    await naarHash('kaart');
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0 && Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 20000 });
+    await pg.waitForFunction(() => document.querySelector('#kaartvlak')?.dataset.details === 'geladen', null, { timeout: 15000 });
+    const meet = () => pg.evaluate(() => {
+      const kv = document.getElementById('kaartvlak'), vak = kv.getBoundingClientRect();
+      const zicht = e => getComputedStyle(e).display !== 'none';
+      const lab = [...kv.querySelectorAll('.speld-naam')].filter(zicht).map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent, l: r.left, r: r.right, t0: r.top, b: r.bottom }; })
+        .filter(r => r.r > vak.left && r.l < vak.right && r.b > vak.top && r.t0 < vak.bottom);
+      let overlap = 0; for (let i = 0; i < lab.length; i++) for (let j = i + 1; j < lab.length; j++) { const a = lab[i], c = lab[j]; if (a.l < c.r && c.l < a.r && a.t0 < c.b && c.t0 < a.b) overlap++; }
+      const buiten = lab.filter(r => r.l < vak.left || r.r > vak.right || r.t0 < vak.top || r.b > vak.bottom).length;
+      const knoppen = [...document.querySelectorAll('#kaartvlak .leaflet-control, .kaartzoek')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+      const opKnop = lab.filter(a => knoppen.some(c => a.l < c.right && c.left < a.r && a.t0 < c.bottom && c.top < a.b)).length;
+      const kgroepen = [...kv.querySelectorAll('.kgroep')].map(e => e.getBoundingClientRect());
+      const opGroep = lab.filter(a => kgroepen.some(c => a.l < c.right && c.left < a.r && a.t0 < c.bottom && c.top < a.b)).length;
+      let hoogsteVulling = 0, laagsteVulling = 1;
+      window.__kaart.eachLayer(l => { if (l instanceof L.Polygon && l.options.fillOpacity != null && l.options.weight < 3 && l.options.color !== '#8b928d') { hoogsteVulling = Math.max(hoogsteVulling, l.options.fillOpacity); laagsteVulling = Math.min(laagsteVulling, l.options.fillOpacity); } });
+      return { n: lab.length, overlap, buiten, opKnop, opGroep, vp: +kv.dataset.vindplaatsen, archis: +kv.dataset.archis, dubbel: +kv.dataset.archisDubbel, modus: kv.dataset.archisModus, hoogsteVulling };
+    });
+    const zet = async (ll, z) => { await pg.evaluate(([ll, z]) => { window.__kaart.setView(ll, z, { animate: false }); }, [ll, z]); await pg.waitForTimeout(1800); };
+    for (const [plek, ll] of [['Eext', [53.005, 6.69]], ['Kootwijk', [52.19, 5.78]]]) for (const z of [10, 12, 14]) {
+      await zet(ll, z); const m = await meet();
+      ok(m.overlap === 0 && m.buiten === 0 && m.opKnop === 0 && m.opGroep === 0, `1.29.1: ${plek} zoom ${z}: ${m.n} namen, geen overlap (${m.overlap}), niets buiten beeld (${m.buiten}), niet onder knoppen (${m.opKnop}) of groepen (${m.opGroep})`);
+      if (z < 13) ok(m.vp === 0, `1.29.1: ${plek} zoom ${z}: nog geen vindplaats-stippen (${m.vp}) zonder gekozen gebied`);
+      if (z === 14) ok(m.vp > 0 && m.dubbel > 0 && m.dubbel <= m.vp, `1.29.1: ${plek} zoom 14: ${m.vp} vindplaats-stippen en ${m.dubbel} ARCHIS-meldingen daarvan niet dubbel getekend`);
+      if (z === 12) ok(m.modus === 'punten' && m.dubbel === 0, `1.29.1: ${plek} zoom 12: losse ARCHIS-punten (${m.archis}), niets dubbel zolang de vindplaats-stippen niet getekend zijn`);
+      if (z === 10) ok(m.modus === 'groepen', `1.29.1: ${plek} zoom 10: ARCHIS in groepen, geen stippenwolk (${m.archis} groepen)`);
+      if (z === 12) { const r12 = m.hoogsteVulling; await zet(ll, 14); ok(r12 < (await meet()).hoogsteVulling, `1.29.1: ${plek}: gebiedsvlakken zijn bij zoom 12 lichter dan bij zoom 14 (${r12})`); }
+    }
+    // het gekozen gebied heeft altijd zijn naam, ook een klein gebied (en elders in beeld blijft het rustig)
+    const klein = gebieden.filter(f => f.properties.registratie !== 'afgeleid' && f.geometry && f.geometry.type !== 'Point').sort((a, b) => JSON.stringify(a.geometry).length - JSON.stringify(b.geometry).length)[0];
+    await pg.goto(BASIS + 'index.html#kaart-' + klein.properties.id);
+    await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.getekend) > 0, null, { timeout: 15000 }); await pg.waitForTimeout(3000);
+    const gekozen = await pg.evaluate(() => { const e = document.querySelector('#kaartvlak .speld.actief')?.parentElement; const n = e?.querySelector('.speld-naam'); return e && n ? { zicht: getComputedStyle(n).display !== 'none', tekst: n.textContent } : null; });
+    ok(gekozen && gekozen.zicht, `1.29.1: het gekozen gebied (${klein.properties.naam}) heeft altijd zijn naam (${gekozen?.tekst})`);
+    const m2 = await meet(); ok(m2.overlap === 0 && m2.buiten === 0, `1.29.1: ook met een gekozen gebied geen overlappende namen (${m2.overlap}) of namen buiten beeld (${m2.buiten})`);
+    ok(m2.vp > 0, `1.29.1: het gekozen gebied toont zijn vindplaatsen meteen (${m2.vp})`);
     await naarHash('gebieden'); // de volgende test verwacht Gebieden als vorig scherm
   }
 

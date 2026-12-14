@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.29.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.29.1';
 
 {
 const $ = s => document.querySelector(s);
@@ -180,6 +180,7 @@ function maakKaart() {
   } });
   new Bron({ position: 'bottomleft' }).addTo(kaart);
   kaart.on('click movestart', () => zetBronvermelding(false));
+  window.__kaart = kaart; // voor de tests (kaart op een plek zetten)
   kaart.setView(START_CENTRUM, START_ZOOM, { animate: false });   // 1.21.0: dezelfde start als Detect (Utrecht, zoom 8); een deeplink gaat erboven
   zetLabels();
   kaart.on('moveend resize', plaatsLabels);
@@ -203,6 +204,7 @@ function maakKaart() {
     werk.classList.toggle('dichtbij', kaart.getZoom() >= 10); hergroepeer(); wisselVlakken(); zetLabels(); tekenVindplaatsen();
     const z = kaart.getZoom(), grens = x => (x < 8 ? 0 : x < 9.5 ? 1 : 2);
     if (grens(z) !== grens(vorigeZoom)) for (const [id, lagen] of markers) { const f = D.gebied.get(id); if (f.geometry?.type !== 'Point' && !f.properties.locatie?.gevoelig) lagen.forEach(l => { if (!(l instanceof L.GeoJSON) && l.setStyle) l.setStyle(ankerStijl(f, id === geselecteerd)); }); }
+    if ((z < RUST_ZOOM) !== (vorigeZoom < RUST_ZOOM)) herstijlVlakken();
     vorigeZoom = z;
   });
 }
@@ -210,17 +212,68 @@ function maakKaart() {
 // namen van uitgewerkte gebieden pas vanaf zoom 9, anders vallen ze over elkaar
 function zetLabels() { document.getElementById('kaartvlak').dataset.labels = kaart.getZoom() >= 9 ? 'aan' : 'uit'; plaatsLabels(); }
 
-// Een naam staat rechts van zijn speld. Zou hij rechts achter de kaartknoppen of buiten beeld vallen, dan links.
+// Namen (1.29.1): een naam wordt alleen getekend als hij past. Voorrang: het gekozen gebied, dan het sterkste bewijs (A boven B, C, O), dan het grootste gebied.
+// Een naam staat rechts van zijn speld, past dat niet dan links; botst hij met een al geplaatste naam, een speld, een groep of een kaartknop, of steekt hij buiten beeld, dan blijft hij weg.
+// Kleinere gebieden krijgen hun naam pas bij een hoger zoomniveau (naamZoom). Alleen het gekozen gebied heeft altijd een naam.
+const naamZoom = d => d >= 4000 ? 9 : d >= 2000 ? 10 : d >= 1000 ? 11 : d >= 500 ? 12 : 13; // d: diagonaal van het gebied in meters; een puntgebied (d = 0) telt als klein
+const diagCache = new WeakMap();
+function diagonaal(f) { // diagonaal (m) van het omhullende vak van de begrenzing; 0 zonder begrenzing of bij een punt
+  const g = f.geometry; if (!g || g.type === 'Point') return 0;
+  let d = diagCache.get(g); if (d !== undefined) return d;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const loop = r => { for (const [x, y] of r) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } };
+  if (g.type === 'Polygon') g.coordinates.forEach(loop); else g.coordinates.forEach(p => p.forEach(loop));
+  d = Math.hypot((x1 - x0) * 111320 * Math.cos((y0 + y1) / 2 * Math.PI / 180), (y1 - y0) * 110574);
+  diagCache.set(g, d); return d;
+}
+let metCtx;
+const naamBreedte = t => { metCtx ||= document.createElement('canvas').getContext('2d'); metCtx.font = '700 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; return metCtx.measureText(t).width + 4; };
+const NAAM_H = 18, NAAM_RAND = 3;
+const raakt = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function plaatsLabels() {
-  const vak = document.getElementById('kaartvlak').getBoundingClientRect();
-  const knoppen = document.querySelector('.leaflet-top.leaflet-right')?.getBoundingClientRect();
-  const grens = knoppen && knoppen.width ? knoppen.left - 6 : vak.right - 8;
-  for (const el of document.querySelectorAll('#kaartvlak .speld-ico')) {
-    const r = el.getBoundingClientRect(), naam = el.querySelector('.speld-naam');
-    const breed = naam.offsetWidth || naam.textContent.length * 7.6; // verborgen: schatting (13px vet)
-    const links = r.right + 3 + breed > grens && r.left - 3 - breed > vak.left + 4;
-    el.classList.toggle('naam-links', links);
+  if (!kaart || !speldLijst) return;
+  const kv = document.getElementById('kaartvlak'), vak = kv.getBoundingClientRect(), z = kaart.getZoom();
+  const W = vak.width, H = vak.height, labelsAan = z >= 9;
+  const hindernis = []; // [x0, y0, x1, y1] in kaartpixels: knoppen, zoekbalk, kaartje, groepen
+  for (const el of document.querySelectorAll('#kaartvlak .leaflet-control, .kaartzoek, #kaartje:not([hidden])')) {
+    const r = el.getBoundingClientRect(); if (r.width && r.height) hindernis.push([r.left - vak.left - 4, r.top - vak.top - 4, r.right - vak.left + 4, r.bottom - vak.top + 4]);
   }
+  groepLaag?.eachLayer(m => { const q = kaart.latLngToContainerPoint(m.getLatLng()); hindernis.push([q.x - 24, q.y - 24, q.x + 24, q.y + 24]); });
+  const op = []; // spelden op de kaart, binnen beeld (met marge)
+  for (const m of speldLijst) {
+    if (!gebiedLaag.hasLayer(m)) continue;
+    const q = kaart.latLngToContainerPoint(m.getLatLng());
+    if (q.x < -400 || q.x > W + 400 || q.y < -60 || q.y > H + 60) { m.getElement()?.classList.add('naam-uit'); continue; }
+    op.push({ m, q, el: m.getElement() });
+  }
+  const dots = op.map(o => [o.q.x - 15, o.q.y - 15, o.q.x + 15, o.q.y + 15]);
+  const vol = op.map((o, i) => {
+    const f = D.gebied.get(o.m.options.speldId), sel = o.m.options.speldId === geselecteerd, d = diagonaal(f), st = hoofdstatus(f.properties);
+    return { ...o, i, sel, d, score: (sel ? 1e9 : 0) + (4 - ['A', 'B', 'C', 'O'].indexOf(st)) * 1e5 + d, naam: o.m.options.naam };
+  }).sort((a, b) => b.score - a.score);
+  const gezet = [];
+  const past = (b, eigen) => b[0] >= 4 && b[2] <= W - 4 && b[1] >= 4 && b[3] <= H - 4
+    && !hindernis.some(h => raakt(b, h)) && !dots.some((h, k) => k !== eigen && raakt(b, h)) && !gezet.some(h => raakt(b, [h[0] - NAAM_RAND, h[1] - NAAM_RAND, h[2] + NAAM_RAND, h[3] + NAAM_RAND]));
+  for (const o of vol) {
+    if (!o.el) continue;
+    const w = naamBreedte(o.naam), x = o.q.x, y = o.q.y;
+    const rechts = [x + 16, y - NAAM_H / 2, x + 16 + w, y + NAAM_H / 2], links = [x - 16 - w, y - NAAM_H / 2, x - 16, y + NAAM_H / 2];
+    let keuze = null, naamLinks = false, kortTot = 0;
+    if (labelsAan && (o.sel || z >= naamZoom(o.d))) {
+      if (past(rechts, o.i)) keuze = rechts; else if (past(links, o.i)) { keuze = links; naamLinks = true; }
+      else if (o.sel) { // het gekozen gebied heeft altijd een naam: te lang voor de ruimte naast de speld, dan afgekort aan de kant met de meeste ruimte
+        let rMax = W - 4, lMin = 4; for (const h of hindernis) if (h[1] < y + NAAM_H / 2 && h[3] > y - NAAM_H / 2) { if (h[0] > x) rMax = Math.min(rMax, h[0]); else if (h[2] < x) lMin = Math.max(lMin, h[2]); }
+        const ruimteR = rMax - (x + 16), ruimteL = x - 16 - lMin;
+        naamLinks = ruimteL > ruimteR; const ruimte = Math.max(24, Math.min(w, naamLinks ? ruimteL : ruimteR));
+        keuze = naamLinks ? [x - 16 - ruimte, links[1], x - 16, links[3]] : [x + 16, rechts[1], x + 16 + ruimte, rechts[3]]; kortTot = ruimte;
+      }
+    }
+    if (keuze) gezet.push(keuze);
+    o.el.classList.toggle('naam-uit', !keuze);
+    o.el.classList.toggle('naam-links', naamLinks);
+    const nm = o.el.querySelector('.speld-naam'); if (kortTot) { nm.style.maxWidth = kortTot + 'px'; nm.classList.add('kort'); } else if (nm.classList.contains('kort')) { nm.style.maxWidth = ''; nm.classList.remove('kort'); }
+  }
+  kv.dataset.namen = gezet.length; // voor de tests
 }
 
 function zoomNaarNederland(anim = true) {
@@ -345,10 +398,15 @@ function wisselVlakken() {
 
 const uitgewerkt = f => f.properties.registratie !== 'afgeleid';
 
+// 1.29.1: onder zoom RUST_ZOOM staan veel gebieden tegelijk in beeld: lichtere vulling en dunnere rand; het gekozen gebied valt op
+const RUST_ZOOM = 13;
 function vlakStijl(f, actief = false) {
-  const st = hoofdstatus(f.properties), c = kleur(f), u = uitgewerkt(f);
-  return { renderer: tekenaar, color: c, weight: actief ? 3.5 : u ? 2.5 : 1, opacity: actief ? 1 : u ? .95 : .6, fillColor: c,
-    fillOpacity: actief ? .4 : u ? (st === 'A' ? .38 : .25) : .14, dashArray: st === 'B' ? '4 3' : st === 'O' ? '1 4' : null };
+  const st = hoofdstatus(f.properties), c = kleur(f), u = uitgewerkt(f), rust = kaart && kaart.getZoom() < RUST_ZOOM;
+  return { renderer: tekenaar, color: c, weight: actief ? 3.5 : u ? (rust ? 1.5 : 2.5) : (rust ? .7 : 1), opacity: actief ? 1 : u ? (rust ? .8 : .95) : (rust ? .45 : .6), fillColor: c,
+    fillOpacity: actief ? .4 : u ? (st === 'A' ? (rust ? .2 : .38) : (rust ? .12 : .25)) : (rust ? .06 : .14), dashArray: st === 'B' ? '4 3' : st === 'O' ? '1 4' : null };
+}
+function herstijlVlakken() {
+  for (const [id, lagen] of markers) { const f = D.gebied.get(id); lagen.forEach(l => { if (l instanceof L.GeoJSON) l.setStyle(() => vlakStijl(f, id === geselecteerd)); }); }
 }
 
 // stip voor een afgeleid vlak bij lage zoom: klein en licht, zodat de uitgewerkte gebieden opvallen
@@ -364,7 +422,7 @@ function speld(f, latlng) {
   const p = f.properties, st = hoofdstatus(p);
   const icon = L.divIcon({ className: 'speld-ico', iconSize: [26, 26], iconAnchor: [13, 13],
     html: `<span class="speld st-${st}${geselecteerd === p.id ? ' actief' : ''}" style="--c:${kleur(f)}"></span><span class="speld-naam">${esc(p.naam.replace(/\s*\(.*\)$/, ''))}</span>` });
-  return L.marker(latlng, { icon, title: p.naam, alt: p.naam, riseOnHover: true, zIndexOffset: 400, speldId: p.id });
+  return L.marker(latlng, { icon, title: p.naam, alt: p.naam, riseOnHover: true, zIndexOffset: 400, speldId: p.id, naam: p.naam.replace(/\s*\(.*\)$/, '') });
 }
 
 function tekenGebieden() {
@@ -458,7 +516,7 @@ function zoomInOpGroep(leden) {
 // ---------- vindplaatsen (1.7.0) ----------
 // Een vindplaats staat als eigen punt op de kaart als de ligging in een openbare bron staat: met bron en nauwkeurigheid.
 // Onzekere ligging: een cirkel met de straal van de nauwkeurigheid (100 m alleen bij de gekozen vindplaats, anders wordt het een wirwar). Zichtbaar vanaf VP_ZOOM, en altijd binnen een geopend gebied.
-const VP_ZOOM = 11;
+const VP_ZOOM = 13; // 1.29.1: was 11; uitgezoomd is de laag ARCHIS genoeg, en een gekozen gebied toont zijn vindplaatsen altijd
 const STRAAL = { 'ca. 100 m': 100, 'ca. 500 m': 500, 'ca. 1 km': 1000 };
 const opKaart = vp => !!(vp?.geometry && !vp.properties.gevoelig && vp.properties.ligging && vp.properties.ligging.nauwkeurigheid !== 'alleen gebied' && vp.properties.ligging.bronnen?.length);
 const vpVondsten = vp => D.vondstenPerVindplaats.get(vp.properties.id) || []; // 1.26.0: via de index (een filter over alle vondsten per vindplaats werd bij ~4.900 vindplaatsen te traag)
@@ -487,12 +545,21 @@ function dichtstePunt(e, eigen) {
   for (const q of vpGetekend) { const d = afst(q); if (d < bd) { bd = d; best = q; } }
   return best;
 }
+// 1.29.1: een ARCHIS-melding die al als vindplaats-stip staat (uitgewerkt gebied, vindplaatsen aan, stip getekend) wordt in de ARCHIS-laag niet nogmaals getekend
+let vpPerMelding = null;
+function archisDubbel(i) {
+  if (!F.vindplaatsen) return false;
+  if (!vpPerMelding && D.ruw.vindplaatsen?.features?.length) { vpPerMelding = new Map(); for (const vp of D.ruw.vindplaatsen.features) { const m = /ARCHIS-([12])-waarneming (\d+)/.exec(vp.properties.naam); if (m) vpPerMelding.set(m[1] + '-' + m[2], vp); } }
+  if (!vpPerMelding) return false;
+  const vp = vpPerMelding.get((archisData.b[i] ? 2 : 1) + '-' + archisData.nr[i]);
+  return !!vp && opKaart(vp) && vpZichtbaar(vp) && (kaart.getZoom() >= VP_ZOOM || vp.properties.gebied_id === geselecteerd || vp.properties.id === vpGeselecteerd);
+}
 let vpGeselecteerd = null, vpDeel = null; // vpDeel: welk punt van een MultiPoint-vindplaats is aangetikt (0-gebaseerd); null = geen enkel (alle punten even licht)
 function tekenVindplaatsen() {
   if (!vpLaag) return;
   vpLaag.clearLayers(); vpGetekend = [];
   const kv = document.getElementById('kaartvlak');
-  if (!F.vindplaatsen) { kaart.removeLayer(vpLaag); kv.dataset.vindplaatsen = 0; return; }
+  if (!F.vindplaatsen) { kaart.removeLayer(vpLaag); kv.dataset.vindplaatsen = 0; archisLaag?.herteken(); return; }
   const dichtbij = kaart.getZoom() >= VP_ZOOM;
   // 1.26.0: bij ~4.900 vindplaatsen alleen de punten in en vlak om het beeld tekenen (anders ~5.000 knooppunten in de pagina); bij schuiven wordt opnieuw getekend
   vpGrens = dichtbij ? kaart.getBounds().pad(VP_MARGE) : null;
@@ -518,6 +585,7 @@ function tekenVindplaatsen() {
     });
   }
   vpLaag.addTo(kaart);
+  archisLaag?.herteken(); // de ARCHIS-laag slaat meldingen over die hier al als stip staan
   kv.dataset.vindplaatsen = n; // voor de tests: aantal getekende punten
 }
 function kiesVindplaats(id, deel = null) {
@@ -613,14 +681,14 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.29.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.29.1');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
     if (!archisAan) { archisData = null; return; }            // inmiddels weer uitgezet
     archisLaag = archisModule.maakArchisLaag(L, archisData, {
       attributie: 'Meldingen: <a href="https://doi.org/10.17026/DANS-Z59-VTS9" target="_blank" rel="noopener">ARCHIS 2 (RCE, CC0)</a>, <a href="https://doi.org/10.17026/DANS-ZAT-AZ7M" target="_blank" rel="noopener">ARCHIS 1 (CC BY-SA 4.0)</a>',
-      filters: () => ({ perioden: F.perioden, vondsttype: F.vondsttype }), bij: kiesArchis });
+      filters: () => ({ perioden: F.perioden, vondsttype: F.vondsttype }), bij: kiesArchis, dubbel: archisDubbel });
     archisLaag.addTo(kaart); window.__archisWeak = new WeakRef(archisData); tekenLegenda(); // __archisWeak: voor de geheugentest
   } catch (e) {
     archisAan = false; archisData = null; kv.dataset.archis = 0;
@@ -676,7 +744,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.29.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.29.1'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -1344,7 +1412,7 @@ function tekenLegenda() {
     ${themaLagen.has('stuifzand-1900') ? `<h4>Kaartlaag</h4><ul><li><span class="sym sz1900-sym"></span>Stuifzand rond 1900</li></ul>` : ''}
     ${archisLaag ? `<h4>ARCHIS steentijd</h4><ul>
       <li><span class="sym archis-groep-sym"></span>Groep meldingen (met aantal)</li>
-      <li><span class="archis-punt-sym"></span>Melding (vanaf zoom 10)</li>
+      <li><span class="archis-punt-sym"></span>Melding (vanaf zoom 12)</li>
       <li class="legenda-bron">ARCHIS 2 (RCE, CC0) en ARCHIS 1 (CC BY-SA 4.0); meldingen, geen gecontroleerde vondsten</li></ul>` : ''}
     ${kustLaag.suppleties ? `<h4>Suppleties</h4><ul>
       <li><span class="suppletie-sym"></span>Suppletie (kustvak, 1952–2025)</li>

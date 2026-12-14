@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.29.0)
+# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.29.1)
+
+**Nieuw in 1.29.1 (reparatie):** rustige kaart. Namen alleen als ze passen (botsingsdetectie, voorrang gekozen gebied, bewijs, grootte; kleine gebieden pas bij hoger zoom), ARCHIS-punten pas vanaf zoom 12 en kleiner/lichter, niet dubbel binnen uitgewerkt gebied, vindplaats-stippen vanaf zoom 13 (gekozen gebied altijd), lichtere gebiedsvlakken onder zoom 13. Metingen en tests: CHANGELOG.md.
 
 **Nieuw in 1.29.0 (fase 4, stap 4; fase 4 af):** 86 gebieden aan de rand van water (categorie 4): 33 pingoruïne/ven (GMK N21, N11 en N22/N51 met veen, rand 150 m, ≥ 1 AMK of ≥ 2 meldingen; Drenthe 22, Noord-Brabant 8, Gelderland 2, Utrecht 1) en 53 beekdalranden (strook van 150 m aan de hoge kant van R42/R46/M44, geknipt rond meldingen, ≥ 5 meldingen op ≥ 3 plekken of de AMK-regel; Limburg 23, Drenthe 22, Gelderland 4, Noord-Brabant 3, Overijssel 1), subtypes `pingoruine` en `beekdalrand` met eigen kleur, legenda en filterknop (`scripts/fase4/waterranden.py`, docs/FASE4.md). 675 vindplaatsen, 1.461 vondstregels. De randbreedte is een gekozen waarde (geen bron gevonden), de hoge kant volgt de GMK-landvormen (niet AHN). Geen overlap met bestaande gebieden. Laadtijd tot spelden 3,36 s (was 3,33). Getest: validate 0 fouten, npm test twee keer groen (775), WebKit 3x met service worker; niet getest: Bobs iPhone.
 

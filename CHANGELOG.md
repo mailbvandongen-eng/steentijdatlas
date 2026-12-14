@@ -1,5 +1,28 @@
 # Changelog Steentijdatlas
 
+## 1.29.1 — 14 december 2026: rustige, leesbare kaart (reparatie)
+- **Aanleiding:** na fase 4 was de kaart bij zoom 12 (Drenthe bij Eext, iPhone 13) onleesbaar druk: namen over elkaar en buiten beeld, honderden blauwe ARCHIS-stippen en groene vindplaats-stippen over gebiedsvlakken in vijf kleuren. Bobs uitgangspunt sinds 1.2.0 is een rustige kaart. Geen gegevens weggehaald: alleen hoe en wanneer ze getekend worden.
+- **Namen met botsingsdetectie** (`plaatsLabels()` in js/app.js): een naam staat alleen als hij past. Voorrang: gekozen gebied, dan sterkste bewijs (A boven B, C, O), dan grootste gebied. Een naam komt rechts van de speld, past dat niet dan links, anders blijft hij weg. Hij botst niet met een al geplaatste naam, een speld, een groepsspeld of een kaartknop/zoekbalk/kaartje en steekt niet buiten beeld (breedte gemeten met canvas). Kleinere gebieden pas bij hoger zoom (`naamZoom`: diagonaal ≥ 4 km zoom 9, ≥ 2 km 10, ≥ 1 km 11, ≥ 500 m 12, kleiner 13). Het gekozen gebied heeft altijd zijn naam (te lang: afgekort met …, aan de kant met de meeste ruimte).
+- **ARCHIS-laag rustiger:** losse punten pas vanaf zoom 12 (was 10; daaronder groepen met teller), kleiner (r 2,6 px, zoom ≥ 14: 3,4 px; was 3,2-4,6), dekking .6 (donker .5; was .85), groepsvulling lichter. Een melding die al als vindplaats-stip getekend staat (`archisDubbel()`) wordt niet nogmaals getekend; de laag ligt al onder de vindplaatsen. `data-archis-dubbel` telt de overgeslagen punten (tests).
+- **Vindplaats-stippen:** `VP_ZOOM` 11 naar 13; een gekozen gebied (en gekozen vindplaats) toont ze op elk zoomniveau, zoals al sinds 1.7.0.
+- **Gebiedsvlakken:** onder zoom 13 (`RUST_ZOOM`) lichtere vulling (uitgewerkt A .20 / overig .12, afgeleid .06; was .38/.25/.14) en dunnere rand; het gekozen gebied blijft .4 met rand 3,5. Bij het over de grens zoomen herstijlt `herstijlVlakken()`.
+- **Metingen voor/na** (iPhone 13, echte data, `/tmp/sta/meet129.mjs`; namen in beeld / overlappende paren / buiten beeld; DOM-elementen in de kaart; vindplaats-stippen; ARCHIS getekend):
+
+  | Plek, zoom | voor | na |
+  |---|---|---|
+  | Eext 10 | 8 / 1 / 5; 665 el.; 0 vp; 5.728 punten | 0 / 0 / 0; 665; 0; 206 groepen |
+  | Eext 12 | 22 / 10 / 13; 3.582 el.; 864 vp; 1.470 punten | 4 / 0 / 0; 1.854; 0; 1.470 lichte punten |
+  | Eext 14 | 3 / 0 / 2; 2.649; 129 vp; 160 | 1 / 0 / 0; 2.649; 129; 138 (22 niet dubbel) |
+  | Kootwijk 10 | 19 / 6 / 8; 671; 0; 4.718 | 1 / 0 / 0; 671; 0; 249 groepen |
+  | Kootwijk 12 | 9 / 1 / 4; 2.744; 445 vp; 480 | 3 / 0 / 0; 1.854; 0; 480 |
+  | Kootwijk 14 | 3 / 0 / 0; 2.575; 95; 38 | 1 / 0 / 0; 2.575; 95; 17 (21 niet dubbel) |
+
+  Canvassen: 2 voor en na. Gevolg van de strengere regels: bij zoom 12 zijn er minder namen (4 in plaats van 22); de rest verschijnt bij inzoomen of als je het gebied kiest.
+- **Laden:** tijd tot spelden (iPhone 13, 4G 1,6 Mbit/s, CPU 4x, koude cache, 5 metingen): 3,38 s (1.29.0: 3,36 s; binnen de spreiding). WebKit (iPhone 13, service worker, drie keer openen): kaart bij Eext zoom 12 elke keer 4 namen, 0 overlap, 0 scriptfouten.
+- **Getest:** `npm run validate` 0 fouten; `npm test` twee keer groen. Nieuwe tests: geen overlappende namen, niets buiten beeld of onder knoppen/groepen bij zoom 10/12/14 rond Eext en Kootwijk; geen vindplaats-stippen onder zoom 13 zonder gekozen gebied; ARCHIS niet dubbel binnen uitgewerkt gebied (zoom 14: dubbel > 0 en ≤ aantal stippen; zoom 12: 0); vlakken lichter bij zoom 12 dan 14; kleinste uitgewerkte gebied gekozen heeft zijn naam en toont zijn vindplaatsen. De drie bestaande ARCHIS-tests (losse punten, tik, tikzone) zoomen nu eerst naar zoom 12 (was: openen van een gebied genoeg, want losse punten begonnen bij 10); verder niets aangepast. Schermafbeeldingen iPhone 13 licht en donker, schaal 1, echte tegels (zoom 12, Eext en Kootwijkerzand).
+- **Niet gewijzigd:** sw.js, icoon, gegevens, groepsspelden (1.19.2).
+- Testhaak: `window.__kaart` (de Leaflet-kaart) voor tests.
+
 ## 1.29.0 — 14 december 2026: pingoruïnes en beekdalranden (fase 4, stap 4; laatste stap van fase 4)
 - **Nieuw: 86 gebieden aan de rand van water** (categorie 4, import `fase4-waterranden`), afgeleid met `scripts/fase4/waterranden.py` (docs/FASE4.md): jagers uit het Laat-Paleolithicum en Mesolithicum zaten graag aan de rand van open water. Subtypes `pingoruine` (kleur #3a8fb7, "Pingoruïne/ven") en `beekdalrand` (#8a6bb0, "Beekdalrand"), elk met eigen legendaregel en filterknop (zoals rivierduin en stroomrug).
 - **Pingoruïnes en ijstijdvennen: 33 gebieden** (Drenthe 22, Noord-Brabant 8, Gelderland 2, Utrecht 1; 785 ha, mediaan 17 ha, grootste 92 ha). GMK V2025-01 N21 Pingoruïne en N11 Doodijsgat altijd; N22 Periglaciale laagte en N51 Uitblazingskom alleen met toevoeging v/w (bedekt of opgevuld met veen: voormalig ven). 23 pingoruïnes, 9 uitblazingskommen met veen (8 Brabant, 1 Utrecht) en 1 doodijsgat. Gebied = de laagte plus **150 m rand** (`--rand-pingo`), samengevoegd waar de randen elkaar raken, groter dan 100 ha geknipt tot 250 m rond de meldingen. Drempel (instelbaar): ≥ 1 AMK-steentijdterrein of ≥ 2 meldingen (33 van 49 stukken met bewijs; 21 via AMK, 12 via meldingen).

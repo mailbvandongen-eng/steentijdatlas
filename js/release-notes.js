@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.29.1',
+    date: '2026-12-14',
+    title: 'Rustigere kaart',
+    notes: [
+      'De kaart is rustiger. Namen van gebieden staan niet meer over elkaar en lopen niet meer buiten beeld. Past een naam niet, dan blijft hij weg; zoom in en hij komt terug. Het gekozen gebied heeft altijd zijn naam.',
+      'De blauwe ARCHIS-punten zijn kleiner en lichter. Losse punten zie je vanaf zoom 12; daarboven zie je groepen. Staat een melding al als vindplaats in een gebied, dan is hij niet dubbel getekend.',
+      'Vindplaatsen van alle gebieden zie je vanaf zoom 13. Kies je een gebied, dan staan zijn vindplaatsen er meteen. Gebieden hebben een lichtere vulling als je ver uitgezoomd bent.',
+    ],
+  },
+  {
     version: '1.29.0',
     date: '2026-12-14',
     title: 'Pingoruïnes en beekdalranden',

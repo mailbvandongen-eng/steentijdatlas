@@ -1,8 +1,8 @@
 // Kaartlaag "ARCHIS steentijd (heel Nederland)" (1.20.0).
 // Alle ARCHIS-1- en ARCHIS-2-waarnemingen met een steentijdvondst en een bruikbare coördinaat, los van de gebieden (data/archis-steentijd.json,
 // gemaakt door scripts/fase3/archis_laag.py). Wordt pas geladen als de laag aangaat (dynamic import vanuit app.js) en op een eigen canvas getekend:
-// ver weg als groepen met een teller (vaste cellen van 60 px), vanaf zoom 10 als losse kleine punten. Geen namen van vinders of melders in het bestand.
-const PUNTEN_ZOOM = 10, CEL = 60, PAD = 0.25;
+// ver weg als groepen met een teller (vaste cellen van 60 px), vanaf zoom 12 (1.29.1; eerder 10) als losse kleine punten. Geen namen van vinders of melders in het bestand.
+const PUNTEN_ZOOM = 12, CEL = 60, PAD = 0.25;
 const MATERIAAL = ['Vuursteen', 'Steen (geen vuursteen)', 'Aardewerk', 'Overig (bijvoorbeeld bot of hout)'];
 
 // bron: de url, of een al gestarte fetch (1.24.0: app.js haalt de gegevens op terwijl de code nog laadt)
@@ -33,7 +33,7 @@ export function beschrijf(D, i, typNaam) {
   return { nummer: D.nr[i], bron: D.b[i] ? 'A2' : 'A1', perioden: per, soorten: mat, gebied: D.g[i] >= 0 ? 'GB-' + String(D.g[i]).padStart(4, '0') : null, lat: D.lat[i], lon: D.lon[i] };
 }
 
-export function maakArchisLaag(L, D, { bij, filters, attributie }) {
+export function maakArchisLaag(L, D, { bij, filters, attributie, dubbel = () => false }) {
   const Laag = L.Layer.extend({
     options: { attribution: attributie },
     onAdd(kaart) {
@@ -71,16 +71,17 @@ export function maakArchisLaag(L, D, { bij, filters, attributie }) {
       const f = filters(), pm = f.perioden.reduce((m, id) => m | (1 << D.perioden.indexOf(id)), 0), tb = f.vondsttype ? D.typen.indexOf(f.vondsttype) : -2;
       const tm = tb >= 0 ? 1 << (4 + tb) : 0;
       const zichtbaar = this._zicht = i => (!pm || (D.p[i] & pm)) && (tb === -2 || (tm && (D.s[i] & tm)));
-      const n = D.n; let getekend = 0;
+      const n = D.n; let getekend = 0, dubbelTel = 0;
       this._modus = z >= PUNTEN_ZOOM ? 'punten' : 'groepen';
       this._raster = null;
       if (z >= PUNTEN_ZOOM) {
-        const half = z >= 14 ? 4.6 : z >= 12 ? 3.8 : 3.2;
-        ctx.fillStyle = kleur; ctx.globalAlpha = .85; ctx.strokeStyle = bg; ctx.lineWidth = .8;
+        const half = z >= 14 ? 3.4 : 2.6; // 1.29.1: kleiner en lichter, de vindplaats-stippen liggen erboven
+        ctx.fillStyle = kleur; ctx.globalAlpha = document.documentElement.dataset.theme === "dark" ? .5 : .6; ctx.strokeStyle = bg; ctx.lineWidth = .6;
         const vis = [];
         for (let i = 0; i < n; i++) {
           const x = D.mx[i] * schaal - ox, y = D.my[i] * schaal - oy;
           if (x < -8 || y < -8 || x > w + 8 || y > h + 8 || !zichtbaar(i)) continue;
+          if (dubbel(i)) { dubbelTel++; continue; }
           vis.push(i);
           ctx.beginPath(); ctx.arc(x, y, half, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
         }
@@ -98,10 +99,10 @@ export function maakArchisLaag(L, D, { bij, filters, attributie }) {
         ctx.font = '600 11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         for (const e of cellen.values()) {
           const x = e.sx / e.n * schaal - ox, y = e.sy / e.n * schaal - oy;
-          const r = e.n === 1 ? 4 : Math.min(9 + 3.6 * Math.log10(e.n), 22);
+          const r = e.n === 1 ? 2.8 : Math.min(9 + 3.6 * Math.log10(e.n), 22);
           ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
-          ctx.globalAlpha = e.n === 1 ? .85 : .2; ctx.fillStyle = kleur; ctx.fill();
-          ctx.globalAlpha = e.n === 1 ? 1 : .75; ctx.strokeStyle = e.n === 1 ? bg : kleur; ctx.lineWidth = e.n === 1 ? .8 : 1; ctx.stroke();
+          ctx.globalAlpha = e.n === 1 ? .6 : .16; ctx.fillStyle = kleur; ctx.fill();
+          ctx.globalAlpha = e.n === 1 ? 1 : .6; ctx.strokeStyle = e.n === 1 ? bg : kleur; ctx.lineWidth = e.n === 1 ? .8 : 1; ctx.stroke();
           ctx.globalAlpha = 1;
           if (e.n > 1) { ctx.fillStyle = ink; ctx.fillText(e.n < 1000 ? String(e.n) : (e.n / 1000).toFixed(1).replace('.', ',') + 'k', x, y + .5); }
           getekend++;
@@ -122,7 +123,7 @@ export function maakArchisLaag(L, D, { bij, filters, attributie }) {
         if (this._modus === 'punten') (this._zichtbaar || []).filter(i => D.g[i] < 0).forEach(i => bekijk(D.mx[i] * schaal - ox, D.my[i] * schaal - oy));
         else if (this._raster) for (const e of this._raster.values()) if (e.n > 1) bekijk(e.sx / e.n * schaal - ox, e.sy / e.n * schaal - oy); }
       const kv = document.getElementById('kaartvlak');
-      if (kv) { kv.dataset.archis = getekend; kv.dataset.archisModus = this._modus; kv.dataset.archisVoorbeeld = this._voorbeeld ? this._voorbeeld.join(',') : ''; kv.dataset.archisMs = (performance.now() - t0).toFixed(1); }
+      if (kv) { kv.dataset.archis = getekend; kv.dataset.archisModus = this._modus; kv.dataset.archisVoorbeeld = this._voorbeeld ? this._voorbeeld.join(',') : ''; kv.dataset.archisDubbel = dubbelTel; kv.dataset.archisMs = (performance.now() - t0).toFixed(1); }
     },
     _klik(e) {
       const kaart = this._kaart, z = kaart.getZoom(), schaal = 256 * 2 ** z, p = kaart.project(e.latlng, z);
