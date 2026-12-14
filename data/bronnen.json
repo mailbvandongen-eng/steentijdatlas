@@ -1999,5 +1999,19 @@
   "doi": "10.17026/DANS-Z5J-9ZJ6",
   "url": "https://archaeology.datastations.nl/api/access/datafile/2280062",
   "opmerking": "Plangebied ca. 73 m van het vlak. Open pdf in DANS Data Station Archeologie. Paginanummers zijn pdf-pagina's van dit bestand."
+ },
+ {
+  "id": "B-180",
+  "type": "overheid",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "Rijksdienst voor het Cultureel Erfgoed",
+  "titel": "Rijksmonumentenregister: archeologische rijksmonumenten (begrenzing en registeromschrijving)",
+  "jaar": 2026,
+  "uitgave": "RCE, open WFS data.geo.cultureelerfgoed.nl (laag rijksmonumentcontouren) en monumentenregister.cultureelerfgoed.nl, opgehaald 14-12-2026",
+  "url": "https://data.overheid.nl/dataset/81129-rijksmonumenten",
+  "licentie": "CC BY 4.0",
+  "licentieUrl": "https://creativecommons.org/licenses/by/4.0/deed.nl",
+  "bronvermelding": "Rijksdienst voor het Cultureel Erfgoed, Rijksmonumentenregister (archeologische rijksmonumenten), CC BY 4.0",
+  "opmerking": "Het register wordt volgens de metadata elke nacht bijgewerkt; de stand is die van 14-12-2026. De pagina in de verwijzing is het rijksmonumentnummer (RM-<nummer>); de omschrijving is die van het register (monumentenregister.cultureelerfgoed.nl/monumenten/<nummer>)."
  }
 ]

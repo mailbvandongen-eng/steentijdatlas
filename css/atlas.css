@@ -463,3 +463,15 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .legenda .winvak-sym{display:inline-block;width:14px;height:10px;margin:0 7px 0 2px;border:1.5px solid var(--winvak);background:color-mix(in srgb,var(--winvak) 18%,transparent);vertical-align:middle}
 .kust-kaartje small{display:block}
 .kust-kaartje .bronkort{opacity:.8}
+/* 1.31.0: AMK-extra's (archeologische rijksmonumenten die afwijken van de AMK 2014) */
+:root{--amkx-nieuw:#7b3fa0;--amkx-bescherming:#b8407a;--amkx-begrenzing:#5d4fa8;--amkx-vervallen:#8b8394}
+:root[data-theme=dark]{--amkx-nieuw:#c08ae0;--amkx-bescherming:#e48bb8;--amkx-begrenzing:#a99cf0;--amkx-vervallen:#b9b1c4}
+.legenda .amkx-sym{display:inline-block;width:16px;height:11px;margin:0 7px 0 2px;vertical-align:middle;border:2px solid var(--k);background:color-mix(in srgb,var(--k) 22%,transparent)}
+.legenda .amkx-nieuw{--k:var(--amkx-nieuw)}.legenda .amkx-bescherming{--k:var(--amkx-bescherming)}
+.legenda .amkx-begrenzing{--k:var(--amkx-begrenzing);border-style:dashed;background:color-mix(in srgb,var(--k) 10%,transparent)}
+.legenda .amkx-vervallen{--k:var(--amkx-vervallen);border-style:dotted;background:transparent}
+.amkx-kaartje small{display:block}.amkx-kaartje .amkx-wat{color:var(--ink)}
+.amkx-kaartje .amkx-badge{background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--ink);border:1px solid var(--c)}
+.amkx-kaartje .amkx-om{font-style:normal}
+.amkx-kaartje .kaartje-kop{flex-wrap:wrap}.amkx-kaartje .amkx-badge{white-space:normal}
+.kaartje-vast:has(.amkx-kaartje,.onz-kaartje){max-height:62vh;overflow-y:auto}

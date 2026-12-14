@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.30.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.31.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -65,6 +65,7 @@ async function start() {
     const archisBinnen = archisRuw ? archisRuw.then(r => r.clone().blob()).catch(() => {}) : Promise.resolve();
     requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(archisStart, 0)));
     if (F.suppleties === true || F.winvakken === true) setTimeout(kustHerstel, 4000);   // alleen wie de laag bewust aanzette; ruim na het eerste beeld
+    if (F.amkextra === true || F.onderzocht === true) setTimeout(extraHerstel, 4500);
     // 1.19.1: de spelden staan er nu al; vindplaatsen, vondsten, bronnen en foto's komen daarna, en dan de begrenzingen en details
     archisBinnen.then(() => bijlagenLaden()).finally(() => { Promise.allSettled([vlakkenLaden(), detailsLaden()]); });
   } catch (e) {
@@ -693,7 +694,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.30.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.31.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -756,7 +757,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.30.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.31.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -784,6 +785,36 @@ function kiesKust(html, ll) {
   }
 }
 function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) zetKust(s, true, false); }
+
+// ---------- AMK-extra's (1.31.0) en Onderzocht zonder steentijdmelding (1.32.0) ----------
+// Twee kaartlagen, standaard uit; code (js/amkextra.js, js/onderzocht.js) en gegevens worden pas opgehaald als je de laag aanzet
+// (of, bij een eerdere bewuste keuze, kort na het eerste beeld). Kaartje of popup hergebruikt `kiesKust`.
+const EXTRA = {
+  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.31.0'), pane: ['amkextra', 410] },
+};
+const extraLaag = {}, extraData = {}, extraMod = {};
+async function zetExtra(soort, aan, bewust = true) {
+  if (bewust) { F[soort] = aan; bewaar(); }
+  if (!aan) {
+    if (extraLaag[soort]) kaart.removeLayer(extraLaag[soort]);
+    extraLaag[soort] = null; sluitArchisKaartje(); tekenLegenda();
+    return;
+  }
+  const E = EXTRA[soort];
+  try {
+    const [m, d] = await Promise.all([extraMod[soort] ||= E.mod(), extraData[soort] ||= fetch(E.url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })]);   // code en gegevens tegelijk
+    extraData[soort] = d;
+    if (F[soort] !== true || extraLaag[soort]) return;
+    if (!kaart.getPane(E.pane[0])) kaart.createPane(E.pane[0]).style.zIndex = E.pane[1];
+    extraLaag[soort] = m.maakLaag(L, d, { pane: E.pane[0], bij: (i, ll) => kiesKust(m.kaartjeHtml(d.items[i], d), ll) });
+    extraLaag[soort].addTo(kaart); tekenLegenda();
+  } catch (e) {
+    extraLaag[soort] = null; delete extraData[soort];
+    if (bewust) { F[soort] = false; bewaar(); toonMelding(soort, `De laag ${E.naam} laadt nu niet. Probeer het later opnieuw.`); const k = document.getElementById('extra-' + soort); if (k) k.checked = false; }
+  }
+}
+function extraHerstel() { for (const s of Object.keys(EXTRA)) if (F[s] === true && !extraLaag[s]) zetExtra(s, true, false); }
+
 
 // ---------- filters ----------
 function zichtbaar(f, negeer = '') {
@@ -829,6 +860,8 @@ function zetKaartStand(st) {
   const archisWil = F.archis !== false;
   if (archisWil !== archisAan) zetArchis(archisWil, false);
   bewaar();
+  for (const [soort, laag] of Object.entries(extraLaag)) if (laag && F[soort] !== true) zetExtra(soort, false, false);   // 1.31.0: resetknop zet ook deze lagen uit
+  for (const soort of Object.keys(KUST)) if (kustLaag[soort] && F[soort] !== true) zetKust(soort, false, false);
   if (legendaOpen) zetLegenda(false);
   zetBronvermelding(false);
   vervang(st.hash || 'kaart');
@@ -1198,6 +1231,9 @@ function toonLagen() {
       <p class="laag-uitleg">Waar Rijkswaterstaat zand heeft opgespoten, met jaar en volume (1952–2025), plus 22 geplande suppleties. Het zand komt uit de Noordzee. Per kustvak staat erbij of er steentijdmeldingen (ARCHIS) of terreinen (AMK) binnen 250 m liggen. Het zandwinvak staat er alleen bij als de bron het noemt (suppletieprogramma 2026). Staat standaard uit; 0,04 MB.</p>
       <label><input type="checkbox" id="kust-winvakken" ${F.winvakken === true ? 'checked' : ''}> Zandwinvakken op de Noordzee</label>
       <p class="laag-uitleg">De vakken waar zand uit de Noordzee gewonnen mag worden (Rijkswaterstaat, CC0). Standaard uit.</p></fieldset>
+      <fieldset><legend>Archeologische monumenten</legend>
+      <label><input type="checkbox" id="extra-amkextra" ${F.amkextra === true ? 'checked' : ''}> AMK-extra's (nieuw of gewijzigd sinds 2014)</label>
+      <p class="laag-uitleg">Archeologische rijksmonumenten (Rijksmonumentenregister, RCE, CC BY 4.0) die anders zijn dan op de Archeologische Monumentenkaart van 2014: nieuw, beschermd geworden, andere begrenzing of niet meer in het register. Tik op een vlak voor wat er veranderde. Staat standaard uit; 0,04 MB.</p></fieldset>
       <div class="klaar-rij"><button type="button" class="knop primair" id="klaar">Klaar</button></div>
     </div>`, 'lagen');
   inhoud.querySelectorAll('input[name=basis]').forEach(r => r.onchange = () => zetBasislaag(r.value, true));
@@ -1205,6 +1241,7 @@ function toonLagen() {
   $('#archis').onchange = e => zetArchis(e.target.checked);
   $('#kust-suppleties').onchange = e => zetKust('suppleties', e.target.checked);
   $('#kust-winvakken').onchange = e => zetKust('winvakken', e.target.checked);
+  $('#extra-amkextra').onchange = e => zetExtra('amkextra', e.target.checked);
   $('#vp').onchange = e => { F.vindplaatsen = e.target.checked; bewaar(); tekenVindplaatsen(); tekenLegenda(); };
   $('#klaar').onclick = () => terug('kaart');
 }
@@ -1464,6 +1501,8 @@ function tekenLegenda() {
     ${kustLaag.winvakken ? `<h4>Zandwinvakken Noordzee</h4><ul>
       <li><span class="winvak-sym"></span>Zandwinvak (gestippeld: niet vergund)</li>
       <li class="legenda-bron">Rijkswaterstaat, Wingebieden op de Noordzee, CC0</li></ul>` : ''}
+    ${extraLaag.amkextra ? `<h4>AMK-extra's</h4><ul>${[['nieuw', 'Nieuw na 2014'], ['bescherming', 'Bescherming gewijzigd'], ['begrenzing', 'Begrenzing gewijzigd'], ['vervallen', 'Vervallen']].map(([k, t]) => `<li><span class="amkx-sym amkx-${k}"></span>${t}${extraData.amkextra?.aantallen?.[k] != null ? ` (${extraData.amkextra.aantallen[k]})` : ''}</li>`).join('')}
+      <li class="legenda-bron">Archeologische rijksmonumenten (RCE, CC BY 4.0) vergeleken met de AMK 2014</li></ul>` : ''}
     ${F.vindplaatsen ? `<h4>Vindplaatsen (vanaf zoom ${VP_ZOOM})</h4><ul>
       <li><span class="vp-sym st-A"></span>Vindplaats met bevestigde vondst (A)</li>
       <li><span class="vp-sym st-C"></span>Andere vindplaats</li>

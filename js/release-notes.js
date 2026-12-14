@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.31.0',
+    date: '2026-12-14',
+    title: "AMK-extra's: nieuwe en veranderde rijksmonumenten",
+    notes: [
+      "Er is een nieuwe kaartlaag: AMK-extra's (bij Kaartlagen, staat standaard uit). Je ziet archeologische rijksmonumenten die anders zijn dan op de Archeologische Monumentenkaart van 2014: 12 nieuwe, 24 die sinds 2014 beschermd zijn, 112 met een andere begrenzing en 12 die niet meer in het register staan.",
+      'Tik op een vlak. Je ziet het nummer, wat er veranderd is en de omschrijving uit het register, met een link naar het register.',
+      'Rijksmonumenten met een steentijdperiode in de omschrijving, in of vlak bij een gebied, staan nu ook bij dat gebied: 3 nieuwe vindplaatsen en 189 bestaande AMK-terreinen die nu ook hun rijksmonumentnummer noemen.',
+    ],
+  },
+  {
     version: '1.30.0',
     date: '2026-12-14',
     title: 'Resetknop',

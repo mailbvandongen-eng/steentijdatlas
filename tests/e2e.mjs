@@ -1446,6 +1446,84 @@ console.log('\n— Suppleties en zandwinvakken (iPhone 13)');
   await ctx.close();
 }
 
+// 1.31.0: archeologische rijksmonumenten en AMK-extra's
+console.log("\n— AMK-extra's (gegevens)");
+const amkx = JSON.parse(await readFile(join(ROOT, 'data/amk-extra.json')));
+{
+  const tel = {}; for (const i of amkx.items) tel[i.c] = (tel[i.c] || 0) + 1;
+  ok(['nieuw', 'bescherming', 'begrenzing', 'vervallen'].every(k => tel[k] > 0) && Object.keys(tel).length === 4, `1.31.0: vier categorieën in het bestand (${JSON.stringify(tel)})`);
+  ok(['nieuw', 'bescherming', 'begrenzing', 'vervallen'].every(k => amkx.aantallen[k] === tel[k]) && amkx.aantallen.rijksmonumenten >= 1400, `1.31.0: aantallen kloppen met de items (${amkx.aantallen.rijksmonumenten} archeologische rijksmonumenten vergeleken)`);
+  ok(/CC BY 4\.0/.test(amkx.bron.licentie) && /^\d{4}-\d{2}-\d{2}$/.test(amkx.bron.stand) && amkx.bron.url.startsWith('https://') && /AMK 2014/.test(amkx.bron.vergeleken_met), '1.31.0: bron, licentie en stand staan in het bestand');
+  const vl = amkx.items.every(i => ['Polygon', 'MultiPolygon'].includes(i.g.type) && JSON.stringify(i.g.coordinates).match(/-?\d+\.\d+/g).every((v, k) => k % 2 ? +v > 50.5 && +v < 53.8 : +v > 3 && +v < 7.4));
+  ok(vl, '1.31.0: elk monument heeft een vlak in Nederland');
+  ok(amkx.items.every(i => i.n && i.w && i.w.length > 30 && typeof i.o === 'string'), '1.31.0: elk monument heeft nummer, uitleg wat er veranderde en een omschrijving (kan leeg zijn: dan "Tekst volgt")');
+  ok(amkx.items.filter(i => i.c === 'nieuw').every(i => i.a.length === 0) && amkx.items.filter(i => i.c !== 'nieuw').every(i => i.a.length > 0), '1.31.0: "nieuw" heeft geen AMK-terrein in 2014, alle andere groepen wel');
+  ok(amkx.items.filter(i => i.c === 'begrenzing').every(i => { const m = /voor (\d+)% overeen/.exec(i.w); return m && +m[1] < 80; }), '1.31.0: "begrenzing gewijzigd" alleen bij minder dan 80% overeenkomst (regel in docs/MELDINGEN.md)');
+  ok(amkx.items.filter(i => i.c === 'vervallen').every(i => /niet meer in het Rijksmonumentenregister/.test(i.w) && /geeft geen reden/.test(i.w) && !/gewijzigd|ingetrokken|opgeheven/.test(i.w)), '1.31.0: bij "vervallen" geen reden verzonnen');
+  ok(new Set(amkx.items.map(i => i.n)).size === amkx.items.length, '1.31.0: elk rijksmonumentnummer één keer in de laag');
+  ok(!/vinder|melder|opdrachtgever|uitvoerder/i.test(JSON.stringify(amkx)), '1.31.0: geen namen van personen of bedrijven in het bestand');
+  // rijksmonumenten als vindplaats of aanvulling: niets dubbel, bron één keer
+  const rmBron = bronnen.filter(b => /81129-rijksmonumenten/.test(b.url || ''));
+  ok(rmBron.length === 1 && rmBron[0].licentie === 'CC BY 4.0', '1.31.0: het Rijksmonumentenregister staat één keer als bron (CC BY 4.0)');
+  const vp = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features.map(f => f.properties);
+  const rmVp = vp.filter(v => /^RM-\d+$/.test(v.ligging?.bronnen?.[0]?.pagina || ''));
+  ok(rmVp.length >= 3 && new Set(rmVp.map(v => v.ligging.bronnen[0].pagina + v.gebied_id)).size === rmVp.length, `1.31.0: ${rmVp.length} nieuwe vindplaatsen uit het register, geen dubbele`);
+  ok(rmVp.every(v => v.ligging.bronnen[0].id === rmBron[0].id), '1.31.0: vindplaatsen uit het register verwijzen naar de registerbron (RM-<nummer>)');
+  ok(rmVp.every(v => !vp.some(w => w !== v && w.gebied_id === v.gebied_id && new RegExp('rijksmonument ' + v.ligging.bronnen[0].pagina.slice(3) + '\\b').test(w.naam))), '1.31.0: een register-vindplaats staat niet óók al onder een andere naam in hetzelfde gebied');
+  const amkVp = vp.filter(v => /AMK-terrein \d+/.test(v.naam));
+  const rmBij = amkVp.filter(v => /rijksmonument \d+ \(Rijksmonumentenregister, RCE, stand/.test(v.opmerking || ''));
+  ok(rmBij.length >= 150, `1.31.0: ${rmBij.length} bestaande AMK-vindplaatsen zijn bijgewerkt met hun rijksmonumentnummer (geen nieuwe vindplaats ernaast)`);
+  const metRm = gebieden.flatMap(g => g.properties.beweringen || []).filter(b => b.bronnen?.some(r => /^RM-\d+$/.test(r.pagina || '')));
+  ok(metRm.length >= 150 && metRm.every(b => /Omschrijving in het register: „/.test(b.tekst)), `1.31.0: ${metRm.length} beweringen noemen de registeromschrijving letterlijk`);
+}
+
+console.log("\n— AMK-extra's (iPhone 13)");
+{
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = [], aanvragen = []; pg.on('pageerror', e => pf.push(e.message)); pg.on('request', r => aanvragen.push(r.url()));
+  await pg.goto(BASIS + 'index.html#kaart');
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForTimeout(1500);
+  ok(!aanvragen.some(u => /amk-extra\.json|js\/amkextra\.js/.test(u)), "1.31.0: de laag AMK-extra's laadt niet bij het opstarten (lazy)");
+  await pg.goto(BASIS + 'index.html#lagen');
+  await pg.waitForSelector('#extra-amkextra');
+  ok(!await pg.isChecked('#extra-amkextra'), "1.31.0: AMK-extra's staat standaard uit in Kaartlagen");
+  ok(/AMK-extra's \(nieuw of gewijzigd sinds 2014\)/.test(await pg.locator('#lagenpagina').textContent()), "1.31.0: Kaartlagen heeft de regel AMK-extra's");
+  await pg.check('#extra-amkextra');
+  await pg.waitForFunction(n => document.querySelectorAll('path.amkx').length >= n, amkx.items.length, { timeout: 15000 });
+  ok(aanvragen.some(u => /amk-extra\.json/.test(u)), "1.31.0: aanzetten haalt amk-extra.json op");
+  await pg.click('#klaar');
+  await pg.waitForSelector('#kaartvlak');
+  for (const c of ['nieuw', 'bescherming', 'begrenzing', 'vervallen']) {
+    const i = amkx.items.findIndex(x => x.c === c), it = amkx.items[i];
+    await pg.locator('path.amkx-t').nth(i).dispatchEvent('click');
+    await pg.waitForSelector('#kaartje .amkx-kaartje', { timeout: 8000 });
+    const t = await pg.locator('#kaartje').textContent(), nm = { nieuw: 'Nieuw na 2014', bescherming: 'Bescherming gewijzigd', begrenzing: 'Begrenzing gewijzigd', vervallen: 'Vervallen' }[c];
+    ok(t.includes(String(it.n)) && t.includes(nm) && t.includes(it.w.slice(0, 40)), `1.31.0: popup ${c}: monumentnummer, categorie en wat er veranderde`);
+    const links = await pg.locator('#kaartje a').evaluateAll(a => a.map(x => x.href));
+    ok(c === 'vervallen' ? links.some(h => /80257-archeologische/.test(h)) && !links.some(h => /monumentenregister\.cultureelerfgoed\.nl\/monumenten\//.test(h)) : links.some(h => h.endsWith('/monumenten/' + it.n)), `1.31.0: popup ${c}: ${c === 'vervallen' ? 'link naar de AMK (het register kent het nummer niet meer)' : 'link naar het register'}`);
+    if (it.o) ok(t.includes('„' + it.o.slice(0, 30)), `1.31.0: popup ${c}: omschrijving letterlijk uit de bron`);
+    ok(/CC BY 4\.0/.test(t) && new RegExp('stand ' + amkx.bron.stand.split('-').reverse().join('-')).test(t), `1.31.0: popup ${c}: bron, licentie en stand`);
+    await pg.click('#kaartje-sluit');
+  }
+  await pg.click('#legendaknop');
+  const leg = await pg.locator('#legenda-inhoud').textContent();
+  ok(['Nieuw na 2014', 'Bescherming gewijzigd', 'Begrenzing gewijzigd', 'Vervallen'].every(k => leg.includes(k)) && leg.includes(`(${amkx.aantallen.nieuw})`), "1.31.0: legenda met de vier categorieën en aantallen");
+  await pg.click('#legenda-sluit');
+  // blijft na herladen, en de resetknop zet hem uit
+  await pg.reload();
+  await pg.waitForSelector('.speld, .kgroep', { timeout: 15000 });
+  await pg.waitForFunction(n => document.querySelectorAll('path.amkx').length >= n, amkx.items.length, { timeout: 20000 });
+  ok(true, "1.31.0: de gekozen laag komt na herladen vanzelf terug (na het eerste beeld)");
+  await pg.click('#resetknop');
+  await pg.waitForFunction(() => document.querySelectorAll('path.amkx').length === 0, null, { timeout: 5000 });
+  ok(true, "1.31.0: de resetknop zet AMK-extra's uit");
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // beheeromgeving
 console.log('\n— Beheeromgeving (desktop)');
 {

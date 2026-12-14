@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.29.1)
+# Wat werkt en wat ontbreekt (stand 14 december 2026, versie 1.31.0)
+
+**Nieuw in 1.31.0:** archeologische rijksmonumenten (RCE-register, CC BY 4.0, stand 14-12-2026, 1.466 met begrenzing) vergeleken met de AMK 2014: kaartlaag "AMK-extra's" (standaard uit, lazy, 37 KB gzip) met 12 nieuw na 2014, 24 bescherming gewijzigd, 112 begrenzing gewijzigd en 12 vervallen (regels in docs/MELDINGEN.md; het register heeft geen waardeklasse, dus "waarde" = bescherming). Rijksmonumenten met een steentijdperiode in de omschrijving, in of ≤ 100 m van een gebied: 189 bestaande AMK-beschrijvingen aangevuld (285 vindplaatsen), 3 nieuwe vindplaatsen. Niet getest: echt op Bobs iPhone. Open: de grenzen 0,8 (begrenzing) en 20%/50% (overlap) zijn gekozen waarden.
 
 **Nieuw in 1.29.1 (reparatie):** rustige kaart. Namen alleen als ze passen (botsingsdetectie, voorrang gekozen gebied, bewijs, grootte; kleine gebieden pas bij hoger zoom), ARCHIS-punten pas vanaf zoom 12 en kleiner/lichter, niet dubbel binnen uitgewerkt gebied, vindplaats-stippen vanaf zoom 13 (gekozen gebied altijd), lichtere gebiedsvlakken onder zoom 13. Metingen en tests: CHANGELOG.md.
 

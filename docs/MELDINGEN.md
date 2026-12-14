@@ -52,3 +52,36 @@ Tweede vindroute naast ARCHIS, voor alle actieve stuifzanden en de gebieden met 
 Daarna `python3 scripts/fase3/citaatcheck.py werk/fase3` (AMK-citaten worden gecontroleerd tegen het ene terrein, pagina `AMK-<nummer>`), `importeer.py`, `aanvullen.py`, `npm run kaartbestanden`, `npm run validate`.
 
 Regels: de bewering geeft soort en periode uit de AMK en de eerste zin van de omschrijving; status A alleen als het hele bereik van de periode in de steentijd ligt, anders O (breed gedateerd, bijvoorbeeld "Neolithicum laat-Bronstijd", of alleen in de omschrijving). Ligging = middelpunt van het terrein, nauwkeurigheid naar de grootte (≤ 70 m halve lengte: ca. 100 m; ≤ 400 m: ca. 500 m; ≤ 800 m: ca. 1 km; groter: alleen gebied, geen punt). Geen vondsten per soort. De laag bevat geen veld voor wettelijke bescherming; alleen de kwaliteitswaarde wordt genoemd. De AMK-periode is die van 2014 en niet opnieuw gecontroleerd.
+
+
+## Archeologische rijksmonumenten en AMK-extra's (sinds 1.31.0)
+
+Bron: Rijksmonumentenregister van de RCE. Begrenzingen uit de open WFS `https://data.geo.cultureelerfgoed.nl/openbaar/wfs`, laag `openbaar:rijksmonumentcontouren`, alleen `aard_monument = 'archeologisch'` (1.466 monumenten met een vlak, RD; 1.461 rijksmonument en 5 voorbeschermd; één voorbeschermd monument heeft alleen een punt en staat dus niet in de laag). Metadata (data.overheid.nl, dataset 81129-rijksmonumenten): licentie **CC BY 4.0**, de gegevens worden "elke nacht geactualiseerd"; de stand is de datum van ophalen (14-12-2026). De omschrijving per monument komt letterlijk van `https://monumentenregister.cultureelerfgoed.nl/monumenten/<nummer>` (veld Omschrijving; "Tekst volgt" wordt niet getoond). De WFS heeft geen omschrijving, periode of waardeklasse.
+
+| Stap | Opdracht | Wat het doet |
+|---|---|---|
+| haal | `python3 scripts/fase3/rijksmonumenten.py haal` | Haalt contouren (en punten) en de 1.466 registerpagina's (4 tegelijk, rustig tempo) naar `/root/gisdata/steentijd/rijksmonumenten/` (`contouren.json`, `register.json`; de citaatcheck leest `register.json`). `--nieuw` haalt ook de contouren opnieuw. |
+| vergelijk | `python3 scripts/fase3/rijksmonumenten.py vergelijk` | Vergelijkt met de AMK 2014 en schrijft `data/amk-extra.json` (de kaartlaag), `werk/rijksmonumenten/vergelijking.csv` (alle monumenten met categorie) en `koppeling.json`. |
+| werkbestand | `python3 scripts/fase3/rijksmonumenten.py werkbestand` | Rijksmonumenten met een steentijdperiode in de registeromschrijving in of op ≤ 100 m van een gebied: `werk/fase3/aanvullen/<GB>.json` (zie hieronder). |
+
+Daarna `python3 scripts/fase3/citaatcheck.py werk/fase3/aanvullen` (pagina `RM-<nummer>`, gecontroleerd tegen `register.json`), `python3 scripts/fase3/aanvullen.py` (MARKER `aanvulling-1.31.0`; oude werkbestanden naar `werk/fase3/aanvullen/ronde-1.29.0/`), `npm run kaartbestanden`, `npm run validate`.
+
+### Vergelijkingsregels (AMK 2014 met het register van nu)
+
+De AMK 2014 (RCE WFS, CC BY 4.0) zelf heeft geen rijksmonumentnummer. De koppeling komt uit de ARCHIS-2-tabel `monumenten` (DANS, CC0 1.0): per AMK-terrein (`nr` = AMK-monumentnummer) het `rijksmonumentennr` en de waardeklasse `archeologische_waarde` (`BM` = "Terrein van zeer hoge archeologische waarde, beschermd" = rijksbescherming, `TM` = zeer hoge waarde, `MG` = hoge waarde, `AGX` = archeologische waarde). 1.444 rijksmonumentnummers waren zo gekoppeld.
+
+Per huidig rijksmonument R (vlak g):
+1. **Terreinen van R (L)** = de AMK-terreinen met `rijksmonumentennr = R`, plus de terreinen van een nummer dat niet meer in het register staat maar voor minstens 50% in R ligt (dat nummer is dan "vervangen", niet "vervallen"; 6 gevallen).
+2. L leeg: AMK-terreinen die R overlappen. Is er een terrein met waardeklasse BM dat voor minstens 20% in R ligt of minstens 20% van R bedekt, dan hoort het erbij (L = die terreinen; de koppeling is gemaakt via de ligging). Anders, als de overlappende terreinen samen minstens 20% van R bedekken of een terrein voor minstens 50% in R ligt: categorie **Bescherming gewijzigd** (het terrein bestond in 2014 maar had geen rijksbescherming). Anders: categorie **Nieuw na 2014**.
+3. L niet leeg: overeenkomst = oppervlak(doorsnede) / oppervlak(vereniging) van de unie van L en g. Onder 0,8: categorie **Begrenzing gewijzigd** (de tekst noemt beide oppervlakten en het percentage). Anders: ongewijzigd, niet in de laag.
+4. **Vervallen**: een nummer in de ARCHIS-2-tabel dat niet meer in het register staat (contouren én punten) en niet als "vervangen" onder 1 valt. Getoond wordt de AMK-begrenzing van 2014; waarom het nummer verviel, geeft de bron niet en staat er dus niet. De registerpagina bestaat niet meer (404): de link gaat naar de AMK.
+5. "Waarde" (hoog/zeer hoog) staat niet in het register; de categorie gaat daarom over **bescherming** (BM of rijksmonument/voorbeschermd), niet over een waardeklasse. Voorbeschermde monumenten krijgen de regel "voorbeschermd (de aanwijzing loopt)".
+
+Uitslag 14-12-2026: 1.466 monumenten; 12 nieuw na 2014, 24 bescherming gewijzigd, 112 begrenzing gewijzigd, 12 vervallen, 1.318 ongewijzigd (6 nummers vervangen, 1 voorbeschermd punt zonder vlak). De grenzen 0,8 en 20%/50% zijn gekozen waarden (geen bron); de begrenzingen van AMK en register zijn beide vereenvoudigd en kunnen enkele meters verschillen. Kaartlaag `js/amkextra.js` (lazy, standaard uit); vlakken vereenvoudigd tot 1,5 m, 37 KB gzip.
+
+### Rijksmonumenten als vindplaats of aanvulling
+
+Alleen monumenten waarvan de registeromschrijving een steentijdperiode noemt (Paleolithicum, Mesolithicum, Neolithicum of steentijd, ook als "Neolithicum en/of Bronstijd"; 453 van de 1.466) en die in of op ≤ 100 m van een gebiedsvlak liggen (192 monument-gebiedparen in 121 gebieden).
+- Hoort het monument bij een AMK-terrein dat al als bewering/vindplaats (`AMK-<nr>`) in dat gebied staat: **geen nieuwe vindplaats**. De bestaande bewering krijgt de zin "Dit AMK-terrein is ook rijksmonument <nr> ... Omschrijving in het register: „...”" (of "overlapt", als de koppeling alleen op overlap berust), een tweede bronverwijzing `RM-<nr>` en de vindplaats een regel in de opmerking (`bewering_bijwerken` in het werkbestand, `aanvullen.py`).
+- Anders: nieuwe vindplaats `<toponiem>, rijksmonument <nr>` met middelpunt en nauwkeurigheid naar grootte (zoals de AMK-route), een bewering met letterlijk citaat uit de registeromschrijving, periode uit de omschrijving (status A alleen als de omschrijving geen andere perioden noemt, anders O) en een zin in de samenvatting.
+- Het register is geen vondstenregistratie: de bewering zegt wat het register over het terrein zegt.

@@ -7,7 +7,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importeer as I
 
-MARKER = 'aanvulling-1.29.0'   # per ronde; 1.28.0: 'aanvulling-1.28.0'; 1.27.0: 'aanvulling-1.27.0'; 1.26.0: 'aanvulling-1.26.0'; 1.25.0: 'aanvulling-1.25.0'; 1.24.0: 'aanvulling-1.24.0'; 1.23.0: 'aanvulling-1.23.0'; 1.22.0: 'aanvulling-1.22.0'; 1.21.0: 'aanvulling-1.21.0'; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
+MARKER = 'aanvulling-1.31.0'   # per ronde; 1.29.0: 'aanvulling-1.29.0'; 1.28.0: 'aanvulling-1.28.0'; 1.27.0: 'aanvulling-1.27.0'; 1.26.0: 'aanvulling-1.26.0'; 1.25.0: 'aanvulling-1.25.0'; 1.24.0: 'aanvulling-1.24.0'; 1.23.0: 'aanvulling-1.23.0'; 1.22.0: 'aanvulling-1.22.0'; 1.21.0: 'aanvulling-1.21.0'; 1.19.3: 'aanvulling-1.19.3'; 1.19.0: 'aanvulling-1.19.0'; 1.17.0: 'aanvulling-1.17.0'; oude werkbestanden staan in aanvullen/ronde-*/; GB-0443 (ronde 6): 'aanvulling-2026-12-12'
 
 
 def main():
@@ -34,11 +34,22 @@ def main():
                      'jaar': b.get('jaar'), 'uitgave': b.get('uitgave'), 'doi': b.get('doi'), 'url': b.get('url'), 'licentie': b.get('licentie'), 'licentieUrl': b.get('licentieUrl'),
                      'bronvermelding': b.get('bronvermelding'), 'opmerking': b.get('opmerking')}
             bronnen.append({k: v for k, v in nieuw.items() if v not in (None, '')}); tmp[b['tmp_id']] = nid
+            if b.get('url'): url_naar_id[I.sleutel_url(b['url'])] = nid   # 1.31.0: dezelfde bron in meer gebieden (rijksmonumentenregister) maar één keer
         ref = lambda lijst: [{'id': tmp[r['id']], **({'pagina': str(r['pagina'])} if r.get('pagina') else {})} for r in (lijst or []) if r['id'] in tmp]
         for b in d.get('beweringen', []):
             nb = {'onderwerp': b['onderwerp'], 'status': b['status'], 'betrouwbaarheid': b['betrouwbaarheid'], 'tekst': b['tekst'], 'bronnen': ref(b['bronnen'])}
             if b.get('onzekerheid'): nb['onzekerheid'] = b['onzekerheid']
             p['beweringen'].append(nb)
+        for u in d.get('bewering_bijwerken', []):   # 1.31.0: een bestaande AMK-bewering en -vindplaats aanvullen met het rijksmonument (tekst, extra bron, opmerking)
+            for a in u['amk']:
+                for b in p['beweringen']:
+                    if any(r.get('pagina') == f'AMK-{a}' for r in b.get('bronnen', [])) and not any(r.get('pagina') == u['bron']['pagina'] for r in b['bronnen']):
+                        b['tekst'] = b['tekst'].rstrip() + u['tekst']
+                        b['bronnen'] += ref([u['bron']])
+                for f in vps['features']:
+                    q = f['properties']
+                    if q['gebied_id'] == p['id'] and any(r.get('pagina') == f'AMK-{a}' for r in q.get('ligging', {}).get('bronnen', [])) and u['opmerking'] not in (q.get('opmerking') or ''):
+                        q['opmerking'] = ((q.get('opmerking') or '').rstrip() + ' ' + u['opmerking']).strip()
         for x in d.get('perioden', []):
             np_ = {'periode': x['periode'], 'cultuur': x.get('cultuur'), 'status': x['status'], 'betrouwbaarheid': x['betrouwbaarheid'], 'bronnen': ref(x['bronnen'])}
             if x.get('opmerking'): np_['opmerking'] = x['opmerking']
@@ -82,7 +93,7 @@ def main():
                              'omschrijving': x['omschrijving'], 'onzekerheid': x.get('onzekerheid'), 'registratie': 'voorbeeld'})
         p.setdefault('verdieping', []).append(MARKER)
         log.append({'datum': I.VANDAAG, 'door': 'Claude (bronnenonderzoek fase 3)', 'object': p['id'],
-                    'toelichting': f"Aanvulling {p['naam']}: {len(d.get('vindplaatsen', []))} vindplaats, {len(d.get('vondsten', []))} vondsten uit een extra bron; citaten gecontroleerd tegen de bron."})
+                    'toelichting': f"Aanvulling {p['naam']}: {len(d.get('vindplaatsen', []))} vindplaats, {len(d.get('vondsten', []))} vondsten uit een extra bron; citaten gecontroleerd tegen de bron." + (f" {len(d['bewering_bijwerken'])} bestaande AMK-beschrijving(en) aangevuld met het rijksmonument." if d.get('bewering_bijwerken') else '')})
         print('aangevuld:', p['id'], p['naam'])
     I.bewaar('gebieden.geojson', geb); I.bewaar('bronnen.json', bronnen); I.bewaar('vindplaatsen.geojson', vps)
     I.bewaar('vondsten.json', vondsten); I.bewaar('wijzigingen.json', log)

@@ -105,6 +105,18 @@ def rij_in_tekst(delen, nt):
 
 AMK_URL = 'https://data.overheid.nl/dataset/80257-archeologische-monumenten-kaart--2014-'
 AMKCACHE = {}
+RM_URL = 'https://data.overheid.nl/dataset/81129-rijksmonumenten'
+RMCACHE = {}
+
+
+def rm_norm(pagina):
+    """Genormaliseerde registeromschrijving en titel van een archeologisch rijksmonument 'RM-<nummer>' (rijksmonumenten.py haal)."""
+    m = re.match(r'RM-(\d+)$', str(pagina or ''))
+    if not m: return None
+    if not RMCACHE:
+        for k, v in json.load(open('/root/gisdata/steentijd/rijksmonumenten/register.json')).items():
+            RMCACHE[k] = norm(' '.join(str(v.get(x) or '') for x in ('omschrijving', 'titel')))
+    return RMCACHE.get(m.group(1))
 
 
 def amk_norm(pagina):
@@ -128,6 +140,7 @@ def hoofd():
             overgeslagen.append(os.path.relpath(fn, sys.argv[1])); continue
         b = {x['tmp_id']: x for x in d['bronnen']}
         items = [('bew', x) for x in d.get('beweringen', [])] + [('vondst', x) for x in d.get('vondsten', [])]
+        items += [('rm-bijwerking', {'citaat': u['citaat'], 'bronnen': [{'id': u['bron']['id'], 'pagina': u['bron']['pagina']}], 'tekst': u['tekst']}) for u in d.get('bewering_bijwerken', [])]
         # liggingscitaten van vindplaatsen (sinds 1.17.0 ook gecontroleerd)
         for v in d.get('vindplaatsen', []):
             L = v.get('ligging') or {}
@@ -149,6 +162,12 @@ def hoofd():
                 for r in x.get('bronnen', []):
                     br = b.get(r['id'])
                     if not br or not br.get('url'): continue
+                    if br['url'] == RM_URL:   # Rijksmonumentenregister: alleen de omschrijving van het genoemde monument
+                        if layout: continue
+                        nt = rm_norm(r.get('pagina'))
+                        if nt is None: gevonden = gevonden or 'onbereikbaar'; continue
+                        if delen and all(norm(p)[:60] in nt for p in delen): gevonden = 'ok'; break
+                        gevonden = 'NIET GEVONDEN'; continue
                     if br['url'] == AMK_URL:   # AMK 2014: alleen de tekst van het genoemde terrein
                         if layout: continue
                         nt = amk_norm(r.get('pagina'))
