@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.29.1';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.30.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -14,6 +14,7 @@ const OPSLAG = 'steentijdatlas.filters.v1';
 // iconen: Lucide (ISC-licentie), inline
 const svg = (d, n = 20) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICO = {
+  reset: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>', // Lucide rotate-ccw
   terug: svg('<path d="m15 18-6-6 6-6"/>', 24),
   sluit: svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 22),
   pin: svg('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>', 18),
@@ -179,6 +180,17 @@ function maakKaart() {
     return d;
   } });
   new Bron({ position: 'bottomleft' }).addTo(kaart);
+  // 1.30.0: resetknop, zoals in Detect: alles terug naar de begintoestand, een paar seconden ongedaan te maken
+  const Reset = L.Control.extend({ onAdd() {
+    const d = L.DomUtil.create('div', 'leaflet-control resetknop-houder');
+    d.innerHTML = `<button type="button" class="resetknop" id="resetknop" title="Kaart terugzetten" aria-label="Kaart terugzetten naar de begintoestand">${ICO.reset}</button>
+      <button type="button" class="reset-terug" id="reset-terug" hidden>Ongedaan maken</button>`;
+    L.DomEvent.disableClickPropagation(d);
+    d.querySelector('#resetknop').onclick = resetKaart;
+    d.querySelector('#reset-terug').onclick = resetOngedaan;
+    return d;
+  } });
+  new Reset({ position: 'bottomleft' }).addTo(kaart);
   kaart.on('click movestart', () => zetBronvermelding(false));
   window.__kaart = kaart; // voor de tests (kaart op een plek zetten)
   kaart.setView(START_CENTRUM, START_ZOOM, { animate: false });   // 1.21.0: dezelfde start als Detect (Utrecht, zoom 8); een deeplink gaat erboven
@@ -681,7 +693,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.29.1');
+    const modBelofte = archisModule || import('./archis.js?v=1.30.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -744,7 +756,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.29.1'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.30.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -802,6 +814,37 @@ function aantalFilters() {
 function zetFilterTellers() {
   const n = aantalFilters();
   document.querySelectorAll('[data-filtertel]').forEach(t => { t.textContent = n || ''; t.hidden = !n; });
+}
+// 1.30.0: resetknop. Zet kaart, filters, kaartlagen en de geopende plek terug zoals bij de eerste keer openen.
+// Licht/donker blijft (eigen keuze). Een paar seconden staat er "Ongedaan maken".
+let resetVorige = null, resetKlok = null;
+function kaartStand() { return { F: JSON.parse(JSON.stringify(F)), centrum: kaart.getCenter(), zoom: kaart.getZoom(), hash: huidig() }; }
+function zetKaartStand(st) {
+  const doel = st.F.thema || [];
+  [...themaLagen.keys()].filter(id => !doel.includes(id)).forEach(id => zetThema(id, false));
+  F = JSON.parse(JSON.stringify(st.F));
+  doel.forEach(id => zetThema(id, true));
+  F.thema = [...themaLagen.keys()];
+  zetBasislaag(F.basis);
+  const archisWil = F.archis !== false;
+  if (archisWil !== archisAan) zetArchis(archisWil, false);
+  bewaar();
+  if (legendaOpen) zetLegenda(false);
+  zetBronvermelding(false);
+  vervang(st.hash || 'kaart');
+  tekenGebieden();
+  kaart.setView(st.centrum, st.zoom, { animate: false });
+}
+function resetKaart() {
+  resetVorige = kaartStand();
+  sluitArchisKaartje(false);
+  zetKaartStand({ F: { ...standaardFilters(), cats: D.ruw.classificatie.categorieen.map(c => c.id) }, centrum: L.latLng(START_CENTRUM), zoom: START_ZOOM, hash: 'kaart' });
+  const t = document.getElementById('reset-terug'); t.hidden = false;
+  clearTimeout(resetKlok); resetKlok = setTimeout(() => { t.hidden = true; resetVorige = null; }, 6000);
+}
+function resetOngedaan() {
+  const t = document.getElementById('reset-terug'); t.hidden = true; clearTimeout(resetKlok);
+  if (resetVorige) { const st = resetVorige; resetVorige = null; zetKaartStand(st); }
 }
 function wisFilters() { const b = F.basis, bb = F.basisBewust, th = F.thema, vp = F.vindplaatsen; F = { ...standaardFilters(), cats: D.ruw.classificatie.categorieen.map(c => c.id), basis: b, basisBewust: bb, thema: th, vindplaatsen: vp }; bewaar(); tekenGebieden(); }
 

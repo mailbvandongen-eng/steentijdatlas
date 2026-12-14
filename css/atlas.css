@@ -425,6 +425,14 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
   .werk.bron-open .leaflet-control-scale{visibility:hidden}
 }
 
+/* 1.30.0: resetknop linksonder (zoals Detect), met even "Ongedaan maken" ernaast */
+.resetknop-houder{position:relative;margin:0 0 10px max(10px,env(safe-area-inset-left))!important;clear:both}
+.resetknop{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:var(--schaduw);cursor:pointer}
+.resetknop:active{transform:scale(.94)}
+.reset-terug{position:absolute;left:54px;top:50%;transform:translateY(-50%);min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);font:600 14px/1 system-ui,sans-serif;white-space:nowrap;box-shadow:var(--schaduw);cursor:pointer}
+.reset-terug[hidden]{display:none}
+@media (max-width:800px){ .werk.kaartje-open .resetknop-houder{display:none!important} }
+
 
 
 /* 1.10.0 Esri: Leaflet telt tegelranden op (plus-lighter); bij halve zoomstappen geeft dat lichte naden. Gewoon over elkaar leggen,

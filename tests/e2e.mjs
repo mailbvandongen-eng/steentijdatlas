@@ -877,6 +877,32 @@ for (const [naam, profiel] of PROFIELEN) {
     ok(await pg.locator('#bronknop').isVisible(), '1.9.1: kaartje dicht: ©-knopje weer zichtbaar');
   }
 
+  // 1.30.0: resetknop linksonder (zoals Detect): alles terug naar de begintoestand, een paar seconden ongedaan te maken
+  {
+    const bewaard = await pg.evaluate(() => localStorage.getItem('steentijdatlas.filters.v1'));
+    const pr = await ctx.newPage(); await pr.goto(BASIS + 'index.html#kaart'); await pr.waitForSelector('#kaartvlak .speld, #kaartvlak .kgroep'); await pr.waitForTimeout(800);
+    await pr.evaluate(() => { location.hash = 'lagen'; }); await pr.waitForTimeout(300);
+    await pr.check('input[name=thema][value=geomorfologie]'); await pr.waitForTimeout(200);
+    await pr.evaluate(() => { location.hash = 'kaart'; }); await pr.waitForTimeout(300);
+    await pr.evaluate(() => { const f = JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')); f.perioden = ['meso']; localStorage.setItem('steentijdatlas.filters.v1', JSON.stringify(f)); window.__kaart.setView([52.3, 6.6], 12, { animate: false }); });
+    await pr.waitForTimeout(300);
+    const r = await pr.locator('#resetknop').boundingBox();
+    ok(r && r.width >= 44 && r.height >= 44, '1.30.0: resetknop zichtbaar en ≥ 44 px');
+    await pr.click('#resetknop'); await pr.waitForTimeout(400);
+    const na = await pr.evaluate(() => ({ f: JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')), kv: { ...document.getElementById('kaartvlak').dataset }, h: location.hash, thema: document.documentElement.dataset.theme }));
+    ok(na.kv.zoom === '8' && na.kv.centrum === '52.0907,5.1214', '1.30.0: reset zet de kaart terug op heel Nederland (Utrecht, zoom 8)');
+    ok(na.f.thema.length === 0 && na.f.perioden.length === 0, '1.30.0: reset zet kaartlagen en filters terug');
+    ok(na.h === '#kaart', '1.30.0: reset sluit een geopend gebied of kaartje');
+    ok(await pr.locator('#reset-terug').isVisible(), '1.30.0: na reset staat er Ongedaan maken');
+    await pr.click('#reset-terug'); await pr.waitForTimeout(400);
+    const terug = await pr.evaluate(() => ({ f: JSON.parse(localStorage.getItem('steentijdatlas.filters.v1')), kv: { ...document.getElementById('kaartvlak').dataset } }));
+    ok(terug.kv.zoom === '12' && terug.f.thema.includes('geomorfologie'), '1.30.0: Ongedaan maken zet kaart en lagen terug');
+    await pr.click('#resetknop'); await pr.waitForTimeout(6500);
+    ok(!(await pr.locator('#reset-terug').isVisible()), '1.30.0: Ongedaan maken verdwijnt na een paar seconden');
+    await pr.close();
+    await pg.evaluate(v => { if (v === null) localStorage.removeItem('steentijdatlas.filters.v1'); else localStorage.setItem('steentijdatlas.filters.v1', v); }, bewaard);
+  }
+
   // naam van een speld vlak bij de rechterrand: niet achter de kaartknoppen
   const vak = await pg.locator('#kaartvlak').evaluate(e => e.getBoundingClientRect().width);
   // pak de speld die het dichtst bij het midden staat en sleep de kaart tot hij onder de kaartknoppen rechts staat

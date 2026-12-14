@@ -1,5 +1,9 @@
 # Changelog Steentijdatlas
 
+## 1.30.0 — 14 december 2026: resetknop
+- **Wat (Bob: "ik mis een resetknop zoals in Detect"):** ronde knop linksonder op de kaart (Lucide rotate-ccw, 44 px, boven het ©-knopje). Eén tik: lichtgrijze kaart, standaardfilters (zoals `wisFilters`, ook vindplaatsen aan), alle themalagen uit, ARCHIS steentijd weer volgens de standaard (aan, `F.archis` gewist), legenda/bronvermelding/kaartje dicht, kaart op `START_CENTRUM`/`START_ZOOM`. Licht/donker blijft. Zes seconden "Ongedaan maken" ernaast: zet filters, lagen, kaartbeeld en adres terug (`kaartStand`/`zetKaartStand` in js/app.js).
+- **Getest:** e2e (eigen tabblad, opgeslagen stand daarna terug): knop ≥ 44 px, kaart terug op Utrecht zoom 8, lagen en filters terug, kaartje dicht, Ongedaan maken werkt en verdwijnt; hele suite groen. Licht en donker op iPhone-formaat bekeken.
+
 ## 1.29.1 — 14 december 2026: rustige, leesbare kaart (reparatie)
 - **Aanleiding:** na fase 4 was de kaart bij zoom 12 (Drenthe bij Eext, iPhone 13) onleesbaar druk: namen over elkaar en buiten beeld, honderden blauwe ARCHIS-stippen en groene vindplaats-stippen over gebiedsvlakken in vijf kleuren. Bobs uitgangspunt sinds 1.2.0 is een rustige kaart. Geen gegevens weggehaald: alleen hoe en wanneer ze getekend worden.
 - **Namen met botsingsdetectie** (`plaatsLabels()` in js/app.js): een naam staat alleen als hij past. Voorrang: gekozen gebied, dan sterkste bewijs (A boven B, C, O), dan grootste gebied. Een naam komt rechts van de speld, past dat niet dan links, anders blijft hij weg. Hij botst niet met een al geplaatste naam, een speld, een groepsspeld of een kaartknop/zoekbalk/kaartje en steekt niet buiten beeld (breedte gemeten met canvas). Kleinere gebieden pas bij hoger zoom (`naamZoom`: diagonaal ≥ 4 km zoom 9, ≥ 2 km 10, ≥ 1 km 11, ≥ 500 m 12, kleiner 13). Het gekozen gebied heeft altijd zijn naam (te lang: afgekort met …, aan de kant met de meeste ruimte).

@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.30.0',
+    date: '2026-12-14',
+    title: 'Resetknop',
+    notes: [
+      'Linksonder op de kaart staat een resetknop, net als in Detect. Eén tik zet alles terug zoals bij de eerste keer openen: lichtgrijze kaart, alle filters uit, extra kaartlagen uit, heel Nederland in beeld.',
+      'Licht of donker blijft zoals je het had gekozen.',
+      'Per ongeluk getikt? Een paar seconden staat er Ongedaan maken naast de knop.',
+    ],
+  },
+  {
     version: '1.29.1',
     date: '2026-12-14',
     title: 'Rustigere kaart',
