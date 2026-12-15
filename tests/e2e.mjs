@@ -1731,6 +1731,68 @@ const museaKlein = JSON.parse(await readFile(join(ROOT, 'data/musea-gebieden.jso
 }
 
 
+// 1.37.0: museumfoto's als kleine plaatjes
+console.log('\n— Museumfoto\'s (iPhone 13)');
+{
+  ok(museaKlein.groepen.every((k, i) => k[3] === musea.groepen[i].o.filter(o => o[6] && o[7] >= 0).length), '1.37.0: musea-gebieden.json heeft per groep het aantal voorwerpen met vrije foto');
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  const [gid, lijst] = Object.entries(museaKlein.gebieden).find(([, l]) => l.some(([i]) => museaKlein.groepen[i][3] > 8));
+  const verwacht = lijst.reduce((t, [i]) => t + Math.min(8, museaKlein.groepen[i][3]), 0);
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => /api\.europeana\.eu\/thumbnail/.test(r.request().url()) ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG }) : r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  await pg.goto(BASIS + 'index.html#gebied-' + gid);
+  await pg.waitForSelector('#museumblok h2', { timeout: 15000 });
+  await pg.locator('#museumblok').scrollIntoViewIfNeeded();
+  await pg.waitForFunction(n => document.querySelectorAll('#museumblok .mus-thumb img').length === n, verwacht, { timeout: 15000 });
+  ok(true, `1.37.0: gebiedspagina ${gid}: ${verwacht} foto's in het blok (hoogstens 8 per plaats)`);
+  const maten = await pg.$$eval('#museumblok .mus-thumb', els => els.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  ok(maten.every(([w, h]) => w === 72 && h === 72), '1.37.0: elke foto heeft een vaste maat van 72 x 72 px');
+  ok(await pg.$$eval('#museumblok .mus-thumb img', els => els.every(i => i.loading === 'lazy' && getComputedStyle(i).objectFit === 'cover')), '1.37.0: foto\'s laden lui en worden vierkant bijgesneden');
+  ok(await pg.locator('#museumblok .mus-foto').count() === 0, '1.37.0: geen lege vakken in de fotorijen');
+  ok(await pg.locator('#museumblok .mus-meer').count() >= 1 && /Foto's: Europeana/.test(await pg.locator('#museumblok').textContent()), '1.37.0: "meer" en de naamsvermelding staan er');
+  ok((await pg.locator('#museumblok .mus-thumb').first().getAttribute('title') || '').length > 0, '1.37.0: foto heeft een naam (title)');
+  const [pi, n0] = (await pg.locator('#museumblok .mus-thumb').first().getAttribute('href')).slice(8).split('-').map(Number);
+  await pg.locator('#museumblok .mus-thumb').first().click();
+  await pg.waitForSelector('.mus-item', { timeout: 8000 });
+  ok((await pg.evaluate(() => location.hash)) === `#museum-${pi}-${n0}` && await pg.locator(`#mus-o${n0}.mus-merk`).count() === 1, '1.37.0: tik op een foto opent het voorwerp op de museumpagina (gemarkeerd)');
+  const fm = await pg.locator('.mus-item .mus-foto').first().boundingBox();
+  ok(Math.round(fm.width) === 96 && Math.round(fm.height) === 96, '1.37.0: foto\'s op de museumpagina zijn 96 px');
+  await pg.goBack(); await pg.waitForSelector('#museumblok .mus-thumb', { timeout: 8000 });
+  ok(true, '1.37.0: terugknop brengt je terug naar de gebiedspagina met foto\'s');
+  // donker
+  await pg.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  const kl = await pg.$eval('#museumblok .mus-thumb', e => getComputedStyle(e).backgroundColor);
+  ok(kl && kl !== 'rgba(0, 0, 0, 0)', '1.37.0: foto-vak heeft ook in donker een achtergrond');
+  // kaartje op de kaart
+  await pg.close(); const pk = await ctx.newPage(); pk.on('pageerror', e => pf.push(e.message));
+  await pk.goto(BASIS + 'index.html#lagen'); await pk.waitForSelector('#extra-musea'); await pk.check('#extra-musea');
+  await pk.waitForFunction(k => document.querySelectorAll('path.mus-punt').length >= k, musea.groepen.length, { timeout: 15000 });
+  await pk.click('#klaar'); await pk.waitForSelector('#kaartvlak');
+  const gi = musea.groepen.findIndex(g => g.k === 'p' && g.o.filter(o => o[6] && o[7] >= 0).length > 10);
+  await pk.locator('path.mus-tik').nth(gi).dispatchEvent('click');
+  await pk.waitForSelector('#kaartje .mus-kaartje', { timeout: 8000 });
+  await pk.waitForFunction(() => document.querySelectorAll('#kaartje .mus-thumb img').length === 4, null, { timeout: 8000 });
+  const km = await pk.$$eval('#kaartje .mus-thumb', els => els.map(e => Math.round(e.getBoundingClientRect().width)));
+  ok(km.length === 4 && km.every(w => w === 64), '1.37.0: kaartje heeft vier kleine foto\'s van 64 px');
+  await pk.locator('#kaartje .mus-thumb').nth(1).click();
+  await pk.waitForSelector(`#mus-o1.mus-merk`, { timeout: 8000 }).catch(() => {});
+  ok(/^#museum-\d+-\d+$/.test(await pk.evaluate(() => location.hash)), '1.37.0: tik op een foto in het kaartje opent het voorwerp');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+  // offline: rij verbergt ontbrekende foto's, geen lege vakken
+  const c2 = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await c2.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const p2 = await c2.newPage(); const f2 = []; p2.on('pageerror', e => f2.push(e.message));
+  await p2.goto(BASIS + 'index.html#gebied-' + gid);
+  await p2.waitForSelector('#museumblok .mus-rijvak', { timeout: 15000 });
+  await p2.locator('#museumblok').scrollIntoViewIfNeeded();
+  await p2.waitForFunction(() => document.querySelectorAll('#museumblok .mus-thumb').length === 0 && document.querySelectorAll('#museumblok .mus-rij').length === 0, null, { timeout: 15000 });
+  ok(f2.length === 0, '1.37.0: zonder verbinding verdwijnen de foto\'s met hun vak uit de rij (geen scriptfout)');
+  await c2.close();
+}
+
 // 1.34.0: literatuur uit open reeksen
 console.log('\n— Literatuur (iPhone 13)');
 {

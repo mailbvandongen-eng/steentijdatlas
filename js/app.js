@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.36.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.37.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -695,7 +695,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.36.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.37.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -775,7 +775,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.36.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.37.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -808,9 +808,9 @@ function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) z
 // Twee kaartlagen, standaard uit; code (js/amkextra.js, js/onderzocht.js) en gegevens worden pas opgehaald als je de laag aanzet
 // (of, bij een eerdere bewuste keuze, kort na het eerste beeld). Kaartje of popup hergebruikt `kiesKust`.
 const EXTRA = {
-  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.36.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
-  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.36.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
-  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.36.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
+  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.37.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
+  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.37.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
+  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.37.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
 };
 const extraLaag = {}, extraData = {}, extraMod = {};
 async function zetExtra(soort, aan, bewust = true) {
@@ -990,7 +990,7 @@ function route(alleenOpnieuw = false) {
     if (soort === 'gebied') toonGebied(h.slice(7));
     else if (soort === 'gebieden') toonLijst('lijst');
     else if (soort === 'zoeken') toonLijst('zoek');
-    else if (soort === 'museum') toonMuseum(+h.slice(7));
+    else if (soort === 'museum') toonMuseum(...h.slice(7).split('-').map(Number));
     else if (soort === 'bronnen') toonBronnen(h.startsWith('bron-') ? h.slice(5) : null);
     else if (soort === 'over') toonOver();
     else if (soort === 'filters') toonFilters();
@@ -1402,23 +1402,34 @@ async function museumBlok(id) {
     const el = document.querySelector('#museumblok');
     if (!lijst || !el || el.dataset.gebied !== id) return;
     const m = await (extraMod.musea ||= EXTRA.musea.mod());
-    if (document.querySelector('#museumblok')?.dataset.gebied === id) el.innerHTML = m.gebiedBlok(k, lijst);
+    if (document.querySelector('#museumblok')?.dataset.gebied !== id) return;
+    el.innerHTML = m.gebiedBlok(k, lijst);
+    // 1.37.0: foto's pas laden als het blok in beeld komt (eerst het grote bestand, dan de miniaturen, die zelf lui laden)
+    if (!el.querySelector('.mus-rijvak')) return;
+    const vul = async () => {
+      try {
+        const d = extraData.musea ||= await fetch(EXTRA.musea.url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+        if (document.querySelector('#museumblok')?.dataset.gebied === id) m.vulFotos(d, el);
+      } catch { delete extraData.musea; }
+    };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); vul(); } }, { rootMargin: '200px' }); io.observe(el); } else vul();
   } catch { museaKlein = null; }
 }
 // 1.33.0: lijst met voorwerpen van één plaats (#museum-<groep>)
-async function toonMuseum(i) {
+async function toonMuseum(i, voorwerp = -1) {
   zetInhoud(`${paginakop()}<p class="leeg">Museumvondsten laden …</p>`, 'museum');
   try {
     const [m, d] = await Promise.all([extraMod.musea ||= EXTRA.musea.mod(), extraData.musea ||= fetch(EXTRA.musea.url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })]);
     extraData.musea = d;
-    if (huidig() !== 'museum-' + i) return;
+    if (!huidig().startsWith('museum-' + i)) return;
     if (!d.groepen[i]) return zetInhoud(`${paginakop()}<p class="leeg">Deze plaats staat niet bij de museumvondsten.</p>`, 'museum');
-    let tot = m.PER_PAGINA;
+    let tot = Math.max(m.PER_PAGINA, voorwerp + 1);
     const teken = () => {
       zetInhoud(`${paginakop()}${m.paginaHtml(d, i, tot)}`, 'museum');
       const meer = $('#mus-meer'); if (meer) meer.onclick = () => { const y = inhoud.scrollTop; tot += 60; teken(); inhoud.scrollTop = y; };
     };
     teken();
+    if (voorwerp >= 0) { const li = $('#mus-o' + voorwerp); if (li) { li.classList.add('mus-merk'); li.scrollIntoView({ block: 'center' }); } }
   } catch { delete extraData.musea; zetInhoud(`${paginakop()}<p class="leeg">De museumvondsten laden nu niet. Probeer het later opnieuw.</p>`, 'museum'); }
 }
 // ---------- bronnenregister ----------

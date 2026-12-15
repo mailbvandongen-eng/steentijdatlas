@@ -492,11 +492,16 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .legenda .mus-sym.open{background:transparent;border-style:dashed}
 .mus-kaartje small{display:block}.mus-kaartje .kaartje-kop{flex-wrap:wrap}
 .mus-badge{background:color-mix(in srgb,var(--museum) 14%,var(--bg));border:1px solid var(--museum);color:var(--ink);white-space:normal}
-.mus-rij{display:flex;gap:8px;margin:6px 0}.mus-rij .mus-foto{width:64px;height:64px}
+.mus-rij{display:grid;grid-template-columns:repeat(auto-fill,72px);gap:8px;margin:8px 0;justify-content:start}.mus-rij.klein{grid-template-columns:repeat(4,64px)}
+.mus-thumb{display:block;width:72px;height:72px;border-radius:8px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}.mus-rij.klein .mus-thumb{width:64px;height:64px}
+.mus-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.mus-rijvak{display:block;min-height:0}.mus-rijvak[data-n]:not([data-n="0"]){min-height:80px}.mus-rijvak[data-n="5"],.mus-rijvak[data-n="6"],.mus-rijvak[data-n="7"],.mus-rijvak[data-n="8"]{min-height:160px}
+.mus-meer{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.mus-merk{outline:2px solid var(--museum)}
 .kaartje-vast:has(.mus-kaartje){max-height:62vh;overflow-y:auto}
 .mus-lijst{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
 .mus-item{display:flex;gap:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--bg))}
-.mus-foto{flex:none;width:88px;height:88px;border-radius:8px;background:var(--soft);overflow:hidden;display:block}
+.mus-foto{flex:none;width:96px;height:96px;border-radius:8px;background:var(--soft);overflow:hidden;display:block}
 .mus-foto img{width:100%;height:100%;object-fit:cover;display:block}.mus-foto.leeg{border:1px dashed var(--line)}
 .mus-tekst{min-width:0}.mus-tekst small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.mus-tekst .mus-bv{font-size:12px}
 .mus-type{color:var(--muted)}.mus-link{display:inline-block;margin-top:6px;min-height:44px;line-height:44px}

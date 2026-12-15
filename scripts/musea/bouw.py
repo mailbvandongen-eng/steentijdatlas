@@ -84,7 +84,7 @@ def main():
            'gebieden': {k: v for k, v in sorted(koppel.items())}}
     json.dump(uit, open(UIT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # klein bestand voor de gebiedspagina: groepen (naam, soort, aantal) en per gebied de nabije groepen met afstand in m
-    klein = {'bron': bron, 'groepen': [[g['n'], g['k'], len(g['o'])] for g in gl], 'gebieden': uit['gebieden'], 'telling': dict(tel)}
+    klein = {'bron': bron, 'groepen': [[g['n'], g['k'], len(g['o']), sum(1 for o in g['o'] if o[6] and o[7] >= 0)] for g in gl], 'gebieden': uit['gebieden'], 'telling': dict(tel)}
     json.dump(klein, open(os.path.join(REPO, 'data', 'musea-gebieden.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps(dict(tel), ensure_ascii=False, indent=1)); print(len(gl), 'groepen;', os.path.getsize(UIT) // 1024, 'KB')
 

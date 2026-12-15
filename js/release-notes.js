@@ -2,6 +2,15 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.37.0',
+    date: '2026-12-15',
+    title: 'Museumfoto\'s als kleine plaatjes',
+    notes: [
+      'Bij museumvondsten zie je nu kleine foto\'s. Op de gebiedspagina staat een rijtje bij elke plaats. In het kaartje op de kaart staan er vier. Tik op een foto om het voorwerp te zien.',
+      'Voorwerpen zonder vrije foto staan niet in de rij. De foto\'s worden pas geladen als je ze bekijkt.',
+    ],
+  },
+  {
     version: '1.36.0',
     date: '2026-12-15',
     title: 'Meldingen na 2015 uit rapporten, en controle van Bakker 1982',

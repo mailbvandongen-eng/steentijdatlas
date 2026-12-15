@@ -1,4 +1,6 @@
-# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.36.0)
+# Wat werkt en wat ontbreekt (stand 15 december 2026, versie 1.37.0)
+
+**Nieuw in 1.37.0:** museumfoto's als kleine plaatjes: raster van 72 px-foto's per plaats in het blok "Museumvondsten uit de omgeving" (lui, vaste maat, hoogstens 8 + "+N meer"), vier foto's in het kaartje, foto's van 96 px op de museumpagina; tik op een foto opent `#museum-<groep>-<nr>`. Geen lege vakken in de rijen. Niet getest op een echte iPhone.
 
 **Nieuw in 1.36.0:** steentijdmeldingen na 2015 uit DANS-rapportbijlagen (oogst-dans: 323 met RD). Van de 22 echt nieuwe zijn er 9 opgenomen als aparte bron in de ARCHIS-laag (oranje punt, zaaknummer, rapport, pdf-pagina en tabelregel) en 13 afgewezen na het nalopen van de rapporttekst (steentijd uit een buurrij, verwachting in plaats van vondst, drie verschillende coördinaten, enz.). Van de 238 vermoedelijke dubbelen kregen 41 (bij 39 meldingen) het zaaknummer uit het rapport als tweede bron (≤ 50 m, zelfde periode en soort in dezelfde tabelregel; 3 vindplaatsen, 36 meldingen in de laag), 197 niets (alleen geteld); geen nieuwe punten voor de dubbelen. Ook gecontroleerd: de 14 punten uit Bakker 1982 (stelsel is RD, alle punten binnen 0,9 km van de plek met dezelfde naam, alle 14 gehouden; Hazendonk ligt 0,8 km van AMK 786, niet 4 km). Niet gedaan: de 5.745 meldingen zonder coördinaat; rijen die in het rapport over meer pdf-regels lopen.
 
