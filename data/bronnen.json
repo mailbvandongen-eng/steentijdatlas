@@ -2281,5 +2281,31 @@
   "licentieUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.nl",
   "bronvermelding": "Provincie Flevoland, Provinciaal archeologisch beleidskaart (Archeologische Monumentenkaart Flevoland 2023), CC0 1.0",
   "opmerking": "Open WFS van de provincie; de atlas gebruikt de omtrek en de velden van de kaart. Wat er is gevonden staat niet in de kaart. Paginaverwijzing FL-<id> is het object-ID in de WFS (ca_amk_flevoland_2023.<nr>)."
+ },
+ {
+  "id": "B-202",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "T. Bongers & E.M. Arler & N. Schuurmans & S. Rumping & J. de Moor",
+  "titel": "HOOG WATER BESCHERMINGS PROGRAMMA (HWBP) VIERWAARDEN , DEELGEBIED VENLO VELDEN , GEMEENTE VENLO",
+  "jaar": 2024,
+  "uitgave": "DANS Data Station Archeologie",
+  "doi": "10.17026/AR/WGNG2K",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/3255800",
+  "licentie": "CC-BY-4.0",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Bijlage of overzicht met ARCHIS-meldingen en RD-coördinaten (scripts/dans/bouw.py)."
+ },
+ {
+  "id": "B-203",
+  "type": "onderzoeksrapport",
+  "betrouwbaarheid": "hoog",
+  "auteurs": "A.G.J. Hullegie & S. De Graaf",
+  "titel": "Bureauonderzoek en inventariserend veldonderzoek (BO en IVO-O) Oosterwolde, Langekamp Gemeente Ooststellingwerf (FR)",
+  "jaar": 2023,
+  "uitgave": "DANS Data Station Archeologie",
+  "doi": "10.17026/AR/A3NW4M",
+  "url": "https://archaeology.datastations.nl/api/access/datafile/5426364",
+  "licentie": "CC-BY-SA-4.0",
+  "opmerking": "Paginanummers zijn pdf-pagina's. Bijlage of overzicht met ARCHIS-meldingen en RD-coördinaten (scripts/dans/bouw.py)."
  }
 ]

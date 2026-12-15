@@ -2,7 +2,7 @@
 // Indeling (1.3.0): telefoon = kaart over het hele scherm óf een volledige pagina, met een tabbalk onderin.
 // Geen schuivende of overlappende vensters. Desktop/iPad: pagina als vast zijpaneel naast de kaart.
 // 1.4.0: eerst het kernbestand (stippen), daarna de begrenzingen op de achtergrond (vlakkenLaden).
-import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.35.0';
+import { laadRuweData, laadBijlagen, laadVlakken, laadDetails, indexeer, vondstenVanGebied, hoofdstatus, periodenVanGebied, esc, bronKort, labelTabellen } from './data.js?v=1.36.0';
 
 {
 const $ = s => document.querySelector(s);
@@ -564,7 +564,8 @@ function archisDubbel(i) {
   if (!F.vindplaatsen) return false;
   if (!vpPerMelding && D.ruw.vindplaatsen?.features?.length) { vpPerMelding = new Map(); for (const vp of D.ruw.vindplaatsen.features) { const m = /ARCHIS-([12])-waarneming (\d+)/.exec(vp.properties.naam); if (m) vpPerMelding.set(m[1] + '-' + m[2], vp); } }
   if (!vpPerMelding) return false;
-  const vp = vpPerMelding.get((archisData.b[i] ? 2 : 1) + '-' + archisData.nr[i]);
+  const bt = archisData.b[i]; if (bt === 2) return false;   // een rapportbijlage-melding (1.36.0) heeft geen ARCHIS-1/2-nummer
+  const vp = vpPerMelding.get(((bt === 1 || bt === 4) ? 2 : 1) + '-' + archisData.nr[i]);
   return !!vp && opKaart(vp) && vpZichtbaar(vp) && (kaart.getZoom() >= VP_ZOOM || vp.properties.gebied_id === geselecteerd || vp.properties.id === vpGeselecteerd);
 }
 let vpGeselecteerd = null, vpDeel = null; // vpDeel: welk punt van een MultiPoint-vindplaats is aangetikt (0-gebaseerd); null = geen enkel (alle punten even licht)
@@ -679,7 +680,7 @@ function archisStart() {
   zetArchis(true, false);
 }
 let archisRuw = null, archisLaag = null, archisData = null, archisModule = null, archisAan = false, archisPopup = null;
-const ARCHIS_BRON = { A1: ['ARCHIS 1 (stand 2002, Brandt & Wiemer)', 'CC BY-SA 4.0', 'https://doi.org/10.17026/DANS-ZAT-AZ7M'], A2: ['ARCHIS 2 (RCE, 2002–2015)', 'CC0 1.0', 'https://doi.org/10.17026/DANS-Z59-VTS9'] };
+const ARCHIS_BRON = { A1: ['ARCHIS 1 (stand 2002, Brandt & Wiemer)', 'CC BY-SA 4.0', 'https://doi.org/10.17026/DANS-ZAT-AZ7M'], A2: ['ARCHIS 2 (RCE, 2002–2015)', 'CC0 1.0', 'https://doi.org/10.17026/DANS-Z59-VTS9'], R: ['DANS-rapportbijlage (ARCHIS 3-zaaknummer, na 2015)', '', ''] };
 async function zetArchis(aan, bewust = true) {
   archisAan = aan;
   if (bewust) { F.archis = aan; bewaar(); } // alleen een keuze van de gebruiker wordt onthouden
@@ -694,7 +695,7 @@ async function zetArchis(aan, bewust = true) {
   try {
     // 1.24.0: code en gegevens tegelijk ophalen (voorheen na elkaar)
     const ruwBelofte = archisData ? null : (archisRuw || fetch('data/archis-steentijd.json', { cache: 'no-cache' })); archisRuw = null;
-    const modBelofte = archisModule || import('./archis.js?v=1.35.0');
+    const modBelofte = archisModule || import('./archis.js?v=1.36.0');
     const dataBelofte = archisData || modBelofte.then(m => m.laadArchis(ruwBelofte));
     archisModule = await modBelofte;
     archisData = await dataBelofte;
@@ -708,31 +709,48 @@ async function zetArchis(aan, bewust = true) {
     if (bewust) { toonMelding('archis', 'De laag ARCHIS steentijd laadt nu niet. Probeer het later opnieuw.'); const k = document.getElementById('archis'); if (k) k.checked = false; }
   }
 }
-function archisKaartjeHtml(i) {
+function archisKaartjeHtml(i, dans = null) {
   const b = archisModule.beschrijf(archisData, i, id => D.vondsttype.get(id)?.naam);
   const bron = ARCHIS_BRON[b.bron], g = b.gebied && D.gebied.get(b.gebied);
   const nr = String(b.nummer);
+  const rap = k => dans?.rapporten?.[k], doi = r => r ? `https://doi.org/${r.doi}` : '', kort = t => (t || 'rapport').length > 60 ? t.slice(0, 58).trim() + '…' : t;
+  if (b.bron === 'R') {   // 1.36.0: melding uit een DANS-rapportbijlage (ARCHIS 3-zaaknummer, na 2015); eigen bron, eigen kleur
+    const z = dans?.nieuw?.find(x => x.k === b.sleutel), r = z && rap(z.rap);
+    const cit = z && (z.cit.length > 150 ? z.cit.slice(0, 148).trim() + '…' : z.cit);
+    return `<div class="kaartje-link vp-kaartje archis-kaartje" style="--c:var(--archis-r)">
+      <span class="kaartje-kop"><b>Zaaknummer ${esc(z?.zaak || '')}</b><span class="badge st-O" title="Melding uit een rapportbijlage (ARCHIS 3, na 2015); de vondsten zelf zijn niet opnieuw bekeken">Rapport</span></span>
+      <small>${esc(b.perioden.slice(0, 3).join('; ') || 'Periode niet bekend')}</small>
+      <small class="vp-typen">${esc(b.soorten.join(' · ') || (z?.wat ? 'Soort vondst: ' + z.wat : 'Soort vondst niet bekend'))}</small>
+      ${z ? `<small class="vp-ligging">${ICO.pin}<span>Ligging zoals in de tabel (RD) · <a href="${esc(doi(r))}" target="_blank" rel="noopener">${esc(kort(r?.titel))}</a>${r?.jaar ? ` (${esc(r.jaar)})` : ''}, pdf-p. ${esc(z.pag)}</span></small>
+      <small class="vp-citaat">Tabelregel: „${esc(cit)}”</small>` : '<small class="vp-ligging">Gegevens laden…</small>'}
+      ${g ? `<a class="kaartje-meer" href="#gebied-${esc(g.properties.id)}">${esc(g.properties.naam)} ${ICO.verder}</a>` : ''}</div>`;
+  }
+  const tweede = (b.tweede && dans?.tweede ? dans.tweede.filter(t => t.archis === `${b.bron}-${nr}`) : []).map(t => `<small class="vp-ligging">${ICO.pin}<span>Ook in een rapport: zaaknummer ${esc(t.zaak)}${t.afstand > 2 ? ` (${t.afstand} m verderop)` : ''}, zelfde periode en soort vondst; vermoedelijk dezelfde waarneming, niet vastgesteld · <a href="${esc(doi(rap(t.rap)))}" target="_blank" rel="noopener">${esc(kort(rap(t.rap)?.titel))}</a>, pdf-p. ${esc(t.pag)}</span></small>`).join('');
   return `<div class="kaartje-link vp-kaartje archis-kaartje" style="--c:var(--archis)">
       <span class="kaartje-kop"><b>ARCHIS-melding ${esc(nr)}</b><span class="badge st-O" title="Melding uit de ARCHIS-database; de vondsten zelf zijn niet opnieuw bekeken">${b.bron === 'A2' ? 'ARCHIS 2' : 'ARCHIS 1'}</span></span>
       <small>${esc(b.perioden.slice(0, 3).join('; ') || 'Periode niet bekend')}${b.perioden.length > 3 ? ' …' : ''}</small>
       <small class="vp-typen">${esc(b.soorten.join(' · ') || 'Soort vondst niet bekend')}</small>
       <small class="vp-ligging">${ICO.pin}<span>Ligging ca. 100 m (aangenomen) · <a href="${bron[2]}" target="_blank" rel="noopener">${esc(bron[0])}</a>, ${bron[1]}</span></small>
+      ${tweede}
       ${g ? `<a class="kaartje-meer" href="#gebied-${esc(g.properties.id)}">${esc(g.properties.naam)} ${ICO.verder}</a>` : ''}</div>`;
 }
-function kiesArchis(i, e) {
+async function kiesArchis(i, e) {
   if (i < 0) { sluitArchisKaartje(false); return; }
   const ll = L.latLng(archisData.lat[i], archisData.lon[i]);
+  // 1.36.0: bij een melding uit een rapportbijlage (of met een tweede bron) eerst het kleine gegevensbestand met zaaknummer, rapport en tabelregel
+  const dans = archisData.b[i] >= 2 ? await archisModule.laadDans().catch(() => null) : null;
+  if (!archisData || archisLaag?.gekozen() !== i) return;   // inmiddels iets anders gekozen of de laag is uit
   if (mobiel()) {
     const el = $('#kaartje'); legendaOpen && zetLegenda(false); zetBronvermelding(false);
     if (huidig().startsWith('kaart-')) vervang('kaart');
     werk.classList.add('kaartje-open'); el.classList.remove('met-foto');
-    el.innerHTML = archisKaartjeHtml(i) + `<button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
+    el.innerHTML = archisKaartjeHtml(i, dans) + `<button type="button" class="sluit" id="kaartje-sluit" aria-label="Kaartje sluiten">${ICO.sluit}</button>`;
     el.hidden = false; el.dataset.archis = '1';
     $('#kaartje-sluit').onclick = () => sluitArchisKaartje();
     schuifBoven(ll, 100);
   } else {
     archisPopup?.remove();
-    archisPopup = L.popup({ className: 'archis-popup', offset: [0, -4], closeButton: true, autoPanPadding: [60, 60] }).setLatLng(ll).setContent(archisKaartjeHtml(i)).openOn(kaart);
+    archisPopup = L.popup({ className: 'archis-popup', offset: [0, -4], closeButton: true, autoPanPadding: [60, 60] }).setLatLng(ll).setContent(archisKaartjeHtml(i, dans)).openOn(kaart);
     archisPopup.on('remove', () => { if (archisLaag) archisLaag.kies(-1); });
   }
 }
@@ -757,7 +775,7 @@ async function zetKust(soort, aan, bewust = true) {
     return;
   }
   try {
-    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.35.0'), kustData(soort)]);   // code en gegevens tegelijk
+    const [m, d] = await Promise.all([kustModule || import('./kust.js?v=1.36.0'), kustData(soort)]);   // code en gegevens tegelijk
     kustModule = m;
     if (F[soort] !== true || kustLaag[soort]) return;                                               // inmiddels weer uitgezet
     const bij = soort === 'suppleties'
@@ -790,9 +808,9 @@ function kustHerstel() { for (const s of Object.keys(KUST)) if (F[s] === true) z
 // Twee kaartlagen, standaard uit; code (js/amkextra.js, js/onderzocht.js) en gegevens worden pas opgehaald als je de laag aanzet
 // (of, bij een eerdere bewuste keuze, kort na het eerste beeld). Kaartje of popup hergebruikt `kiesKust`.
 const EXTRA = {
-  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.35.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
-  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.35.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
-  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.35.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
+  amkextra: { url: 'data/amk-extra.json', naam: "AMK-extra's", mod: () => import('./amkextra.js?v=1.36.0'), pane: ['amkextra', 410], html: (m, d, i) => m.kaartjeHtml(d.items[i], d) },
+  musea: { url: 'data/musea.json', naam: 'Museumvondsten', mod: () => import('./musea.js?v=1.36.0'), pane: ['musea', 407], html: (m, d, i) => m.kaartjeHtml(d, i) },
+  onderzocht: { url: 'data/onderzocht/index.json', naam: 'Onderzocht zonder steentijdmelding', mod: () => import('./onderzocht.js?v=1.36.0'), pane: ['onderzocht', 405], html: (m, d, lijst) => m.kaartjeHtml(lijst, d) },
 };
 const extraLaag = {}, extraData = {}, extraMod = {};
 async function zetExtra(soort, aan, bewust = true) {
@@ -1536,7 +1554,8 @@ function tekenLegenda() {
     ${archisLaag ? `<h4>ARCHIS steentijd</h4><ul>
       <li><span class="sym archis-groep-sym"></span>Groep meldingen (met aantal)</li>
       <li><span class="archis-punt-sym"></span>Melding (vanaf zoom 12)</li>
-      <li class="legenda-bron">ARCHIS 2 (RCE, CC0) en ARCHIS 1 (CC BY-SA 4.0); meldingen, geen gecontroleerde vondsten</li></ul>` : ''}
+      <li><span class="archis-punt-sym archis-r-sym"></span>Rapportbijlage (ARCHIS-3-zaaknummer, na 2015)</li>
+      <li class="legenda-bron">ARCHIS 2 (RCE, CC0) en ARCHIS 1 (CC BY-SA 4.0); DANS-rapportbijlagen; meldingen, geen gecontroleerde vondsten</li></ul>` : ''}
     ${kustLaag.suppleties ? `<h4>Suppleties</h4><ul>
       <li><span class="suppletie-sym"></span>Suppletie (kustvak, 1952–2025)</li>
       <li><span class="suppletie-gepland-sym"></span>Geplande suppletie (programma 2026)</li>

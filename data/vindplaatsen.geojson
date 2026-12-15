@@ -17926,7 +17926,7 @@
     "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Complextype en context niet overgenomen.",
+    "opmerking": "Complextype en context niet overgenomen. Tweede bron (dans-na2015-1.36.0): ARCHIS-3-zaaknummer 3243891100 in een rapportbijlage (pdf-p. 112), op dezelfde plek met dezelfde periode en soort vondst; vermoedelijk dezelfde waarneming onder een nieuw nummer (niet vastgesteld).",
     "ligging": {
      "tekst": "RD-coördinaat van de waarneming in de ARCHIS-2-database (de bron geeft geen nauwkeurigheid; ca. 100 m aangehouden); ca. 19 m buiten het stuifzandvlak.",
      "nauwkeurigheid": "ca. 100 m",
@@ -17934,6 +17934,11 @@
       {
        "id": "B-159",
        "citaat": "415062,4152,\"52GN-250\",\"52G\" ... 209950,382900,\"Bong\""
+      },
+      {
+       "id": "B-202",
+       "pagina": "112",
+       "citaat": "3243891100 209950 / 382900 Vuurstenen schrabber Paleolithicum - Bronstijd"
       }
      ]
     }
@@ -31426,7 +31431,7 @@
     "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Complextype en context niet overgenomen.",
+    "opmerking": "Complextype en context niet overgenomen. Tweede bron (dans-na2015-1.36.0): ARCHIS-3-zaaknummer 3243883100 in een rapportbijlage (pdf-p. 112), op dezelfde plek met dezelfde periode en soort vondst; vermoedelijk dezelfde waarneming onder een nieuw nummer (niet vastgesteld).",
     "ligging": {
      "tekst": "RD-coördinaat van de waarneming in de ARCHIS-2-database (de bron geeft geen nauwkeurigheid; ca. 100 m aangehouden); ca. 81 m buiten het stuifzandvlak.",
      "nauwkeurigheid": "ca. 100 m",
@@ -31434,6 +31439,11 @@
       {
        "id": "B-159",
        "citaat": "415061,4152,\"52GN-249\",\"52G\" ... 209800,382820,\"Bong\""
+      },
+      {
+       "id": "B-202",
+       "pagina": "112",
+       "citaat": "3243883100 209800 / 382820 Vuurstenen kling Midden Neolithicum A"
       }
      ]
     }
@@ -126071,7 +126081,7 @@
     "locatie_nauwkeurigheid": "ca. 100 m",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Complextype en context niet overgenomen.",
+    "opmerking": "Complextype en context niet overgenomen. Tweede bron (dans-na2015-1.36.0): ARCHIS-3-zaaknummer 3199811100 in een rapportbijlage (pdf-p. 61), op dezelfde plek met dezelfde periode en soort vondst; vermoedelijk dezelfde waarneming onder een nieuw nummer (niet vastgesteld).",
     "ligging": {
      "tekst": "RD-coördinaat van de waarneming in de ARCHIS-2-database (de bron geeft geen nauwkeurigheid; ca. 100 m aangehouden); in het gebied (vlak uit de geomorfologische kaart).",
      "nauwkeurigheid": "ca. 100 m",
@@ -126079,6 +126089,11 @@
       {
        "id": "B-159",
        "citaat": "403125,3066,\"11HN-99\",\"11H\" ... 214041,557498,\"Prandinga\""
+      },
+      {
+       "id": "B-203",
+       "pagina": "61",
+       "citaat": "3199811100 50 vuursteen onbekend Laat Paleolithicum Vroeg Mesolithicum Tjonger-cultuur 214041 557498"
       }
      ]
     }
@@ -187496,7 +187511,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terrein 786 (toponiem \"Polder Molenaarsgraaf; Hazendonk\", Neolithicum), 0,8 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 116/430; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. Hazendonk staat ook als AMK-terrein 786, gebied GB-1932 (Donk bij Hardinxveld-Giessendam), 0,8 km van dit punt: mogelijk dezelfde plek (zelfde naam, zelfde kilometervak); de bron zegt het niet. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 116/430 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187532,7 +187547,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terreinen 5848, 5850 en 5859 (toponiem Zandwerven, Neolithicum laat), 0,3 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 125/521; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 125/521 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187568,7 +187583,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km: eerste getal Aartswoud, tweede Kolhorn (volgorde in citaat).",
+    "opmerking": "Coordinaten in km: eerste getal Aartswoud, tweede Kolhorn (volgorde in citaat). Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: bebouwing van Aartswoud (straat Koetenburg), 0,7 km van het punt (0,5 km buiten dat kilometervak). Het punt is de linkeronderhoek van het kilometervak 126/528; de bebouwing van de plaats ligt aan of vlak naast dat vak. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 126/528 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187604,7 +187619,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km: eerste getal Aartswoud, tweede Kolhorn (volgorde in citaat).",
+    "opmerking": "Coordinaten in km: eerste getal Aartswoud, tweede Kolhorn (volgorde in citaat). Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: twee punten van de Laat-Neolithische vindplaatsen bij Kolhorn in Palaeohistoria PH_24901 (122.28/534.22 en 122.28/534.29); AMK 14852 (Kolhorn, stad) ligt in de buurt, 0,4 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 122/534; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 122/534 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187640,7 +187655,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": null,
+    "opmerking": "Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: bebouwing van Vlaardingen-West, waar de typevindplaats ligt (straat Beugsloepweg), 0,4 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 81/435; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 81/435 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187676,7 +187691,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: bebouwing van Voorschoten (straat Hyacinthstraat), 0,1 km van het punt (0,0 km buiten dat kilometervak). Het punt is de linkeronderhoek van het kilometervak 90/460; de bebouwing van de plaats ligt aan of vlak naast dat vak. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 90/460 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187712,7 +187727,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coördinaat uit de literatuur (1 km); ligt ca. 36 m van het vlak van het gebied. De bron noemt Kootwijkerzand elders in dezelfde reeks.",
+    "opmerking": "Coördinaat uit de literatuur (1 km); ligt ca. 36 m van het vlak van het gebied. De bron noemt Kootwijkerzand elders in dezelfde reeks. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terrein 264 (Kootwijkerzand), 0,1 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 182/466; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 182/466 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187748,7 +187763,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terrein 12051 (UNESCO-terrein \"Schokland en omgeving\"), 0,0 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 181/517; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 181/517 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187784,7 +187799,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": null,
+    "opmerking": "Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: bebouwing van Neede (straat Borculoseweg), 0,3 km van het punt (0,2 km buiten dat kilometervak). Het punt is de linkeronderhoek van het kilometervak 237/461; de bebouwing van de plaats ligt aan of vlak naast dat vak. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 237/461 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187820,7 +187835,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terrein 380 (Bornwird-Dorp, Neolithicum midden tot laat), 0,4 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 192/594; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 192/594 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187856,7 +187871,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD (13 van de 14 punten uit deze figuur liggen binnen 0,9 km van de plek met dezelfde naam, zie docs/MELDINGEN.md). Voor Steenendam is geen plek met deze naam te vinden om mee te vergelijken; geen plek met deze naam gevonden (PDOK, AMK); AMK 9297 (Marwei, Mesolithicum-Neolithicum) ligt 0,3 km van het punt, maar de naam is anders: niet als bevestiging gebruikt. Gehouden op de stelselcontrole van de andere punten, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 189/588 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187892,7 +187907,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terrein 438 (Oostrum-Dorp, Mesolithicum-Neolithicum), 0,8 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 199/594; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 199/594 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187928,7 +187943,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: bebouwing van Denekamp (straat Everwijnstraat), 0,2 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 265/488; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 265/488 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",
@@ -187964,7 +187979,7 @@
     "locatie_nauwkeurigheid": "ca. 1 km",
     "gevoelig": false,
     "registratie": "voorbeeld",
-    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6.",
+    "opmerking": "Coordinaten in km, nationaal net volgens bijschrift fig. 6. Controle 1.36.0 (15-12-2026): het stelsel is RD. Referentie: AMK-terrein 357 (Akkemaheerd-Oost; Heveskesklooster), 0,9 km van het punt (in het kilometervak waarvan het punt de linkeronderhoek is). Het punt is de linkeronderhoek van het kilometervak 260/591; de plek ligt volgens de vergelijking in dat vak, dus niet verder dan ca. 1,4 km. Gehouden, nauwkeurigheid ca. 1 km. [controle-1.36.0]",
     "ligging": {
      "tekst": "Coördinaat uit de bron: 260/591 (km), nationaal net, in km (bijschrift bij Fig. 6 van dezelfde publicatie); omgerekend naar WGS84. Alleen dit punt; de bron geeft geen begrenzing.",
      "nauwkeurigheid": "ca. 1 km",

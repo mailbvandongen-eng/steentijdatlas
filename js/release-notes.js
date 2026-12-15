@@ -2,6 +2,16 @@
 // Gewone taal, kort: wat merk je ervan?
 const RELEASES = [
   {
+    version: '1.36.0',
+    date: '2026-12-15',
+    title: 'Meldingen na 2015 uit rapporten, en controle van Bakker 1982',
+    notes: [
+      'Archeologische rapporten bevatten tabellen met meldingen van na 2015. We lazen ze na. 9 meldingen waren echt nieuw: ze staan als aparte soort punt op de kaart (oranje), met het zaaknummer, het rapport en de tabelregel. Bij 13 andere klopte de tabelregel niet met de steentijd, die hebben we niet opgenomen.',
+      'Bij 41 bestaande meldingen staat nu ook het zaaknummer uit zo\'n rapport, als tweede bron. Het gaat om dezelfde plek, periode en soort vondst. We schrijven erbij dat het waarschijnlijk dezelfde waarneming is. Er kwamen geen dubbele punten bij.',
+      'De 14 punten uit Bakker (1982) hebben we gecontroleerd. De coördinaten zijn RD-kilometers en liggen bij de plek die de bron noemt. Hazendonk ligt 0,8 km van het bekende terrein, niet 4 km. Alle punten blijven staan.',
+    ],
+  },
+  {
     version: '1.35.0',
     date: '2026-12-15',
     title: 'Nieuwe vindplaatsen uit kaarten van Flevoland en Den Haag',

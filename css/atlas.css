@@ -447,12 +447,14 @@ details.uitklap>summary::after{content:"+";margin-left:auto;color:var(--muted)}d
 .leaflet-marker-icon.kgroep-ico:focus-visible .kgroep{outline:3px solid var(--ld5);outline-offset:2px}
 
 /* 1.20.0 ARCHIS steentijd (heel Nederland): eigen canvas, rustige blauwgrijze punten en groepen */
-:root{--archis:#5b7fa6}:root[data-theme=dark]{--archis:#8fb0d4}
+:root{--archis:#5b7fa6;--archis-r:#b5651d}:root[data-theme=dark]{--archis:#8fb0d4;--archis-r:#e0a064}
 .archis-canvas{pointer-events:none}
 .legenda .sym.archis-groep-sym{border-radius:50%;background:color-mix(in srgb,var(--archis) 22%,transparent);border:1px solid var(--archis)}
+.legenda .archis-punt-sym.archis-r-sym{background:var(--archis-r)}
 .legenda .archis-punt-sym{display:inline-block;width:8px;height:8px;margin:0 5px 0 2px;background:var(--archis);border:1px solid var(--bg);border-radius:50%}
 .legenda .legenda-bron{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
 .laag-uitleg{margin:2px 0 6px 28px;color:var(--muted);font-size:14px;line-height:1.4}
+.archis-kaartje .vp-citaat{display:block;margin-top:2px;font-size:.78rem;opacity:.85;word-break:break-word}
 .archis-popup .leaflet-popup-content{margin:10px 14px;min-width:230px}
 .archis-popup .kaartje-link{padding:6px 0 6px 12px}
 .archis-popup .kaartje-link::before{width:4px}

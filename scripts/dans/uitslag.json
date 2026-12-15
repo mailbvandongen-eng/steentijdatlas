@@ -1,0 +1,1241 @@
+{
+ "nieuw": [
+  {
+   "zaak": "2433989100",
+   "rd": [
+    173456,
+    378237
+   ],
+   "rap": "931835",
+   "pag": 32,
+   "cit": "2433989100 1100422 173456 378237 niet te bepalen Mesolithicum Neolithicum RAAP 18-02-2014",
+   "per": [
+    "Mesolithicum tot Neolithicum"
+   ],
+   "perid": [
+    "onb"
+   ],
+   "mat": [],
+   "typen": [],
+   "wat": "vondstlocatie (complextype niet te bepalen), Mesolithicum tot Neolithicum",
+   "status": "O"
+  },
+  {
+   "zaak": "2433997100",
+   "rd": [
+    173388,
+    378492
+   ],
+   "rap": "931835",
+   "pag": 32,
+   "cit": "2433997100 1100423 173388 378492 niet te bepalen Mesolithicum Neolithicum RAAP 18-02-2014",
+   "per": [
+    "Mesolithicum tot Neolithicum"
+   ],
+   "perid": [
+    "onb"
+   ],
+   "mat": [],
+   "typen": [],
+   "wat": "vondstlocatie (complextype niet te bepalen), Mesolithicum tot Neolithicum",
+   "status": "O"
+  },
+  {
+   "zaak": "2018409100",
+   "rd": [
+    263794,
+    491079
+   ],
+   "rap": "2274408",
+   "pag": 36,
+   "cit": "2018409100 1102545 263794 491079 1 null KER keramiek KBBEKER klokbeker NEOLB Laat Neolithicum B NEOLB Laat Neolithicum B KB Klokbeker-cultuur Klokbeker uit grafkuil ... 2018409100 1102545 263795 491081 9999 null SVU vuursteen AFSLAG afslag NEOLB Laat Neolithicum B NEOLB Laat Neolithicum B KB Klokbeker-cultuur null",
+   "per": [
+    "Laat Neolithicum B"
+   ],
+   "perid": [
+    "neo"
+   ],
+   "mat": [
+    "aardewerk",
+    "vuursteen"
+   ],
+   "typen": [
+    "aardewerk",
+    "afslag"
+   ],
+   "wat": "klokbeker (Klokbeker-cultuur) uit een grafkuil en een vuurstenen afslag, beide Laat Neolithicum B",
+   "status": "A"
+  },
+  {
+   "zaak": "4574357100",
+   "rd": [
+    243881,
+    569025
+   ],
+   "rap": "2516659",
+   "pag": 17,
+   "cit": "4574357100 243881 569025 begeleiding 1x glas (fles; NTL-NTL), 1x keramiek IJZ-ROM, ME-NT, MEL- ... (netverzwaarder; MEL-NT), 1x lood NT, MELA-MELA, NEO- ... (onbekend; NT-NT), 1x vuursteen (brok; BRONSV, NT-NT, NTL- ... NEO-BRONSV), 1x vuursteen (kling; NTL, PALEOL-MESO ... PALEOL-MESO), 3x keramiek",
+   "per": [
+    "Laat-Paleolithicum tot Mesolithicum",
+    "Neolithicum tot Vroege Bronstijd"
+   ],
+   "perid": [
+    "onb",
+    "onb"
+   ],
+   "mat": [
+    "vuursteen"
+   ],
+   "typen": [
+    "kling",
+    "vuursteen-alg"
+   ],
+   "wat": "een vuurstenen kling (Laat-Paleolithicum tot Mesolithicum) en een vuurstenen brok (Neolithicum tot Vroege Bronstijd), tussen vondsten uit latere perioden",
+   "status": "O"
+  },
+  {
+   "zaak": "2480028100",
+   "rd": [
+    86172,
+    456111
+   ],
+   "rap": "5431004",
+   "pag": 45,
+   "cit": "2480028100 9999 vuursteen afslag Neolithicum Neolithicum 86172 456111 ... 2480028100 9999 huttenleem hutteleem Neolithicum Neolithicum 86172 456111 ... 2480028100 9999 houtskool houtskool Neolithicum Neolithicum 86172 456111",
+   "per": [
+    "Neolithicum"
+   ],
+   "perid": [
+    "neo"
+   ],
+   "mat": [
+    "vuursteen",
+    "overig"
+   ],
+   "typen": [
+    "afslag"
+   ],
+   "wat": "vuursteen (afslag), hutteleem en houtskool, alle Neolithicum (aantal niet bekend)",
+   "status": "A"
+  },
+  {
+   "zaak": "4037212100",
+   "rd": [
+    88899,
+    457503
+   ],
+   "rap": "2794743",
+   "pag": 31,
+   "cit": "zijn vijf vindplaatsen aangetroffen. Dit betreft een ... 4037212100 Leidschendam / 88899/457503 Archis III ... vindplaats van de 1) Vlaardingencultuur (Steentijd), ... Veursestraatweg",
+   "per": [
+    "Steentijd (Vlaardingencultuur)"
+   ],
+   "perid": [
+    "onb"
+   ],
+   "mat": [],
+   "typen": [],
+   "wat": "vindplaats van de Vlaardingencultuur (Steentijd), een van vijf vindplaatsen van dit onderzoek",
+   "status": "O"
+  },
+  {
+   "zaak": "2371367100",
+   "rd": [
+    208241,
+    382852
+   ],
+   "rap": "3255800",
+   "pag": 110,
+   "cit": "Verschillende aardewerk ARCHIS ... 2371367100 Maas / 208241 / 382852 Neolithicum – Nieuwe Tijd ... voorwerpen & vuurstenen spits III ... Grubbenvorst",
+   "per": [
+    "Neolithicum tot Nieuwe Tijd"
+   ],
+   "perid": [
+    "onb"
+   ],
+   "mat": [
+    "vuursteen",
+    "aardewerk"
+   ],
+   "typen": [
+    "spits",
+    "aardewerk"
+   ],
+   "wat": "een vuurstenen spits en verschillende aardewerkvoorwerpen, gedateerd Neolithicum tot Nieuwe Tijd (breed)",
+   "status": "O"
+  },
+  {
+   "zaak": "2255067100",
+   "rd": [
+    186258,
+    334725
+   ],
+   "rap": "5889709",
+   "pag": 43,
+   "cit": "Sittard-Geleen / Einighausen Tijdens de veldkartering zijn vuurstenen werktuigen aangetroffen uit de steentijd. Het booronderzoek wijst uit dat ... 2255067100 186258/334725 ArcheoPro-rapport 971 ... / Fischerpad de bodem bestaat uit een brikgrond. De bodem is onder de bouwvoor niet verstoord.",
+   "per": [
+    "Steentijd"
+   ],
+   "perid": [
+    "onb"
+   ],
+   "mat": [
+    "vuursteen"
+   ],
+   "typen": [
+    "vuursteen-alg"
+   ],
+   "wat": "vuurstenen werktuigen uit de steentijd, aangetroffen bij de veldkartering",
+   "status": "O"
+  },
+  {
+   "zaak": "4891229100",
+   "rd": [
+    80895,
+    451050
+   ],
+   "rap": "6089580",
+   "pag": 39,
+   "cit": "4 4891229100 Beatrixlaan ten 80.895 / 451.050 Opgraving Bodemlagen, ceramiek, ... noorden van de natuursteen Nieuwe ... Van Vredenburch- Steentijd (Vlaardingen- ... weg groep)",
+   "per": [
+    "Steentijd (Vlaardingen-groep)"
+   ],
+   "perid": [
+    "onb"
+   ],
+   "mat": [
+    "steen",
+    "aardewerk"
+   ],
+   "typen": [
+    "steen-alg",
+    "aardewerk"
+   ],
+   "wat": "opgraving met bodemlagen, ceramiek en natuursteen uit de Steentijd (Vlaardingen-groep)",
+   "status": "O"
+  }
+ ],
+ "afgewezen": [
+  {
+   "zaak": "2041583100",
+   "reden": "de drie bronnen geven verschillende coördinaten; het nummer is een veldkartering (onderzoek) in een groot gebied, geen vondstlocatie"
+  },
+  {
+   "zaak": "2009734100",
+   "reden": "de coördinaten horen bij veenwinning (Middeleeuwen); de hamerbijl staat in een ander rapport zonder RD"
+  },
+  {
+   "zaak": "2068873100",
+   "reden": "booronderzoek zonder archeologische indicatoren; de periode komt uit een verwachtingstekst"
+  },
+  {
+   "zaak": "2051368100",
+   "reden": "alleen keramiek gedateerd NEO tot NTL (de hele periode tot nu); geen steentijdvondst"
+  },
+  {
+   "zaak": "2373635100",
+   "reden": "in de tabelrij alleen aardewerk en steengoed (Neolithicum tot Nieuwe Tijd, breed); geen steentijdvondst"
+  },
+  {
+   "zaak": "2778936100",
+   "reden": "tabelrij: Romeinse Tijd tot Vroege Middeleeuwen; de steentijd stond in de buurrij (kolomvolgorde)"
+  },
+  {
+   "zaak": "3113497100",
+   "reden": "tabelrij: fundering, Middeleeuwen tot Nieuwe Tijd; de steentijd stond in de buurrij"
+  },
+  {
+   "zaak": "3176401100",
+   "reden": "tabelrij: handgevormd aardewerk, IJzertijd; de steentijd stond in de buurrij"
+  },
+  {
+   "zaak": "3243850100",
+   "reden": "tabelrij: slak, IJzertijd tot Middeleeuwen; de steentijd stond in de buurrij"
+  },
+  {
+   "zaak": "2236478100",
+   "reden": "het nummer is een onderzoek (booronderzoek); of de vuursteenmelding bij deze plek hoort, is niet te zien"
+  },
+  {
+   "zaak": "3259224100",
+   "reden": "tabelrij: begraving, Romeinse Tijd; het Paleolithicum stond in de buurrij"
+  },
+  {
+   "zaak": "2236089100",
+   "reden": "alleen een verwachting (hoge verwachting voor steentijd), geen vondst"
+  },
+  {
+   "zaak": "2730967100",
+   "reden": "tabelrij: keramiek, Late Middeleeuwen B; het Neolithicum stond in de buurrij (ander nummer)"
+  }
+ ],
+ "tweede": [
+  {
+   "zaak": "2774950100",
+   "archis": "A2-14777",
+   "afstand": 0,
+   "rd": [
+    191000,
+    466030
+   ],
+   "rap": "670956",
+   "pag": 19,
+   "cit": "2774950100 191,000 / 466,030 neolithicum midden B scherven trechterbeker-",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2042377100",
+   "archis": "A2-407927",
+   "afstand": 33,
+   "rd": [
+    87151,
+    455432
+   ],
+   "rap": "674061",
+   "pag": 15,
+   "cit": "2042377100 87,151/455,432 neolithicum vuursteen en keramiek met avegaarboring",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3214196100",
+   "archis": "A2-406950",
+   "afstand": 2,
+   "rd": [
+    185269,
+    334559
+   ],
+   "rap": "5889709",
+   "pag": 38,
+   "cit": "3214196100 185269/334559 Onbepaald Paleolithicum – Bronstijd, vuursteen afslag",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3236893100",
+   "archis": "A2-406950",
+   "afstand": 2,
+   "rd": [
+    185269,
+    334559
+   ],
+   "rap": "5889709",
+   "pag": 38,
+   "cit": "3236893100 185269/334559 Onbepaald Paleolithicum – Bronstijd, vuursteen afslag",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3042257100",
+   "archis": "A2-51662",
+   "afstand": 2,
+   "rd": [
+    185247,
+    334615
+   ],
+   "rap": "5889709",
+   "pag": 38,
+   "cit": "3042257100 185247/334615 Onbepaald Midden-Neolithicum spitskling vuursteen",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2964199100",
+   "archis": "A2-46132",
+   "afstand": 0,
+   "rd": [
+    257140,
+    529960
+   ],
+   "rap": "2907696",
+   "pag": 21,
+   "cit": "2964199100 257140 529960 maalsteen ligger Neolithicum - Late Middeleeuwen B",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2371318100",
+   "archis": "A2-444954",
+   "afstand": 0,
+   "rd": [
+    241750,
+    568700
+   ],
+   "rap": "5499412",
+   "pag": 51,
+   "cit": "2371318100 2 vuursteen afslag Laat Paleolithicum Bronstijd 241750 568700",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2355304100",
+   "archis": "A2-433399",
+   "afstand": 0,
+   "rd": [
+    196855,
+    390484
+   ],
+   "rap": "1599693",
+   "pag": 14,
+   "cit": "2355304100 midden-neolithicum – (paal)kuilen en veel aardewerk 196,855/390,484",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2859644100",
+   "archis": "A2-50063",
+   "afstand": 32,
+   "rd": [
+    179200,
+    522100
+   ],
+   "rap": "1683723",
+   "pag": 14,
+   "cit": "2859644100 179,200 / 522,100 mesolithicum - vuursteen, natuursteen, aardewerk,",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2143910100",
+   "archis": "A2-420360",
+   "afstand": 18,
+   "rd": [
+    234196,
+    582486
+   ],
+   "rap": "1698578",
+   "pag": 12,
+   "cit": "2143910100 234,196 / 582,486 mesolithicum laat – vuurstenen klingen",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3147890100",
+   "archis": "A2-43815",
+   "afstand": 0,
+   "rd": [
+    159680,
+    447070
+   ],
+   "rap": "1828036",
+   "pag": 27,
+   "cit": "3147890100 159680 447070 SVU AFSLAG MESO BRONS XXX",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2329782100",
+   "archis": "A2-437645",
+   "afstand": 0,
+   "rd": [
+    260805,
+    529380
+   ],
+   "rap": "2907696",
+   "pag": 21,
+   "cit": "2329782100 260805 529380 haardkuilen Mesolithicum",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2819321100",
+   "archis": "A2-22295",
+   "afstand": 0,
+   "rd": [
+    223560,
+    435190
+   ],
+   "rap": "2667718",
+   "pag": 36,
+   "cit": "2819321100 vondst Archis beheer 1990 schrabber Paleolithicum IJzertijd 223560 435190",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3169963100",
+   "archis": "A2-302428",
+   "afstand": 0,
+   "rd": [
+    259980,
+    526370
+   ],
+   "rap": "2907696",
+   "pag": 22,
+   "cit": "3169963100 259980 526370 vuursteen afslag Paleolithicum - IJzertijd",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3269569100",
+   "archis": "A2-430296",
+   "afstand": 0,
+   "rd": [
+    245000,
+    568430
+   ],
+   "rap": "2516659",
+   "pag": 17,
+   "cit": "3269569100 245000 568430 (veld)kartering keramiek (aardewerk, handgevormd; NEO-IJZ, PALEO-NEO",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2819354100",
+   "archis": "A2-22298",
+   "afstand": 0,
+   "rd": [
+    223010,
+    435460
+   ],
+   "rap": "2667718",
+   "pag": 36,
+   "cit": "2819354100 vondst particulier 1990 kern Paleolithicum IJzertijd 223010 435460",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2819184100",
+   "archis": "A2-22279",
+   "afstand": 0,
+   "rd": [
+    224040,
+    435550
+   ],
+   "rap": "2667718",
+   "pag": 36,
+   "cit": "2819184100 vondst Archis beheer 1990 afslag - geretoucheerd Paleolithicum IJzertijd 224040 435550",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2859758100",
+   "archis": "A2-28785",
+   "afstand": 0,
+   "rd": [
+    191800,
+    521300
+   ],
+   "rap": "3147245",
+   "pag": 12,
+   "cit": "2859758100 191,800 / 521,300 brok vuursteen mesolithicum - neolithicum",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3179042100",
+   "archis": "A2-28786",
+   "afstand": 0,
+   "rd": [
+    192100,
+    521700
+   ],
+   "rap": "3147245",
+   "pag": 12,
+   "cit": "3179042100 192,100 / 521,700 vuurstenen afslagschrabber en brok paleolithicum - ijzertijd",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3029557100",
+   "archis": "A2-302430",
+   "afstand": 0,
+   "rd": [
+    258920,
+    528120
+   ],
+   "rap": "2907696",
+   "pag": 21,
+   "cit": "3029557100 258920 528120 vuursteen Paleolithicum",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2078609100",
+   "archis": "A2-50065",
+   "afstand": 0,
+   "rd": [
+    208640,
+    383350
+   ],
+   "rap": "3255800",
+   "pag": 110,
+   "cit": "2078609100 208640 / 383350 Handgevormd aardewerk Neolithicum – Nieuwe Tijd",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2126803100",
+   "archis": "A2-410659",
+   "afstand": 0,
+   "rd": [
+    208033,
+    378769
+   ],
+   "rap": "3255800",
+   "pag": 110,
+   "cit": "2126803100 208033 / 378769 Ondetermineerbaar aardewerk Neolithicum – Nieuwe Tijd",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3155682100",
+   "archis": "A2-130860",
+   "afstand": 0,
+   "rd": [
+    208619,
+    382702
+   ],
+   "rap": "3255800",
+   "pag": 112,
+   "cit": "3155682100 208619 / 382702 Ondetermineerbaar aardewerk Neolithicum - Middeleeuwen",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3243883100",
+   "archis": "A2-415061",
+   "afstand": 0,
+   "rd": [
+    209800,
+    382820
+   ],
+   "rap": "3255800",
+   "pag": 112,
+   "cit": "3243883100 209800 / 382820 Vuurstenen kling Midden Neolithicum A",
+   "waar": "vp",
+   "vp": "VP-1035"
+  },
+  {
+   "zaak": "3243891100",
+   "archis": "A2-415062",
+   "afstand": 0,
+   "rd": [
+    209950,
+    382900
+   ],
+   "rap": "3255800",
+   "pag": 112,
+   "cit": "3243891100 209950 / 382900 Vuurstenen schrabber Paleolithicum - Bronstijd",
+   "waar": "vp",
+   "vp": "VP-0585"
+  },
+  {
+   "zaak": "3259516100",
+   "archis": "A2-422878",
+   "afstand": 4,
+   "rd": [
+    185794,
+    334732
+   ],
+   "rap": "5889709",
+   "pag": 38,
+   "cit": "3259516100 Sittard-Geleen / Einighausen 185794/334732 Onbepaald Neolithicum, vuursteen kern",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2429582100",
+   "archis": "A2-442511",
+   "afstand": 0,
+   "rd": [
+    173968,
+    442388
+   ],
+   "rap": "4303246",
+   "pag": 48,
+   "cit": "2429582100 1 SVU kern - afslagkern Paleolithicum Laat Neolithicum B 173968 442388",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2249576100",
+   "archis": "A2-445258",
+   "afstand": 0,
+   "rd": [
+    174515,
+    442810
+   ],
+   "rap": "4303246",
+   "pag": 49,
+   "cit": "2249576100 1 SVU kling Laat Neolithicum Laat Neolithicum 174515 442810",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3199811100",
+   "archis": "A2-403125",
+   "afstand": 0,
+   "rd": [
+    214041,
+    557498
+   ],
+   "rap": "5426364",
+   "pag": 61,
+   "cit": "3199811100 50 vuursteen onbekend Laat Paleolithicum Vroeg Mesolithicum Tjonger-cultuur 214041 557498",
+   "waar": "vp",
+   "vp": "VP-4187"
+  },
+  {
+   "zaak": "2182475100",
+   "archis": "A2-410663",
+   "afstand": 0,
+   "rd": [
+    213831,
+    557466
+   ],
+   "rap": "5426364",
+   "pag": 61,
+   "cit": "2182475100 1 vuursteen afslag Laat Paleolithicum Vroege Bronstijd Onbekend 213831 557466",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3038694100",
+   "archis": "A2-49534",
+   "afstand": 0,
+   "rd": [
+    198645,
+    446403
+   ],
+   "rap": "5428692",
+   "pag": 38,
+   "cit": "3038694100 1 Vuursteen Afslag Mesolithicum Mesolithicum - 198645 446403",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3170375100",
+   "archis": "A2-49548",
+   "afstand": 0,
+   "rd": [
+    198901,
+    446694
+   ],
+   "rap": "5428692",
+   "pag": 38,
+   "cit": "3170375100 1 Keramiek Handgevormd aardewerk Neolithicum Vroege-Middeleeuwen - 198901 446694",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2049902100",
+   "archis": "A2-56006",
+   "afstand": 0,
+   "rd": [
+    85975,
+    455800
+   ],
+   "rap": "5431004",
+   "pag": 44,
+   "cit": "2049902100 30 vuursteen afslag Midden Neolithicum Bronstijd Vlaardingen groep 85975 455800",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2089455100",
+   "archis": "A2-56006",
+   "afstand": 0,
+   "rd": [
+    85975,
+    455800
+   ],
+   "rap": "5431004",
+   "pag": 44,
+   "cit": "2089455100 3 keramiek aardewerk, ondetermineerbaar Laat Neolithicum Laat Neolithicum Vlaardingen groep 85975 455800",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2308681100",
+   "archis": "A2-432089",
+   "afstand": 0,
+   "rd": [
+    85997,
+    455883
+   ],
+   "rap": "5431004",
+   "pag": 45,
+   "cit": "2308681100 9 steen onbekend Laat Neolithicum Bronstijd Vlaardingen groep 85997 455883",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3035380100",
+   "archis": "A2-48390",
+   "afstand": 0,
+   "rd": [
+    85964,
+    455795
+   ],
+   "rap": "5431004",
+   "pag": 45,
+   "cit": "3035380100 1 keramiek Vlaardingen-aardewerk Midden Neolithicum B Laat Neolithicum A Niet van toepassing 85964 455795",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2053758100",
+   "archis": "A2-49741",
+   "afstand": 0,
+   "rd": [
+    252000,
+    484260
+   ],
+   "rap": "5454638",
+   "pag": 42,
+   "cit": "2053758100 15 steen onbekend PALEO NTL 252000 484260",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2233261100",
+   "archis": "A2-420165",
+   "afstand": 0,
+   "rd": [
+    251387,
+    483215
+   ],
+   "rap": "5454638",
+   "pag": 42,
+   "cit": "2233261100 1 vuursteen kern MESO MESO 251387 483215",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2260623100",
+   "archis": "A2-422459",
+   "afstand": 0,
+   "rd": [
+    257472,
+    491776
+   ],
+   "rap": "5772419",
+   "pag": 40,
+   "cit": "2260623100 6 vuursteen afval Neolithicum Neolithicum 257472 491776",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "2165424100",
+   "archis": "A2-420941",
+   "afstand": 0,
+   "rd": [
+    257600,
+    491800
+   ],
+   "rap": "5772419",
+   "pag": 39,
+   "cit": "2165424100 1 steen afslag - afgeknot Paleolithicum Mesolithicum 257600 491800",
+   "waar": "laag",
+   "vp": null
+  },
+  {
+   "zaak": "3232486100",
+   "archis": "A2-411315",
+   "afstand": 2,
+   "rd": [
+    185177,
+    335451
+   ],
+   "rap": "5889709",
+   "pag": 38,
+   "cit": "3232486100 Sittard-Geleen / Einighausen 185177/335451 Onbepaald Laat-Mesolithicum – Laat-Neolithicum vuursteen, bijl",
+   "waar": "laag",
+   "vp": null
+  }
+ ],
+ "niets": {
+  "niet in atlas": [
+   "2939259100",
+   "3144828100",
+   "2944815100",
+   "2760442100",
+   "2760401100",
+   "2831609100",
+   "2870010100",
+   "3029402100",
+   "3029427100",
+   "3029849100",
+   "2864666100",
+   "2866489100",
+   "2866886100",
+   "2847072100",
+   "2949327100",
+   "3078376100",
+   "2798246100",
+   "2819176100",
+   "3183221100",
+   "2819273100",
+   "2923511100",
+   "2988475100",
+   "2988483100",
+   "2990191100",
+   "2990207100",
+   "3012919100",
+   "3164398100",
+   "3164462100",
+   "3164479100",
+   "3197049100",
+   "2758661100",
+   "2758231100",
+   "2819232100",
+   "2687616100",
+   "3029898100",
+   "3029549100",
+   "2874564100",
+   "2985883100",
+   "2985915100",
+   "2894158100",
+   "2758459100",
+   "2758604100",
+   "3085690100",
+   "2706286100"
+  ],
+  "soort vondst niet in de rij": [
+   "3214771100",
+   "2199275100",
+   "2433915100",
+   "2433931100",
+   "2434052100",
+   "2869875100",
+   "2897503100",
+   "3029379100",
+   "3029410100",
+   "3029419100",
+   "3134476100",
+   "3207221100",
+   "2952323100",
+   "2326111100",
+   "2107241100",
+   "2220803100",
+   "2725661100",
+   "2731460100",
+   "3181691100",
+   "2256452100",
+   "2333645100",
+   "2057540100",
+   "2169264100",
+   "2223299100",
+   "2223347100",
+   "2265573100",
+   "2861758100",
+   "2985753100",
+   "2985875100",
+   "2985931100",
+   "3243867100",
+   "3243875100",
+   "2127273100",
+   "2937452100",
+   "3162891100",
+   "2993050100",
+   "2993018100",
+   "2111307100",
+   "2042199100",
+   "2765627100"
+  ],
+  "periode niet in de rij": [
+   "2343154100",
+   "2987770100",
+   "3042249100",
+   "3042305100",
+   "2963567100",
+   "424781",
+   "424787",
+   "424826",
+   "424827",
+   "424828",
+   "424863",
+   "424864",
+   "2864674100",
+   "2895121100",
+   "3036652100",
+   "2074137100",
+   "2295592100",
+   "2030664100",
+   "2094152100",
+   "2102413100",
+   "2778969100",
+   "2985761100",
+   "2985778100",
+   "2985786100",
+   "2985801100",
+   "2985948100",
+   "2985964100",
+   "3117011100",
+   "3155617100",
+   "3243818100",
+   "3197202100",
+   "3286805100",
+   "3224029100",
+   "3224053100",
+   "2698268100",
+   "2327043100",
+   "3214203100",
+   "3183521100"
+  ],
+  "onnauwkeurig": [
+   "2760426100",
+   "2760831100",
+   "2083200100",
+   "3171744100",
+   "3085747100",
+   "2759836100",
+   "3085600100",
+   "2698576100",
+   "2698535100",
+   "2698568100",
+   "2765968100",
+   "2698121100",
+   "2706245100",
+   "2754708100"
+  ],
+  "afwijkende inhoud": [
+   "2044815100",
+   "2037963100",
+   "2870124100",
+   "2976543100",
+   "3118868100",
+   "3118940100",
+   "3179164100",
+   "2988491100",
+   "2985907100",
+   "3039811100"
+  ],
+  "50-250 m": [
+   "2031199100",
+   "2705881100",
+   "3150943100",
+   "3155633100",
+   "4981674100",
+   "2979354100",
+   "4990105100",
+   "2411307100",
+   "5051154100",
+   "2266067100",
+   "4741443100",
+   "5294633100",
+   "5325794100"
+  ],
+  "amk": [
+   "AMK-9371",
+   "AMK-238263",
+   "AMK-239992",
+   "AMK-239994",
+   "AMK-239996",
+   "AMK-300016",
+   "AMK-300032",
+   "AMK-302201",
+   "AMK-8228",
+   "AMK-7607",
+   "AMK-7608",
+   "AMK-7609",
+   "AMK-15038",
+   "AMK-7605",
+   "AMK-7606",
+   "AMK-15617",
+   "AMK-11957",
+   "AMK-11958",
+   "AMK-11964",
+   "AMK-2490145100",
+   "AMK-2491166100",
+   "AMK-13233",
+   "AMK-13339",
+   "AMK-3003052100",
+   "AMK-3003255100",
+   "AMK-3125752100",
+   "AMK-2011686100",
+   "AMK-106111",
+   "AMK-106112",
+   "AMK-106115",
+   "AMK-106117",
+   "AMK-106118",
+   "AMK-106119",
+   "AMK-47161",
+   "AMK-11692"
+  ],
+  "rij niet op een regel": [
+   "3280738100",
+   "3280754100",
+   "3248224100"
+  ]
+ },
+ "tellingen": {
+  "echt nieuw (nummer onbekend, niets <= 250 m)": 22,
+  "nummer onbekend, ARCHIS 1/2 <= 250 m (vermoedelijk dubbel)": 238,
+  "  daarvan tweede bron bij bestaande melding": 41,
+  "  daarvan ARCHIS-record staat niet als steentijdmelding in de atlas: niets": 44,
+  "  daarvan geen soort vondst in de tabelrij (niet te vergelijken): niets": 40,
+  "  daarvan geen steentijdperiode in de tabelrij: niets": 38,
+  "  daarvan kilometerhok of 500 m-raster (onnauwkeurig): niets": 14,
+  "  daarvan periode of soort vondst wijkt af van het ARCHIS-record: niets": 10,
+  "bekend (nummer staat in ARCHIS 1/2)": 63,
+  "  daarvan dichtstbijzijnde ARCHIS-record 50-250 m: niets": 13,
+  "  daarvan AMK-terreinnummer (geen zaaknummer): niets": 35,
+  "  daarvan geen tabelrij op één regel (of met persoonsnaam): niets": 3
+ },
+ "rapporten": {
+  "670956": {
+   "doi": "10.17026/DANS-XEN-H2Q6",
+   "auteurs": "C.R.C. Schamp",
+   "titel": "Ugchelen, Van Heeckerensweg 20 bouwblokken A en C, Gemeente Apeldoorn (Gld.). Inventariserend Archeologisch Veldonderzoek middels Proefsleuven (IVO-P) met doorstart naar een definitieve opgraving (DO).",
+   "jaar": 2018,
+   "licentie": "CC-BY-4.0"
+  },
+  "674061": {
+   "doi": "10.17026/DANS-ZJR-EU7Z",
+   "auteurs": "R. Exaltus",
+   "titel": "Leidschendam, De Wickelaan, Gemeente Leidschendam-Voorburg (ZH.). Een Archeologisch Bureauonderzoek en Inventariserend Veldonderzoek (IVO-O)",
+   "jaar": 2016,
+   "licentie": "CC-BY-4.0"
+  },
+  "5889709": {
+   "doi": "10.17026/AR/2T269H",
+   "auteurs": "J. de Moor & S. Rumping",
+   "titel": "AANPAK WATEROVERLAST (WATER IN BALANS) IN VIJF DEELGEBIEDEN TE EINIGHAUSEN, GEMEENTE SITTARD-GELEEN",
+   "jaar": 2026,
+   "licentie": "CC-BY-4.0"
+  },
+  "931835": {
+   "doi": "10.17026/DANS-ZDU-AKR2",
+   "auteurs": "G.R. Ellenkamp",
+   "titel": "Sporen van (pre)historische ruimtelijke ordening op de Lieropsche heide, gemeente Someren. Cultuurhistorisch en archeologisch bureauonderzoek voor een landschappelijke en ecologisch systeem analyse",
+   "jaar": 2019,
+   "licentie": "CC-BY-4.0"
+  },
+  "2907696": {
+   "doi": "10.17026/DANS-ZDJ-J2AE",
+   "auteurs": "A.G.J. Hullegie",
+   "titel": "Verlengde Herendijk 6-7 te Erica (Gemeente Emmen) Een bureauonderzoek (BO)",
+   "jaar": 2020,
+   "licentie": "CC-BY-4.0"
+  },
+  "5499412": {
+   "doi": "10.17026/AR/MTAVWS",
+   "auteurs": "Hullegie, A.G.J.",
+   "titel": "Bureauonderzoek (BO) Zuidlaren, Rioolvervanging Leenakkers Gemeente Tynaarlo (DR)",
+   "jaar": 2023,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "1599693": {
+   "doi": "10.17026/DANS-ZR4-PGDW",
+   "auteurs": "R. Exaltus",
+   "titel": "Leunen, Blankenberg 2, Gemeente Venray (L.). Een Inventariserend Archeologisch Veldonderzoek (IVO-O)",
+   "jaar": 2017,
+   "licentie": "CC-BY-4.0"
+  },
+  "1683723": {
+   "doi": "10.17026/DANS-XDX-EQ8C",
+   "auteurs": "J.M.G. Bongers",
+   "titel": "Emmeloord, Verlengde Gildenweg, Gemeente Noordoostpolder (Fl.). Een Inventariserend Archeologisch Veldonderzoek.",
+   "jaar": 2016,
+   "licentie": "CC-BY-4.0"
+  },
+  "1698578": {
+   "doi": "10.17026/DANS-Z8M-F3T7",
+   "auteurs": "J.M.G. Bongers & W. Dijkstra",
+   "titel": "Groningen, UMCG Triadegebouw, Gemeente Groningen (Gr.). Een Archeologisch Bureauonderzoek en Inventariserend Archeologisch Veldonderzoek",
+   "jaar": 2017,
+   "licentie": "CC-BY-4.0"
+  },
+  "1828036": {
+   "doi": "10.17026/DANS-ZFA-RM6S",
+   "auteurs": "I.M. van Wijk",
+   "titel": "Grafheuvelonderzoek Boren naar grafheuvels en raatakkers\nop de Utrechtse Heuvelrug",
+   "jaar": 2019,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "2274408": {
+   "doi": "10.17026/DANS-Z8Y-B2AJ",
+   "auteurs": "A.M. Bakker",
+   "titel": "Noordbargerstraat 66 te Emmen (gemeente Emmen)",
+   "jaar": 2019,
+   "licentie": "CC0-1.0"
+  },
+  "2667718": {
+   "doi": "10.17026/AR/7TLHFN",
+   "auteurs": "Vosselman, J.",
+   "titel": "Plangebied OS Ulft - RS Varsseveld, gemeente Oude IJsselstreek",
+   "jaar": 2023,
+   "licentie": "CC-BY-4.0"
+  },
+  "2516659": {
+   "doi": "10.17026/AR/VRMQFT",
+   "auteurs": "Popta, Y.T. van",
+   "titel": "Plangebied Uitbreiding waterwinning De Groeve",
+   "jaar": 2022,
+   "licentie": "CC-BY-4.0"
+  },
+  "5431004": {
+   "doi": "10.17026/AR/89Y7OU",
+   "auteurs": "Hullegie, A.G.J.",
+   "titel": "Bureauonderzoek (BO) Voorburg, Appelgaarde 2-4  Gemeente Leidschendam-Voorburg (ZH)",
+   "jaar": 2023,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "3147245": {
+   "doi": "10.17026/DANS-XZD-XYUJ",
+   "auteurs": "J.M.G. Bongers",
+   "titel": "Vollenhove, Noordwal 3, Gemeente Steenwijkerland (Ov.). Een Archeologisch Bureauonderzoek en Inventariserend Veldonderzoek (IVO-O)",
+   "jaar": 2017,
+   "licentie": "CC-BY-4.0"
+  },
+  "2794743": {
+   "doi": "10.17026/AR/VWNSS5",
+   "auteurs": "Grothe, K. & de Moor, J. & Vanderhoeven, T.",
+   "titel": "GELUIDSSCHERMEN VLIETLAND, GEMEENTE LEIDSCHENDAM-VOORBURG. Een archeologisch bureauonderzoek (BO)",
+   "jaar": 2023,
+   "licentie": "CC-BY-4.0"
+  },
+  "3255800": {
+   "doi": "10.17026/AR/WGNG2K",
+   "auteurs": "T. Bongers & E.M. Arler & N. Schuurmans & S. Rumping & J. de Moor",
+   "titel": "HOOG WATER BESCHERMINGS PROGRAMMA (HWBP) VIERWAARDEN , DEELGEBIED VENLO VELDEN , GEMEENTE VENLO",
+   "jaar": 2024,
+   "licentie": "CC-BY-4.0"
+  },
+  "4303246": {
+   "doi": "10.17026/AR/YDFMT9",
+   "auteurs": "Hullegie, A.G.J. & Rudolphie, M.",
+   "titel": "Bureauonderzoek (BO) Wageningen, Tracé  Gemeente Wageningen (GD)",
+   "jaar": 2024,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "5426364": {
+   "doi": "10.17026/AR/A3NW4M",
+   "auteurs": "A.G.J. Hullegie & S. De Graaf",
+   "titel": "Bureauonderzoek en inventariserend veldonderzoek (BO en IVO-O) Oosterwolde, Langekamp Gemeente Ooststellingwerf (FR)",
+   "jaar": 2023,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "5428692": {
+   "doi": "10.17026/AR/NF3949",
+   "auteurs": "De Graaf, S. & Soetens, L.",
+   "titel": "Bureauonderzoek (BO) Rheden, Oranjeweg Gemeente Rheden (GD)",
+   "jaar": 2024,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "5454638": {
+   "doi": "10.17026/AR/KKDNT5",
+   "auteurs": "Rudolphie, M.E. & Hullegie, A.G.J.",
+   "titel": "Bureauonderzoek (BO) Saasveld, Saasveld  Gemeente Dinkelland (OV)",
+   "jaar": 2025,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "5772419": {
+   "doi": "10.17026/AR/62ILEP",
+   "auteurs": "Hullegie, A.G.J. & Rudolpphie, M.E.",
+   "titel": "Bureauonderzoek (BO) Ootmarsum, Vinke-Brookhuis Gemeente Dinkelland (OV)",
+   "jaar": 2026,
+   "licentie": "CC-BY-SA-4.0"
+  },
+  "6089580": {
+   "doi": "10.17026/AR/CHOLAQ",
+   "auteurs": "J.M. Koot",
+   "titel": "Een nieuw huis voor Don Bosco Rijswijk op het Juventasterrein.",
+   "jaar": 2024,
+   "licentie": "CC0-1.0"
+  }
+ },
+ "gemaakt": "2026-12-15"
+}

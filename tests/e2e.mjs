@@ -1825,6 +1825,74 @@ console.log('\n— Kaarten Flevoland en Den Haag (iPhone 13)');
   await ctx.close();
 }
 
+// 1.36.0: steentijdmeldingen na 2015 uit DANS-rapportbijlagen (scripts/dans/bouw.py) en controle van de Bakker-1982-punten
+console.log('\n— DANS-rapportbijlagen na 2015 en Bakker 1982 (iPhone 13)');
+{
+  const A = JSON.parse(await readFile(join(ROOT, 'data/archis-steentijd.json')));
+  const U = JSON.parse(await readFile(join(ROOT, 'scripts/dans/uitslag.json')));
+  const Dd = JSON.parse(await readFile(join(ROOT, 'data/dans-na2015.json')));
+  const vpAlle = JSON.parse(await readFile(join(ROOT, 'data/vindplaatsen.geojson'))).features;
+  const bronAlle = new Map(JSON.parse(await readFile(join(ROOT, 'data/bronnen.json'))).map(b => [b.id, b]));
+  const nr = []; { let a = 0, b = 0, c = 0; for (let i = 0; i < A.n; i++) { a += A.lat[i]; b += A.lon[i]; c += A.nr[i]; nr.push({ lat: a / 1e5, lon: b / 1e5, nr: c, b: +A.b[i] }); } }
+  const R = nr.filter(x => x.b === 2), T = nr.filter(x => x.b >= 3);
+  ok(U.nieuw.length === 9 && R.length === 9 && Dd.nieuw.length === 9 && A.bron.R && /ARCHIS 3-zaaknummer, na 2015/.test(A.bron.R.naam), `1.36.0: 9 nieuwe meldingen uit rapportbijlagen als eigen bron (b = 2, ${R.length} in de laag)`);
+  ok(U.afgewezen.length === 13 && U.tellingen['echt nieuw (nummer onbekend, niets <= 250 m)'] === 22 && U.afgewezen.every(a => a.reden && a.reden.length > 20), '1.36.0: van de 22 echt nieuwe zijn er 13 afgewezen na het nalopen van de rapporttekst, elk met een reden');
+  ok(U.tweede.length === 41 && new Set(U.tweede.map(t => t.archis)).size === T.length && Dd.tweede.length === 41 && T.every(x => x.b === 3 || x.b === 4), `1.36.0: 41 tweede bronnen bij ${T.length} bestaande meldingen (b = 3 of 4), geen nieuwe punten`);
+  ok(U.tellingen['nummer onbekend, ARCHIS 1/2 <= 250 m (vermoedelijk dubbel)'] === 238 && A.n === 31138, '1.36.0: de 238 vermoedelijke dubbelen leverden geen enkel nieuw punt op (de laag groeit alleen met de 9; 31.138 meldingen)');
+  ok(U.tweede.every(t => t.afstand <= 50 && t.cit.includes(t.zaak) && !U.nieuw.some(n => n.zaak === t.zaak) && !/\[(naam|melder)\]/.test(t.cit)) && new Set(U.tweede.map(t => t.zaak + t.archis)).size === U.tweede.length, '1.36.0: elke tweede bron ligt ≤ 50 m, citeert de tabelregel met het zaaknummer en komt niet ook als nieuw punt voor');
+  ok(!/auteurs/.test(JSON.stringify(Dd.rapporten)) && Object.values(Dd.rapporten).every(r => /^10\.17026\//.test(r.doi) && r.titel) && !/\[(naam|melder)\]|vinder|melder/.test(JSON.stringify(Dd)), '1.36.0: rapportgegevens met doi en titel, geen namen');
+  // geen dubbele punten: geen nieuwe melding binnen 250 m van een ARCHIS-1/2-melding, binnen 100 m van een vindplaats, of binnen 40 m van een andere nieuwe
+  const afst = (a, b) => Math.hypot((a.lat - b.lat) * 111200, (a.lon - b.lon) * 111200 * Math.cos(a.lat * Math.PI / 180));
+  const oud = nr.filter(x => x.b !== 2);
+  ok(R.every(r => oud.every(o => afst(r, o) > 250)), '1.36.0: geen nieuwe melding binnen 250 m van een ARCHIS-1/2-melding (dan was het vermoedelijk dezelfde waarneming)');
+  const vpPunt = vpAlle.filter(f => f.geometry?.type === 'Point').map(f => ({ lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
+  ok(R.every(r => vpPunt.every(v => afst(r, v) > 100)) && R.every((r, i) => R.every((q, j) => i === j || afst(r, q) > 40)), '1.36.0: geen nieuwe melding binnen 100 m van een bestaande vindplaats en geen twee nieuwe op elkaar');
+  // tweede bron bij bestaande vindplaatsen
+  const metBron = vpAlle.filter(f => /dans-na2015-1\.36\.0/.test(f.properties.opmerking || ''));
+  ok(metBron.length === U.tweede.filter(t => t.waar === 'vp').length && metBron.length === 3 && metBron.every(f => f.properties.ligging.bronnen.length === 2 && f.properties.ligging.bronnen[1].citaat && /^\d{10} /.test(f.properties.ligging.bronnen[1].citaat) && bronAlle.get(f.properties.ligging.bronnen[1].id)?.url?.includes('/api/access/datafile/') && bronAlle.get(f.properties.ligging.bronnen[1].id).doi), '1.36.0: drie vindplaatsen hebben het rapport als tweede bron, met de tabelregel als citaat; het ARCHIS-nummer blijft de eerste bron');
+  ok(metBron.every(f => /vermoedelijk dezelfde waarneming/.test(f.properties.opmerking)) && vpAlle.length === new Set(vpAlle.map(f => f.properties.id)).size, '1.36.0: de opmerking zegt "vermoedelijk" (niet vastgesteld); vindplaats-ID\'s uniek');
+  // Bakker 1982: 14 punten gecontroleerd en gehouden
+  const bk = vpAlle.filter(f => /\[controle-1\.36\.0\]/.test(f.properties.opmerking || ''));
+  ok(bk.length === 14 && bk.every(f => f.geometry?.type === 'Point' && f.properties.ligging.nauwkeurigheid === 'ca. 1 km' && /het stelsel is RD/.test(f.properties.opmerking)), '1.36.0: alle 14 Bakker-1982-punten gecontroleerd (stelsel RD) en gehouden, nauwkeurigheid ca. 1 km');
+  const hz = bk.find(f => f.properties.naam === 'Hazendonk');
+  ok(hz && /AMK-terrein 786/.test(hz.properties.opmerking) && /0,8 km/.test(hz.properties.opmerking) && /GB-1932/.test(hz.properties.opmerking), '1.36.0: Hazendonk ligt 0,8 km van AMK-terrein 786 (zelfde kilometervak), niet 4 km');
+  // browser
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  const pg = await ctx.newPage();
+  const pf = []; pg.on('pageerror', e => pf.push(e.message));
+  await pg.goto(BASIS + 'index.html');
+  await pg.waitForFunction(() => Number(document.querySelector('#kaartvlak')?.dataset.archis) > 0, null, { timeout: 25000 });
+  const kvv = n => pg.getAttribute('#kaartvlak', 'data-' + n);
+  const naarPunt = async (ll, z) => { await pg.evaluate(([ll, z]) => { window.__kaart.setView(ll, z, { animate: false }); }, [ll, z]); await pg.waitForTimeout(1500); };
+  const tikOp = async (ll) => {
+    const pt = await pg.evaluate(ll => { const p = window.__kaart.latLngToContainerPoint(ll); return [p.x, p.y]; }, ll); const kb = await pg.locator('#kaartvlak').boundingBox();
+    for (const [dx, dy] of [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]]) { await pg.mouse.click(kb.x + pt[0] + dx, kb.y + pt[1] + dy); await pg.waitForTimeout(700); if (await pg.locator('#kaartje[data-archis]').count()) break; }
+    return (await pg.locator('#kaartje[data-archis]').textContent().catch(() => '')).replace(/\s+/g, ' ');
+  };
+  const r1 = R.find(x => Dd.nieuw.some(z => z.k === `${Math.round(x.lat * 1e5)}_${Math.round(x.lon * 1e5)}` && z.zaak === '2018409100'));
+  await naarPunt([r1.lat, r1.lon], 12);
+  ok(Number(await kvv('archis-r')) >= 1, `1.36.0: de rapportbijlage-melding staat als eigen punt op de kaart (${await kvv('archis-r')} getekend)`);
+  const kj = await tikOp([r1.lat, r1.lon]);
+  ok(/Zaaknummer 2018409100/.test(kj) && /Rapport/.test(kj) && /Laat Neolithicum B/.test(kj) && /Tabelregel: „2018409100 1102545 263794 491079/.test(kj) && /doi\.org\/10\.17026/.test(await pg.locator('#kaartje a[href*="doi.org"]').first().getAttribute('href')), `1.36.0: tik op de punt: zaaknummer, periode, tabelregel en link naar het rapport (${kj.slice(0, 120)})`);
+  ok(!/(vinder|melder|toponiem)/i.test(kj), '1.36.0: geen namen in het kaartje');
+  await pg.click('#kaartje-sluit');
+  // tweede bron bij een bestaande ARCHIS-melding (alleen laag)
+  // een melding met tweede bron die buiten alle gebieden en vrij van andere punten ligt (anders vangt een vindplaats de tik op)
+  const alsKey = x => (x.b === 4 ? 'A2-' : 'A1-') + x.nr, laagTweede = new Set(U.tweede.filter(t => t.waar === 'laag').map(t => t.archis));
+  const kandidaten = nr.map((x, i) => ({ ...x, g: A.g[i] })).filter(x => x.b >= 3 && x.g < 0 && laagTweede.has(alsKey(x)));
+  const ver = x => Math.min(...nr.filter(o => o !== x && Math.abs(o.lat - x.lat) < 0.05).map(o => afst(x, o)), ...vpPunt.filter(v => Math.abs(v.lat - x.lat) < 0.05).map(v => afst(x, v)), 9e9);
+  const r2 = kandidaten.map(x => ({ x, d: ver(x) })).sort((a, b) => b.d - a.d)[0].x, t2s = U.tweede.filter(t => t.archis === alsKey(r2));
+  await naarPunt([r2.lat, r2.lon], 14);
+  const kj2 = await tikOp([r2.lat, r2.lon]);
+  ok(new RegExp(`ARCHIS-melding ${r2.nr}`).test(kj2) && t2s.every(t => new RegExp(`Ook in een rapport: zaaknummer ${t.zaak}`).test(kj2)) && /vermoedelijk dezelfde waarneming, niet vastgesteld/.test(kj2) && (await pg.locator('#kaartje a[href*="doi.org"]').count()) >= t2s.length, `1.36.0: tik op een melding met tweede bron: "Ook in een rapport" met zaaknummer en voorbehoud (${kj2.slice(0, 100)})`);
+  await pg.click('#kaartje-sluit');
+  await pg.click('#legendaknop');
+  ok(/Rapportbijlage \(ARCHIS-3-zaaknummer, na 2015\)/.test(await pg.locator('#legenda-inhoud').textContent()) && await pg.locator('#legenda-inhoud .archis-r-sym').count() === 1, '1.36.0: de legenda heeft een eigen regel met kleur voor de rapportbijlagen');
+  ok(pf.length === 0, `geen scriptfouten${pf.length ? ': ' + pf.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // beheeromgeving
 console.log('\n— Beheeromgeving (desktop)');
 {
